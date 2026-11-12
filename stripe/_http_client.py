@@ -1294,15 +1294,17 @@ class HTTPXClient(HTTPClient):
     def _get_request_args_kwargs(
         self, method: str, url: str, headers: Mapping[str, str], post_data
     ):
-        kwargs = {}
-
-        if self._timeout:
-            kwargs["timeout"] = self._timeout
         # `post_data` is an already-encoded body, which httpx takes as
         # `content`; passing it as `data` is deprecated.
         return [
             (method, url),
-            {"headers": headers, "content": post_data or None, **kwargs},
+            {
+                "headers": headers,
+                "content": post_data or None,
+                # Passed even when None, which is how httpx disables timeouts;
+                # omitting it would apply httpx's own 5 second default.
+                "timeout": self._timeout,
+            },
         ]
 
     def request(
@@ -1410,6 +1412,8 @@ class HTTPXClient(HTTPClient):
 
     async def close_async(self):
         await self._client_async.aclose()
+        if self._client is not None:
+            self._client.close()
 
 
 class AIOHTTPClient(HTTPClient):
@@ -1455,9 +1459,7 @@ class AIOHTTPClient(HTTPClient):
                         ssl=ssl_context
                     )
                 else:
-                    kwargs["connector"] = self.aiohttp.TCPConnector(
-                        verify_ssl=False
-                    )
+                    kwargs["connector"] = self.aiohttp.TCPConnector(ssl=False)
 
                 self._cached_session = self.aiohttp.ClientSession(**kwargs)
 
@@ -1477,11 +1479,12 @@ class AIOHTTPClient(HTTPClient):
         args = (method, url)
         kwargs = {}
         if self._proxy:
-            if self._proxy["http"] != self._proxy["https"]:
+            proxy_urls = set(self._proxy.values())
+            if len(proxy_urls) > 1:
                 raise ValueError(
                     "AIOHTTPClient does not support different proxies for HTTP and HTTPS."
                 )
-            kwargs["proxy"] = self._proxy["https"]
+            kwargs["proxy"] = proxy_urls.pop()
         if self._timeout:
             kwargs["timeout"] = self._timeout
 
