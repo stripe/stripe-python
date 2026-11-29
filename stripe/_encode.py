@@ -1,5 +1,6 @@
 import calendar
 import datetime
+import math
 import time
 from collections import OrderedDict
 from decimal import Decimal
@@ -16,11 +17,12 @@ def _encode_datetime(dttime: datetime.datetime):
 
 
 def _encode_decimal(dec) -> str:
-    if isinstance(dec, float):
+    # str() uses exponent notation for small and large values (str(0.00001) is
+    # "1e-05" and str(Decimal("0.0000001")) is "1E-7"), which the API rejects.
+    if isinstance(dec, float) and math.isfinite(dec):
+        # repr() keeps the float's shortest round-trip digits, so 0.1 stays "0.1"
         dec = Decimal(repr(dec))
-    if isinstance(dec, Decimal):
-        # str() switches to scientific notation for small or large exponents
-        # ("1E-7"), which is not a plain decimal string.
+    if isinstance(dec, Decimal) and dec.is_finite():
         return format(dec, "f")
     return str(dec)
 
@@ -193,6 +195,10 @@ def _api_encode(
                     )
                     for k, v in _api_encode(subdict):
                         yield (k, v)
+                elif isinstance(sv, datetime.datetime):
+                    yield (encoded_key, _encode_datetime(sv))
+                elif isinstance(sv, bool):
+                    yield (encoded_key, str(sv).lower())
                 else:
                     yield (encoded_key, sv)
         elif isinstance(value, dict) or hasattr(value, "_data"):
