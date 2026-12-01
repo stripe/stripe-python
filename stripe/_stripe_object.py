@@ -390,16 +390,16 @@ class StripeObject:
                 stripe.v2.SearchResultObject,
             ),
         ):
-            # Legacy retrieve kwargs mix query params with request options.
-            # Save only the query and the options needed to preserve scope.
+            # Use an OrderedDict with metadata stored as an attribute, for
+            # backwards compatibility.  Old SDK versions will read the dict
+            # contents (e.g. the resource data) while new SDK versions can
+            # access this attribute to restore scope and retrieve_params.
             options, params = extract_options_from_dict(self._retrieve_params)
             scope = self._requestor._saved_request_scope(options)  # pyright: ignore[reportPrivateUsage]
             metadata: _PickleRestoreMetadata = {
                 "retrieve_params": params,
                 "scope": scope,
             }
-            # Keep restore metadata on the OrderedDict as an attribute.
-            # Old readers copy only the entries, which remain API fields.
             state = OrderedDict(state)
             vars(state)["_stripe_restore_metadata"] = metadata
 
