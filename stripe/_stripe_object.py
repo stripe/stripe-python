@@ -419,16 +419,31 @@ class StripeObject:
     ) -> Self:
         from stripe._api_requestor import _APIRequestor  # pyright: ignore[reportPrivateUsage]
 
+        requestor = _APIRequestor._global_with_options(  # pyright: ignore[reportPrivateUsage]
+            api_key=key,
+            stripe_version=stripe_version,
+            stripe_account=stripe_account,
+        )
         return cls._construct_from(
             values=values,
-            requestor=_APIRequestor._global_with_options(  # pyright: ignore[reportPrivateUsage]
-                api_key=key,
-                stripe_version=stripe_version,
-                stripe_account=stripe_account,
-            ),
+            requestor=cls._requestor_for_event_context(requestor, values),
             api_mode=api_mode,
             last_response=last_response,
         )
+
+    @classmethod
+    def _requestor_for_event_context(
+        cls,
+        requestor: "_APIRequestor",
+        values: "Union[Mapping[str, Any], StripeObject]",
+        default_context: Optional[str] = None,
+    ) -> "_APIRequestor":
+        if getattr(cls, "OBJECT_NAME", None) == "v2.core.event":
+            raw = values._data if isinstance(values, StripeObject) else values
+            return requestor.with_stripe_context(
+                raw.get("context", default_context)
+            )
+        return requestor
 
     @classmethod
     def _construct_from(
@@ -464,17 +479,24 @@ class StripeObject:
         *,
         api_mode: ApiMode = "V1",
     ) -> None:
+        requestor = self._requestor._new_requestor_with_options(  # pyright: ignore[reportPrivateUsage]
+            {
+                "api_key": api_key,
+                "stripe_version": stripe_version,
+                "stripe_account": stripe_account,
+            }
+        )
+        default_context = None
+        if partial:
+            default_context = self._data.get("context")
+        requestor = self._requestor_for_event_context(
+            requestor, values, default_context=default_context
+        )
         self._refresh_from(
             values=values,
             partial=partial,
             last_response=last_response,
-            requestor=self._requestor._new_requestor_with_options(  # pyright: ignore[reportPrivateUsage]
-                {
-                    "api_key": api_key,
-                    "stripe_version": stripe_version,
-                    "stripe_account": stripe_account,
-                }
-            ),
+            requestor=requestor,
             api_mode=api_mode,
         )
 
