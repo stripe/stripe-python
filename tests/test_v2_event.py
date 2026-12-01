@@ -1,5 +1,6 @@
 import json
 import pickle
+from collections import OrderedDict
 import stripe
 from typing import Any, Callable, Dict, Optional, Union
 from typing_extensions import assert_type
@@ -12,6 +13,7 @@ from tests.http_client_mock import HTTPClientMock
 from stripe import DEFAULT_API_BASE
 from stripe._error import SignatureVerificationError
 from stripe._stripe_client import StripeClient
+from stripe._stripe_object import API_KEY_SERIALIZATION_CONSTANT
 from stripe.events._v1_billing_meter_error_report_triggered_event import (
     V1BillingMeterErrorReportTriggeredEventNotification,
     V1BillingMeterErrorReportTriggeredEvent,
@@ -66,6 +68,57 @@ class TestV2Event(object):
             api_key="worker-key-sentinel",
             stripe_context="acct_123",
         )
+
+    @pytest.mark.parametrize("saved_scope", [False, True])
+    @pytest.mark.parametrize("context", ["acct_123", None])
+    def test_reattached_old_event_pickle_uses_payload_context(
+        self, http_client_mock, v2_payload_no_data, saved_scope, context
+    ):
+        event_class = V1BillingMeterErrorReportTriggeredEvent
+        payload = json.loads(v2_payload_no_data)
+        payload["context"] = context
+        event = event_class.construct_from(payload, "producer-key-sentinel")
+
+        class OldEventPickle:
+            def __reduce__(self):
+                state = event._data.copy()
+                if saved_scope:
+                    state = OrderedDict(state)
+                    vars(state)["_stripe_restore_metadata"] = {
+                        "retrieve_params": {},
+                        "scope": {
+                            "stripe_version": "2017-08-15",
+                            "stripe_account": "acct_retrieving",
+                            "stripe_context": "acct_stale",
+                        },
+                    }
+                args = (
+                    event.id,
+                    API_KEY_SERIALIZATION_CONSTANT,
+                    "2017-08-15",
+                    "acct_retrieving",
+                )
+                return event_class, args, state
+
+        restored = pickle.loads(pickle.dumps(OldEventPickle()))
+        restored.reattach_api_key("worker-key-sentinel")
+        http_client_mock.stub_request(
+            "get",
+            path="/v1/billing/meters/mtr_123",
+            rbody='{"id": "mtr_123", "object": "billing.meter"}',
+        )
+
+        restored.fetch_related_object()
+
+        request = http_client_mock.get_last_call()
+        request.check(
+            method="get",
+            path="/v1/billing/meters/mtr_123",
+            api_key="worker-key-sentinel",
+            stripe_version="2017-08-15",
+        )
+        assert request.get_raw_header("Stripe-Account") is None
+        assert request.get_raw_header("Stripe-Context") == context
 
     @pytest.mark.parametrize("restore", [False, True])
     def test_constructed_event_fetch_uses_only_event_context(
