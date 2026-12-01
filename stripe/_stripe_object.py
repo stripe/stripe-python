@@ -369,6 +369,7 @@ class StripeObject:
         )
         data = self._data.copy()
         state: Union[Dict[str, Any], _PickleState] = data
+        # Keep collection state unchanged until we can also restore pagination.
         if not isinstance(
             self,
             (

@@ -637,6 +637,32 @@ class TestStripeObject(object):
             stripe_context="acct_saved",
         )
 
+    def test_restored_refresh_does_not_inherit_global_api_version(
+        self, http_client_mock, monkeypatch
+    ):
+        monkeypatch.setattr(stripe, "api_version", None)
+        customer = stripe.Customer("resource", api_key="producer-key-sentinel")
+        serialized = pickle.dumps(customer)
+
+        monkeypatch.setattr(stripe, "api_version", "2018-02-28")
+        restored = pickle.loads(serialized)
+        restored.reattach_api_key("worker-key-sentinel")
+        http_client_mock.stub_request(
+            "get",
+            path="/v1/customers/resource",
+            rbody='{"id": "resource", "object": "customer"}',
+        )
+
+        restored.refresh()
+
+        request = http_client_mock.get_last_call()
+        request.check(
+            method="get",
+            path="/v1/customers/resource",
+            api_key="worker-key-sentinel",
+        )
+        assert request.get_raw_header("Stripe-Version") is None
+
     @pytest.mark.parametrize("saved_version", [None, "2017-08-15"])
     def test_legacy_pickle_remains_readable(
         self, http_client_mock, monkeypatch, saved_version

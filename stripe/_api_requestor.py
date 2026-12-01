@@ -258,7 +258,8 @@ class _APIRequestor(object):
     ) -> "_APIRequestor":
         global_requestor = _APIRequestor._global_instance()
         options = global_requestor._options.to_dict()
-        # A saved absence must not inherit new defaults during restoration.
+        # Overwrite saved scope options even when None so restored objects
+        # don't inherit global defaults.
         options.update(
             api_key=api_key,
             stripe_version=scope.get("stripe_version"),
