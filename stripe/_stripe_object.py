@@ -380,7 +380,8 @@ class StripeObject:
             self.stripe_account,
         )
         state = self._data.copy()
-        # Keep collection state unchanged until we can also restore pagination.
+        # TODO(RUN_DEVSDK-3764): we do not currently pickle pagination continuation state.  We can remove this conditional
+        # when we do.  In the mean time, re-fetch pickled collections to access further pages.
         if not isinstance(
             self,
             (
