@@ -17,6 +17,7 @@ from stripe._api_requestor import (
     _maybe_emit_stripe_notice,
 )
 from stripe._customer import Customer
+from stripe._http_client import HTTPClient
 from stripe._request_options import RequestOptions
 from stripe._requestor_options import (
     RequestorOptions,
@@ -1471,6 +1472,111 @@ class TestAPIRequestor(object):
         )
 
         assert isinstance(obj, stripe.v2.ListObject)
+
+
+class ScriptedHTTPClient(HTTPClient):
+    """
+    Runs the real retry loop of `HTTPClient` and records the headers of every
+    attempt, answering with a 500 until the final attempt succeeds.
+    """
+
+    name = "scripted"
+
+    def __init__(self, failures):
+        super(ScriptedHTTPClient, self).__init__()
+        self._failures = failures
+        self.attempt_headers = []
+
+    def _respond(self, headers):
+        self.attempt_headers.append(dict(headers))
+        if len(self.attempt_headers) <= self._failures:
+            return ('{"error": {}}', 500, {})
+        return ("{}", 200, {})
+
+    def request(self, method, url, headers, post_data=None, *, _usage=None):
+        return self._respond(headers)
+
+    async def request_async(self, method, url, headers, post_data=None):
+        return self._respond(headers)
+
+    def _sleep_time_seconds(self, num_retries, response=None):
+        return 0.0
+
+    async def sleep_async(self, secs):
+        return None
+
+
+class TestIdempotencyKeyAcrossRetries(object):
+    @pytest.fixture(autouse=True)
+    def setup_stripe(self, mocker):
+        mocker.patch("stripe.api_key", "sk_test_123")
+        mocker.patch("stripe.enable_telemetry", False)
+        mocker.patch("time.sleep")
+
+    def make_requestor(self, client):
+        return _APIRequestor(client=client, options=_GlobalRequestorOptions())
+
+    def assert_same_key_on_every_attempt(self, client, expected_key=None):
+        keys = [h.get("Idempotency-Key") for h in client.attempt_headers]
+        assert len(keys) == 3
+        assert keys[0]
+        assert len(set(keys)) == 1, keys
+        if expected_key is not None:
+            assert keys[0] == expected_key
+
+    @pytest.mark.parametrize("path", ["/v1/foo", "/v2/foo"])
+    def test_generated_key_is_reused_on_every_attempt(self, path):
+        client = ScriptedHTTPClient(failures=2)
+        self.make_requestor(client).request(
+            "post",
+            path,
+            {},
+            options={"max_network_retries": 2},
+            base_address="api",
+        )
+
+        self.assert_same_key_on_every_attempt(client)
+
+    @pytest.mark.parametrize("path", ["/v1/foo", "/v2/foo"])
+    def test_given_key_is_reused_on_every_attempt(self, path):
+        client = ScriptedHTTPClient(failures=2)
+        self.make_requestor(client).request(
+            "post",
+            path,
+            {},
+            options={"max_network_retries": 2, "idempotency_key": "123abc"},
+            base_address="api",
+        )
+
+        self.assert_same_key_on_every_attempt(client, "123abc")
+
+    @pytest.mark.anyio
+    @pytest.mark.parametrize("path", ["/v1/foo", "/v2/foo"])
+    async def test_generated_key_is_reused_on_every_attempt_async(self, path):
+        client = ScriptedHTTPClient(failures=2)
+        await self.make_requestor(client).request_async(
+            "post",
+            path,
+            {},
+            options={"max_network_retries": 2},
+            base_address="api",
+        )
+
+        self.assert_same_key_on_every_attempt(client)
+
+    @pytest.mark.anyio
+    @pytest.mark.parametrize("path", ["/v1/foo", "/v2/foo"])
+    async def test_given_key_is_reused_on_every_attempt_async(self, path):
+        client = ScriptedHTTPClient(failures=2)
+        await self.make_requestor(client).request_async(
+            "post",
+            path,
+            {},
+            options={"max_network_retries": 2, "idempotency_key": "123abc"},
+            base_address="api",
+        )
+
+        self.assert_same_key_on_every_attempt(client, "123abc")
 
 
 class TestDefaultClient(object):
