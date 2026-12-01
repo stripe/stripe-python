@@ -353,6 +353,7 @@ class StripeObject:
     def __setstate__(self, state: Dict[str, Any]) -> None:
         from stripe._api_requestor import _APIRequestor  # pyright: ignore[reportPrivateUsage]
 
+        # Legacy state is a plain dict. Read only the metadata keys we know.
         if isinstance(state, OrderedDict):
             metadata = cast(
                 Optional[_PickleRestoreMetadata],
@@ -397,8 +398,8 @@ class StripeObject:
                 "retrieve_params": params,
                 "scope": scope,
             }
-            # Old readers copy every mapping entry into the resource data.
-            # Store restore metadata on the mapping itself, outside its entries.
+            # Keep restore metadata on the OrderedDict as an attribute.
+            # Old readers copy only the entries, which remain API fields.
             state = OrderedDict(state)
             vars(state)["_stripe_restore_metadata"] = metadata
 
