@@ -381,6 +381,7 @@ class _APIRequestor(object):
         try:
             error_data = resp["error"]
         except (KeyError, TypeError):
+            self._record_response_error("invalid_response")
             raise error.APIError(
                 "Invalid response object from API: %r (HTTP response code "
                 "was %d)" % (rbody, rcode),
@@ -1017,6 +1018,7 @@ class _APIRequestor(object):
                 rheaders,
             )
         except Exception:
+            self._record_response_error("invalid_response")
             raise error.APIError(
                 "Invalid response body from API: %s "
                 "(HTTP response code was %d)" % (rbody, rcode),
@@ -1025,10 +1027,21 @@ class _APIRequestor(object):
                 rheaders,
             )
         if self._should_handle_code_as_error(rcode):
+            self._record_response_error("api_error")
             self.handle_error_response(
                 rbody, rcode, resp.data, rheaders, api_mode
             )
         return resp
+
+    def _record_response_error(self, error_type: str) -> None:
+        """
+        Telemetry must never change the result of the request, so failures
+        to annotate the recorded metric are ignored.
+        """
+        try:
+            self._get_http_client()._record_response_error(error_type)
+        except Exception:
+            pass
 
     def _interpret_streaming_response(
         self,

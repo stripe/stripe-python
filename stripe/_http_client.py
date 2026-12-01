@@ -6,7 +6,9 @@ import random
 import threading
 import json
 import asyncio
+import socket
 import ssl
+import uuid
 from http.client import HTTPResponse
 
 # Used for global variables
@@ -64,6 +66,36 @@ if TYPE_CHECKING:
 
 def _now_ms():
     return int(round(time.time() * 1000))
+
+
+# libcurl's CURLE_OPERATION_TIMEDOUT
+_CURLE_OPERATION_TIMEDOUT = 28
+
+
+def _is_timeout_error(error: Optional[BaseException]) -> bool:
+    """
+    Whether the underlying cause of an APIConnectionError was a timeout. HTTP
+    libraries are optional dependencies, so timeouts are recognized by type
+    name rather than by importing each library's exception classes.
+    """
+    cause = error.__cause__ if error is not None else None
+    if cause is None:
+        return False
+    # urllib wraps socket errors in URLError.reason
+    reasons = [cause, getattr(cause, "reason", None)]
+    for reason in reasons:
+        if isinstance(reason, (TimeoutError, socket.timeout)):
+            return True
+        if reason is not None and any(
+            "Timeout" in klass.__name__ or "TimedOut" in klass.__name__
+            for klass in type(reason).__mro__
+        ):
+            return True
+    return (
+        type(cause).__module__ == "pycurl"
+        and bool(cause.args)
+        and cause.args[0] == _CURLE_OPERATION_TIMEDOUT
+    )
 
 
 def new_default_http_client(*args: Any, **kwargs: Any) -> "HTTPClient":
@@ -203,14 +235,63 @@ class HTTPClient(object):
             return ret
         return headers
 
-    def _record_request_metrics(self, response, request_start, usage):
-        _, _, rheaders = response
-        if "Request-Id" in rheaders and stripe.enable_telemetry:
-            request_id = rheaders["Request-Id"]
-            request_duration_ms = _now_ms() - request_start
-            self._thread_local.last_request_metrics = RequestMetrics(
-                request_id, request_duration_ms, usage=usage
+    def _record_request_metrics(
+        self,
+        request_start: int,
+        num_retries: int,
+        usage: Optional[List[str]],
+        *,
+        response: Optional[
+            Tuple[Any, int, Optional[Mapping[str, str]]]
+        ] = None,
+        connection_error: Optional[APIConnectionError] = None,
+    ) -> None:
+        """
+        Records the terminal outcome of a request so it can be reported on
+        the next one. Telemetry must never change the result of the request,
+        so any failure here is swallowed.
+        """
+        self._thread_local.current_request_metrics = None
+        if not stripe.enable_telemetry:
+            return
+        try:
+            request_id = None
+            http_status = None
+            error = None
+            if response is not None:
+                _, http_status, rheaders = response
+                if rheaders is not None and "Request-Id" in rheaders:
+                    request_id = rheaders["Request-Id"]
+            else:
+                error = (
+                    "timeout"
+                    if _is_timeout_error(connection_error)
+                    else "connection_error"
+                )
+
+            metrics = RequestMetrics(
+                request_id,
+                _now_ms() - request_start,
+                usage=usage,
+                request_metric_id=str(uuid.uuid4()),
+                http_status=http_status,
+                error=error,
+                request_start_ms=request_start,
+                retry_count=num_retries,
             )
+            self._thread_local.last_request_metrics = metrics
+            self._thread_local.current_request_metrics = metrics
+        except Exception:
+            pass
+
+    def _record_response_error(self, error: str) -> None:
+        """
+        Marks the most recently recorded request as having failed after a
+        response was received (e.g. an API error or an unparseable body).
+        """
+        metrics = getattr(self._thread_local, "current_request_metrics", None)
+        if metrics is not None:
+            metrics.error = error
 
     def request_with_retries(
         self,
@@ -301,11 +382,14 @@ class HTTPClient(object):
                 )
                 time.sleep(sleep_time)
             else:
+                self._record_request_metrics(
+                    request_start,
+                    num_retries,
+                    _usage,
+                    response=response,
+                    connection_error=connection_error,
+                )
                 if response is not None:
-                    self._record_request_metrics(
-                        response, request_start, usage=_usage
-                    )
-
                     return response
                 else:
                     assert connection_error is not None
@@ -459,11 +543,14 @@ class HTTPClient(object):
                 )
                 await self.sleep_async(sleep_time)
             else:
+                self._record_request_metrics(
+                    request_start,
+                    num_retries,
+                    _usage,
+                    response=response,
+                    connection_error=connection_error,
+                )
                 if response is not None:
-                    self._record_request_metrics(
-                        response, request_start, usage=_usage
-                    )
-
                     return response
                 else:
                     assert connection_error is not None
