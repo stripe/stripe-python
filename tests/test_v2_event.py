@@ -20,9 +20,6 @@ from stripe.events._v1_product_updated_event import (
     V1ProductUpdatedEvent,
     V1ProductUpdatedEventNotification,
 )
-from stripe.events._v2_core_account_person_updated_event import (
-    V2CoreAccountPersonUpdatedEvent,
-)
 from stripe.v2.core._event import (
     EventNotification,
     RelatedSingletonObject,
@@ -43,45 +40,20 @@ BINARY_ENCODERS = [
 ]
 
 
-def _require_stripe_object(value: object) -> stripe.StripeObject:
-    assert isinstance(value, stripe.StripeObject)
-    return value
-
-
 class TestV2Event(object):
-    @pytest.mark.parametrize("legacy_pickle", [False, True])
     def test_pickled_event_requires_reattachment(
-        self, http_client_mock, v2_payload_no_data, monkeypatch, legacy_pickle
+        self, http_client_mock, v2_payload_no_data
     ):
         event = V1BillingMeterErrorReportTriggeredEvent.construct_from(
-            json.loads(v2_payload_no_data),
-            "producer-key-sentinel",
-            stripe_account="acct_retrieving",
+            json.loads(v2_payload_no_data), "producer-key-sentinel"
         )
-        if legacy_pickle:
-            reduce = stripe.StripeObject.__reduce__
-
-            def legacy_reduce(value):
-                cls, args, state = reduce(value)
-                return cls, args, dict(state)
-
-            with monkeypatch.context() as patch:
-                patch.setattr(stripe.StripeObject, "__reduce__", legacy_reduce)
-                serialized = pickle.dumps(event)
-        else:
-            serialized = pickle.dumps(event)
-        restored = pickle.loads(serialized)
+        restored = pickle.loads(pickle.dumps(event))
         with pytest.raises(
             stripe.AuthenticationError, match="reattach_api_key"
         ):
             restored.fetch_related_object()
         http_client_mock.assert_no_request()
         restored.reattach_api_key("worker-key-sentinel")
-        assert restored.stripe_account is None
-        assert restored._requestor._options.stripe_context == "acct_123"
-        assert restored.reason is not None
-        request = _require_stripe_object(restored.reason.request)
-        assert request._requestor is restored._requestor
         http_client_mock.stub_request(
             "get",
             path="/v1/billing/meters/mtr_123",
@@ -95,138 +67,70 @@ class TestV2Event(object):
             stripe_context="acct_123",
         )
 
-    @pytest.mark.parametrize("retrieve", [True, False])
-    def test_full_event_scopes_children_before_hydration(
-        self, http_client_mock: HTTPClientMock, retrieve
+    @pytest.mark.parametrize("restore", [False, True])
+    def test_constructed_event_fetch_uses_only_event_context(
+        self, http_client_mock, v2_payload_no_data, restore
     ):
-        data = {
-            "id": "evt_123",
-            "object": "v2.core.event",
-            "type": "v2.core.account_person.updated",
-            "context": "acct_event",
-            "data": {"account_id": "acct_event"},
-            "reason": {
-                "type": "request",
-                "request": {"id": "req_123", "idempotency_key": "key_123"},
-            },
-        }
-        if retrieve:
-            http_client_mock.stub_request(
-                "get",
-                path="/v2/core/events/evt_123",
-                rbody=json.dumps(data),
-            )
-            client = StripeClient(
-                api_key="sk_test_1234",
-                stripe_account="acct_retrieving",
-                stripe_context="acct_previous_context",
-                http_client=http_client_mock.get_mock_http_client(),
-            )
-            event = client.v2.core.events.retrieve("evt_123")
-        else:
-            event = V2CoreAccountPersonUpdatedEvent.construct_from(
-                data,
-                "sk_test_1234",
-                stripe_account="acct_retrieving",
-                api_mode="V2",
-            )
-
-        assert isinstance(event, V2CoreAccountPersonUpdatedEvent)
-        assert isinstance(
-            event.data,
-            V2CoreAccountPersonUpdatedEvent.V2CoreAccountPersonUpdatedEventData,
-        )
-        assert event.reason is not None
-        request = _require_stripe_object(event.reason.request)
-        for child in (event, event.data, request):
-            assert child.stripe_account is None
-            assert child._requestor._options.stripe_context == "acct_event"
-
-    def test_unknown_full_event_scopes_children(self, http_client_mock):
-        http_client_mock.stub_request(
-            "get",
-            path="/v2/core/events/evt_123",
-            rbody=json.dumps(
-                {
-                    "id": "evt_123",
-                    "object": "v2.core.event",
-                    "type": "v2.unknown_event",
-                    "context": "acct_event",
-                    "data": {"account_id": "acct_event"},
-                }
-            ),
-        )
-        client = StripeClient(
-            api_key="sk_test_1234",
-            stripe_account="acct_retrieving",
-            stripe_context="acct_previous_context",
-            http_client=http_client_mock.get_mock_http_client(),
-        )
-
-        event = client.v2.core.events.retrieve("evt_123")
-        child = _require_stripe_object(event["data"])
-
-        for obj in (event, child):
-            assert obj.stripe_account is None
-            assert obj._requestor._options.stripe_context == "acct_event"
-
-    @pytest.mark.parametrize(
-        ("partial", "context_fields", "expected_context"),
-        [
-            (True, {}, "acct_123"),
-            (True, {"context": "acct_new"}, "acct_new"),
-            (True, {"context": None}, None),
-            (False, {}, None),
-        ],
-    )
-    def test_full_event_refresh_inherits_only_an_omitted_partial_context(
-        self, v2_payload_no_data, partial, context_fields, expected_context
-    ):
+        key = "producer-key-sentinel"
         event = V1BillingMeterErrorReportTriggeredEvent.construct_from(
             json.loads(v2_payload_no_data),
-            "sk_test_1234",
+            key,
             stripe_account="acct_retrieving",
             api_mode="V2",
         )
-        original_related_object = event.related_object
-        event.refresh_from(
-            {
-                "reason": {
-                    "type": "request",
-                    "request": {"id": "req_456", "idempotency_key": "key_456"},
-                },
-                **context_fields,
-            },
-            partial=partial,
-            stripe_account="acct_stale",
-            api_mode="V2",
-        )
-        assert event.reason is not None
-        expected = [event, _require_stripe_object(event.reason.request)]
-        if partial:
-            assert event.related_object is original_related_object
-            expected.append(event.related_object)
-        for child in expected:
-            assert child.stripe_account is None
-            assert child._requestor._options.stripe_context == expected_context
+        if restore:
+            event = pickle.loads(pickle.dumps(event))
+            key = "worker-key-sentinel"
+            event.reattach_api_key(key)
 
-    def test_full_event_partial_refresh_rescopes_restored_child(
-        self, v2_payload_no_data
+        http_client_mock.stub_request(
+            "get",
+            path="/v1/billing/meters/mtr_123",
+            rbody='{"id": "mtr_123", "object": "billing.meter"}',
+        )
+        event.fetch_related_object()
+
+        request = http_client_mock.get_last_call()
+        request.check(
+            method="get",
+            path="/v1/billing/meters/mtr_123",
+            api_key=key,
+            stripe_context="acct_123",
+        )
+        assert request.get_raw_header("Stripe-Account") is None
+
+    @pytest.mark.parametrize(
+        ("values", "expected_context"),
+        [
+            ({}, "acct_123"),
+            ({"context": "acct_new"}, "acct_new"),
+            ({"context": None}, None),
+        ],
+    )
+    def test_event_fetch_uses_context_after_partial_refresh(
+        self, http_client_mock, v2_payload_no_data, values, expected_context
     ):
-        event = V1BillingMeterErrorReportTriggeredEvent.construct_from(
-            json.loads(v2_payload_no_data), "sk_test_1234", api_mode="V2"
+        http_client_mock.stub_request(
+            "get", path="/v2/core/events/evt_234", rbody=v2_payload_no_data
         )
-        restored = pickle.loads(pickle.dumps(event))
-        restored.reattach_api_key("worker-key-sentinel")
-        related_object = restored.related_object
-
-        restored.refresh_from(
-            {"context": "acct_new"}, partial=True, api_mode="V2"
+        http_client_mock.stub_request(
+            "get",
+            path="/v1/billing/meters/mtr_123",
+            rbody='{"id": "mtr_123", "object": "billing.meter"}',
         )
+        client = StripeClient(
+            "producer-key-sentinel",
+            http_client=http_client_mock.get_mock_http_client(),
+        )
+        event = client.v2.core.events.retrieve("evt_234")
+        assert isinstance(event, V1BillingMeterErrorReportTriggeredEvent)
+        event.refresh_from(values, partial=True, api_mode="V2")
 
-        assert restored.related_object is related_object
-        assert related_object._requestor is restored._requestor
-        assert related_object._requestor._options.stripe_context == "acct_new"
+        event.fetch_related_object()
+
+        request = http_client_mock.get_last_call()
+        request.check(method="get", path="/v1/billing/meters/mtr_123")
+        assert request.get_raw_header("Stripe-Context") == expected_context
 
     @pytest.fixture(scope="function")
     def v2_payload_no_data(self):

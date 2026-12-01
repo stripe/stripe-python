@@ -1,4 +1,4 @@
 ---
-title: Use the event's Stripe context for nested objects in V2 events
+title: Fix request scope when constructing or refreshing full V2 events
 semver_level: patch
 ---
