@@ -49,15 +49,28 @@ def _require_stripe_object(value: object) -> stripe.StripeObject:
 
 
 class TestV2Event(object):
+    @pytest.mark.parametrize("legacy_pickle", [False, True])
     def test_pickled_event_requires_reattachment(
-        self, http_client_mock, v2_payload_no_data
+        self, http_client_mock, v2_payload_no_data, monkeypatch, legacy_pickle
     ):
         event = V1BillingMeterErrorReportTriggeredEvent.construct_from(
             json.loads(v2_payload_no_data),
             "producer-key-sentinel",
             stripe_account="acct_retrieving",
         )
-        restored = pickle.loads(pickle.dumps(event))
+        if legacy_pickle:
+            reduce = stripe.StripeObject.__reduce__
+
+            def legacy_reduce(value):
+                cls, args, state = reduce(value)
+                return cls, args, dict(state)
+
+            with monkeypatch.context() as patch:
+                patch.setattr(stripe.StripeObject, "__reduce__", legacy_reduce)
+                serialized = pickle.dumps(event)
+        else:
+            serialized = pickle.dumps(event)
+        restored = pickle.loads(serialized)
         with pytest.raises(
             stripe.AuthenticationError, match="reattach_api_key"
         ):
@@ -66,11 +79,9 @@ class TestV2Event(object):
         restored.reattach_api_key("worker-key-sentinel")
         assert restored.stripe_account is None
         assert restored._requestor._options.stripe_context == "acct_123"
-        assert restored.reason.request.stripe_account is None
-        assert (
-            restored.reason.request._requestor._options.stripe_context
-            == "acct_123"
-        )
+        assert restored.reason is not None
+        request = _require_stripe_object(restored.reason.request)
+        assert request._requestor is restored._requestor
         http_client_mock.stub_request(
             "get",
             path="/v1/billing/meters/mtr_123",
@@ -171,25 +182,23 @@ class TestV2Event(object):
             assert child.stripe_account is None
             assert child._requestor._options.stripe_context == expected_context
 
-    def test_full_event_partial_refresh_keeps_independently_scoped_child(
+    def test_full_event_partial_refresh_rescopes_restored_child(
         self, v2_payload_no_data
     ):
         event = V1BillingMeterErrorReportTriggeredEvent.construct_from(
             json.loads(v2_payload_no_data), "sk_test_1234", api_mode="V2"
         )
-        assert event.reason is not None
-        request = _require_stripe_object(event.reason.request)
-        request._requestor = request._requestor.with_stripe_context(
-            "acct_independent"
-        )
+        restored = pickle.loads(pickle.dumps(event))
+        restored.reattach_api_key("worker-key-sentinel")
+        related_object = restored.related_object
 
-        event.refresh_from(
+        restored.refresh_from(
             {"context": "acct_new"}, partial=True, api_mode="V2"
         )
 
-        reason = _require_stripe_object(event.reason)
-        assert reason._requestor._options.stripe_context == "acct_new"
-        assert request._requestor._options.stripe_context == "acct_independent"
+        assert restored.related_object is related_object
+        assert related_object._requestor is restored._requestor
+        assert related_object._requestor._options.stripe_context == "acct_new"
 
     @pytest.fixture(scope="function")
     def v2_payload_no_data(self):

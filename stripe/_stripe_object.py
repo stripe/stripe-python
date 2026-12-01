@@ -172,7 +172,8 @@ class StripeObject:
         """Attach credentials to an unpickled object and its nested objects.
 
         Each object retains its saved API version, account, and context.
-        Objects that already have credentials cannot be reattached.
+        A full V2 event's children use the event's requestor.
+        The root object must not already have credentials.
         """
         if self.api_key != API_KEY_SERIALIZATION_CONSTANT:
             raise ValueError(
@@ -190,17 +191,15 @@ class StripeObject:
 
         seen: Set[int] = set()
 
-        def reattach(
-            value: Any, event: Optional["StripeObject"] = None
-        ) -> None:
+        def reattach(value: Any) -> None:
             if id(value) in seen:
                 return
             seen.add(id(value))
             if isinstance(value, StripeObject):
-                object_name = getattr(type(value), "OBJECT_NAME", None)
-                if object_name == "v2.core.event":
-                    event = value
-                if value.api_key == API_KEY_SERIALIZATION_CONSTANT:
+                needs_reattachment = (
+                    value.api_key == API_KEY_SERIALIZATION_CONSTANT
+                )
+                if needs_reattachment:
                     if value._restored_scope_is_explicit:
                         value._requestor = (
                             _APIRequestor._global_with_saved_scope(  # pyright: ignore[reportPrivateUsage]
@@ -214,33 +213,19 @@ class StripeObject:
                             stripe_version=value.stripe_version,
                             stripe_account=value.stripe_account,
                         )
-                    if event is not None and (
-                        value is event
-                        or (
-                            not value._restored_scope_is_explicit
-                            and object_name
-                            not in (
-                                "list",
-                                "search_result",
-                                "v2.search_result",
-                            )
-                            and value._requestor.stripe_context is None
-                            and value.stripe_account is None
-                        )
-                    ):
-                        value._requestor = (
-                            value._requestor.with_stripe_context(
-                                event._data.get("context")
-                            )
-                        )
                 for nested in value._data.values():
-                    reattach(nested, event)
+                    reattach(nested)
+                if needs_reattachment and value._is_full_v2_event():
+                    value._requestor = value._requestor_for_event_context(
+                        value._requestor, value
+                    )
+                    value._propagate_requestor()
             elif isinstance(value, dict):
                 for nested in cast(Dict[Any, Any], value).values():
-                    reattach(nested, event)
+                    reattach(nested)
             elif isinstance(value, (list, tuple)):
                 for nested in cast(Union[List[Any], Tuple[Any, ...]], value):
-                    reattach(nested, event)
+                    reattach(nested)
 
         reattach(self)
 
@@ -456,6 +441,10 @@ class StripeObject:
         )
 
     @classmethod
+    def _is_full_v2_event(cls) -> bool:
+        return getattr(cls, "OBJECT_NAME", None) == "v2.core.event"
+
+    @classmethod
     def _requestor_for_event_context(
         cls,
         requestor: "_APIRequestor",
@@ -464,7 +453,7 @@ class StripeObject:
     ) -> "_APIRequestor":
         # Select scope before dispatching to generated event constructors,
         # which may build their typed data children with this same requestor.
-        if getattr(cls, "OBJECT_NAME", None) == "v2.core.event":
+        if cls._is_full_v2_event():
             raw = values._data if isinstance(values, StripeObject) else values
             return requestor.with_stripe_context(
                 raw.get("context", default_context)
@@ -505,8 +494,7 @@ class StripeObject:
         *,
         api_mode: ApiMode = "V1",
     ) -> None:
-        previous_requestor = self._requestor
-        requestor = previous_requestor._new_requestor_with_options(  # pyright: ignore[reportPrivateUsage]
+        requestor = self._requestor._new_requestor_with_options(  # pyright: ignore[reportPrivateUsage]
             {
                 "api_key": api_key,
                 "stripe_version": stripe_version,
@@ -525,19 +513,13 @@ class StripeObject:
             requestor=requestor,
             api_mode=api_mode,
         )
-        if (
-            partial
-            and getattr(type(self), "OBJECT_NAME", None) == "v2.core.event"
-        ):
-            self._rescope_retained_event_children(
-                previous_requestor, requestor
-            )
+        if partial and self._is_full_v2_event():
+            self._propagate_requestor()
 
-    def _rescope_retained_event_children(
-        self, previous_requestor: "_APIRequestor", requestor: "_APIRequestor"
-    ) -> None:
-        # A partial refresh keeps untouched children. Respect children that
-        # already use a requestor of their own.
+    def _propagate_requestor(self) -> None:
+        # Partial refresh retains children; unpickling restores them separately.
+        # In both cases, children of a full event use the event's requestor.
+        requestor = self._requestor
         seen = {id(self)}
 
         def rescope(value: Any) -> None:
@@ -545,10 +527,9 @@ class StripeObject:
                 return
             seen.add(id(value))
             if isinstance(value, StripeObject):
-                if value._requestor is previous_requestor:
-                    value._requestor = requestor
-                    for nested in value._data.values():
-                        rescope(nested)
+                value._requestor = requestor
+                for nested in value._data.values():
+                    rescope(nested)
             elif isinstance(value, dict):
                 for nested in cast(Dict[Any, Any], value).values():
                     rescope(nested)
