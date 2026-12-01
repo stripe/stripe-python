@@ -1,8 +1,10 @@
 # pyright: strict
 import json
+from collections import OrderedDict
 from copy import deepcopy
 from typing_extensions import (
     TYPE_CHECKING,
+    TypedDict,
     NoReturn,
     Type,
     Literal,
@@ -40,6 +42,7 @@ from stripe._encode import (
 )
 from stripe._request_options import (
     PERSISTENT_OPTIONS_KEYS,
+    RequestOptions,
     extract_options_from_dict,
 )
 from stripe._api_mode import ApiMode
@@ -50,6 +53,11 @@ if TYPE_CHECKING:
 
 
 API_KEY_SERIALIZATION_CONSTANT = "API_KEY_SERIALIZATION_CONSTANT"
+
+
+class _PickleRestoreMetadata(TypedDict):
+    retrieve_params: Dict[str, Any]
+    scope: RequestOptions
 
 
 @overload
@@ -128,6 +136,7 @@ class StripeObject:
         self._unsaved_values: Set[str] = set()
         self._transient_values: Set[str] = set()
         self._last_response = last_response
+        self._restored_scope_is_explicit = False
 
         self._retrieve_params = params
         self._previous = None
@@ -162,7 +171,7 @@ class StripeObject:
     def reattach_api_key(self, api_key: str) -> None:
         """Attach credentials to an unpickled object and its nested objects.
 
-        Each object retains its saved API version and connected account.
+        Each object retains its saved API version, account, and context.
         Objects that already have credentials cannot be reattached.
         """
         if self.api_key != API_KEY_SERIALIZATION_CONSTANT:
@@ -187,11 +196,19 @@ class StripeObject:
             seen.add(id(value))
             if isinstance(value, StripeObject):
                 if value.api_key == API_KEY_SERIALIZATION_CONSTANT:
-                    value._requestor = _APIRequestor._global_with_options(  # pyright: ignore[reportPrivateUsage]
-                        api_key=api_key,
-                        stripe_version=value.stripe_version,
-                        stripe_account=value.stripe_account,
-                    )
+                    if value._restored_scope_is_explicit:
+                        value._requestor = (
+                            _APIRequestor._global_with_saved_scope(  # pyright: ignore[reportPrivateUsage]
+                                api_key,
+                                value._requestor._saved_request_scope(),  # pyright: ignore[reportPrivateUsage]
+                            )
+                        )
+                    else:
+                        value._requestor = _APIRequestor._global_with_options(  # pyright: ignore[reportPrivateUsage]
+                            api_key=api_key,
+                            stripe_version=value.stripe_version,
+                            stripe_account=value.stripe_account,
+                        )
                 for nested in value._data.values():
                     reattach(nested)
             elif isinstance(value, dict):
@@ -334,6 +351,20 @@ class StripeObject:
     # without calling __setitem__, which would fail if any value is an empty
     # string
     def __setstate__(self, state: Dict[str, Any]) -> None:
+        from stripe._api_requestor import _APIRequestor  # pyright: ignore[reportPrivateUsage]
+
+        # Legacy state is a plain dict. Read only the metadata keys we know.
+        if isinstance(state, OrderedDict):
+            metadata = cast(
+                Optional[_PickleRestoreMetadata],
+                vars(state).get("_stripe_restore_metadata"),
+            )
+            if metadata is not None:
+                self._retrieve_params = metadata["retrieve_params"]
+                self._requestor = _APIRequestor._global_with_saved_scope(  # pyright: ignore[reportPrivateUsage]
+                    API_KEY_SERIALIZATION_CONSTANT, metadata["scope"]
+                )
+                self._restored_scope_is_explicit = True
         self._data.update(state)
         self._unsaved_values.update(state.keys())
 
@@ -341,17 +372,39 @@ class StripeObject:
     # class and not as a dict, otherwise __setstate__ would not be called when
     # unpickling.
     def __reduce__(self) -> Tuple[Any, ...]:
-        reduce_value = (
-            type(self),  # callable
-            (  # args
-                getattr(self, "id", None),
-                API_KEY_SERIALIZATION_CONSTANT,
-                self.stripe_version,
-                self.stripe_account,
-            ),
-            self._data.copy(),  # state
+        cls = type(self)
+        args = (
+            getattr(self, "id", None),
+            API_KEY_SERIALIZATION_CONSTANT,
+            self.stripe_version,
+            self.stripe_account,
         )
-        return reduce_value
+        state = self._data.copy()
+        # TODO(RUN_DEVSDK-3764): we do not currently pickle pagination continuation state.  We can remove this conditional
+        # when we do.  In the mean time, re-fetch pickled collections to access further pages.
+        if not isinstance(
+            self,
+            (
+                stripe.ListObject,
+                stripe.SearchResultObject,
+                stripe.v2.ListObject,
+                stripe.v2.SearchResultObject,
+            ),
+        ):
+            # Use an OrderedDict with metadata stored as an attribute, for
+            # backwards compatibility.  Old SDK versions will read the dict
+            # contents (e.g. the resource data) while new SDK versions can
+            # access this attribute to restore scope and retrieve_params.
+            options, params = extract_options_from_dict(self._retrieve_params)
+            scope = self._requestor._saved_request_scope(options)  # pyright: ignore[reportPrivateUsage]
+            metadata: _PickleRestoreMetadata = {
+                "retrieve_params": params,
+                "scope": scope,
+            }
+            state = OrderedDict(state)
+            vars(state)["_stripe_restore_metadata"] = metadata
+
+        return cls, args, state
 
     @classmethod
     def construct_from(
