@@ -663,6 +663,25 @@ class TestStripeObject(object):
         )
         assert request.get_raw_header("Stripe-Version") is None
 
+    def test_new_pickle_remains_readable_by_legacy_reader(self, monkeypatch):
+        customer = stripe.Customer(
+            "resource", api_key="producer-key-sentinel", expand=["sources"]
+        )
+        customer.description = "An example customer"
+        serialized = pickle.dumps(customer)
+
+        def legacy_setstate(self, state):
+            self._data.update(state)
+            self._unsaved_values.update(state.keys())
+
+        monkeypatch.setattr(StripeObject, "__setstate__", legacy_setstate)
+        restored = pickle.loads(serialized)
+
+        assert restored.to_dict() == {
+            "id": "resource",
+            "description": "An example customer",
+        }
+
     @pytest.mark.parametrize("saved_version", [None, "2017-08-15"])
     def test_legacy_pickle_remains_readable(
         self, http_client_mock, monkeypatch, saved_version

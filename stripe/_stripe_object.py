@@ -1,8 +1,10 @@
 # pyright: strict
 import json
+from collections import OrderedDict
 from copy import deepcopy
 from typing_extensions import (
     TYPE_CHECKING,
+    TypedDict,
     NoReturn,
     Type,
     Literal,
@@ -51,7 +53,11 @@ if TYPE_CHECKING:
 
 
 API_KEY_SERIALIZATION_CONSTANT = "API_KEY_SERIALIZATION_CONSTANT"
-_PickleState = Tuple[Dict[str, Any], Dict[str, Any], RequestOptions]
+
+
+class _PickleRestoreMetadata(TypedDict):
+    retrieve_params: Dict[str, Any]
+    scope: RequestOptions
 
 
 @overload
@@ -344,17 +350,20 @@ class StripeObject:
     # Custom unpickling method that updates _data directly
     # without calling __setitem__, which would fail if any value is an empty
     # string
-    def __setstate__(self, state: Union[Dict[str, Any], _PickleState]) -> None:
-        if isinstance(state, tuple):
-            data, self._retrieve_params, scope = state
-            self._requestor = self._requestor._global_with_saved_scope(  # pyright: ignore[reportPrivateUsage]
-                API_KEY_SERIALIZATION_CONSTANT, scope
+    def __setstate__(self, state: Dict[str, Any]) -> None:
+        if isinstance(state, OrderedDict):
+            metadata = cast(
+                Optional[_PickleRestoreMetadata],
+                vars(state).get("_stripe_restore_metadata"),
             )
-            self._restored_scope_is_explicit = True
-        else:
-            data = state
-        self._data.update(data)
-        self._unsaved_values.update(data.keys())
+            if metadata is not None:
+                self._retrieve_params = metadata["retrieve_params"]
+                self._requestor = self._requestor._global_with_saved_scope(  # pyright: ignore[reportPrivateUsage]
+                    API_KEY_SERIALIZATION_CONSTANT, metadata["scope"]
+                )
+                self._restored_scope_is_explicit = True
+        self._data.update(state)
+        self._unsaved_values.update(state.keys())
 
     # Custom pickling method to ensure the instance is pickled as a custom
     # class and not as a dict, otherwise __setstate__ would not be called when
@@ -367,8 +376,7 @@ class StripeObject:
             self.stripe_version,
             self.stripe_account,
         )
-        data = self._data.copy()
-        state: Union[Dict[str, Any], _PickleState] = data
+        state = self._data.copy()
         # Keep collection state unchanged until we can also restore pagination.
         if not isinstance(
             self,
@@ -383,7 +391,14 @@ class StripeObject:
             # Save only the query and the options needed to preserve scope.
             options, params = extract_options_from_dict(self._retrieve_params)
             scope = self._requestor._saved_request_scope(options)  # pyright: ignore[reportPrivateUsage]
-            state = (data, params, scope)
+            metadata: _PickleRestoreMetadata = {
+                "retrieve_params": params,
+                "scope": scope,
+            }
+            # Old readers copy every mapping entry into the resource data.
+            # Store restore metadata on the mapping itself, outside its entries.
+            state = OrderedDict(state)
+            vars(state)["_stripe_restore_metadata"] = metadata
 
         return cls, args, state
 
