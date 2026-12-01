@@ -351,6 +351,8 @@ class StripeObject:
     # without calling __setitem__, which would fail if any value is an empty
     # string
     def __setstate__(self, state: Dict[str, Any]) -> None:
+        from stripe._api_requestor import _APIRequestor  # pyright: ignore[reportPrivateUsage]
+
         if isinstance(state, OrderedDict):
             metadata = cast(
                 Optional[_PickleRestoreMetadata],
@@ -358,7 +360,7 @@ class StripeObject:
             )
             if metadata is not None:
                 self._retrieve_params = metadata["retrieve_params"]
-                self._requestor = self._requestor._global_with_saved_scope(  # pyright: ignore[reportPrivateUsage]
+                self._requestor = _APIRequestor._global_with_saved_scope(  # pyright: ignore[reportPrivateUsage]
                     API_KEY_SERIALIZATION_CONSTANT, metadata["scope"]
                 )
                 self._restored_scope_is_explicit = True
