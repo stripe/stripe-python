@@ -288,6 +288,10 @@ class HTTPClient(object):
         """
         Marks the most recently recorded request as having failed after a
         response was received (e.g. an API error or an unparseable body).
+
+        This is thread-local, so it assumes nothing awaits between recording
+        and interpreting a response. Reading an async streaming error body
+        does await, so concurrent requests there may mislabel a sample.
         """
         metrics = getattr(self._thread_local, "current_request_metrics", None)
         if metrics is not None:
