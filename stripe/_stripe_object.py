@@ -209,6 +209,10 @@ class StripeObject:
                             stripe_version=value.stripe_version,
                             stripe_account=value.stripe_account,
                         )
+                    # Older event pickles may have saved the fetching account.
+                    value._requestor = value._requestor_for_event_context(
+                        value._requestor, value
+                    )
                 for nested in value._data.values():
                     reattach(nested)
             elif isinstance(value, dict):
