@@ -501,10 +501,11 @@ class StripeObject:
                 "stripe_account": stripe_account,
             }
         )
+        default_context = None
+        if partial:
+            default_context = self._data.get("context")
         requestor = self._requestor_for_event_context(
-            requestor,
-            values,
-            default_context=self._data.get("context") if partial else None,
+            requestor, values, default_context=default_context
         )
         self._refresh_from(
             values=values,

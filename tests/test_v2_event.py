@@ -142,6 +142,34 @@ class TestV2Event(object):
             assert child.stripe_account is None
             assert child._requestor._options.stripe_context == "acct_event"
 
+    def test_unknown_full_event_scopes_children(self, http_client_mock):
+        http_client_mock.stub_request(
+            "get",
+            path="/v2/core/events/evt_123",
+            rbody=json.dumps(
+                {
+                    "id": "evt_123",
+                    "object": "v2.core.event",
+                    "type": "v2.unknown_event",
+                    "context": "acct_event",
+                    "data": {"account_id": "acct_event"},
+                }
+            ),
+        )
+        client = StripeClient(
+            api_key="sk_test_1234",
+            stripe_account="acct_retrieving",
+            stripe_context="acct_previous_context",
+            http_client=http_client_mock.get_mock_http_client(),
+        )
+
+        event = client.v2.core.events.retrieve("evt_123")
+        child = _require_stripe_object(event["data"])
+
+        for obj in (event, child):
+            assert obj.stripe_account is None
+            assert obj._requestor._options.stripe_context == "acct_event"
+
     @pytest.mark.parametrize(
         ("partial", "context_fields", "expected_context"),
         [

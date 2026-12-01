@@ -254,6 +254,8 @@ def _convert_to_stripe_object(
 
                 event_type = resp.get("type", "")
                 klass = get_v2_event_class(event_type)
+                # Unknown event types use StripeObject but still carry a scope.
+                requestor = requestor.with_stripe_context(resp.get("context"))
             else:
                 from stripe._object_classes import get_object_class
 
@@ -275,7 +277,7 @@ def _convert_to_stripe_object(
         obj = klass._construct_from(
             values=resp,
             last_response=stripe_response,
-            requestor=klass._requestor_for_event_context(requestor, resp),
+            requestor=requestor,
             api_mode=api_mode,
         )
 
