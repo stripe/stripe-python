@@ -89,6 +89,12 @@ class Session(CreateableAPIResource["Session"]):
         class CustomerUpdate(StripeObject):
             pass
 
+        class PaymentMethodUpdate(StripeObject):
+            subscription: Optional[str]
+            """
+            The ID of the subscription whose payment method the customer will update.
+            """
+
         class SubscriptionCancel(StripeObject):
             class Retention(StripeObject):
                 class CouponOffer(StripeObject):
@@ -173,6 +179,10 @@ class Session(CreateableAPIResource["Session"]):
         """
         Configuration when `flow.type=customer_update`.
         """
+        payment_method_update: Optional[PaymentMethodUpdate]
+        """
+        Configuration when `flow.type=payment_method_update`.
+        """
         subscription_cancel: Optional[SubscriptionCancel]
         """
         Configuration when `flow.type=subscription_cancel`.
@@ -206,6 +216,7 @@ class Session(CreateableAPIResource["Session"]):
         _inner_class_types = {
             "after_completion": AfterCompletion,
             "customer_update": CustomerUpdate,
+            "payment_method_update": PaymentMethodUpdate,
             "subscription_cancel": SubscriptionCancel,
             "subscription_pause": SubscriptionPause,
             "subscription_update": SubscriptionUpdate,

@@ -34,6 +34,9 @@ if TYPE_CHECKING:
         OnrampSessionCheckoutParamsMandateDataCustomerAcceptance as OnrampSessionCheckoutParamsMandateDataCustomerAcceptance,
         OnrampSessionCheckoutParamsMandateDataCustomerAcceptanceOffline as OnrampSessionCheckoutParamsMandateDataCustomerAcceptanceOffline,
         OnrampSessionCheckoutParamsMandateDataCustomerAcceptanceOnline as OnrampSessionCheckoutParamsMandateDataCustomerAcceptanceOnline,
+        OnrampSessionCheckoutParamsPaymentMethodOptions as OnrampSessionCheckoutParamsPaymentMethodOptions,
+        OnrampSessionCheckoutParamsPaymentMethodOptionsCard as OnrampSessionCheckoutParamsPaymentMethodOptionsCard,
+        OnrampSessionCheckoutParamsPaymentMethodOptionsCardNetworkToken as OnrampSessionCheckoutParamsPaymentMethodOptionsCardNetworkToken,
     )
     from stripe.params.crypto._onramp_session_create_params import (
         OnrampSessionCreateParams as OnrampSessionCreateParams,
@@ -106,6 +109,18 @@ _import_map = {
         False,
     ),
     "OnrampSessionCheckoutParamsMandateDataCustomerAcceptanceOnline": (
+        "stripe.params.crypto._onramp_session_checkout_params",
+        False,
+    ),
+    "OnrampSessionCheckoutParamsPaymentMethodOptions": (
+        "stripe.params.crypto._onramp_session_checkout_params",
+        False,
+    ),
+    "OnrampSessionCheckoutParamsPaymentMethodOptionsCard": (
+        "stripe.params.crypto._onramp_session_checkout_params",
+        False,
+    ),
+    "OnrampSessionCheckoutParamsPaymentMethodOptionsCardNetworkToken": (
         "stripe.params.crypto._onramp_session_checkout_params",
         False,
     ),

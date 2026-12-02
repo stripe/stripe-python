@@ -84,6 +84,10 @@ class PaymentMethodConfigurationCreateParams(RequestOptions):
     """
     Cards are a popular way for consumers and businesses to pay online or in person. Stripe supports global and local card networks.
     """
+    carecredit: NotRequired["PaymentMethodConfigurationCreateParamsCarecredit"]
+    """
+    CareCredit is a health and wellness credit card that customers can use to pay for eligible purchases, including with promotional financing. Customers are redirected from your website or app, authorize the payment with CareCredit, then return to your website or app. You get [immediate notification](https://docs.stripe.com/payments/payment-methods#payment-notification) of whether the payment succeeded or failed.
+    """
     cartes_bancaires: NotRequired[
         "PaymentMethodConfigurationCreateParamsCartesBancaires"
     ]
@@ -125,6 +129,10 @@ class PaymentMethodConfigurationCreateParams(RequestOptions):
     ]
     """
     Meal vouchers in France, or “titres-restaurant”, is a local benefits program commonly offered by employers for their employees to purchase prepared food and beverages on working days. Check this [page](https://docs.stripe.com/payments/meal-vouchers/fr-meal-vouchers) for more details.
+    """
+    getflex: NotRequired["PaymentMethodConfigurationCreateParamsGetflex"]
+    """
+    Flex is a buy now, pay later payment method for recurring bills, such as rent, where customers split a bill into smaller payments. Customers are redirected from your website or app, authorize the payment with Flex, then return to your website or app. You get [immediate notification](https://docs.stripe.com/payments/payment-methods#payment-notification) of whether the payment succeeded or failed.
     """
     giropay: NotRequired["PaymentMethodConfigurationCreateParamsGiropay"]
     """
@@ -287,6 +295,10 @@ class PaymentMethodConfigurationCreateParams(RequestOptions):
     sequra: NotRequired["PaymentMethodConfigurationCreateParamsSequra"]
     """
     SeQura is a [single-use](https://docs.stripe.com/payments/payment-methods#usage) payment method that offers customers payment terms ranging from 7-120 days. Customers are redirected from your website or app, authorize the payment with SeQura, then return to your website or app. You get [immediate notification](https://docs.stripe.com/payments/payment-methods#payment-notification) of whether the payment succeeded or failed.
+    """
+    sezzle: NotRequired["PaymentMethodConfigurationCreateParamsSezzle"]
+    """
+    Sezzle is a buy now, pay later payment method where customers split their purchase into installments. Customers are redirected from your website or app, authorize the payment with Sezzle, then return to your website or app. You get [immediate notification](https://docs.stripe.com/payments/payment-methods#payment-notification) of whether the payment succeeded or failed.
     """
     shopeepay: NotRequired["PaymentMethodConfigurationCreateParamsShopeepay"]
     """
@@ -642,6 +654,24 @@ class PaymentMethodConfigurationCreateParamsCardDisplayPreference(TypedDict):
     """
 
 
+class PaymentMethodConfigurationCreateParamsCarecredit(TypedDict):
+    display_preference: NotRequired[
+        "PaymentMethodConfigurationCreateParamsCarecreditDisplayPreference"
+    ]
+    """
+    Whether or not the payment method should be displayed.
+    """
+
+
+class PaymentMethodConfigurationCreateParamsCarecreditDisplayPreference(
+    TypedDict,
+):
+    preference: NotRequired["Literal['none', 'off', 'on']|str"]
+    """
+    The account's preference for whether or not to display this payment method.
+    """
+
+
 class PaymentMethodConfigurationCreateParamsCartesBancaires(TypedDict):
     display_preference: NotRequired[
         "PaymentMethodConfigurationCreateParamsCartesBancairesDisplayPreference"
@@ -771,6 +801,24 @@ class PaymentMethodConfigurationCreateParamsFrMealVoucherConecs(TypedDict):
 
 class PaymentMethodConfigurationCreateParamsFrMealVoucherConecsDisplayPreference(
     TypedDict,
+):
+    preference: NotRequired["Literal['none', 'off', 'on']|str"]
+    """
+    The account's preference for whether or not to display this payment method.
+    """
+
+
+class PaymentMethodConfigurationCreateParamsGetflex(TypedDict):
+    display_preference: NotRequired[
+        "PaymentMethodConfigurationCreateParamsGetflexDisplayPreference"
+    ]
+    """
+    Whether or not the payment method should be displayed.
+    """
+
+
+class PaymentMethodConfigurationCreateParamsGetflexDisplayPreference(
+    TypedDict
 ):
     preference: NotRequired["Literal['none', 'off', 'on']|str"]
     """
@@ -1384,6 +1432,22 @@ class PaymentMethodConfigurationCreateParamsSequra(TypedDict):
 
 
 class PaymentMethodConfigurationCreateParamsSequraDisplayPreference(TypedDict):
+    preference: NotRequired["Literal['none', 'off', 'on']|str"]
+    """
+    The account's preference for whether or not to display this payment method.
+    """
+
+
+class PaymentMethodConfigurationCreateParamsSezzle(TypedDict):
+    display_preference: NotRequired[
+        "PaymentMethodConfigurationCreateParamsSezzleDisplayPreference"
+    ]
+    """
+    Whether or not the payment method should be displayed.
+    """
+
+
+class PaymentMethodConfigurationCreateParamsSezzleDisplayPreference(TypedDict):
     preference: NotRequired["Literal['none', 'off', 'on']|str"]
     """
     The account's preference for whether or not to display this payment method.

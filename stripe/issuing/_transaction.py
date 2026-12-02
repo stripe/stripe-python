@@ -65,6 +65,16 @@ class Transaction(
         The amount of cash requested by the cardholder.
         """
 
+    class AtmData(StripeObject):
+        location_descriptor: Optional[str]
+        """
+        The ATM location as provided by the card network, such as a street address or branch descriptor. Not a validated postal address.
+        """
+        name_descriptor: Optional[str]
+        """
+        The ATM institution or operator name, label, or identifier as provided by the card network. Not guaranteed to be human-readable.
+        """
+
     class CryptoTransaction(StripeObject):
         class CryptoTransactionConfirmed(StripeObject):
             class Fee(StripeObject):
@@ -621,6 +631,10 @@ class Transaction(
     """
     Detailed breakdown of amount components. These amounts are denominated in `currency` and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).
     """
+    atm_data: Optional[AtmData]
+    """
+    Details about ATM activity, such as the ATM name and location. Present only for ATM transactions (MCC 6011) on supported networks; null otherwise.
+    """
     authorization: Optional[ExpandableField["Authorization"]]
     """
     The `Authorization` object that led to this transaction.
@@ -1006,6 +1020,7 @@ class Transaction(
 
     _inner_class_types = {
         "amount_details": AmountDetails,
+        "atm_data": AtmData,
         "crypto_transactions": CryptoTransaction,
         "merchant_data": MerchantData,
         "network_data": NetworkData,

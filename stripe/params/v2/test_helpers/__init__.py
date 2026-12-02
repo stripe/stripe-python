@@ -4,12 +4,19 @@ from importlib import import_module
 from typing_extensions import TYPE_CHECKING
 
 if TYPE_CHECKING:
+    from stripe.params.v2.test_helpers import (
+        money_management as money_management,
+    )
     from stripe.params.v2.test_helpers._money_management_recipient_verifications_params import (
         MoneyManagementRecipientVerificationsParams as MoneyManagementRecipientVerificationsParams,
     )
 
 # name -> (import_target, is_submodule)
 _import_map = {
+    "money_management": (
+        "stripe.params.v2.test_helpers.money_management",
+        True,
+    ),
     "MoneyManagementRecipientVerificationsParams": (
         "stripe.params.v2.test_helpers._money_management_recipient_verifications_params",
         False,

@@ -89,16 +89,44 @@ class AccountEvaluation(
 
     class Signals(StripeObject):
         class AccountSharing(StripeObject):
+            class AdditionalDetails(StripeObject):
+                is_disposable_email: Optional[bool]
+                """
+                Whether the email address is disposable.
+                """
+
+            additional_details: Optional[AdditionalDetails]
             score: float
             """
             Score for this signal (float between 0.0-100.0).
             """
+            _inner_class_types = {"additional_details": AdditionalDetails}
 
         class MultiAccounting(StripeObject):
+            class AdditionalDetails(StripeObject):
+                is_device_fingerprint_reuse: Optional[bool]
+                """
+                Whether the device fingerprint is reused.
+                """
+                is_disposable_email: Optional[bool]
+                """
+                Whether the email address is disposable.
+                """
+                is_email_reuse: Optional[bool]
+                """
+                Whether the email address is reused.
+                """
+                is_ip_reuse: Optional[bool]
+                """
+                Whether the IP address is reused.
+                """
+
+            additional_details: Optional[AdditionalDetails]
             score: float
             """
             Score for this signal (float between 0.0-100.0).
             """
+            _inner_class_types = {"additional_details": AdditionalDetails}
 
         account_sharing: Optional[AccountSharing]
         multi_accounting: Optional[MultiAccounting]

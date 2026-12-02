@@ -75,6 +75,7 @@ if TYPE_CHECKING:
         SessionCreateParamsFlowDataAfterCompletion as SessionCreateParamsFlowDataAfterCompletion,
         SessionCreateParamsFlowDataAfterCompletionHostedConfirmation as SessionCreateParamsFlowDataAfterCompletionHostedConfirmation,
         SessionCreateParamsFlowDataAfterCompletionRedirect as SessionCreateParamsFlowDataAfterCompletionRedirect,
+        SessionCreateParamsFlowDataPaymentMethodUpdate as SessionCreateParamsFlowDataPaymentMethodUpdate,
         SessionCreateParamsFlowDataSubscriptionCancel as SessionCreateParamsFlowDataSubscriptionCancel,
         SessionCreateParamsFlowDataSubscriptionCancelRetention as SessionCreateParamsFlowDataSubscriptionCancelRetention,
         SessionCreateParamsFlowDataSubscriptionCancelRetentionCouponOffer as SessionCreateParamsFlowDataSubscriptionCancelRetentionCouponOffer,
@@ -324,6 +325,10 @@ _import_map = {
         False,
     ),
     "SessionCreateParamsFlowDataAfterCompletionRedirect": (
+        "stripe.params.billing_portal._session_create_params",
+        False,
+    ),
+    "SessionCreateParamsFlowDataPaymentMethodUpdate": (
         "stripe.params.billing_portal._session_create_params",
         False,
     ),

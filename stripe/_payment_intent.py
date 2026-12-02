@@ -86,9 +86,6 @@ if TYPE_CHECKING:
     from stripe.params._payment_intent_trigger_action_params import (
         PaymentIntentTriggerActionParams,
     )
-    from stripe.params._payment_intent_update_crypto_refund_address_params import (
-        PaymentIntentUpdateCryptoRefundAddressParams,
-    )
     from stripe.params._payment_intent_verify_microdeposits_params import (
         PaymentIntentVerifyMicrodepositsParams,
     )
@@ -742,7 +739,9 @@ class PaymentIntent(
                         """
                         The on-chain contract address for the supported token currency on this specific network.
                         """
-                        token_currency: Literal["usdc", "usdg", "usdp"]
+                        token_currency: Union[
+                            Literal["ousd", "phantom_cash", "usdc"], str
+                        ]
                         """
                         The supported token currency.
                         """
@@ -750,60 +749,6 @@ class PaymentIntent(
                     address: str
                     """
                     Address of the deposit address.
-                    """
-                    refund_address: Optional[str]
-                    """
-                    The wallet address that should receive refunds for deposits on this network.
-                    """
-                    supported_tokens: List[SupportedToken]
-                    """
-                    The token currencies supported on this network.
-                    """
-                    _inner_class_types = {"supported_tokens": SupportedToken}
-
-                class Ethereum(StripeObject):
-                    class SupportedToken(StripeObject):
-                        token_contract_address: str
-                        """
-                        The on-chain contract address for the supported token currency on this specific network.
-                        """
-                        token_currency: Literal["usdc", "usdg", "usdp"]
-                        """
-                        The supported token currency.
-                        """
-
-                    address: str
-                    """
-                    Address of the deposit address.
-                    """
-                    refund_address: Optional[str]
-                    """
-                    The wallet address that should receive refunds for deposits on this network.
-                    """
-                    supported_tokens: List[SupportedToken]
-                    """
-                    The token currencies supported on this network.
-                    """
-                    _inner_class_types = {"supported_tokens": SupportedToken}
-
-                class Polygon(StripeObject):
-                    class SupportedToken(StripeObject):
-                        token_contract_address: str
-                        """
-                        The on-chain contract address for the supported token currency on this specific network.
-                        """
-                        token_currency: Literal["usdc", "usdg", "usdp"]
-                        """
-                        The supported token currency.
-                        """
-
-                    address: str
-                    """
-                    Address of the deposit address.
-                    """
-                    refund_address: Optional[str]
-                    """
-                    The wallet address that should receive refunds for deposits on this network.
                     """
                     supported_tokens: List[SupportedToken]
                     """
@@ -817,7 +762,9 @@ class PaymentIntent(
                         """
                         The on-chain contract address for the supported token currency on this specific network.
                         """
-                        token_currency: Literal["usdc", "usdg", "usdp"]
+                        token_currency: Union[
+                            Literal["ousd", "phantom_cash", "usdc"], str
+                        ]
                         """
                         The supported token currency.
                         """
@@ -825,10 +772,6 @@ class PaymentIntent(
                     address: str
                     """
                     Address of the deposit address.
-                    """
-                    refund_address: Optional[str]
-                    """
-                    The wallet address that should receive refunds for deposits on this network.
                     """
                     supported_tokens: List[SupportedToken]
                     """
@@ -842,7 +785,9 @@ class PaymentIntent(
                         """
                         The on-chain contract address for the supported token currency on this specific network.
                         """
-                        token_currency: Literal["usdc", "usdg", "usdp"]
+                        token_currency: Union[
+                            Literal["ousd", "phantom_cash", "usdc"], str
+                        ]
                         """
                         The supported token currency.
                         """
@@ -851,10 +796,6 @@ class PaymentIntent(
                     """
                     Address of the deposit address.
                     """
-                    refund_address: Optional[str]
-                    """
-                    The wallet address that should receive refunds for deposits on this network.
-                    """
                     supported_tokens: List[SupportedToken]
                     """
                     The token currencies supported on this network.
@@ -862,14 +803,10 @@ class PaymentIntent(
                     _inner_class_types = {"supported_tokens": SupportedToken}
 
                 base: Optional[Base]
-                ethereum: Optional[Ethereum]
-                polygon: Optional[Polygon]
                 solana: Optional[Solana]
                 tempo: Optional[Tempo]
                 _inner_class_types = {
                     "base": Base,
-                    "ethereum": Ethereum,
-                    "polygon": Polygon,
                     "solana": Solana,
                     "tempo": Tempo,
                 }
@@ -3510,6 +3447,20 @@ class PaymentIntent(
             """
             _inner_class_types = {"mandate_options": MandateOptions}
 
+        class AeonPay(StripeObject):
+            setup_future_usage: Optional[
+                Union[Literal["none", "off_session"], str]
+            ]
+            """
+            Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+            If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](https://docs.stripe.com/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](https://docs.stripe.com/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+
+            If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+
+            When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
+            """
+
         class Affirm(StripeObject):
             capture_method: Optional[Literal["manual"]]
             """
@@ -3605,6 +3556,20 @@ class PaymentIntent(
             target_date: Optional[str]
             """
             Controls when Stripe will attempt to debit the funds from the customer's account. The date must be a string in YYYY-MM-DD format. The date must be in the future and between 3 and 15 calendar days from now.
+            """
+
+        class AuPay(StripeObject):
+            setup_future_usage: Optional[
+                Union[Literal["none", "off_session"], str]
+            ]
+            """
+            Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+            If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](https://docs.stripe.com/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](https://docs.stripe.com/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+
+            If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+
+            When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
             """
 
         class BacsDebit(StripeObject):
@@ -4002,7 +3967,7 @@ class PaymentIntent(
                 ]
             ]
             """
-            Selected network to process this payment intent on. Depends on the available networks of the card attached to the payment intent. Can be only set confirm-time.
+            Requested network to process this payment intent on. Depends on the available networks of the card attached to the payment intent. Can only be set at confirm-time. Adhered on a best-effort basis and doesn't guarantee that the payment will process on the requested network.
             """
             payment_details: Optional[PaymentDetails]
             request_card_account_update: Optional[
@@ -4316,35 +4281,15 @@ class PaymentIntent(
 
             class DepositOptions(StripeObject):
                 networks: Optional[
-                    List[
-                        Union[
-                            Literal[
-                                "base",
-                                "ethereum",
-                                "polygon",
-                                "solana",
-                                "tempo",
-                            ],
-                            str,
-                        ]
-                    ]
+                    List[Union[Literal["base", "solana", "tempo"], str]]
                 ]
                 """
                 The blockchain networks to support for deposits. Learn more about [supported networks and tokens](https://docs.stripe.com/payments/deposit-mode-stablecoin-payments#token-and-network-support).
                 """
-                static_address: Optional[bool]
-                """
-                If true, provisions a permanent per-customer deposit address reused across PaymentIntents.
-                """
 
             class TransactionVerificationOptions(StripeObject):
                 network: Optional[
-                    Union[
-                        Literal[
-                            "base", "ethereum", "polygon", "solana", "tempo"
-                        ],
-                        str,
-                    ]
+                    Union[Literal["base", "solana", "tempo"], str]
                 ]
                 """
                 The network on which the transaction was submitted.
@@ -4449,6 +4394,20 @@ class PaymentIntent(
             When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
             """
             _inner_class_types = {"bank_transfer": BankTransfer}
+
+        class Dbarai(StripeObject):
+            setup_future_usage: Optional[
+                Union[Literal["none", "off_session"], str]
+            ]
+            """
+            Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+            If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](https://docs.stripe.com/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](https://docs.stripe.com/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+
+            If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+
+            When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
+            """
 
         class Eps(StripeObject):
             setup_future_usage: Optional[Literal["none"]]
@@ -4693,6 +4652,20 @@ class PaymentIntent(
 
         class MbWay(StripeObject):
             setup_future_usage: Optional[Literal["none"]]
+            """
+            Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+            If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](https://docs.stripe.com/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](https://docs.stripe.com/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+
+            If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+
+            When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
+            """
+
+        class Merpay(StripeObject):
+            setup_future_usage: Optional[
+                Union[Literal["none", "off_session"], str]
+            ]
             """
             Indicates that you intend to make future payments with this PaymentIntent's payment method.
 
@@ -5094,6 +5067,20 @@ class PaymentIntent(
 
         class Qris(StripeObject):
             setup_future_usage: Optional[Literal["none"]]
+            """
+            Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+            If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](https://docs.stripe.com/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](https://docs.stripe.com/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+
+            If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+
+            When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
+            """
+
+        class RakutenPay(StripeObject):
+            setup_future_usage: Optional[
+                Union[Literal["none", "off_session"], str]
+            ]
             """
             Indicates that you intend to make future payments with this PaymentIntent's payment method.
 
@@ -5542,12 +5529,14 @@ class PaymentIntent(
             """
 
         acss_debit: Optional[AcssDebit]
+        aeon_pay: Optional[AeonPay]
         affirm: Optional[Affirm]
         afterpay_clearpay: Optional[AfterpayClearpay]
         alipay: Optional[Alipay]
         alma: Optional[Alma]
         amazon_pay: Optional[AmazonPay]
         au_becs_debit: Optional[AuBecsDebit]
+        au_pay: Optional[AuPay]
         bacs_debit: Optional[BacsDebit]
         bancontact: Optional[Bancontact]
         billie: Optional[Billie]
@@ -5560,6 +5549,7 @@ class PaymentIntent(
         cashapp: Optional[Cashapp]
         crypto: Optional[Crypto]
         customer_balance: Optional[CustomerBalance]
+        dbarai: Optional[Dbarai]
         eps: Optional[Eps]
         fpx: Optional[Fpx]
         getflex: Optional[Getflex]
@@ -5576,6 +5566,7 @@ class PaymentIntent(
         kr_card: Optional[KrCard]
         link: Optional[Link]
         mb_way: Optional[MbWay]
+        merpay: Optional[Merpay]
         mobilepay: Optional[Mobilepay]
         multibanco: Optional[Multibanco]
         naver_pay: Optional[NaverPay]
@@ -5591,6 +5582,7 @@ class PaymentIntent(
         pix: Optional[Pix]
         promptpay: Optional[Promptpay]
         qris: Optional[Qris]
+        rakuten_pay: Optional[RakutenPay]
         rechnung: Optional[Rechnung]
         revolut_pay: Optional[RevolutPay]
         samsung_pay: Optional[SamsungPay]
@@ -5613,12 +5605,14 @@ class PaymentIntent(
         zip: Optional[Zip]
         _inner_class_types = {
             "acss_debit": AcssDebit,
+            "aeon_pay": AeonPay,
             "affirm": Affirm,
             "afterpay_clearpay": AfterpayClearpay,
             "alipay": Alipay,
             "alma": Alma,
             "amazon_pay": AmazonPay,
             "au_becs_debit": AuBecsDebit,
+            "au_pay": AuPay,
             "bacs_debit": BacsDebit,
             "bancontact": Bancontact,
             "billie": Billie,
@@ -5631,6 +5625,7 @@ class PaymentIntent(
             "cashapp": Cashapp,
             "crypto": Crypto,
             "customer_balance": CustomerBalance,
+            "dbarai": Dbarai,
             "eps": Eps,
             "fpx": Fpx,
             "getflex": Getflex,
@@ -5647,6 +5642,7 @@ class PaymentIntent(
             "kr_card": KrCard,
             "link": Link,
             "mb_way": MbWay,
+            "merpay": Merpay,
             "mobilepay": Mobilepay,
             "multibanco": Multibanco,
             "naver_pay": NaverPay,
@@ -5662,6 +5658,7 @@ class PaymentIntent(
             "pix": Pix,
             "promptpay": Promptpay,
             "qris": Qris,
+            "rakuten_pay": RakutenPay,
             "rechnung": Rechnung,
             "revolut_pay": RevolutPay,
             "samsung_pay": SamsungPay,
@@ -5727,7 +5724,7 @@ class PaymentIntent(
     class RadarOptions(StripeObject):
         is_free_trial_transaction: Optional[bool]
         """
-        The value you provided for whether this transaction starts a free trial. This is null if you haven't explicitly set it.
+        The value you provided for whether this transaction starts a free trial. This field is omitted if you haven't explicitly set it.
         """
 
     class Redaction(StripeObject):
@@ -8030,126 +8027,6 @@ class PaymentIntent(
             await self._request_async(
                 "post",
                 "/v1/test/payment_intents/{intent}/trigger_action".format(
-                    intent=sanitize_id(self._data.get("id"))
-                ),
-                params=params,
-            ),
-        )
-
-    @classmethod
-    def _cls_update_crypto_refund_address(
-        cls,
-        intent: str,
-        /,
-        **params: Unpack["PaymentIntentUpdateCryptoRefundAddressParams"],
-    ) -> "PaymentIntent":
-        """
-        Updates the refund address for a static crypto deposit PaymentIntent on the specified network.
-        """
-        return cast(
-            "PaymentIntent",
-            cls._static_request(
-                "post",
-                "/v1/payment_intents/{intent}/update_crypto_refund_address".format(
-                    intent=sanitize_id(intent)
-                ),
-                params=params,
-            ),
-        )
-
-    @overload
-    @staticmethod
-    def update_crypto_refund_address(
-        intent: str,
-        /,
-        **params: Unpack["PaymentIntentUpdateCryptoRefundAddressParams"],
-    ) -> "PaymentIntent":
-        """
-        Updates the refund address for a static crypto deposit PaymentIntent on the specified network.
-        """
-        ...
-
-    @overload
-    def update_crypto_refund_address(
-        self, **params: Unpack["PaymentIntentUpdateCryptoRefundAddressParams"]
-    ) -> "PaymentIntent":
-        """
-        Updates the refund address for a static crypto deposit PaymentIntent on the specified network.
-        """
-        ...
-
-    @class_method_variant("_cls_update_crypto_refund_address")
-    def update_crypto_refund_address(
-        self, **params: Unpack["PaymentIntentUpdateCryptoRefundAddressParams"]
-    ) -> "PaymentIntent":
-        """
-        Updates the refund address for a static crypto deposit PaymentIntent on the specified network.
-        """
-        return cast(
-            "PaymentIntent",
-            self._request(
-                "post",
-                "/v1/payment_intents/{intent}/update_crypto_refund_address".format(
-                    intent=sanitize_id(self._data.get("id"))
-                ),
-                params=params,
-            ),
-        )
-
-    @classmethod
-    async def _cls_update_crypto_refund_address_async(
-        cls,
-        intent: str,
-        /,
-        **params: Unpack["PaymentIntentUpdateCryptoRefundAddressParams"],
-    ) -> "PaymentIntent":
-        """
-        Updates the refund address for a static crypto deposit PaymentIntent on the specified network.
-        """
-        return cast(
-            "PaymentIntent",
-            await cls._static_request_async(
-                "post",
-                "/v1/payment_intents/{intent}/update_crypto_refund_address".format(
-                    intent=sanitize_id(intent)
-                ),
-                params=params,
-            ),
-        )
-
-    @overload
-    @staticmethod
-    async def update_crypto_refund_address_async(
-        intent: str,
-        /,
-        **params: Unpack["PaymentIntentUpdateCryptoRefundAddressParams"],
-    ) -> "PaymentIntent":
-        """
-        Updates the refund address for a static crypto deposit PaymentIntent on the specified network.
-        """
-        ...
-
-    @overload
-    async def update_crypto_refund_address_async(
-        self, **params: Unpack["PaymentIntentUpdateCryptoRefundAddressParams"]
-    ) -> "PaymentIntent":
-        """
-        Updates the refund address for a static crypto deposit PaymentIntent on the specified network.
-        """
-        ...
-
-    @class_method_variant("_cls_update_crypto_refund_address_async")
-    async def update_crypto_refund_address_async(
-        self, **params: Unpack["PaymentIntentUpdateCryptoRefundAddressParams"]
-    ) -> "PaymentIntent":
-        """
-        Updates the refund address for a static crypto deposit PaymentIntent on the specified network.
-        """
-        return cast(
-            "PaymentIntent",
-            await self._request_async(
-                "post",
-                "/v1/payment_intents/{intent}/update_crypto_refund_address".format(
                     intent=sanitize_id(self._data.get("id"))
                 ),
                 params=params,

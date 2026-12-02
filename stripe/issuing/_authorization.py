@@ -81,6 +81,16 @@ class Authorization(
         The amount of cash requested by the cardholder.
         """
 
+    class AtmData(StripeObject):
+        location_descriptor: Optional[str]
+        """
+        The ATM location as provided by the card network, such as a street address or branch descriptor. Not a validated postal address.
+        """
+        name_descriptor: Optional[str]
+        """
+        The ATM institution or operator name, label, or identifier as provided by the card network. Not guaranteed to be human-readable.
+        """
+
     class BalanceResponse(StripeObject):
         account_type: Union[
             Literal[
@@ -1932,6 +1942,10 @@ class Authorization(
     """
     Whether the authorization has been approved.
     """
+    atm_data: Optional[AtmData]
+    """
+    Details about ATM activity, such as the ATM name and location. Present only for ATM transactions (MCC 6011) on supported networks; null otherwise.
+    """
     authorization_method: Union[
         Literal["chip", "contactless", "keyed_in", "online", "swipe"], str
     ]
@@ -3230,6 +3244,7 @@ class Authorization(
 
     _inner_class_types = {
         "amount_details": AmountDetails,
+        "atm_data": AtmData,
         "balance_response": BalanceResponse,
         "crypto_transactions": CryptoTransaction,
         "enriched_merchant_data": EnrichedMerchantData,

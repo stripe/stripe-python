@@ -59,6 +59,12 @@ class CustomerTaxExemption(StripeObject):
     """
     Time at which the object was created. Measured in seconds since the Unix epoch.
     """
+    creation_source: Optional[
+        Union[Literal["automatic_customer_liability_shift", "manual"], str]
+    ]
+    """
+    How was the exemption created
+    """
     customer: str
     """
     ID of the customer this tax exemption belongs to.

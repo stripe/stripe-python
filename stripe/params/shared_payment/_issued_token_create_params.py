@@ -25,7 +25,7 @@ class IssuedTokenCreateParams(RequestOptions):
     """
     If the customer does not exit their browser while authenticating, they will be redirected to this specified URL after completion.
     """
-    seller_details: "IssuedTokenCreateParamsSellerDetails"
+    seller_details: NotRequired["IssuedTokenCreateParamsSellerDetails"]
     """
     Seller details of the SharedPaymentIssuedToken, including network_id and external_id.
     """

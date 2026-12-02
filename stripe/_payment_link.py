@@ -84,7 +84,12 @@ class PaymentLink(
         provider: Optional[
             Union[
                 Literal[
-                    "daikin", "dealerfx", "interpayments", "proserv", "yeeld"
+                    "daikin",
+                    "dealerfx",
+                    "heycentric",
+                    "interpayments",
+                    "proserv",
+                    "yeeld",
                 ],
                 str,
             ]
@@ -306,6 +311,10 @@ class PaymentLink(
                 template: Optional[str]
                 """
                 ID of the invoice rendering template to be used for the generated invoice.
+                """
+                template_version: Optional[int]
+                """
+                The version of the invoice rendering template to be used for the generated invoice. If null, the latest version of the template will be used. Only available in unified mode.
                 """
 
             account_tax_ids: Optional[List[ExpandableField["TaxId"]]]
@@ -952,11 +961,13 @@ class PaymentLink(
         List[
             Union[
                 Literal[
+                    "aeon_pay",
                     "affirm",
                     "afterpay_clearpay",
                     "alipay",
                     "alma",
                     "au_becs_debit",
+                    "au_pay",
                     "bacs_debit",
                     "bancontact",
                     "billie",
@@ -965,6 +976,7 @@ class PaymentLink(
                     "boleto",
                     "card",
                     "cashapp",
+                    "dbarai",
                     "eps",
                     "fpx",
                     "giropay",
@@ -975,6 +987,7 @@ class PaymentLink(
                     "konbini",
                     "link",
                     "mb_way",
+                    "merpay",
                     "mobilepay",
                     "multibanco",
                     "oxxo",
@@ -987,6 +1000,7 @@ class PaymentLink(
                     "pix",
                     "promptpay",
                     "qris",
+                    "rakuten_pay",
                     "rechnung",
                     "satispay",
                     "scalapay",
