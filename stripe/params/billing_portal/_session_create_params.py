@@ -71,6 +71,12 @@ class SessionCreateParamsFlowData(TypedDict):
     """
     Behavior after the flow is completed.
     """
+    payment_method_update: NotRequired[
+        "SessionCreateParamsFlowDataPaymentMethodUpdate"
+    ]
+    """
+    Configuration when `flow_data.type=payment_method_update`.
+    """
     subscription_cancel: NotRequired[
         "SessionCreateParamsFlowDataSubscriptionCancel"
     ]
@@ -141,6 +147,13 @@ class SessionCreateParamsFlowDataAfterCompletionRedirect(TypedDict):
     return_url: str
     """
     The URL the customer will be redirected to after the flow is completed.
+    """
+
+
+class SessionCreateParamsFlowDataPaymentMethodUpdate(TypedDict):
+    subscription: NotRequired[str]
+    """
+    The ID of the subscription whose payment method the customer will update. The new payment method is set as the subscription's `default_payment_method` instead of the customer's `invoice_settings.default_payment_method`. Only supported in the redesigned customer portal.
     """
 
 

@@ -7,7 +7,9 @@ from typing_extensions import Literal
 
 class FeeEntry(StripeObject):
     """
-    A FeeEntry is the atomic, append-only record of an assessed fee.
+    A FeeEntry is an atomic record of an assessed fee. Its assessment attributes are
+    immutable, while its FeeBatch association and derived status can change as the fee
+    progresses through billing.
     """
 
     OBJECT_NAME: ClassVar[Literal["v2.core.fee_entry"]] = "v2.core.fee_entry"
@@ -35,6 +37,12 @@ class FeeEntry(StripeObject):
             Human-readable product name, e.g. "Card payments - Stripe fee".
             """
 
+        class SharedPaymentTokenIssuer(StripeObject):
+            feature_name: Optional[str]
+            """
+            Human-readable product name, e.g. "Card payments - Stripe fee".
+            """
+
         class Stripe(StripeObject):
             feature_name: Optional[str]
             """
@@ -49,17 +57,30 @@ class FeeEntry(StripeObject):
         """
         Details for a fee charged by the payment network.
         """
+        shared_payment_token_issuer: Optional[SharedPaymentTokenIssuer]
+        """
+        Details for a referral fee charged by a Shared Payment Token issuer.
+        """
         stripe: Optional[Stripe]
         """
         Details for a fee charged by Stripe.
         """
-        type: Union[Literal["application", "network", "stripe"], str]
+        type: Union[
+            Literal[
+                "application",
+                "network",
+                "shared_payment_token_issuer",
+                "stripe",
+            ],
+            str,
+        ]
         """
         The type of entity that charged this fee.
         """
         _inner_class_types = {
             "application": Application,
             "network": Network,
+            "shared_payment_token_issuer": SharedPaymentTokenIssuer,
             "stripe": Stripe,
         }
 
@@ -112,7 +133,10 @@ class FeeEntry(StripeObject):
     """
     fee_batch: Optional[str]
     """
-    The ID of the FeeBatch that collected this fee, if any.
+    The ID of the FeeBatch currently assigned to collect this fee, if any. If Stripe
+    cancels the assigned FeeBatch before billing, Stripe reassigns the FeeEntry to a
+    replacement FeeBatch. During reassociation, this field can temporarily continue
+    to reference the canceled FeeBatch.
     """
     id: str
     """
@@ -144,12 +168,22 @@ class FeeEntry(StripeObject):
     """
     The reason this fee entry was created.
     """
+    status: Union[Literal["assessed", "billed"], str]
+    """
+    The current billing status of the fee. Every FeeEntry eventually transitions
+    from `assessed` to `billed` when its associated FeeBatch is billed. While
+    `assessed`, its FeeBatch association can change if the assigned batch is canceled.
+    Once `billed`, the status and FeeBatch association are terminal.
+    """
     tax: Optional[Tax]
     """
     The tax portion of the fee, if applicable.
     """
     type: Union[
-        Literal["application_fee", "passthrough_fee", "stripe_fee"], str
+        Literal[
+            "application_fee", "passthrough_fee", "referral_fee", "stripe_fee"
+        ],
+        str,
     ]
     """
     The category of this fee.

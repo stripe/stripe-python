@@ -122,11 +122,13 @@ class PaymentLinkCreateParams(RequestOptions):
         List[
             Union[
                 Literal[
+                    "aeon_pay",
                     "affirm",
                     "afterpay_clearpay",
                     "alipay",
                     "alma",
                     "au_becs_debit",
+                    "au_pay",
                     "bacs_debit",
                     "bancontact",
                     "billie",
@@ -135,6 +137,7 @@ class PaymentLinkCreateParams(RequestOptions):
                     "boleto",
                     "card",
                     "cashapp",
+                    "dbarai",
                     "eps",
                     "fpx",
                     "giropay",
@@ -145,6 +148,7 @@ class PaymentLinkCreateParams(RequestOptions):
                     "konbini",
                     "link",
                     "mb_way",
+                    "merpay",
                     "mobilepay",
                     "multibanco",
                     "oxxo",
@@ -157,6 +161,7 @@ class PaymentLinkCreateParams(RequestOptions):
                     "pix",
                     "promptpay",
                     "qris",
+                    "rakuten_pay",
                     "rechnung",
                     "satispay",
                     "scalapay",

@@ -4,12 +4,14 @@ from importlib import import_module
 from typing_extensions import TYPE_CHECKING
 
 if TYPE_CHECKING:
+    from stripe.v2.test_helpers import money_management as money_management
     from stripe.v2.test_helpers._money_management_service import (
         MoneyManagementService as MoneyManagementService,
     )
 
 # name -> (import_target, is_submodule)
 _import_map = {
+    "money_management": ("stripe.v2.test_helpers.money_management", True),
     "MoneyManagementService": (
         "stripe.v2.test_helpers._money_management_service",
         False,

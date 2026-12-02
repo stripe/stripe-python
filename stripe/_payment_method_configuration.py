@@ -424,6 +424,28 @@ class PaymentMethodConfiguration(
         display_preference: DisplayPreference
         _inner_class_types = {"display_preference": DisplayPreference}
 
+    class Carecredit(StripeObject):
+        class DisplayPreference(StripeObject):
+            overridable: Optional[bool]
+            """
+            For child configs, whether or not the account's preference will be observed. If `false`, the parent configuration's default is used.
+            """
+            preference: Union[Literal["none", "off", "on"], str]
+            """
+            The account's display preference.
+            """
+            value: Union[Literal["off", "on"], str]
+            """
+            The effective display preference value.
+            """
+
+        available: bool
+        """
+        Whether this payment method may be offered at checkout. True if `display_preference` is `on` and the payment method's capability is active.
+        """
+        display_preference: DisplayPreference
+        _inner_class_types = {"display_preference": DisplayPreference}
+
     class CartesBancaires(StripeObject):
         class DisplayPreference(StripeObject):
             overridable: Optional[bool]
@@ -557,6 +579,28 @@ class PaymentMethodConfiguration(
         _inner_class_types = {"display_preference": DisplayPreference}
 
     class Fpx(StripeObject):
+        class DisplayPreference(StripeObject):
+            overridable: Optional[bool]
+            """
+            For child configs, whether or not the account's preference will be observed. If `false`, the parent configuration's default is used.
+            """
+            preference: Union[Literal["none", "off", "on"], str]
+            """
+            The account's display preference.
+            """
+            value: Union[Literal["off", "on"], str]
+            """
+            The effective display preference value.
+            """
+
+        available: bool
+        """
+        Whether this payment method may be offered at checkout. True if `display_preference` is `on` and the payment method's capability is active.
+        """
+        display_preference: DisplayPreference
+        _inner_class_types = {"display_preference": DisplayPreference}
+
+    class Getflex(StripeObject):
         class DisplayPreference(StripeObject):
             overridable: Optional[bool]
             """
@@ -1370,6 +1414,28 @@ class PaymentMethodConfiguration(
         display_preference: DisplayPreference
         _inner_class_types = {"display_preference": DisplayPreference}
 
+    class Sezzle(StripeObject):
+        class DisplayPreference(StripeObject):
+            overridable: Optional[bool]
+            """
+            For child configs, whether or not the account's preference will be observed. If `false`, the parent configuration's default is used.
+            """
+            preference: Union[Literal["none", "off", "on"], str]
+            """
+            The account's display preference.
+            """
+            value: Union[Literal["off", "on"], str]
+            """
+            The effective display preference value.
+            """
+
+        available: bool
+        """
+        Whether this payment method may be offered at checkout. True if `display_preference` is `on` and the payment method's capability is active.
+        """
+        display_preference: DisplayPreference
+        _inner_class_types = {"display_preference": DisplayPreference}
+
     class Shopeepay(StripeObject):
         class DisplayPreference(StripeObject):
             overridable: Optional[bool]
@@ -1637,6 +1703,7 @@ class PaymentMethodConfiguration(
     blik: Optional[Blik]
     boleto: Optional[Boleto]
     card: Optional[Card]
+    carecredit: Optional[Carecredit]
     cartes_bancaires: Optional[CartesBancaires]
     cashapp: Optional[Cashapp]
     crypto: Optional[Crypto]
@@ -1644,6 +1711,7 @@ class PaymentMethodConfiguration(
     dbarai: Optional[Dbarai]
     eps: Optional[Eps]
     fpx: Optional[Fpx]
+    getflex: Optional[Getflex]
     giropay: Optional[Giropay]
     google_pay: Optional[GooglePay]
     gopay: Optional[Gopay]
@@ -1704,6 +1772,7 @@ class PaymentMethodConfiguration(
     scalapay: Optional[Scalapay]
     sepa_debit: Optional[SepaDebit]
     sequra: Optional[Sequra]
+    sezzle: Optional[Sezzle]
     shopeepay: Optional[Shopeepay]
     sofort: Optional[Sofort]
     sunbit: Optional[Sunbit]
@@ -1872,6 +1941,7 @@ class PaymentMethodConfiguration(
         "blik": Blik,
         "boleto": Boleto,
         "card": Card,
+        "carecredit": Carecredit,
         "cartes_bancaires": CartesBancaires,
         "cashapp": Cashapp,
         "crypto": Crypto,
@@ -1879,6 +1949,7 @@ class PaymentMethodConfiguration(
         "dbarai": Dbarai,
         "eps": Eps,
         "fpx": Fpx,
+        "getflex": Getflex,
         "giropay": Giropay,
         "google_pay": GooglePay,
         "gopay": Gopay,
@@ -1915,6 +1986,7 @@ class PaymentMethodConfiguration(
         "scalapay": Scalapay,
         "sepa_debit": SepaDebit,
         "sequra": Sequra,
+        "sezzle": Sezzle,
         "shopeepay": Shopeepay,
         "sofort": Sofort,
         "sunbit": Sunbit,

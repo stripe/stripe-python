@@ -13,13 +13,11 @@ class PaymentIntentSimulateCryptoDepositParams(TypedDict):
     """
     Specifies which fields in the response should be expanded.
     """
-    network: Union[
-        Literal["base", "ethereum", "polygon", "solana", "tempo"], str
-    ]
+    network: Union[Literal["base", "solana", "tempo"], str]
     """
     The blockchain network of the simulated crypto deposit.
     """
-    token_currency: Literal["usdc", "usdg", "usdp"]
+    token_currency: Union[Literal["ousd", "phantom_cash", "usdc"], str]
     """
     The token currency of the simulated crypto deposit.
     """

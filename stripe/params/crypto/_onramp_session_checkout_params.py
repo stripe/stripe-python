@@ -14,6 +14,12 @@ class OnrampSessionCheckoutParams(RequestOptions):
     """
     This hash contains details about the mandate to create
     """
+    payment_method_options: NotRequired[
+        "OnrampSessionCheckoutParamsPaymentMethodOptions"
+    ]
+    """
+    Payment method-specific configuration for this checkout.
+    """
 
 
 class OnrampSessionCheckoutParamsMandateData(TypedDict):
@@ -64,4 +70,38 @@ class OnrampSessionCheckoutParamsMandateDataCustomerAcceptanceOnline(
     user_agent: str
     """
     The user agent of the browser from which the Mandate was accepted by the customer.
+    """
+
+
+class OnrampSessionCheckoutParamsPaymentMethodOptions(TypedDict):
+    card: NotRequired["OnrampSessionCheckoutParamsPaymentMethodOptionsCard"]
+    """
+    Configuration for any card payments attempted during checkout.
+    """
+
+
+class OnrampSessionCheckoutParamsPaymentMethodOptionsCard(TypedDict):
+    network_token: NotRequired[
+        "OnrampSessionCheckoutParamsPaymentMethodOptionsCardNetworkToken"
+    ]
+    """
+    Network token specific transaction options.
+    """
+
+
+class OnrampSessionCheckoutParamsPaymentMethodOptionsCardNetworkToken(
+    TypedDict,
+):
+    cryptogram: str
+    """
+    The cryptogram, also known as the "token authentication verification value" (TAVV).
+    This value is base64-encoded and is retrieved from your Token Service
+    Provider. Provide a fresh cryptogram for each new authorization attempt.
+    """
+    electronic_commerce_indicator: NotRequired["Literal['05', '06', '07']|str"]
+    """
+    The Electronic Commerce Indicator (ECI) returned by your Token Service
+    Provider along with the cryptogram for Visa network tokens. When used
+    alongside 3-D Secure, provide the ECI returned by your Token Service
+    Provider. Required for Visa network tokens. Omit for Mastercard network tokens.
     """

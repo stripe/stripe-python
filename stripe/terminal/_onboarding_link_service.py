@@ -20,6 +20,7 @@ class OnboardingLinkService(StripeService):
     ) -> "OnboardingLink":
         """
         Creates a new OnboardingLink object that contains a redirect_url used for onboarding onto Tap to Pay on iPhone.
+        The returned URL expires 30 minutes after creation.
         """
         return cast(
             "OnboardingLink",
@@ -39,6 +40,7 @@ class OnboardingLinkService(StripeService):
     ) -> "OnboardingLink":
         """
         Creates a new OnboardingLink object that contains a redirect_url used for onboarding onto Tap to Pay on iPhone.
+        The returned URL expires 30 minutes after creation.
         """
         return cast(
             "OnboardingLink",
