@@ -33,7 +33,7 @@ from stripe._util import (
     _convert_to_stripe_object,
     get_api_mode,
 )
-from stripe._error_classification import API_ERROR, INVALID_RESPONSE
+from stripe._telemetry import API_ERROR, INVALID_RESPONSE
 from stripe._version import VERSION
 import stripe._error as error
 import stripe.oauth_error as oauth_error
