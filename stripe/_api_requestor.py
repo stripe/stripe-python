@@ -1083,6 +1083,7 @@ class _APIRequestor(object):
         api_mode: ApiMode,
     ) -> StripeStreamResponseAsync:
         if self._should_handle_code_as_error(rcode):
+            self._record_response_error(API_ERROR)
             json_content = b"".join([chunk async for chunk in stream])
             self._interpret_response(json_content, rcode, rheaders, api_mode)
             # _interpret_response is guaranteed to throw since we've checked self._should_handle_code_as_error

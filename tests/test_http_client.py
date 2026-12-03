@@ -1,6 +1,7 @@
 import importlib
 import io
 import base64
+import asyncio
 import json
 import threading
 import uuid
@@ -605,6 +606,54 @@ class TestHTTPClient:
         self._assert_sample(sample, http_status=code, request_id="req_x")
         assert sample.get("error") == expected_error
         assert "bad gateway" not in json.dumps(sample)
+
+    @pytest.mark.anyio
+    @pytest.mark.parametrize("anyio_backend", ["asyncio"])
+    async def test_streamed_error_is_labeled_in_concurrent_request_header(
+        self, anyio_backend
+    ):
+        stripe.enable_telemetry = True
+        body_started = asyncio.Event()
+        release_body = asyncio.Event()
+        sent_headers = []
+
+        async def error_body():
+            body_started.set()
+            await release_body.wait()
+            yield b'{"error": {"type": "invalid_request_error", "message": "x"}}'
+
+        async def request_stream_async(method, url, headers, post_data=None):
+            return error_body(), 400, {"Request-Id": "req_a"}
+
+        async def request_async(method, url, headers, post_data=None):
+            sent_headers.append(headers)
+            return b"{}", 200, {"Request-Id": "req_b"}
+
+        client = _TelemetryTestClient()
+        client.request_stream_async = request_stream_async
+        client.request_async = request_async
+        requestor = stripe.StripeClient(
+            "sk_test_123", http_client=client
+        )._requestor
+
+        async def streamed_error():
+            with pytest.raises(stripe.InvalidRequestError):
+                await requestor.request_stream_async(
+                    "get", "/v1/balance", base_address="api"
+                )
+
+        async def concurrent_request():
+            await body_started.wait()
+            await requestor.request_async(
+                "get", "/v1/balance", base_address="api"
+            )
+            release_body.set()
+
+        await asyncio.gather(streamed_error(), concurrent_request())
+
+        reported = json.loads(sent_headers[0]["X-Stripe-Client-Telemetry"])
+        assert reported["last_request_metrics"]["request_id"] == "req_a"
+        assert reported["last_request_metrics"]["error"] == "api_error"
 
 
 class ClientTestBase:
