@@ -33,6 +33,7 @@ from stripe._util import (
     _convert_to_stripe_object,
     get_api_mode,
 )
+from stripe._error_classification import API_ERROR, INVALID_RESPONSE
 from stripe._version import VERSION
 import stripe._error as error
 import stripe.oauth_error as oauth_error
@@ -381,7 +382,7 @@ class _APIRequestor(object):
         try:
             error_data = resp["error"]
         except (KeyError, TypeError):
-            self._record_response_error("invalid_response")
+            self._record_response_error(INVALID_RESPONSE)
             raise error.APIError(
                 "Invalid response object from API: %r (HTTP response code "
                 "was %d)" % (rbody, rcode),
@@ -1018,7 +1019,7 @@ class _APIRequestor(object):
                 rheaders,
             )
         except Exception:
-            self._record_response_error("invalid_response")
+            self._record_response_error(INVALID_RESPONSE)
             raise error.APIError(
                 "Invalid response body from API: %s "
                 "(HTTP response code was %d)" % (rbody, rcode),
@@ -1027,7 +1028,7 @@ class _APIRequestor(object):
                 rheaders,
             )
         if self._should_handle_code_as_error(rcode):
-            self._record_response_error("api_error")
+            self._record_response_error(API_ERROR)
             self.handle_error_response(
                 rbody, rcode, resp.data, rheaders, api_mode
             )

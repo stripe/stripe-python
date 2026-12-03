@@ -373,7 +373,7 @@ class TestHTTPClient:
 
     @staticmethod
     def _last_metrics(client):
-        return client._thread_local.last_request_metrics.payload()
+        return client._telemetry.last_metrics.payload()
 
     def _assert_sample(self, sample, **expected):
         assert uuid.UUID(sample["request_metric_id"]).version == 4
@@ -530,9 +530,7 @@ class TestHTTPClient:
         with pytest.raises(NotImplementedError):
             client.request_with_retries("get", "http://fake.url", {}, None)
 
-        assert (
-            getattr(client._thread_local, "last_request_metrics", None) is None
-        )
+        assert client._telemetry.last_metrics is None
 
     def test_skips_recording_when_uuid_generation_fails(self, mocker):
         stripe.enable_telemetry = True
@@ -545,9 +543,7 @@ class TestHTTPClient:
         )
 
         assert code == 200
-        assert (
-            getattr(client._thread_local, "last_request_metrics", None) is None
-        )
+        assert client._telemetry.last_metrics is None
 
     def test_distinct_metric_ids(self, mocker):
         stripe.enable_telemetry = True
@@ -565,9 +561,7 @@ class TestHTTPClient:
 
         client.request_with_retries("get", "http://fake.url", {}, None)
 
-        assert (
-            getattr(client._thread_local, "last_request_metrics", None) is None
-        )
+        assert client._telemetry.last_metrics is None
 
     @pytest.mark.parametrize(
         "body,code,expected_error",
