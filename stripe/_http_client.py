@@ -11,7 +11,7 @@ from http.client import HTTPResponse
 # Used for global variables
 import stripe  # noqa: IMP101
 from stripe import _util
-from stripe._telemetry import _TelemetryRecorder
+from stripe._request_metrics import _TelemetryRecorder
 from stripe._error import APIConnectionError
 
 from typing import (

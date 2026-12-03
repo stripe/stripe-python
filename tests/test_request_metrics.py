@@ -6,7 +6,7 @@ import pytest
 
 import stripe
 from stripe._error import APIConnectionError
-from stripe._telemetry import (
+from stripe._request_metrics import (
     CONNECTION_ERROR,
     TIMEOUT,
     _TelemetryRecorder,
