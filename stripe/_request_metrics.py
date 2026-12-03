@@ -66,23 +66,34 @@ def is_timeout_error(error: Optional[BaseException]) -> bool:
     libraries are optional dependencies, so timeouts are recognized by type
     name rather than by importing each library's exception classes.
     """
-    cause = error.__cause__ if error is not None else None
-    if cause is None:
-        return False
-    # urllib wraps socket errors in URLError.reason
-    for reason in (cause, getattr(cause, "reason", None)):
-        if isinstance(reason, (TimeoutError, socket.timeout)):
+    pending = [error.__cause__ if error is not None else None]
+    seen = set()
+    while pending:
+        cause = pending.pop()
+        if cause is None or id(cause) in seen:
+            continue
+        seen.add(id(cause))
+        if isinstance(cause, (TimeoutError, socket.timeout)):
             return True
-        if reason is not None and any(
+        if any(
             "Timeout" in klass.__name__ or "TimedOut" in klass.__name__
-            for klass in type(reason).__mro__
+            for klass in type(cause).__mro__
         ):
             return True
-    return (
-        type(cause).__module__ == "pycurl"
-        and bool(cause.args)
-        and cause.args[0] == _CURLE_OPERATION_TIMEDOUT
-    )
+        if (
+            type(cause).__module__ == "pycurl"
+            and bool(cause.args)
+            and cause.args[0] == _CURLE_OPERATION_TIMEDOUT
+        ):
+            return True
+        pending.extend(
+            (
+                getattr(cause, "__cause__", None)
+                or getattr(cause, "__context__", None),
+                getattr(cause, "reason", None),
+            )
+        )
+    return False
 
 
 def classify_connection_error(error: Optional[BaseException]) -> str:
