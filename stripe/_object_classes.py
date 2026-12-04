@@ -317,6 +317,11 @@ OBJECT_CLASSES: Dict[str, Tuple[str, str]] = {
     "person": ("stripe._person", "Person"),
     "plan": ("stripe._plan", "Plan"),
     "price": ("stripe._price", "Price"),
+    "pricing_experiment": ("stripe._pricing_experiment", "PricingExperiment"),
+    "pricing_experiment_assignment": (
+        "stripe._pricing_experiment_assignment",
+        "PricingExperimentAssignment",
+    ),
     "privacy.redaction_job": ("stripe.privacy._redaction_job", "RedactionJob"),
     "privacy.redaction_job_validation_error": (
         "stripe.privacy._redaction_job_validation_error",
@@ -646,6 +651,10 @@ V2_OBJECT_CLASSES: Dict[str, Tuple[str, str]] = {
     "v2.core.account_session": (
         "stripe.v2.core._account_session",
         "AccountSession",
+    ),
+    "v2.core.account_tax_information_requirements_update_result": (
+        "stripe.v2.core._account_tax_information_requirements_update_result",
+        "AccountTaxInformationRequirementsUpdateResult",
     ),
     "v2.core.account_token": ("stripe.v2.core._account_token", "AccountToken"),
     "v2.core.approval_request": (

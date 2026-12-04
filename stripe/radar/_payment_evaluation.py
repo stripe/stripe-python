@@ -23,6 +23,18 @@ class PaymentEvaluation(CreateableAPIResource["PaymentEvaluation"]):
         "radar.payment_evaluation"
     )
 
+    class AdditionalDetails(StripeObject):
+        class NameVerification(StripeObject):
+            outcome: Literal[
+                "fail", "not_provided", "partial_match", "pass", "unavailable"
+            ]
+            """
+            The name verification result.
+            """
+
+        name_verification: Optional[NameVerification]
+        _inner_class_types = {"name_verification": NameVerification}
+
     class ClientDeviceMetadataDetails(StripeObject):
         class Data(StripeObject):
             ip: str
@@ -739,6 +751,7 @@ class PaymentEvaluation(CreateableAPIResource["PaymentEvaluation"]):
             "fraudulent_payment": FraudulentPayment,
         }
 
+    additional_details: Optional[AdditionalDetails]
     client_device_metadata_details: Optional[ClientDeviceMetadataDetails]
     """
     Client device metadata attached to this payment evaluation.
@@ -761,7 +774,7 @@ class PaymentEvaluation(CreateableAPIResource["PaymentEvaluation"]):
     """
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     metadata: Optional[UntypedStripeObject[str]]
     """
@@ -851,6 +864,7 @@ class PaymentEvaluation(CreateableAPIResource["PaymentEvaluation"]):
         )
 
     _inner_class_types = {
+        "additional_details": AdditionalDetails,
         "client_device_metadata_details": ClientDeviceMetadataDetails,
         "customer_details": CustomerDetails,
         "events": Event,

@@ -132,6 +132,10 @@ class FinancingOffer(ListableAPIResource["FinancingOffer"]):
     """
     The time at which this financing offer was charged off, if applicable. Given in seconds since unix epoch.
     """
+    country: Optional[str]
+    """
+    Two-letter ISO 3166-1 alpha-2 country code of the connected account when the financing offer was created.
+    """
     created: int
     """
     Time at which the offer was created. Given in seconds since unix epoch.
@@ -171,7 +175,7 @@ class FinancingOffer(ListableAPIResource["FinancingOffer"]):
     """
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     metadata: Optional[UntypedStripeObject[str]]
     """

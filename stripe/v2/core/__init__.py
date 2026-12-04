@@ -44,6 +44,9 @@ if TYPE_CHECKING:
     from stripe.v2.core._account_session_service import (
         AccountSessionService as AccountSessionService,
     )
+    from stripe.v2.core._account_tax_information_requirements_update_result import (
+        AccountTaxInformationRequirementsUpdateResult as AccountTaxInformationRequirementsUpdateResult,
+    )
     from stripe.v2.core._account_token import AccountToken as AccountToken
     from stripe.v2.core._account_token_service import (
         AccountTokenService as AccountTokenService,
@@ -108,6 +111,10 @@ _import_map = {
     "AccountSession": ("stripe.v2.core._account_session", False),
     "AccountSessionService": (
         "stripe.v2.core._account_session_service",
+        False,
+    ),
+    "AccountTaxInformationRequirementsUpdateResult": (
+        "stripe.v2.core._account_tax_information_requirements_update_result",
         False,
     ),
     "AccountToken": ("stripe.v2.core._account_token", False),

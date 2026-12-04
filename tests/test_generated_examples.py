@@ -46272,6 +46272,28 @@ class TestGeneratedExamples(object):
             is_json=True,
         )
 
+    def test_v2_core_account_post_6_service(
+        self, http_client_mock: HTTPClientMock
+    ) -> None:
+        http_client_mock.stub_request(
+            "post",
+            "/v2/core/accounts/id_123/update_tax_information_requirements",
+        )
+        client = StripeClient(
+            "sk_test_123",
+            http_client=http_client_mock.get_mock_http_client(),
+        )
+
+        client.v2.core.accounts.update_tax_information_requirements("id_123")
+        http_client_mock.assert_requested(
+            "post",
+            path="/v2/core/accounts/id_123/update_tax_information_requirements",
+            query_string="",
+            api_base="https://api.stripe.com",
+            post_data="{}",
+            is_json=True,
+        )
+
     def test_v2_core_accounts_person_get_service(
         self, http_client_mock: HTTPClientMock
     ) -> None:

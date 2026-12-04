@@ -59,7 +59,7 @@ class CustomerModifyParams(RequestOptions):
         List["CustomerModifyParamsMarketingAttribution"]
     ]
     """
-    Advertising attribution information for this customer. Only one attribution is supported, and it can only be set once.
+    Advertising attribution information for this customer. Up to 10 attributions are supported, and they can only be set once.
     """
     metadata: NotRequired[
         "Literal['']|Dict[str, str]|UntypedStripeObject[str]"

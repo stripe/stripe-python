@@ -55,11 +55,13 @@ class FinancialAccountUpdateParamsFlowSettingsReceivedDebits(TypedDict):
 class FinancialAccountUpdateParamsFlowSettingsReceivedDebitsAch(TypedDict):
     enabled: NotRequired[bool]
     """
-    Whether ACH received debits are enabled. Omit to preserve the current setting, which defaults to true. Other restrictions still apply.
+    Whether ACH received debits are enabled. Omit to preserve the current setting, which defaults to true.
     """
     mandate_behavior: NotRequired[Literal["optional", "required"]]
     """
-    Controls whether ACH debits without a matching active mandate are allowed or rejected.
+    Whether ACH debits need a matching active SpendingMandate.
+    If `required`, every non-micro deposit ACH debit without an active SpendingMandate is rejected.
+    If `optional`, ACH debits are allowed with or without one.
     """
     transaction_limit: NotRequired[AmountParam]
     """

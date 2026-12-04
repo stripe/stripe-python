@@ -40,12 +40,14 @@ class SessionCreateParams(RequestOptions):
                     "blik",
                     "boleto",
                     "card",
+                    "carecredit",
                     "cashapp",
                     "crypto",
                     "customer_balance",
                     "dbarai",
                     "eps",
                     "fpx",
+                    "getflex",
                     "giropay",
                     "gopay",
                     "grabpay",
@@ -80,6 +82,7 @@ class SessionCreateParams(RequestOptions):
                     "scalapay",
                     "sepa_debit",
                     "sequra",
+                    "sezzle",
                     "shopeepay",
                     "sofort",
                     "stripe_balance",
@@ -239,12 +242,14 @@ class SessionCreateParams(RequestOptions):
                     "blik",
                     "boleto",
                     "card",
+                    "carecredit",
                     "cashapp",
                     "crypto",
                     "customer_balance",
                     "dbarai",
                     "eps",
                     "fpx",
+                    "getflex",
                     "giropay",
                     "gopay",
                     "grabpay",
@@ -278,6 +283,7 @@ class SessionCreateParams(RequestOptions):
                     "scalapay",
                     "sepa_debit",
                     "sequra",
+                    "sezzle",
                     "shopeepay",
                     "sofort",
                     "stripe_balance",
@@ -339,7 +345,7 @@ class SessionCreateParams(RequestOptions):
         List["SessionCreateParamsMarketingAttribution"]
     ]
     """
-    Advertising attribution information for this Checkout Session. Only one attribution is supported.
+    Advertising attribution information for this Checkout Session. Up to 10 attributions are supported.
     """
     metadata: NotRequired["Dict[str, str]|UntypedStripeObject[str]"]
     """
@@ -1490,6 +1496,10 @@ class SessionCreateParamsItemSubscriptionItem(TypedDict):
     quantity: NotRequired[int]
     """
     Quantity for this item.
+    """
+    tax_rates: NotRequired[List[str]]
+    """
+    The [tax rates](https://docs.stripe.com/api/tax_rates) which apply to this line item.
     """
 
 

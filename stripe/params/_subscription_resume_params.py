@@ -37,7 +37,7 @@ class SubscriptionResumeParams(RequestOptions):
 class SubscriptionResumeParamsBillingCycleAnchor(TypedDict):
     timestamp: NotRequired[int]
     """
-    A Unix timestamp within the inclusive bounds of the subscription's current billing period. For subscriptions with multiple items, it must fall within the intersection of their current billing periods. Only valid when `type` is `timestamp`.
+    A Unix timestamp within one price interval of the current time. For subscriptions with multiple items, Stripe considers the smallest interval among recurring prices. Only valid when `type` is `timestamp`.
     """
     type: Union[Literal["now", "timestamp", "unchanged"], str]
     """

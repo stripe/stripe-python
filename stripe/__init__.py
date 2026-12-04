@@ -544,6 +544,15 @@ if TYPE_CHECKING:
     from stripe._plan_service import PlanService as PlanService
     from stripe._price import Price as Price
     from stripe._price_service import PriceService as PriceService
+    from stripe._pricing_experiment import (
+        PricingExperiment as PricingExperiment,
+    )
+    from stripe._pricing_experiment_assignment import (
+        PricingExperimentAssignment as PricingExperimentAssignment,
+    )
+    from stripe._pricing_experiment_service import (
+        PricingExperimentService as PricingExperimentService,
+    )
     from stripe._privacy_service import PrivacyService as PrivacyService
     from stripe._product import Product as Product
     from stripe._product_catalog_service import (
@@ -1041,6 +1050,12 @@ _import_map = {
     "PlanService": ("stripe._plan_service", False),
     "Price": ("stripe._price", False),
     "PriceService": ("stripe._price_service", False),
+    "PricingExperiment": ("stripe._pricing_experiment", False),
+    "PricingExperimentAssignment": (
+        "stripe._pricing_experiment_assignment",
+        False,
+    ),
+    "PricingExperimentService": ("stripe._pricing_experiment_service", False),
     "PrivacyService": ("stripe._privacy_service", False),
     "Product": ("stripe._product", False),
     "ProductCatalogService": ("stripe._product_catalog_service", False),

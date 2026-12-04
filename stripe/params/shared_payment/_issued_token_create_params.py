@@ -11,7 +11,11 @@ class IssuedTokenCreateParams(RequestOptions):
     """
     Specifies which fields in the response should be expanded.
     """
-    payment_method: str
+    issuing_card: NotRequired[str]
+    """
+    The ID of an Issuing card (`ic_...`) associated with this SharedPaymentToken.
+    """
+    payment_method: NotRequired[str]
     """
     The PaymentMethod that is going to be shared by the SharedPaymentIssuedToken.
     """

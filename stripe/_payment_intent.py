@@ -1531,23 +1531,23 @@ class PaymentIntent(
             """
 
         class PixDisplayQrCode(StripeObject):
-            data: Optional[str]
+            data: str
             """
             The raw data string used to generate QR code, it should be used together with QR code library.
             """
-            expires_at: Optional[int]
+            expires_at: int
             """
             The date (unix timestamp) when the PIX expires.
             """
-            hosted_instructions_url: Optional[str]
+            hosted_instructions_url: str
             """
             The URL to the hosted pix instructions page, which allows customers to view the pix QR code.
             """
-            image_url_png: Optional[str]
+            image_url_png: str
             """
             The image_url_png string used to render png QR code
             """
-            image_url_svg: Optional[str]
+            image_url_svg: str
             """
             The image_url_svg string used to render svg QR code
             """
@@ -6142,7 +6142,7 @@ class PaymentIntent(
     """
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     managed_payments: Optional[ManagedPayments]
     """
@@ -8246,7 +8246,7 @@ class PaymentIntent(
             **params: Unpack["PaymentIntentSimulateCryptoDepositParams"],
         ) -> "PaymentIntent":
             """
-            Simulate an incoming crypto deposit for a testmode PaymentIntent with payment_method_options[crypto][mode]=deposit. The transaction_hash parameter determines whether the simulated deposit succeeds or fails. Learn more about [testing your integration](https://docs.stripe.com/docs/payments/deposit-mode-stablecoin-payments#test-your-integration).
+            Simulate an incoming crypto deposit in a sandbox for a PaymentIntent with payment_method_options[crypto][mode]=deposit. The transaction_hash parameter determines whether the simulated deposit succeeds or fails. Learn more about [testing your integration](https://docs.stripe.com/docs/payments/deposit-mode-stablecoin-payments#test-your-integration).
             """
             return cast(
                 "PaymentIntent",
@@ -8267,7 +8267,7 @@ class PaymentIntent(
             **params: Unpack["PaymentIntentSimulateCryptoDepositParams"],
         ) -> "PaymentIntent":
             """
-            Simulate an incoming crypto deposit for a testmode PaymentIntent with payment_method_options[crypto][mode]=deposit. The transaction_hash parameter determines whether the simulated deposit succeeds or fails. Learn more about [testing your integration](https://docs.stripe.com/docs/payments/deposit-mode-stablecoin-payments#test-your-integration).
+            Simulate an incoming crypto deposit in a sandbox for a PaymentIntent with payment_method_options[crypto][mode]=deposit. The transaction_hash parameter determines whether the simulated deposit succeeds or fails. Learn more about [testing your integration](https://docs.stripe.com/docs/payments/deposit-mode-stablecoin-payments#test-your-integration).
             """
             ...
 
@@ -8276,7 +8276,7 @@ class PaymentIntent(
             self, **params: Unpack["PaymentIntentSimulateCryptoDepositParams"]
         ) -> "PaymentIntent":
             """
-            Simulate an incoming crypto deposit for a testmode PaymentIntent with payment_method_options[crypto][mode]=deposit. The transaction_hash parameter determines whether the simulated deposit succeeds or fails. Learn more about [testing your integration](https://docs.stripe.com/docs/payments/deposit-mode-stablecoin-payments#test-your-integration).
+            Simulate an incoming crypto deposit in a sandbox for a PaymentIntent with payment_method_options[crypto][mode]=deposit. The transaction_hash parameter determines whether the simulated deposit succeeds or fails. Learn more about [testing your integration](https://docs.stripe.com/docs/payments/deposit-mode-stablecoin-payments#test-your-integration).
             """
             ...
 
@@ -8285,7 +8285,7 @@ class PaymentIntent(
             self, **params: Unpack["PaymentIntentSimulateCryptoDepositParams"]
         ) -> "PaymentIntent":
             """
-            Simulate an incoming crypto deposit for a testmode PaymentIntent with payment_method_options[crypto][mode]=deposit. The transaction_hash parameter determines whether the simulated deposit succeeds or fails. Learn more about [testing your integration](https://docs.stripe.com/docs/payments/deposit-mode-stablecoin-payments#test-your-integration).
+            Simulate an incoming crypto deposit in a sandbox for a PaymentIntent with payment_method_options[crypto][mode]=deposit. The transaction_hash parameter determines whether the simulated deposit succeeds or fails. Learn more about [testing your integration](https://docs.stripe.com/docs/payments/deposit-mode-stablecoin-payments#test-your-integration).
             """
             return cast(
                 "PaymentIntent",
@@ -8306,7 +8306,7 @@ class PaymentIntent(
             **params: Unpack["PaymentIntentSimulateCryptoDepositParams"],
         ) -> "PaymentIntent":
             """
-            Simulate an incoming crypto deposit for a testmode PaymentIntent with payment_method_options[crypto][mode]=deposit. The transaction_hash parameter determines whether the simulated deposit succeeds or fails. Learn more about [testing your integration](https://docs.stripe.com/docs/payments/deposit-mode-stablecoin-payments#test-your-integration).
+            Simulate an incoming crypto deposit in a sandbox for a PaymentIntent with payment_method_options[crypto][mode]=deposit. The transaction_hash parameter determines whether the simulated deposit succeeds or fails. Learn more about [testing your integration](https://docs.stripe.com/docs/payments/deposit-mode-stablecoin-payments#test-your-integration).
             """
             return cast(
                 "PaymentIntent",
@@ -8327,7 +8327,7 @@ class PaymentIntent(
             **params: Unpack["PaymentIntentSimulateCryptoDepositParams"],
         ) -> "PaymentIntent":
             """
-            Simulate an incoming crypto deposit for a testmode PaymentIntent with payment_method_options[crypto][mode]=deposit. The transaction_hash parameter determines whether the simulated deposit succeeds or fails. Learn more about [testing your integration](https://docs.stripe.com/docs/payments/deposit-mode-stablecoin-payments#test-your-integration).
+            Simulate an incoming crypto deposit in a sandbox for a PaymentIntent with payment_method_options[crypto][mode]=deposit. The transaction_hash parameter determines whether the simulated deposit succeeds or fails. Learn more about [testing your integration](https://docs.stripe.com/docs/payments/deposit-mode-stablecoin-payments#test-your-integration).
             """
             ...
 
@@ -8336,7 +8336,7 @@ class PaymentIntent(
             self, **params: Unpack["PaymentIntentSimulateCryptoDepositParams"]
         ) -> "PaymentIntent":
             """
-            Simulate an incoming crypto deposit for a testmode PaymentIntent with payment_method_options[crypto][mode]=deposit. The transaction_hash parameter determines whether the simulated deposit succeeds or fails. Learn more about [testing your integration](https://docs.stripe.com/docs/payments/deposit-mode-stablecoin-payments#test-your-integration).
+            Simulate an incoming crypto deposit in a sandbox for a PaymentIntent with payment_method_options[crypto][mode]=deposit. The transaction_hash parameter determines whether the simulated deposit succeeds or fails. Learn more about [testing your integration](https://docs.stripe.com/docs/payments/deposit-mode-stablecoin-payments#test-your-integration).
             """
             ...
 
@@ -8345,7 +8345,7 @@ class PaymentIntent(
             self, **params: Unpack["PaymentIntentSimulateCryptoDepositParams"]
         ) -> "PaymentIntent":
             """
-            Simulate an incoming crypto deposit for a testmode PaymentIntent with payment_method_options[crypto][mode]=deposit. The transaction_hash parameter determines whether the simulated deposit succeeds or fails. Learn more about [testing your integration](https://docs.stripe.com/docs/payments/deposit-mode-stablecoin-payments#test-your-integration).
+            Simulate an incoming crypto deposit in a sandbox for a PaymentIntent with payment_method_options[crypto][mode]=deposit. The transaction_hash parameter determines whether the simulated deposit succeeds or fails. Learn more about [testing your integration](https://docs.stripe.com/docs/payments/deposit-mode-stablecoin-payments#test-your-integration).
             """
             return cast(
                 "PaymentIntent",

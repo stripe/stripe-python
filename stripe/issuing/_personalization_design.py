@@ -137,7 +137,7 @@ class PersonalizationDesign(
     """
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     lookup_key: Optional[str]
     """
@@ -305,7 +305,7 @@ class PersonalizationDesign(
             **params: Unpack["PersonalizationDesignActivateParams"],
         ) -> "PersonalizationDesign":
             """
-            Updates the status of the specified testmode personalization design object to active.
+            Updates the status of the specified personalization design object in a sandbox to active.
             """
             return cast(
                 "PersonalizationDesign",
@@ -328,7 +328,7 @@ class PersonalizationDesign(
             **params: Unpack["PersonalizationDesignActivateParams"],
         ) -> "PersonalizationDesign":
             """
-            Updates the status of the specified testmode personalization design object to active.
+            Updates the status of the specified personalization design object in a sandbox to active.
             """
             ...
 
@@ -337,7 +337,7 @@ class PersonalizationDesign(
             self, **params: Unpack["PersonalizationDesignActivateParams"]
         ) -> "PersonalizationDesign":
             """
-            Updates the status of the specified testmode personalization design object to active.
+            Updates the status of the specified personalization design object in a sandbox to active.
             """
             ...
 
@@ -346,7 +346,7 @@ class PersonalizationDesign(
             self, **params: Unpack["PersonalizationDesignActivateParams"]
         ) -> "PersonalizationDesign":
             """
-            Updates the status of the specified testmode personalization design object to active.
+            Updates the status of the specified personalization design object in a sandbox to active.
             """
             return cast(
                 "PersonalizationDesign",
@@ -369,7 +369,7 @@ class PersonalizationDesign(
             **params: Unpack["PersonalizationDesignActivateParams"],
         ) -> "PersonalizationDesign":
             """
-            Updates the status of the specified testmode personalization design object to active.
+            Updates the status of the specified personalization design object in a sandbox to active.
             """
             return cast(
                 "PersonalizationDesign",
@@ -392,7 +392,7 @@ class PersonalizationDesign(
             **params: Unpack["PersonalizationDesignActivateParams"],
         ) -> "PersonalizationDesign":
             """
-            Updates the status of the specified testmode personalization design object to active.
+            Updates the status of the specified personalization design object in a sandbox to active.
             """
             ...
 
@@ -401,7 +401,7 @@ class PersonalizationDesign(
             self, **params: Unpack["PersonalizationDesignActivateParams"]
         ) -> "PersonalizationDesign":
             """
-            Updates the status of the specified testmode personalization design object to active.
+            Updates the status of the specified personalization design object in a sandbox to active.
             """
             ...
 
@@ -410,7 +410,7 @@ class PersonalizationDesign(
             self, **params: Unpack["PersonalizationDesignActivateParams"]
         ) -> "PersonalizationDesign":
             """
-            Updates the status of the specified testmode personalization design object to active.
+            Updates the status of the specified personalization design object in a sandbox to active.
             """
             return cast(
                 "PersonalizationDesign",
@@ -433,7 +433,7 @@ class PersonalizationDesign(
             **params: Unpack["PersonalizationDesignDeactivateParams"],
         ) -> "PersonalizationDesign":
             """
-            Updates the status of the specified testmode personalization design object to inactive.
+            Updates the status of the specified personalization design object in a sandbox to inactive.
             """
             return cast(
                 "PersonalizationDesign",
@@ -456,7 +456,7 @@ class PersonalizationDesign(
             **params: Unpack["PersonalizationDesignDeactivateParams"],
         ) -> "PersonalizationDesign":
             """
-            Updates the status of the specified testmode personalization design object to inactive.
+            Updates the status of the specified personalization design object in a sandbox to inactive.
             """
             ...
 
@@ -465,7 +465,7 @@ class PersonalizationDesign(
             self, **params: Unpack["PersonalizationDesignDeactivateParams"]
         ) -> "PersonalizationDesign":
             """
-            Updates the status of the specified testmode personalization design object to inactive.
+            Updates the status of the specified personalization design object in a sandbox to inactive.
             """
             ...
 
@@ -474,7 +474,7 @@ class PersonalizationDesign(
             self, **params: Unpack["PersonalizationDesignDeactivateParams"]
         ) -> "PersonalizationDesign":
             """
-            Updates the status of the specified testmode personalization design object to inactive.
+            Updates the status of the specified personalization design object in a sandbox to inactive.
             """
             return cast(
                 "PersonalizationDesign",
@@ -497,7 +497,7 @@ class PersonalizationDesign(
             **params: Unpack["PersonalizationDesignDeactivateParams"],
         ) -> "PersonalizationDesign":
             """
-            Updates the status of the specified testmode personalization design object to inactive.
+            Updates the status of the specified personalization design object in a sandbox to inactive.
             """
             return cast(
                 "PersonalizationDesign",
@@ -520,7 +520,7 @@ class PersonalizationDesign(
             **params: Unpack["PersonalizationDesignDeactivateParams"],
         ) -> "PersonalizationDesign":
             """
-            Updates the status of the specified testmode personalization design object to inactive.
+            Updates the status of the specified personalization design object in a sandbox to inactive.
             """
             ...
 
@@ -529,7 +529,7 @@ class PersonalizationDesign(
             self, **params: Unpack["PersonalizationDesignDeactivateParams"]
         ) -> "PersonalizationDesign":
             """
-            Updates the status of the specified testmode personalization design object to inactive.
+            Updates the status of the specified personalization design object in a sandbox to inactive.
             """
             ...
 
@@ -538,7 +538,7 @@ class PersonalizationDesign(
             self, **params: Unpack["PersonalizationDesignDeactivateParams"]
         ) -> "PersonalizationDesign":
             """
-            Updates the status of the specified testmode personalization design object to inactive.
+            Updates the status of the specified personalization design object in a sandbox to inactive.
             """
             return cast(
                 "PersonalizationDesign",
@@ -561,7 +561,7 @@ class PersonalizationDesign(
             **params: Unpack["PersonalizationDesignRejectParams"],
         ) -> "PersonalizationDesign":
             """
-            Updates the status of the specified testmode personalization design object to rejected.
+            Updates the status of the specified personalization design object in a sandbox to rejected.
             """
             return cast(
                 "PersonalizationDesign",
@@ -584,7 +584,7 @@ class PersonalizationDesign(
             **params: Unpack["PersonalizationDesignRejectParams"],
         ) -> "PersonalizationDesign":
             """
-            Updates the status of the specified testmode personalization design object to rejected.
+            Updates the status of the specified personalization design object in a sandbox to rejected.
             """
             ...
 
@@ -593,7 +593,7 @@ class PersonalizationDesign(
             self, **params: Unpack["PersonalizationDesignRejectParams"]
         ) -> "PersonalizationDesign":
             """
-            Updates the status of the specified testmode personalization design object to rejected.
+            Updates the status of the specified personalization design object in a sandbox to rejected.
             """
             ...
 
@@ -602,7 +602,7 @@ class PersonalizationDesign(
             self, **params: Unpack["PersonalizationDesignRejectParams"]
         ) -> "PersonalizationDesign":
             """
-            Updates the status of the specified testmode personalization design object to rejected.
+            Updates the status of the specified personalization design object in a sandbox to rejected.
             """
             return cast(
                 "PersonalizationDesign",
@@ -625,7 +625,7 @@ class PersonalizationDesign(
             **params: Unpack["PersonalizationDesignRejectParams"],
         ) -> "PersonalizationDesign":
             """
-            Updates the status of the specified testmode personalization design object to rejected.
+            Updates the status of the specified personalization design object in a sandbox to rejected.
             """
             return cast(
                 "PersonalizationDesign",
@@ -648,7 +648,7 @@ class PersonalizationDesign(
             **params: Unpack["PersonalizationDesignRejectParams"],
         ) -> "PersonalizationDesign":
             """
-            Updates the status of the specified testmode personalization design object to rejected.
+            Updates the status of the specified personalization design object in a sandbox to rejected.
             """
             ...
 
@@ -657,7 +657,7 @@ class PersonalizationDesign(
             self, **params: Unpack["PersonalizationDesignRejectParams"]
         ) -> "PersonalizationDesign":
             """
-            Updates the status of the specified testmode personalization design object to rejected.
+            Updates the status of the specified personalization design object in a sandbox to rejected.
             """
             ...
 
@@ -666,7 +666,7 @@ class PersonalizationDesign(
             self, **params: Unpack["PersonalizationDesignRejectParams"]
         ) -> "PersonalizationDesign":
             """
-            Updates the status of the specified testmode personalization design object to rejected.
+            Updates the status of the specified personalization design object in a sandbox to rejected.
             """
             return cast(
                 "PersonalizationDesign",

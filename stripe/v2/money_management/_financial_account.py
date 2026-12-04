@@ -73,12 +73,13 @@ class FinancialAccount(StripeObject):
             class Ach(StripeObject):
                 enabled: bool
                 """
-                Whether ACH received debits are enabled. Defaults to true. Other restrictions still apply.
+                Whether ACH received debits are enabled. Defaults to true.
                 """
                 mandate_behavior: Literal["optional", "required"]
                 """
-                Controls whether ACH debits without a matching active SpendingMandate are allowed or rejected
-                Defaults to `optional`. Other restrictions still apply.
+                Whether ACH debits need a matching active SpendingMandate.
+                If `required`, every non-micro deposit ACH debit without an active SpendingMandate is rejected.
+                If `optional`, ACH debits are allowed with or without one. Defaults to `optional`.
                 """
                 transaction_limit: Optional[Amount]
                 """

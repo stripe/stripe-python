@@ -16,7 +16,7 @@ class FxQuoteCreateParams(RequestOptions):
     """
     lock_duration: Union[Literal["day", "five_minutes", "hour", "none"], str]
     """
-    The duration that you wish the quote to be locked for. The quote will be usable for the duration specified. The default is `none`. The maximum is 1 day.
+    The duration that you wish the quote to be locked for. The quote will be usable for the duration specified. The maximum is 1 day.
     """
     to_currency: str
     """
