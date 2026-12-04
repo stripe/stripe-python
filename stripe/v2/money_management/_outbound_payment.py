@@ -61,6 +61,7 @@ class OutboundPayment(StripeObject):
         class Returned(StripeObject):
             reason: Union[
                 Literal[
+                    "payout_method_account_type_incorrect",
                     "payout_method_canceled_by_customer",
                     "payout_method_closed",
                     "payout_method_currency_unsupported",
@@ -151,7 +152,13 @@ class OutboundPayment(StripeObject):
                     List[
                         Union[
                             Literal[
-                                "ach", "fedwire", "fps", "rtp", "sepa", "swift"
+                                "ach",
+                                "fedwire",
+                                "fps",
+                                "rtp",
+                                "sepa",
+                                "sepa_instant",
+                                "swift",
                             ],
                             str,
                         ]
@@ -172,7 +179,7 @@ class OutboundPayment(StripeObject):
 
         credited: Amount
         """
-        The monetary amount being credited to the destination.
+        The monetary amount being credited to the payout method.
         """
         payout_method: Optional[str]
         """

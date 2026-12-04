@@ -77,6 +77,7 @@ if TYPE_CHECKING:
         AccountCreateParamsConfigurationMerchantCapabilitiesSwishPayments as AccountCreateParamsConfigurationMerchantCapabilitiesSwishPayments,
         AccountCreateParamsConfigurationMerchantCapabilitiesTwintPayments as AccountCreateParamsConfigurationMerchantCapabilitiesTwintPayments,
         AccountCreateParamsConfigurationMerchantCapabilitiesUsBankTransferPayments as AccountCreateParamsConfigurationMerchantCapabilitiesUsBankTransferPayments,
+        AccountCreateParamsConfigurationMerchantCapabilitiesWeroPayments as AccountCreateParamsConfigurationMerchantCapabilitiesWeroPayments,
         AccountCreateParamsConfigurationMerchantCapabilitiesZipPayments as AccountCreateParamsConfigurationMerchantCapabilitiesZipPayments,
         AccountCreateParamsConfigurationMerchantCardPayments as AccountCreateParamsConfigurationMerchantCardPayments,
         AccountCreateParamsConfigurationMerchantCardPaymentsDeclineOn as AccountCreateParamsConfigurationMerchantCardPaymentsDeclineOn,
@@ -104,6 +105,7 @@ if TYPE_CHECKING:
         AccountCreateParamsConfigurationRecipientCapabilitiesBankAccountsLocal as AccountCreateParamsConfigurationRecipientCapabilitiesBankAccountsLocal,
         AccountCreateParamsConfigurationRecipientCapabilitiesBankAccountsRtp as AccountCreateParamsConfigurationRecipientCapabilitiesBankAccountsRtp,
         AccountCreateParamsConfigurationRecipientCapabilitiesBankAccountsSepa as AccountCreateParamsConfigurationRecipientCapabilitiesBankAccountsSepa,
+        AccountCreateParamsConfigurationRecipientCapabilitiesBankAccountsSepaInstant as AccountCreateParamsConfigurationRecipientCapabilitiesBankAccountsSepaInstant,
         AccountCreateParamsConfigurationRecipientCapabilitiesBankAccountsSwift as AccountCreateParamsConfigurationRecipientCapabilitiesBankAccountsSwift,
         AccountCreateParamsConfigurationRecipientCapabilitiesCards as AccountCreateParamsConfigurationRecipientCapabilitiesCards,
         AccountCreateParamsConfigurationRecipientCapabilitiesStripeBalance as AccountCreateParamsConfigurationRecipientCapabilitiesStripeBalance,
@@ -180,6 +182,9 @@ if TYPE_CHECKING:
     from stripe.params.v2.core._account_list_params import (
         AccountListParams as AccountListParams,
     )
+    from stripe.params.v2.core._account_reject_params import (
+        AccountRejectParams as AccountRejectParams,
+    )
     from stripe.params.v2.core._account_retrieve_params import (
         AccountRetrieveParams as AccountRetrieveParams,
     )
@@ -244,6 +249,9 @@ if TYPE_CHECKING:
     )
     from stripe.params.v2.core._account_token_retrieve_params import (
         AccountTokenRetrieveParams as AccountTokenRetrieveParams,
+    )
+    from stripe.params.v2.core._account_unreject_params import (
+        AccountUnrejectParams as AccountUnrejectParams,
     )
     from stripe.params.v2.core._account_update_params import (
         AccountUpdateParams as AccountUpdateParams,
@@ -314,6 +322,7 @@ if TYPE_CHECKING:
         AccountUpdateParamsConfigurationMerchantCapabilitiesSwishPayments as AccountUpdateParamsConfigurationMerchantCapabilitiesSwishPayments,
         AccountUpdateParamsConfigurationMerchantCapabilitiesTwintPayments as AccountUpdateParamsConfigurationMerchantCapabilitiesTwintPayments,
         AccountUpdateParamsConfigurationMerchantCapabilitiesUsBankTransferPayments as AccountUpdateParamsConfigurationMerchantCapabilitiesUsBankTransferPayments,
+        AccountUpdateParamsConfigurationMerchantCapabilitiesWeroPayments as AccountUpdateParamsConfigurationMerchantCapabilitiesWeroPayments,
         AccountUpdateParamsConfigurationMerchantCapabilitiesZipPayments as AccountUpdateParamsConfigurationMerchantCapabilitiesZipPayments,
         AccountUpdateParamsConfigurationMerchantCardPayments as AccountUpdateParamsConfigurationMerchantCardPayments,
         AccountUpdateParamsConfigurationMerchantCardPaymentsDeclineOn as AccountUpdateParamsConfigurationMerchantCardPaymentsDeclineOn,
@@ -341,6 +350,7 @@ if TYPE_CHECKING:
         AccountUpdateParamsConfigurationRecipientCapabilitiesBankAccountsLocal as AccountUpdateParamsConfigurationRecipientCapabilitiesBankAccountsLocal,
         AccountUpdateParamsConfigurationRecipientCapabilitiesBankAccountsRtp as AccountUpdateParamsConfigurationRecipientCapabilitiesBankAccountsRtp,
         AccountUpdateParamsConfigurationRecipientCapabilitiesBankAccountsSepa as AccountUpdateParamsConfigurationRecipientCapabilitiesBankAccountsSepa,
+        AccountUpdateParamsConfigurationRecipientCapabilitiesBankAccountsSepaInstant as AccountUpdateParamsConfigurationRecipientCapabilitiesBankAccountsSepaInstant,
         AccountUpdateParamsConfigurationRecipientCapabilitiesBankAccountsSwift as AccountUpdateParamsConfigurationRecipientCapabilitiesBankAccountsSwift,
         AccountUpdateParamsConfigurationRecipientCapabilitiesCards as AccountUpdateParamsConfigurationRecipientCapabilitiesCards,
         AccountUpdateParamsConfigurationRecipientCapabilitiesStripeBalance as AccountUpdateParamsConfigurationRecipientCapabilitiesStripeBalance,
@@ -357,6 +367,7 @@ if TYPE_CHECKING:
         AccountUpdateParamsIdentityAttestationsTermsOfService as AccountUpdateParamsIdentityAttestationsTermsOfService,
         AccountUpdateParamsIdentityAttestationsTermsOfServiceAccount as AccountUpdateParamsIdentityAttestationsTermsOfServiceAccount,
         AccountUpdateParamsIdentityAttestationsTermsOfServiceCryptoMoneyManager as AccountUpdateParamsIdentityAttestationsTermsOfServiceCryptoMoneyManager,
+        AccountUpdateParamsIdentityAttestationsTermsOfServiceCryptoTransfersZerohashRecipient as AccountUpdateParamsIdentityAttestationsTermsOfServiceCryptoTransfersZerohashRecipient,
         AccountUpdateParamsIdentityAttestationsTermsOfServiceMoneyManager as AccountUpdateParamsIdentityAttestationsTermsOfServiceMoneyManager,
         AccountUpdateParamsIdentityBusinessDetails as AccountUpdateParamsIdentityBusinessDetails,
         AccountUpdateParamsIdentityBusinessDetailsAdditionalAddress as AccountUpdateParamsIdentityBusinessDetailsAdditionalAddress,
@@ -735,6 +746,10 @@ _import_map = {
         "stripe.params.v2.core._account_create_params",
         False,
     ),
+    "AccountCreateParamsConfigurationMerchantCapabilitiesWeroPayments": (
+        "stripe.params.v2.core._account_create_params",
+        False,
+    ),
     "AccountCreateParamsConfigurationMerchantCapabilitiesZipPayments": (
         "stripe.params.v2.core._account_create_params",
         False,
@@ -840,6 +855,10 @@ _import_map = {
         False,
     ),
     "AccountCreateParamsConfigurationRecipientCapabilitiesBankAccountsSepa": (
+        "stripe.params.v2.core._account_create_params",
+        False,
+    ),
+    "AccountCreateParamsConfigurationRecipientCapabilitiesBankAccountsSepaInstant": (
         "stripe.params.v2.core._account_create_params",
         False,
     ),
@@ -1124,6 +1143,10 @@ _import_map = {
         False,
     ),
     "AccountListParams": ("stripe.params.v2.core._account_list_params", False),
+    "AccountRejectParams": (
+        "stripe.params.v2.core._account_reject_params",
+        False,
+    ),
     "AccountRetrieveParams": (
         "stripe.params.v2.core._account_retrieve_params",
         False,
@@ -1358,6 +1381,10 @@ _import_map = {
     ),
     "AccountTokenRetrieveParams": (
         "stripe.params.v2.core._account_token_retrieve_params",
+        False,
+    ),
+    "AccountUnrejectParams": (
+        "stripe.params.v2.core._account_unreject_params",
         False,
     ),
     "AccountUpdateParams": (
@@ -1632,6 +1659,10 @@ _import_map = {
         "stripe.params.v2.core._account_update_params",
         False,
     ),
+    "AccountUpdateParamsConfigurationMerchantCapabilitiesWeroPayments": (
+        "stripe.params.v2.core._account_update_params",
+        False,
+    ),
     "AccountUpdateParamsConfigurationMerchantCapabilitiesZipPayments": (
         "stripe.params.v2.core._account_update_params",
         False,
@@ -1740,6 +1771,10 @@ _import_map = {
         "stripe.params.v2.core._account_update_params",
         False,
     ),
+    "AccountUpdateParamsConfigurationRecipientCapabilitiesBankAccountsSepaInstant": (
+        "stripe.params.v2.core._account_update_params",
+        False,
+    ),
     "AccountUpdateParamsConfigurationRecipientCapabilitiesBankAccountsSwift": (
         "stripe.params.v2.core._account_update_params",
         False,
@@ -1801,6 +1836,10 @@ _import_map = {
         False,
     ),
     "AccountUpdateParamsIdentityAttestationsTermsOfServiceCryptoMoneyManager": (
+        "stripe.params.v2.core._account_update_params",
+        False,
+    ),
+    "AccountUpdateParamsIdentityAttestationsTermsOfServiceCryptoTransfersZerohashRecipient": (
         "stripe.params.v2.core._account_update_params",
         False,
     ),

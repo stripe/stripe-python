@@ -173,7 +173,15 @@ class Card(
         """
         carrier: Optional[
             Union[
-                Literal["correos", "dhl", "fedex", "royal_mail", "usps"], str
+                Literal[
+                    "australia_post",
+                    "correos",
+                    "dhl",
+                    "fedex",
+                    "royal_mail",
+                    "usps",
+                ],
+                str,
             ]
         ]
         """
@@ -1323,7 +1331,7 @@ class Card(
     """
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     metadata: UntypedStripeObject[str]
     """

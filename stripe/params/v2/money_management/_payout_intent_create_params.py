@@ -114,7 +114,16 @@ class PayoutIntentCreateParamsToPayoutMethodOptionsBankAccount(TypedDict):
     preferred_networks: NotRequired[
         List[
             Union[
-                Literal["ach", "fedwire", "fps", "rtp", "sepa", "swift"], str
+                Literal[
+                    "ach",
+                    "fedwire",
+                    "fps",
+                    "rtp",
+                    "sepa",
+                    "sepa_instant",
+                    "swift",
+                ],
+                str,
             ]
         ]
     ]

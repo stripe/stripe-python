@@ -130,7 +130,7 @@ class Session(CreateableAPIResource["Session"]):
     limits: Optional[Limits]
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     manual_entry: Optional[ManualEntry]
     object: Literal["financial_connections.session"]
