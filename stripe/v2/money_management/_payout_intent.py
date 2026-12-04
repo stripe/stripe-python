@@ -34,7 +34,14 @@ class PayoutIntent(StripeObject):
 
             network: Union[
                 Literal[
-                    "ach", "fedwire", "fps", "local", "rtp", "sepa", "swift"
+                    "ach",
+                    "fedwire",
+                    "fps",
+                    "local",
+                    "rtp",
+                    "sepa",
+                    "sepa_instant",
+                    "swift",
                 ],
                 str,
             ]
@@ -330,7 +337,13 @@ class PayoutIntent(StripeObject):
                     List[
                         Union[
                             Literal[
-                                "ach", "fedwire", "fps", "rtp", "sepa", "swift"
+                                "ach",
+                                "fedwire",
+                                "fps",
+                                "rtp",
+                                "sepa",
+                                "sepa_instant",
+                                "swift",
                             ],
                             str,
                         ]

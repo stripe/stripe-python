@@ -102,10 +102,6 @@ class Schema(StripeObject):
     """
     The columns of the table.
     """
-    dataset: Union[Literal["analytical"], str]
-    """
-    The dataset the table belongs to.
-    """
     description: str
     """
     A description of the table.

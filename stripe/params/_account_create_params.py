@@ -1738,6 +1738,12 @@ class AccountCreateParamsDocuments(TypedDict):
     """
     One or more documents that demonstrate proof of business presence.
     """
+    proof_of_registration: NotRequired[
+        "AccountCreateParamsDocumentsProofOfRegistration"
+    ]
+    """
+    One or more documents showing the company's proof of registration with the national business registry.
+    """
     proof_of_ultimate_beneficial_ownership: NotRequired[
         "AccountCreateParamsDocumentsProofOfUltimateBeneficialOwnership"
     ]
@@ -1799,6 +1805,26 @@ class AccountCreateParamsDocumentsProofOfBusinessPresence(TypedDict):
     files: NotRequired[List[str]]
     """
     One or more document ids returned by a [file upload](https://docs.stripe.com/api#create_file) with a `purpose` value of `account_requirement`.
+    """
+
+
+class AccountCreateParamsDocumentsProofOfRegistration(TypedDict):
+    files: NotRequired[List[str]]
+    """
+    One or more document ids returned by a [file upload](https://docs.stripe.com/api#create_file) with a `purpose` value of `account_requirement`.
+    """
+    signer: NotRequired[
+        "AccountCreateParamsDocumentsProofOfRegistrationSigner"
+    ]
+    """
+    Information regarding the person signing the document if applicable.
+    """
+
+
+class AccountCreateParamsDocumentsProofOfRegistrationSigner(TypedDict):
+    person: NotRequired[str]
+    """
+    The token of the person signing the document, if applicable.
     """
 
 

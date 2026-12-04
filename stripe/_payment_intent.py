@@ -1362,23 +1362,23 @@ class PaymentIntent(
             """
 
         class PixDisplayQrCode(StripeObject):
-            data: Optional[str]
+            data: str
             """
             The raw data string used to generate QR code, it should be used together with QR code library.
             """
-            expires_at: Optional[int]
+            expires_at: int
             """
             The date (unix timestamp) when the PIX expires.
             """
-            hosted_instructions_url: Optional[str]
+            hosted_instructions_url: str
             """
             The URL to the hosted pix instructions page, which allows customers to view the pix QR code.
             """
-            image_url_png: Optional[str]
+            image_url_png: str
             """
             The image_url_png string used to render png QR code
             """
-            image_url_svg: Optional[str]
+            image_url_svg: str
             """
             The image_url_svg string used to render svg QR code
             """
@@ -3411,7 +3411,7 @@ class PaymentIntent(
                 ]
             ]
             """
-            Selected network to process this payment intent on. Depends on the available networks of the card attached to the payment intent. Can be only set confirm-time.
+            Requested network to process this payment intent on. Depends on the available networks of the card attached to the payment intent. Can only be set at confirm-time. Adhered on a best-effort basis and doesn't guarantee that the payment will process on the requested network.
             """
             request_decremental_authorization: Optional[
                 Union[Literal["if_available", "never"], str]
@@ -5129,7 +5129,7 @@ class PaymentIntent(
     """
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     managed_payments: Optional[ManagedPayments]
     """

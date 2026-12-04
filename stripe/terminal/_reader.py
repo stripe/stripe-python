@@ -971,13 +971,17 @@ class Reader(
     """
     Custom label given to the reader for easier identification.
     """
+    last_reported_at: Optional[int]
+    """
+    The last time this reader reported to Stripe backend. Measured in seconds since the Unix epoch.
+    """
     last_seen_at: Optional[int]
     """
     The last time this reader reported to Stripe backend. Timestamp is measured in milliseconds since the Unix epoch. Unlike most other Stripe timestamp fields which use seconds, this field uses milliseconds.
     """
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     location: Optional[ExpandableField["Location"]]
     """

@@ -5,10 +5,6 @@ from typing_extensions import Literal, NotRequired, TypedDict
 
 
 class SchemaListParams(TypedDict):
-    dataset: NotRequired["Literal['analytical']|str"]
-    """
-    If supplied, only return schemas belonging to this dataset.
-    """
     include: NotRequired[List[Union[Literal["columns"], str]]]
     """
     Any optional includes (see https://docs.stripe.com/api-includable-response-values).

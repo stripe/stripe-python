@@ -1627,7 +1627,7 @@ class PaymentMethod(
     link: Optional[Link]
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     mb_way: Optional[MbWay]
     metadata: Optional[UntypedStripeObject[str]]
