@@ -1,8 +1,10 @@
 import importlib
 import io
 import base64
+import asyncio
 import json
 import threading
+import uuid
 from typing import Any, Callable, Dict, List, Optional
 from unittest.mock import MagicMock, Mock, call, patch
 
@@ -330,6 +332,10 @@ class TestRetryConditionsDefaultHttpClient:
         )
 
 
+class _TelemetryTestClient(_http_client.HTTPClient):
+    name = "telemetry-test"
+
+
 class TestHTTPClient:
     @pytest.fixture(autouse=True)
     def setup_stripe(self):
@@ -366,6 +372,289 @@ class TestHTTPClient:
         telemetry = json.loads(args[2]["X-Stripe-Client-Telemetry"])
         assert telemetry["last_request_metrics"]["request_id"] == "req_123"
 
+    @staticmethod
+    def _last_metrics(client):
+        return client._telemetry.last_metrics.payload()
+
+    def _assert_sample(self, sample, **expected):
+        assert uuid.UUID(sample["request_metric_id"]).version == 4
+        assert isinstance(sample["request_duration_ms"], int)
+        assert sample["request_duration_ms"] >= 0
+        assert isinstance(sample["request_start_ms"], int)
+        for key, value in expected.items():
+            assert sample.get(key) == value, key
+
+    def test_records_success_without_request_id(self, mocker):
+        stripe.enable_telemetry = True
+        client = _http_client.HTTPClient()
+        client.request = mocker.MagicMock(return_value=["{}", 200, {}])
+
+        client.request_with_retries("get", "http://fake.url", {}, None)
+
+        sample = self._last_metrics(client)
+        self._assert_sample(sample, http_status=200, retry_count=0)
+        assert set(sample) == {
+            "http_status",
+            "request_duration_ms",
+            "request_metric_id",
+            "request_start_ms",
+            "retry_count",
+        }
+
+    def test_records_usage_only_when_non_empty(self, mocker):
+        stripe.enable_telemetry = True
+        client = _http_client.HTTPClient()
+        client.request = mocker.MagicMock(return_value=["{}", 200, {}])
+
+        client.request_with_retries(
+            "get", "http://fake.url", {}, None, _usage=["a", "b"]
+        )
+        assert self._last_metrics(client)["usage"] == ["a", "b"]
+
+        client.request_with_retries(
+            "get", "http://fake.url", {}, None, _usage=[]
+        )
+        assert "usage" not in self._last_metrics(client)
+
+    def test_records_streaming_response(self, mocker):
+        stripe.enable_telemetry = True
+        client = _http_client.HTTPClient()
+        client.request_stream = mocker.MagicMock(
+            return_value=[io.BytesIO(b""), 200, {"Request-Id": "req_s"}]
+        )
+
+        client.request_stream_with_retries("get", "http://fake.url", {}, None)
+
+        self._assert_sample(
+            self._last_metrics(client), http_status=200, request_id="req_s"
+        )
+
+    def test_records_only_final_attempt_after_retries(self, mocker):
+        stripe.enable_telemetry = True
+        mocker.patch("time.sleep")
+        client = _http_client.HTTPClient()
+        client.request = mocker.MagicMock(
+            side_effect=[
+                ["", 502, {"Request-Id": "req_1"}],
+                ["{}", 201, {"Request-Id": "req_2"}],
+            ]
+        )
+
+        client.request_with_retries(
+            "get", "http://fake.url", {}, None, max_network_retries=1
+        )
+
+        self._assert_sample(
+            self._last_metrics(client),
+            http_status=201,
+            request_id="req_2",
+            retry_count=1,
+        )
+
+    def test_records_connection_error_without_response(self, mocker):
+        stripe.enable_telemetry = True
+        client = _http_client.HTTPClient()
+        client.request = mocker.MagicMock(
+            side_effect=APIConnectionError("boom")
+        )
+
+        with pytest.raises(APIConnectionError):
+            client.request_with_retries("get", "http://fake.url", {}, None)
+
+        sample = self._last_metrics(client)
+        self._assert_sample(sample, error="connection_error", retry_count=0)
+        assert "http_status" not in sample
+        assert "request_id" not in sample
+
+    def test_records_timeout_error(self, mocker):
+        stripe.enable_telemetry = True
+        client = _http_client.HTTPClient()
+        timeout = APIConnectionError("timed out")
+        timeout.__cause__ = TimeoutError("timed out")
+        client.request = mocker.MagicMock(side_effect=timeout)
+
+        with pytest.raises(APIConnectionError):
+            client.request_with_retries("get", "http://fake.url", {}, None)
+
+        self._assert_sample(self._last_metrics(client), error="timeout")
+
+    def test_records_only_terminal_connection_error(self, mocker):
+        stripe.enable_telemetry = True
+        mocker.patch("time.sleep")
+        client = _http_client.HTTPClient()
+        error = APIConnectionError("boom", should_retry=True)
+        client.request = mocker.MagicMock(side_effect=[error, error])
+
+        with pytest.raises(APIConnectionError):
+            client.request_with_retries(
+                "get", "http://fake.url", {}, None, max_network_retries=1
+            )
+
+        self._assert_sample(
+            self._last_metrics(client),
+            error="connection_error",
+            retry_count=1,
+        )
+
+    def test_carries_previous_telemetry_across_retries(self, mocker):
+        stripe.enable_telemetry = True
+        mocker.patch("time.sleep")
+        client = _http_client.HTTPClient()
+        client.request = mocker.MagicMock(return_value=["{}", 200, {}])
+        client.request_with_retries("get", "http://fake.url", {}, None)
+        previous = self._last_metrics(client)
+
+        client.request = mocker.MagicMock(
+            side_effect=[
+                APIConnectionError("boom", should_retry=True),
+                ["{}", 200, {}],
+            ]
+        )
+        client.request_with_retries(
+            "get", "http://fake.url", {}, None, max_network_retries=1
+        )
+
+        sent = [c.args[2] for c in client.request.call_args_list]
+        assert sent[0] == sent[1]
+        assert (
+            json.loads(sent[0]["X-Stripe-Client-Telemetry"])[
+                "last_request_metrics"
+            ]
+            == previous
+        )
+
+    def test_does_not_record_unexpected_exceptions(self, mocker):
+        stripe.enable_telemetry = True
+        client = _http_client.HTTPClient()
+        client.request = mocker.MagicMock(side_effect=NotImplementedError())
+
+        with pytest.raises(NotImplementedError):
+            client.request_with_retries("get", "http://fake.url", {}, None)
+
+        assert client._telemetry.last_metrics is None
+
+    def test_skips_recording_when_uuid_generation_fails(self, mocker):
+        stripe.enable_telemetry = True
+        mocker.patch("uuid.uuid4", side_effect=RuntimeError("no entropy"))
+        client = _http_client.HTTPClient()
+        client.request = mocker.MagicMock(return_value=["{}", 200, {}])
+
+        _, code, _ = client.request_with_retries(
+            "get", "http://fake.url", {}, None
+        )
+
+        assert code == 200
+        assert client._telemetry.last_metrics is None
+
+    def test_distinct_metric_ids(self, mocker):
+        stripe.enable_telemetry = True
+        client = _http_client.HTTPClient()
+        client.request = mocker.MagicMock(return_value=["{}", 200, {}])
+
+        client.request_with_retries("get", "http://fake.url", {}, None)
+        first = self._last_metrics(client)["request_metric_id"]
+        client.request_with_retries("get", "http://fake.url", {}, None)
+        assert self._last_metrics(client)["request_metric_id"] != first
+
+    def test_records_nothing_when_telemetry_disabled(self, mocker):
+        client = _http_client.HTTPClient()
+        client.request = mocker.MagicMock(return_value=["{}", 200, {}])
+
+        client.request_with_retries("get", "http://fake.url", {}, None)
+
+        assert client._telemetry.last_metrics is None
+
+    @pytest.mark.parametrize(
+        "body,code,expected_error",
+        [
+            (b"{}", 200, None),
+            (b"invalid", 200, "invalid_response"),
+            (b"<html>bad gateway</html>", 502, "invalid_response"),
+            (b'{"unexpected": true}', 400, "invalid_response"),
+            (
+                b'{"error": {"type": "invalid_request_error", "message": "x"}}',
+                400,
+                "api_error",
+            ),
+            (b'{"error": "invalid_grant"}', 400, "api_error"),
+        ],
+    )
+    def test_records_response_interpretation_outcome(
+        self, mocker, body, code, expected_error
+    ):
+        stripe.enable_telemetry = True
+        client = _TelemetryTestClient()
+        client.request = mocker.MagicMock(
+            return_value=[body, code, {"Request-Id": "req_x"}]
+        )
+        requestor = stripe.StripeClient(
+            "sk_test_123", http_client=client
+        )._requestor
+
+        try:
+            requestor.request(
+                "get",
+                "/v1/balance",
+                base_address="api",
+            )
+        except stripe.StripeError:
+            assert expected_error is not None
+        else:
+            assert expected_error is None
+
+        sample = self._last_metrics(client)
+        self._assert_sample(sample, http_status=code, request_id="req_x")
+        assert sample.get("error") == expected_error
+        assert "bad gateway" not in json.dumps(sample)
+
+    @pytest.mark.anyio
+    @pytest.mark.parametrize("anyio_backend", ["asyncio"])
+    async def test_streamed_error_is_labeled_in_concurrent_request_header(
+        self, anyio_backend
+    ):
+        stripe.enable_telemetry = True
+        body_started = asyncio.Event()
+        release_body = asyncio.Event()
+        sent_headers = []
+
+        async def error_body():
+            body_started.set()
+            await release_body.wait()
+            yield b'{"error": {"type": "invalid_request_error", "message": "x"}}'
+
+        async def request_stream_async(method, url, headers, post_data=None):
+            return error_body(), 400, {"Request-Id": "req_a"}
+
+        async def request_async(method, url, headers, post_data=None):
+            sent_headers.append(headers)
+            return b"{}", 200, {"Request-Id": "req_b"}
+
+        client = _TelemetryTestClient()
+        client.request_stream_async = request_stream_async
+        client.request_async = request_async
+        requestor = stripe.StripeClient(
+            "sk_test_123", http_client=client
+        )._requestor
+
+        async def streamed_error():
+            with pytest.raises(stripe.InvalidRequestError):
+                await requestor.request_stream_async(
+                    "get", "/v1/balance", base_address="api"
+                )
+
+        async def concurrent_request():
+            await body_started.wait()
+            await requestor.request_async(
+                "get", "/v1/balance", base_address="api"
+            )
+            release_body.set()
+
+        await asyncio.gather(streamed_error(), concurrent_request())
+
+        reported = json.loads(sent_headers[0]["X-Stripe-Client-Telemetry"])
+        assert reported["last_request_metrics"]["request_id"] == "req_a"
+        assert reported["last_request_metrics"]["error"] == "api_error"
+
 
 class ClientTestBase:
     REQUEST_CLIENT: Type[_http_client.HTTPClient]
@@ -376,6 +665,13 @@ class ClientTestBase:
     ALWAYS_INIT_CLIENT = False
     # allow customizing client creation
     CLIENT_KWARGS = None
+
+    @pytest.fixture(autouse=True)
+    def disable_telemetry(self):
+        orig_enable_telemetry = stripe.enable_telemetry
+        stripe.enable_telemetry = False
+        yield
+        stripe.enable_telemetry = orig_enable_telemetry
 
     @pytest.fixture
     def make_client(self, mocked_request_lib):
