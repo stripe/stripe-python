@@ -33,6 +33,7 @@ from stripe._util import (
     _convert_to_stripe_object,
     get_api_mode,
 )
+from stripe._request_metrics import API_ERROR, INVALID_RESPONSE
 from stripe._version import VERSION
 import stripe._error as error
 import stripe.oauth_error as oauth_error
@@ -173,14 +174,20 @@ class _APIRequestor(object):
                 "Call reattach_api_key(api_key) on the object before making requests."
             )
 
+        return _APIRequestor(
+            options=self._persistent_options_with_overrides(options),
+            client=self._client,
+        )
+
+    def _persistent_options_with_overrides(
+        self, options: Optional[RequestOptions]
+    ) -> RequestorOptions:
         options = options or {}
         new_options = self._options.to_dict()
         for key in PERSISTENT_OPTIONS_KEYS:
             if key in options and options[key] is not None:
                 new_options[key] = options[key]
-        return _APIRequestor(
-            options=RequestorOptions(**new_options), client=self._client
-        )
+        return RequestorOptions(**new_options)
 
     def with_stripe_context(
         self, stripe_context: "Optional[Union[str, StripeContext]]"
@@ -234,6 +241,35 @@ class _APIRequestor(object):
     ) -> "_APIRequestor":
         return _APIRequestor._global_instance()._new_requestor_with_options(
             params
+        )
+
+    def _saved_request_scope(
+        self, options: Optional[RequestOptions] = None
+    ) -> RequestOptions:
+        effective = self._persistent_options_with_overrides(options)
+        return {
+            "stripe_version": effective.stripe_version,
+            "stripe_account": effective.stripe_account,
+            "stripe_context": effective.stripe_context,
+        }
+
+    @staticmethod
+    def _global_with_saved_scope(
+        api_key: str, scope: RequestOptions
+    ) -> "_APIRequestor":
+        global_requestor = _APIRequestor._global_instance()
+        options = global_requestor._options.to_dict()
+        # Overwrite saved scope options even when None so restored objects
+        # don't inherit global defaults.
+        options.update(
+            api_key=api_key,
+            stripe_version=scope.get("stripe_version"),
+            stripe_account=scope.get("stripe_account"),
+            stripe_context=scope.get("stripe_context"),
+        )
+        return _APIRequestor(
+            options=RequestorOptions(**options),
+            client=global_requestor._client,
         )
 
     @classmethod
@@ -381,6 +417,7 @@ class _APIRequestor(object):
         try:
             error_data = resp["error"]
         except (KeyError, TypeError):
+            self._record_response_error(INVALID_RESPONSE)
             raise error.APIError(
                 "Invalid response object from API: %r (HTTP response code "
                 "was %d)" % (rbody, rcode),
@@ -1021,6 +1058,7 @@ class _APIRequestor(object):
                 rheaders,
             )
         except Exception:
+            self._record_response_error(INVALID_RESPONSE)
             raise error.APIError(
                 "Invalid response body from API: %s "
                 "(HTTP response code was %d)" % (rbody, rcode),
@@ -1029,10 +1067,21 @@ class _APIRequestor(object):
                 rheaders,
             )
         if self._should_handle_code_as_error(rcode):
+            self._record_response_error(API_ERROR)
             self.handle_error_response(
                 rbody, rcode, resp.data, rheaders, api_mode
             )
         return resp
+
+    def _record_response_error(self, error_type: str) -> None:
+        """
+        Telemetry must never change the result of the request, so failures
+        to annotate the recorded metric are ignored.
+        """
+        try:
+            self._get_http_client()._record_response_error(error_type)
+        except Exception:
+            pass
 
     def _interpret_streaming_response(
         self,
@@ -1073,6 +1122,7 @@ class _APIRequestor(object):
         api_mode: ApiMode,
     ) -> StripeStreamResponseAsync:
         if self._should_handle_code_as_error(rcode):
+            self._record_response_error(API_ERROR)
             json_content = b"".join([chunk async for chunk in stream])
             self._interpret_response(json_content, rcode, rheaders, api_mode)
             # _interpret_response is guaranteed to throw since we've checked self._should_handle_code_as_error
