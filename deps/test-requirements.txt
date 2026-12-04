@@ -9,6 +9,7 @@ aiohttp == 3.12.15
 # httpx2 requires anyio >= 4.10 since 2.9.0
 anyio[trio] == 4.10.0
 
+fastapi >= 0.115.0
 pytest-mock >= 2.0.0
 pytest-xdist >= 1.31.0
 pytest >= 6.0.0,<9.0.0

@@ -1,3 +1,8 @@
+import json
+import pickle
+
+from fastapi.encoders import jsonable_encoder
+
 import stripe
 from stripe._requestor_options import (
     RequestorOptions,
@@ -6,6 +11,72 @@ from stripe._requestor_options import (
 
 
 class TestRequestorOptions(object):
+    def test_fastapi_json_omits_api_key(self):
+        api_key = "sk_test_options_json"
+        requestor = RequestorOptions(
+            api_key=api_key,
+            stripe_account="acct_123",
+        )
+
+        encoded = jsonable_encoder(requestor)
+        assert "api_key" not in encoded
+        assert encoded["stripe_account"] == "acct_123"
+        assert requestor.api_key == api_key
+        assert requestor.to_dict()["api_key"] == api_key
+
+    def test_fastapi_json_omits_client_and_event_api_key(self):
+        api_key = "sk_test_client_json"
+        # An explicit transport with serializable state lets the encoder
+        # traverse the client without failing on RequestsClient internals.
+        client = stripe.StripeClient(api_key, http_client=stripe.HTTPClient())
+        event = client.parse_event_notification_without_verification(
+            json.dumps(
+                {
+                    "id": "evt_123",
+                    "object": "v2.core.event",
+                    "type": "v1.billing.meter.error_report_triggered",
+                    "created": "2026-12-01T00:00:00Z",
+                    "context": "acct_123",
+                    "related_object": {
+                        "id": "mtr_123",
+                        "type": "billing.meter",
+                        "url": "/v1/billing/meters/mtr_123",
+                    },
+                }
+            )
+        )
+
+        assert api_key not in json.dumps(jsonable_encoder(client))
+        encoded = jsonable_encoder(event)
+        assert encoded["id"] == "evt_123"
+        assert api_key not in json.dumps(encoded)
+
+    def test_legacy_pickle_state_restores_key_outside_instance_dict(self):
+        state = RequestorOptions(
+            api_key="sk_test_legacy_options",
+            stripe_account="acct_123",
+        ).to_dict()
+
+        class LegacyOptionsPickle:
+            def __reduce__(self):
+                return RequestorOptions, (), state
+
+        restored = pickle.loads(pickle.dumps(LegacyOptionsPickle()))
+
+        assert restored.to_dict() == state
+        assert "api_key" not in jsonable_encoder(restored)
+
+    def test_pickle_round_trip_keeps_configuration(self):
+        requestor = RequestorOptions(api_key="sk_test_pickle_options")
+        global_options = _GlobalRequestorOptions()
+
+        restored = pickle.loads(pickle.dumps(requestor))
+        restored_global = pickle.loads(pickle.dumps(global_options))
+
+        assert restored.to_dict() == requestor.to_dict()
+        assert restored_global.to_dict() == global_options.to_dict()
+        assert "api_key" not in jsonable_encoder(restored_global)
+
     def test_to_dict(self):
         requestor = RequestorOptions(
             api_key="sk_test_123",
