@@ -11,6 +11,7 @@ from typing_extensions import Literal, Unpack, TYPE_CHECKING
 if TYPE_CHECKING:
     from stripe._charge import Charge
     from stripe._payment_intent import PaymentIntent
+    from stripe._payment_record import PaymentRecord
     from stripe.params._review_approve_params import ReviewApproveParams
     from stripe.params._review_list_params import ReviewListParams
     from stripe.params._review_retrieve_params import ReviewRetrieveParams
@@ -107,7 +108,7 @@ class Review(ListableAPIResource["Review"]):
     """
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     object: Literal["review"]
     """
@@ -124,6 +125,10 @@ class Review(ListableAPIResource["Review"]):
     payment_intent: Optional[ExpandableField["PaymentIntent"]]
     """
     The PaymentIntent ID associated with this review, if one exists.
+    """
+    payment_record: Optional[ExpandableField["PaymentRecord"]]
+    """
+    The PaymentRecord associated with the review, if any.
     """
     reason: str
     """

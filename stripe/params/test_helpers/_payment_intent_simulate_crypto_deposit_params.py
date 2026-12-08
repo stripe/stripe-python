@@ -23,5 +23,5 @@ class PaymentIntentSimulateCryptoDepositParams(TypedDict):
     """
     transaction_hash: str
     """
-    A testmode transaction hash that determines the outcome of the simulated deposit.
+    A sandbox transaction hash that determines the outcome of the simulated deposit.
     """

@@ -31,6 +31,7 @@ if TYPE_CHECKING:
     from stripe.v2.core._account_link_service import (
         AccountLinkService as AccountLinkService,
     )
+    from stripe.v2.core._account_merge import AccountMerge as AccountMerge
     from stripe.v2.core._account_person import AccountPerson as AccountPerson
     from stripe.v2.core._account_person_token import (
         AccountPersonToken as AccountPersonToken,
@@ -43,6 +44,9 @@ if TYPE_CHECKING:
     )
     from stripe.v2.core._account_session_service import (
         AccountSessionService as AccountSessionService,
+    )
+    from stripe.v2.core._account_tax_information_requirements_update_result import (
+        AccountTaxInformationRequirementsUpdateResult as AccountTaxInformationRequirementsUpdateResult,
     )
     from stripe.v2.core._account_token import AccountToken as AccountToken
     from stripe.v2.core._account_token_service import (
@@ -102,12 +106,17 @@ _import_map = {
     ),
     "AccountLink": ("stripe.v2.core._account_link", False),
     "AccountLinkService": ("stripe.v2.core._account_link_service", False),
+    "AccountMerge": ("stripe.v2.core._account_merge", False),
     "AccountPerson": ("stripe.v2.core._account_person", False),
     "AccountPersonToken": ("stripe.v2.core._account_person_token", False),
     "AccountService": ("stripe.v2.core._account_service", False),
     "AccountSession": ("stripe.v2.core._account_session", False),
     "AccountSessionService": (
         "stripe.v2.core._account_session_service",
+        False,
+    ),
+    "AccountTaxInformationRequirementsUpdateResult": (
+        "stripe.v2.core._account_tax_information_requirements_update_result",
         False,
     ),
     "AccountToken": ("stripe.v2.core._account_token", False),

@@ -5094,6 +5094,12 @@ if TYPE_CHECKING:
         PriceUpdateParamsCurrencyOptionsTier as PriceUpdateParamsCurrencyOptionsTier,
         PriceUpdateParamsMigrateTo as PriceUpdateParamsMigrateTo,
     )
+    from stripe.params._pricing_experiment_resolve_params import (
+        PricingExperimentResolveParams as PricingExperimentResolveParams,
+    )
+    from stripe.params._pricing_experiment_retrieve_params import (
+        PricingExperimentRetrieveParams as PricingExperimentRetrieveParams,
+    )
     from stripe.params._product_create_feature_params import (
         ProductCreateFeatureParams as ProductCreateFeatureParams,
     )
@@ -24125,6 +24131,14 @@ _import_map = {
     ),
     "PriceUpdateParamsMigrateTo": (
         "stripe.params._price_update_params",
+        False,
+    ),
+    "PricingExperimentResolveParams": (
+        "stripe.params._pricing_experiment_resolve_params",
+        False,
+    ),
+    "PricingExperimentRetrieveParams": (
+        "stripe.params._pricing_experiment_retrieve_params",
         False,
     ),
     "ProductCreateFeatureParams": (

@@ -4,6 +4,9 @@ from importlib import import_module
 from typing_extensions import TYPE_CHECKING
 
 if TYPE_CHECKING:
+    from stripe.v2.core.accounts._merge_service import (
+        MergeService as MergeService,
+    )
     from stripe.v2.core.accounts._person_service import (
         PersonService as PersonService,
     )
@@ -13,6 +16,7 @@ if TYPE_CHECKING:
 
 # name -> (import_target, is_submodule)
 _import_map = {
+    "MergeService": ("stripe.v2.core.accounts._merge_service", False),
     "PersonService": ("stripe.v2.core.accounts._person_service", False),
     "PersonTokenService": (
         "stripe.v2.core.accounts._person_token_service",

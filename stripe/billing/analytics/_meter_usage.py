@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 
 class MeterUsage(SingletonAPIResource["MeterUsage"]):
     """
-    A billing meter usage event represents an aggregated view of a customer's billing meter events within a specified timeframe.
+    A billing meter usage object represents an aggregated view of a customer's billing meter events within a specified timeframe.
     """
 
     OBJECT_NAME: ClassVar[Literal["billing.analytics.meter_usage"]] = (
@@ -22,7 +22,7 @@ class MeterUsage(SingletonAPIResource["MeterUsage"]):
     )
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     object: Literal["billing.analytics.meter_usage"]
     """

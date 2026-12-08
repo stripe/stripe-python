@@ -46272,6 +46272,76 @@ class TestGeneratedExamples(object):
             is_json=True,
         )
 
+    def test_v2_core_account_post_6_service(
+        self, http_client_mock: HTTPClientMock
+    ) -> None:
+        http_client_mock.stub_request(
+            "post",
+            "/v2/core/accounts/id_123/update_tax_information_requirements",
+        )
+        client = StripeClient(
+            "sk_test_123",
+            http_client=http_client_mock.get_mock_http_client(),
+        )
+
+        client.v2.core.accounts.update_tax_information_requirements("id_123")
+        http_client_mock.assert_requested(
+            "post",
+            path="/v2/core/accounts/id_123/update_tax_information_requirements",
+            query_string="",
+            api_base="https://api.stripe.com",
+            post_data="{}",
+            is_json=True,
+        )
+
+    def test_v2_core_accounts_merge_post_service(
+        self, http_client_mock: HTTPClientMock
+    ) -> None:
+        http_client_mock.stub_request(
+            "post",
+            "/v2/core/accounts/account_id_123/merges",
+        )
+        client = StripeClient(
+            "sk_test_123",
+            http_client=http_client_mock.get_mock_http_client(),
+        )
+
+        client.v2.core.accounts.merges.create(
+            "account_id_123",
+            {"source": {"customer": "customer", "type": "customer"}},
+        )
+        http_client_mock.assert_requested(
+            "post",
+            path="/v2/core/accounts/account_id_123/merges",
+            query_string="",
+            api_base="https://api.stripe.com",
+            post_data='{"source":{"customer":"customer","type":"customer"}}',
+            is_json=True,
+        )
+
+    def test_v2_core_accounts_merge_get_service(
+        self, http_client_mock: HTTPClientMock
+    ) -> None:
+        http_client_mock.stub_request(
+            "get",
+            "/v2/core/accounts/account_id_123/merges/id_123",
+        )
+        client = StripeClient(
+            "sk_test_123",
+            http_client=http_client_mock.get_mock_http_client(),
+        )
+
+        client.v2.core.accounts.merges.retrieve(
+            "account_id_123",
+            "id_123",
+        )
+        http_client_mock.assert_requested(
+            "get",
+            path="/v2/core/accounts/account_id_123/merges/id_123",
+            query_string="",
+            api_base="https://api.stripe.com",
+        )
+
     def test_v2_core_accounts_person_get_service(
         self, http_client_mock: HTTPClientMock
     ) -> None:
@@ -47447,6 +47517,117 @@ class TestGeneratedExamples(object):
         http_client_mock.assert_requested(
             "post",
             path="/v2/core/vault/network_tokens/id_123/generate_cryptogram",
+            query_string="",
+            api_base="https://api.stripe.com",
+            post_data="{}",
+            is_json=True,
+        )
+
+    def test_v2_core_vault_outbound_route_get_service(
+        self, http_client_mock: HTTPClientMock
+    ) -> None:
+        http_client_mock.stub_request(
+            "get",
+            "/v2/core/vault/outbound_routes",
+        )
+        client = StripeClient(
+            "sk_test_123",
+            http_client=http_client_mock.get_mock_http_client(),
+        )
+
+        client.v2.core.vault.outbound_routes.list()
+        http_client_mock.assert_requested(
+            "get",
+            path="/v2/core/vault/outbound_routes",
+            query_string="",
+            api_base="https://api.stripe.com",
+        )
+
+    def test_v2_core_vault_outbound_route_post_service(
+        self, http_client_mock: HTTPClientMock
+    ) -> None:
+        http_client_mock.stub_request(
+            "post",
+            "/v2/core/vault/outbound_routes",
+        )
+        client = StripeClient(
+            "sk_test_123",
+            http_client=http_client_mock.get_mock_http_client(),
+        )
+
+        client.v2.core.vault.outbound_routes.create(
+            {
+                "content_type": "FORM_URLENCODED",
+                "host": "host",
+                "name": "name",
+                "operation": {"type": "POST"},
+            }
+        )
+        http_client_mock.assert_requested(
+            "post",
+            path="/v2/core/vault/outbound_routes",
+            query_string="",
+            api_base="https://api.stripe.com",
+            post_data='{"content_type":"FORM_URLENCODED","host":"host","name":"name","operation":{"type":"POST"}}',
+            is_json=True,
+        )
+
+    def test_v2_core_vault_outbound_route_delete_service(
+        self, http_client_mock: HTTPClientMock
+    ) -> None:
+        http_client_mock.stub_request(
+            "delete",
+            "/v2/core/vault/outbound_routes/id_123",
+        )
+        client = StripeClient(
+            "sk_test_123",
+            http_client=http_client_mock.get_mock_http_client(),
+        )
+
+        client.v2.core.vault.outbound_routes.delete("id_123")
+        http_client_mock.assert_requested(
+            "delete",
+            path="/v2/core/vault/outbound_routes/id_123",
+            query_string="",
+            api_base="https://api.stripe.com",
+        )
+
+    def test_v2_core_vault_outbound_route_get_2_service(
+        self, http_client_mock: HTTPClientMock
+    ) -> None:
+        http_client_mock.stub_request(
+            "get",
+            "/v2/core/vault/outbound_routes/id_123",
+        )
+        client = StripeClient(
+            "sk_test_123",
+            http_client=http_client_mock.get_mock_http_client(),
+        )
+
+        client.v2.core.vault.outbound_routes.retrieve("id_123")
+        http_client_mock.assert_requested(
+            "get",
+            path="/v2/core/vault/outbound_routes/id_123",
+            query_string="",
+            api_base="https://api.stripe.com",
+        )
+
+    def test_v2_core_vault_outbound_route_post_2_service(
+        self, http_client_mock: HTTPClientMock
+    ) -> None:
+        http_client_mock.stub_request(
+            "post",
+            "/v2/core/vault/outbound_routes/id_123",
+        )
+        client = StripeClient(
+            "sk_test_123",
+            http_client=http_client_mock.get_mock_http_client(),
+        )
+
+        client.v2.core.vault.outbound_routes.update("id_123")
+        http_client_mock.assert_requested(
+            "post",
+            path="/v2/core/vault/outbound_routes/id_123",
             query_string="",
             api_base="https://api.stripe.com",
             post_data="{}",

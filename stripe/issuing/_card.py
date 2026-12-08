@@ -211,6 +211,49 @@ class Card(
             A registration number used for customs in Europe. See [https://www.gov.uk/eori](https://www.gov.uk/eori) for the UK and [https://ec.europa.eu/taxation_customs/business/customs-procedures-import-and-export/customs-procedures/economic-operators-registration-and-identification-number-eori_en](https://ec.europa.eu/taxation_customs/business/customs-procedures-import-and-export/customs-procedures/economic-operators-registration-and-identification-number-eori_en) for the EU.
             """
 
+        class LatestTrackingEvent(StripeObject):
+            class Location(StripeObject):
+                city: Optional[str]
+                """
+                City of the carrier facility, when the carrier reports one.
+                """
+                country: str
+                """
+                Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
+                """
+                postal_code: Optional[str]
+                """
+                ZIP or postal code of the carrier facility. For `delivery_inferred`, the destination postal code.
+                """
+                state: Optional[str]
+                """
+                State, county, province, or region of the carrier facility, when the carrier reports one.
+                """
+
+            event_type: Union[
+                Literal[
+                    "arrived_at_facility",
+                    "delivery_inferred",
+                    "departed_facility",
+                    "out_for_delivery",
+                    "processing",
+                    "received",
+                ],
+                str,
+            ]
+            """
+            What the carrier reported.
+            """
+            location: Optional[Location]
+            """
+            Where the carrier reports the event occurred, when known.
+            """
+            occurred_at: int
+            """
+            Time at which the carrier reports the event occurred.
+            """
+            _inner_class_types = {"location": Location}
+
         address: Address
         address_validation: Optional[AddressValidation]
         """
@@ -222,7 +265,15 @@ class Card(
         """
         carrier: Optional[
             Union[
-                Literal["correos", "dhl", "fedex", "royal_mail", "usps"], str
+                Literal[
+                    "australia_post",
+                    "correos",
+                    "dhl",
+                    "fedex",
+                    "royal_mail",
+                    "usps",
+                ],
+                str,
             ]
         ]
         """
@@ -239,6 +290,10 @@ class Card(
         eta: Optional[int]
         """
         A unix timestamp representing a best estimate of when the card will be delivered.
+        """
+        latest_tracking_event: Optional[LatestTrackingEvent]
+        """
+        The most recent tracking event the carrier reported for the current shipment. Tracking events are observations reported by the carrier and do not change `status`.
         """
         name: str
         """
@@ -293,6 +348,7 @@ class Card(
             "address": Address,
             "address_validation": AddressValidation,
             "customs": Customs,
+            "latest_tracking_event": LatestTrackingEvent,
         }
 
     class SpendingControls(StripeObject):
@@ -1385,7 +1441,7 @@ class Card(
     """
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     metadata: UntypedStripeObject[str]
     """

@@ -1030,6 +1030,24 @@ if TYPE_CHECKING:
     from stripe.events._v2_core_account_link_returned_event import (
         V2CoreAccountLinkReturnedEventNotification,
     )
+    from stripe.events._v2_core_account_merge_created_event import (
+        V2CoreAccountMergeCreatedEventNotification,
+    )
+    from stripe.events._v2_core_account_merge_failed_event import (
+        V2CoreAccountMergeFailedEventNotification,
+    )
+    from stripe.events._v2_core_account_merge_pending_event import (
+        V2CoreAccountMergePendingEventNotification,
+    )
+    from stripe.events._v2_core_account_merge_reverted_event import (
+        V2CoreAccountMergeRevertedEventNotification,
+    )
+    from stripe.events._v2_core_account_merge_succeeded_event import (
+        V2CoreAccountMergeSucceededEventNotification,
+    )
+    from stripe.events._v2_core_account_merge_updated_event import (
+        V2CoreAccountMergeUpdatedEventNotification,
+    )
     from stripe.events._v2_core_account_person_created_event import (
         V2CoreAccountPersonCreatedEventNotification,
     )
@@ -1218,6 +1236,15 @@ if TYPE_CHECKING:
     )
     from stripe.events._v2_core_vault_network_token_suspended_event import (
         V2CoreVaultNetworkTokenSuspendedEventNotification,
+    )
+    from stripe.events._v2_core_vault_outbound_route_created_event import (
+        V2CoreVaultOutboundRouteCreatedEventNotification,
+    )
+    from stripe.events._v2_core_vault_outbound_route_deleted_event import (
+        V2CoreVaultOutboundRouteDeletedEventNotification,
+    )
+    from stripe.events._v2_core_vault_outbound_route_updated_event import (
+        V2CoreVaultOutboundRouteUpdatedEventNotification,
     )
     from stripe.events._v2_data_query_run_created_event import (
         V2DataQueryRunCreatedEventNotification,
@@ -3084,6 +3111,30 @@ _V2_EVENT_CLASS_LOOKUP = {
         "stripe.events._v2_core_account_link_returned_event",
         "V2CoreAccountLinkReturnedEvent",
     ),
+    "v2.core.account_merge.created": (
+        "stripe.events._v2_core_account_merge_created_event",
+        "V2CoreAccountMergeCreatedEvent",
+    ),
+    "v2.core.account_merge.failed": (
+        "stripe.events._v2_core_account_merge_failed_event",
+        "V2CoreAccountMergeFailedEvent",
+    ),
+    "v2.core.account_merge.pending": (
+        "stripe.events._v2_core_account_merge_pending_event",
+        "V2CoreAccountMergePendingEvent",
+    ),
+    "v2.core.account_merge.reverted": (
+        "stripe.events._v2_core_account_merge_reverted_event",
+        "V2CoreAccountMergeRevertedEvent",
+    ),
+    "v2.core.account_merge.succeeded": (
+        "stripe.events._v2_core_account_merge_succeeded_event",
+        "V2CoreAccountMergeSucceededEvent",
+    ),
+    "v2.core.account_merge.updated": (
+        "stripe.events._v2_core_account_merge_updated_event",
+        "V2CoreAccountMergeUpdatedEvent",
+    ),
     "v2.core.account_person.created": (
         "stripe.events._v2_core_account_person_created_event",
         "V2CoreAccountPersonCreatedEvent",
@@ -3335,6 +3386,18 @@ _V2_EVENT_CLASS_LOOKUP = {
     "v2.core.vault.network_token.suspended": (
         "stripe.events._v2_core_vault_network_token_suspended_event",
         "V2CoreVaultNetworkTokenSuspendedEvent",
+    ),
+    "v2.core.vault.outbound_route.created": (
+        "stripe.events._v2_core_vault_outbound_route_created_event",
+        "V2CoreVaultOutboundRouteCreatedEvent",
+    ),
+    "v2.core.vault.outbound_route.deleted": (
+        "stripe.events._v2_core_vault_outbound_route_deleted_event",
+        "V2CoreVaultOutboundRouteDeletedEvent",
+    ),
+    "v2.core.vault.outbound_route.updated": (
+        "stripe.events._v2_core_vault_outbound_route_updated_event",
+        "V2CoreVaultOutboundRouteUpdatedEvent",
     ),
     "v2.data.query_run.created": (
         "stripe.events._v2_data_query_run_created_event",
@@ -5379,6 +5442,30 @@ _V2_EVENT_NOTIFICATION_CLASS_LOOKUP = {
         "stripe.events._v2_core_account_link_returned_event",
         "V2CoreAccountLinkReturnedEventNotification",
     ),
+    "v2.core.account_merge.created": (
+        "stripe.events._v2_core_account_merge_created_event",
+        "V2CoreAccountMergeCreatedEventNotification",
+    ),
+    "v2.core.account_merge.failed": (
+        "stripe.events._v2_core_account_merge_failed_event",
+        "V2CoreAccountMergeFailedEventNotification",
+    ),
+    "v2.core.account_merge.pending": (
+        "stripe.events._v2_core_account_merge_pending_event",
+        "V2CoreAccountMergePendingEventNotification",
+    ),
+    "v2.core.account_merge.reverted": (
+        "stripe.events._v2_core_account_merge_reverted_event",
+        "V2CoreAccountMergeRevertedEventNotification",
+    ),
+    "v2.core.account_merge.succeeded": (
+        "stripe.events._v2_core_account_merge_succeeded_event",
+        "V2CoreAccountMergeSucceededEventNotification",
+    ),
+    "v2.core.account_merge.updated": (
+        "stripe.events._v2_core_account_merge_updated_event",
+        "V2CoreAccountMergeUpdatedEventNotification",
+    ),
     "v2.core.account_person.created": (
         "stripe.events._v2_core_account_person_created_event",
         "V2CoreAccountPersonCreatedEventNotification",
@@ -5630,6 +5717,18 @@ _V2_EVENT_NOTIFICATION_CLASS_LOOKUP = {
     "v2.core.vault.network_token.suspended": (
         "stripe.events._v2_core_vault_network_token_suspended_event",
         "V2CoreVaultNetworkTokenSuspendedEventNotification",
+    ),
+    "v2.core.vault.outbound_route.created": (
+        "stripe.events._v2_core_vault_outbound_route_created_event",
+        "V2CoreVaultOutboundRouteCreatedEventNotification",
+    ),
+    "v2.core.vault.outbound_route.deleted": (
+        "stripe.events._v2_core_vault_outbound_route_deleted_event",
+        "V2CoreVaultOutboundRouteDeletedEventNotification",
+    ),
+    "v2.core.vault.outbound_route.updated": (
+        "stripe.events._v2_core_vault_outbound_route_updated_event",
+        "V2CoreVaultOutboundRouteUpdatedEventNotification",
     ),
     "v2.data.query_run.created": (
         "stripe.events._v2_data_query_run_created_event",
@@ -6651,6 +6750,12 @@ ALL_EVENT_NOTIFICATIONS = Union[
     "V2CoreAccountIncludingIdentityUpdatedEventNotification",
     "V2CoreAccountIncludingRequirementsUpdatedEventNotification",
     "V2CoreAccountLinkReturnedEventNotification",
+    "V2CoreAccountMergeCreatedEventNotification",
+    "V2CoreAccountMergeFailedEventNotification",
+    "V2CoreAccountMergePendingEventNotification",
+    "V2CoreAccountMergeRevertedEventNotification",
+    "V2CoreAccountMergeSucceededEventNotification",
+    "V2CoreAccountMergeUpdatedEventNotification",
     "V2CoreAccountPersonCreatedEventNotification",
     "V2CoreAccountPersonDeletedEventNotification",
     "V2CoreAccountPersonUpdatedEventNotification",
@@ -6714,6 +6819,9 @@ ALL_EVENT_NOTIFICATIONS = Union[
     "V2CoreVaultNetworkTokenDeactivatedEventNotification",
     "V2CoreVaultNetworkTokenDetailsUpdatedEventNotification",
     "V2CoreVaultNetworkTokenSuspendedEventNotification",
+    "V2CoreVaultOutboundRouteCreatedEventNotification",
+    "V2CoreVaultOutboundRouteDeletedEventNotification",
+    "V2CoreVaultOutboundRouteUpdatedEventNotification",
     "V2DataQueryRunCreatedEventNotification",
     "V2DataQueryRunFailedEventNotification",
     "V2DataQueryRunSucceededEventNotification",

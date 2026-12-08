@@ -27,6 +27,7 @@ if TYPE_CHECKING:
     from stripe.params.issuing._authorization_create_params import (
         AuthorizationCreateParams as AuthorizationCreateParams,
         AuthorizationCreateParamsAmountDetails as AuthorizationCreateParamsAmountDetails,
+        AuthorizationCreateParamsAtmData as AuthorizationCreateParamsAtmData,
         AuthorizationCreateParamsFleet as AuthorizationCreateParamsFleet,
         AuthorizationCreateParamsFleetCardholderPromptData as AuthorizationCreateParamsFleetCardholderPromptData,
         AuthorizationCreateParamsFleetReportedBreakdown as AuthorizationCreateParamsFleetReportedBreakdown,
@@ -501,6 +502,10 @@ _import_map = {
         False,
     ),
     "AuthorizationCreateParamsAmountDetails": (
+        "stripe.params.issuing._authorization_create_params",
+        False,
+    ),
+    "AuthorizationCreateParamsAtmData": (
         "stripe.params.issuing._authorization_create_params",
         False,
     ),

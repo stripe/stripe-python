@@ -207,6 +207,9 @@ if TYPE_CHECKING:
         AccountCreateParamsConfigurationMerchantCapabilitiesPaycoPayments as AccountCreateParamsConfigurationMerchantCapabilitiesPaycoPayments,
         AccountCreateParamsConfigurationMerchantCapabilitiesPaycoPaymentsProtections as AccountCreateParamsConfigurationMerchantCapabilitiesPaycoPaymentsProtections,
         AccountCreateParamsConfigurationMerchantCapabilitiesPaycoPaymentsProtectionsPspMigration as AccountCreateParamsConfigurationMerchantCapabilitiesPaycoPaymentsProtectionsPspMigration,
+        AccountCreateParamsConfigurationMerchantCapabilitiesPaymentInstruction as AccountCreateParamsConfigurationMerchantCapabilitiesPaymentInstruction,
+        AccountCreateParamsConfigurationMerchantCapabilitiesPaymentInstructionProtections as AccountCreateParamsConfigurationMerchantCapabilitiesPaymentInstructionProtections,
+        AccountCreateParamsConfigurationMerchantCapabilitiesPaymentInstructionProtectionsPspMigration as AccountCreateParamsConfigurationMerchantCapabilitiesPaymentInstructionProtectionsPspMigration,
         AccountCreateParamsConfigurationMerchantCapabilitiesPaynowPayments as AccountCreateParamsConfigurationMerchantCapabilitiesPaynowPayments,
         AccountCreateParamsConfigurationMerchantCapabilitiesPaynowPaymentsProtections as AccountCreateParamsConfigurationMerchantCapabilitiesPaynowPaymentsProtections,
         AccountCreateParamsConfigurationMerchantCapabilitiesPaynowPaymentsProtectionsPspMigration as AccountCreateParamsConfigurationMerchantCapabilitiesPaynowPaymentsProtectionsPspMigration,
@@ -429,6 +432,12 @@ if TYPE_CHECKING:
         AccountCreateParamsConfigurationMoneyManagerCapabilitiesBusinessStorageOutboundZarProtectionsPspMigration as AccountCreateParamsConfigurationMoneyManagerCapabilitiesBusinessStorageOutboundZarProtectionsPspMigration,
         AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorage as AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorage,
         AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInbound as AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInbound,
+        AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundEur as AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundEur,
+        AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundEurProtections as AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundEurProtections,
+        AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundEurProtectionsPspMigration as AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundEurProtectionsPspMigration,
+        AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundGbp as AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundGbp,
+        AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundGbpProtections as AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundGbpProtections,
+        AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundGbpProtectionsPspMigration as AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundGbpProtectionsPspMigration,
         AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundUsd as AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundUsd,
         AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundUsdProtections as AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundUsdProtections,
         AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundUsdProtectionsPspMigration as AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundUsdProtectionsPspMigration,
@@ -436,6 +445,12 @@ if TYPE_CHECKING:
         AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundUsdcProtections as AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundUsdcProtections,
         AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundUsdcProtectionsPspMigration as AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundUsdcProtectionsPspMigration,
         AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutbound as AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutbound,
+        AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundEur as AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundEur,
+        AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundEurProtections as AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundEurProtections,
+        AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundEurProtectionsPspMigration as AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundEurProtectionsPspMigration,
+        AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundGbp as AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundGbp,
+        AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundGbpProtections as AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundGbpProtections,
+        AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundGbpProtectionsPspMigration as AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundGbpProtectionsPspMigration,
         AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundUsd as AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundUsd,
         AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundUsdProtections as AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundUsdProtections,
         AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundUsdProtectionsPspMigration as AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundUsdProtectionsPspMigration,
@@ -1153,6 +1168,9 @@ if TYPE_CHECKING:
         AccountUpdateParamsConfigurationMerchantCapabilitiesPaycoPayments as AccountUpdateParamsConfigurationMerchantCapabilitiesPaycoPayments,
         AccountUpdateParamsConfigurationMerchantCapabilitiesPaycoPaymentsProtections as AccountUpdateParamsConfigurationMerchantCapabilitiesPaycoPaymentsProtections,
         AccountUpdateParamsConfigurationMerchantCapabilitiesPaycoPaymentsProtectionsPspMigration as AccountUpdateParamsConfigurationMerchantCapabilitiesPaycoPaymentsProtectionsPspMigration,
+        AccountUpdateParamsConfigurationMerchantCapabilitiesPaymentInstruction as AccountUpdateParamsConfigurationMerchantCapabilitiesPaymentInstruction,
+        AccountUpdateParamsConfigurationMerchantCapabilitiesPaymentInstructionProtections as AccountUpdateParamsConfigurationMerchantCapabilitiesPaymentInstructionProtections,
+        AccountUpdateParamsConfigurationMerchantCapabilitiesPaymentInstructionProtectionsPspMigration as AccountUpdateParamsConfigurationMerchantCapabilitiesPaymentInstructionProtectionsPspMigration,
         AccountUpdateParamsConfigurationMerchantCapabilitiesPaynowPayments as AccountUpdateParamsConfigurationMerchantCapabilitiesPaynowPayments,
         AccountUpdateParamsConfigurationMerchantCapabilitiesPaynowPaymentsProtections as AccountUpdateParamsConfigurationMerchantCapabilitiesPaynowPaymentsProtections,
         AccountUpdateParamsConfigurationMerchantCapabilitiesPaynowPaymentsProtectionsPspMigration as AccountUpdateParamsConfigurationMerchantCapabilitiesPaynowPaymentsProtectionsPspMigration,
@@ -1375,6 +1393,12 @@ if TYPE_CHECKING:
         AccountUpdateParamsConfigurationMoneyManagerCapabilitiesBusinessStorageOutboundZarProtectionsPspMigration as AccountUpdateParamsConfigurationMoneyManagerCapabilitiesBusinessStorageOutboundZarProtectionsPspMigration,
         AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorage as AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorage,
         AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInbound as AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInbound,
+        AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundEur as AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundEur,
+        AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundEurProtections as AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundEurProtections,
+        AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundEurProtectionsPspMigration as AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundEurProtectionsPspMigration,
+        AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundGbp as AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundGbp,
+        AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundGbpProtections as AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundGbpProtections,
+        AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundGbpProtectionsPspMigration as AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundGbpProtectionsPspMigration,
         AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundUsd as AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundUsd,
         AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundUsdProtections as AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundUsdProtections,
         AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundUsdProtectionsPspMigration as AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundUsdProtectionsPspMigration,
@@ -1382,6 +1406,12 @@ if TYPE_CHECKING:
         AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundUsdcProtections as AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundUsdcProtections,
         AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundUsdcProtectionsPspMigration as AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundUsdcProtectionsPspMigration,
         AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutbound as AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutbound,
+        AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundEur as AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundEur,
+        AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundEurProtections as AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundEurProtections,
+        AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundEurProtectionsPspMigration as AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundEurProtectionsPspMigration,
+        AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundGbp as AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundGbp,
+        AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundGbpProtections as AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundGbpProtections,
+        AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundGbpProtectionsPspMigration as AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundGbpProtectionsPspMigration,
         AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundUsd as AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundUsd,
         AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundUsdProtections as AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundUsdProtections,
         AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundUsdProtectionsPspMigration as AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundUsdProtectionsPspMigration,
@@ -1739,6 +1769,10 @@ if TYPE_CHECKING:
         AccountUpdateParamsIdentityIndividualScriptNames as AccountUpdateParamsIdentityIndividualScriptNames,
         AccountUpdateParamsIdentityIndividualScriptNamesKana as AccountUpdateParamsIdentityIndividualScriptNamesKana,
         AccountUpdateParamsIdentityIndividualScriptNamesKanji as AccountUpdateParamsIdentityIndividualScriptNamesKanji,
+    )
+    from stripe.params.v2.core._account_update_tax_information_requirements_params import (
+        AccountUpdateTaxInformationRequirementsParams as AccountUpdateTaxInformationRequirementsParams,
+        AccountUpdateTaxInformationRequirementsParamsUsW8OrW9 as AccountUpdateTaxInformationRequirementsParamsUsW8OrW9,
     )
     from stripe.params.v2.core._approval_request_cancel_params import (
         ApprovalRequestCancelParams as ApprovalRequestCancelParams,
@@ -2612,6 +2646,18 @@ _import_map = {
         False,
     ),
     "AccountCreateParamsConfigurationMerchantCapabilitiesPaycoPaymentsProtectionsPspMigration": (
+        "stripe.params.v2.core._account_create_params",
+        False,
+    ),
+    "AccountCreateParamsConfigurationMerchantCapabilitiesPaymentInstruction": (
+        "stripe.params.v2.core._account_create_params",
+        False,
+    ),
+    "AccountCreateParamsConfigurationMerchantCapabilitiesPaymentInstructionProtections": (
+        "stripe.params.v2.core._account_create_params",
+        False,
+    ),
+    "AccountCreateParamsConfigurationMerchantCapabilitiesPaymentInstructionProtectionsPspMigration": (
         "stripe.params.v2.core._account_create_params",
         False,
     ),
@@ -3503,6 +3549,30 @@ _import_map = {
         "stripe.params.v2.core._account_create_params",
         False,
     ),
+    "AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundEur": (
+        "stripe.params.v2.core._account_create_params",
+        False,
+    ),
+    "AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundEurProtections": (
+        "stripe.params.v2.core._account_create_params",
+        False,
+    ),
+    "AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundEurProtectionsPspMigration": (
+        "stripe.params.v2.core._account_create_params",
+        False,
+    ),
+    "AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundGbp": (
+        "stripe.params.v2.core._account_create_params",
+        False,
+    ),
+    "AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundGbpProtections": (
+        "stripe.params.v2.core._account_create_params",
+        False,
+    ),
+    "AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundGbpProtectionsPspMigration": (
+        "stripe.params.v2.core._account_create_params",
+        False,
+    ),
     "AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundUsd": (
         "stripe.params.v2.core._account_create_params",
         False,
@@ -3528,6 +3598,30 @@ _import_map = {
         False,
     ),
     "AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutbound": (
+        "stripe.params.v2.core._account_create_params",
+        False,
+    ),
+    "AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundEur": (
+        "stripe.params.v2.core._account_create_params",
+        False,
+    ),
+    "AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundEurProtections": (
+        "stripe.params.v2.core._account_create_params",
+        False,
+    ),
+    "AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundEurProtectionsPspMigration": (
+        "stripe.params.v2.core._account_create_params",
+        False,
+    ),
+    "AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundGbp": (
+        "stripe.params.v2.core._account_create_params",
+        False,
+    ),
+    "AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundGbpProtections": (
+        "stripe.params.v2.core._account_create_params",
+        False,
+    ),
+    "AccountCreateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundGbpProtectionsPspMigration": (
         "stripe.params.v2.core._account_create_params",
         False,
     ),
@@ -6316,6 +6410,18 @@ _import_map = {
         "stripe.params.v2.core._account_update_params",
         False,
     ),
+    "AccountUpdateParamsConfigurationMerchantCapabilitiesPaymentInstruction": (
+        "stripe.params.v2.core._account_update_params",
+        False,
+    ),
+    "AccountUpdateParamsConfigurationMerchantCapabilitiesPaymentInstructionProtections": (
+        "stripe.params.v2.core._account_update_params",
+        False,
+    ),
+    "AccountUpdateParamsConfigurationMerchantCapabilitiesPaymentInstructionProtectionsPspMigration": (
+        "stripe.params.v2.core._account_update_params",
+        False,
+    ),
     "AccountUpdateParamsConfigurationMerchantCapabilitiesPaynowPayments": (
         "stripe.params.v2.core._account_update_params",
         False,
@@ -7204,6 +7310,30 @@ _import_map = {
         "stripe.params.v2.core._account_update_params",
         False,
     ),
+    "AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundEur": (
+        "stripe.params.v2.core._account_update_params",
+        False,
+    ),
+    "AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundEurProtections": (
+        "stripe.params.v2.core._account_update_params",
+        False,
+    ),
+    "AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundEurProtectionsPspMigration": (
+        "stripe.params.v2.core._account_update_params",
+        False,
+    ),
+    "AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundGbp": (
+        "stripe.params.v2.core._account_update_params",
+        False,
+    ),
+    "AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundGbpProtections": (
+        "stripe.params.v2.core._account_update_params",
+        False,
+    ),
+    "AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundGbpProtectionsPspMigration": (
+        "stripe.params.v2.core._account_update_params",
+        False,
+    ),
     "AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundUsd": (
         "stripe.params.v2.core._account_update_params",
         False,
@@ -7229,6 +7359,30 @@ _import_map = {
         False,
     ),
     "AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutbound": (
+        "stripe.params.v2.core._account_update_params",
+        False,
+    ),
+    "AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundEur": (
+        "stripe.params.v2.core._account_update_params",
+        False,
+    ),
+    "AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundEurProtections": (
+        "stripe.params.v2.core._account_update_params",
+        False,
+    ),
+    "AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundEurProtectionsPspMigration": (
+        "stripe.params.v2.core._account_update_params",
+        False,
+    ),
+    "AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundGbp": (
+        "stripe.params.v2.core._account_update_params",
+        False,
+    ),
+    "AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundGbpProtections": (
+        "stripe.params.v2.core._account_update_params",
+        False,
+    ),
+    "AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundGbpProtectionsPspMigration": (
         "stripe.params.v2.core._account_update_params",
         False,
     ),
@@ -8658,6 +8812,14 @@ _import_map = {
     ),
     "AccountUpdateParamsIdentityIndividualScriptNamesKanji": (
         "stripe.params.v2.core._account_update_params",
+        False,
+    ),
+    "AccountUpdateTaxInformationRequirementsParams": (
+        "stripe.params.v2.core._account_update_tax_information_requirements_params",
+        False,
+    ),
+    "AccountUpdateTaxInformationRequirementsParamsUsW8OrW9": (
+        "stripe.params.v2.core._account_update_tax_information_requirements_params",
         False,
     ),
     "ApprovalRequestCancelParams": (

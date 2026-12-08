@@ -37,7 +37,18 @@ class FinancialAddressCreateParamsBankAccount(TypedDict):
     The country where Stripe provisions the bank account. Each currency supports the country listed in its description. If omitted, Stripe selects that country.
     """
     currency: Union[
-        Literal["brl", "cad", "cop", "eur", "gbp", "mxn", "ngn", "pln", "usd"],
+        Literal[
+            "brl",
+            "cad",
+            "chf",
+            "cop",
+            "eur",
+            "gbp",
+            "mxn",
+            "ngn",
+            "pln",
+            "usd",
+        ],
         str,
     ]
     """

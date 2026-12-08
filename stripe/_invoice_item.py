@@ -67,6 +67,27 @@ class InvoiceItem(
         """
 
     class Parent(StripeObject):
+        class ContractDetails(StripeObject):
+            class Term(StripeObject):
+                role: Union[Literal["override", "source"], str]
+                """
+                Whether the term supplies the source price or an applied override.
+                """
+                term: str
+                """
+                The contract term applied to this item.
+                """
+
+            contract: str
+            """
+            The contract that generated this invoice item
+            """
+            terms: Optional[List[Term]]
+            """
+            The saved source term followed by applied override terms, or null when references were not recorded.
+            """
+            _inner_class_types = {"terms": Term}
+
         class PricingPlanSubscriptionDetails(StripeObject):
             pricing_plan_subscription: str
             """
@@ -107,6 +128,10 @@ class InvoiceItem(
             The subscription item that generated this invoice item
             """
 
+        contract_details: Optional[ContractDetails]
+        """
+        Details about the contract that generated this invoice item
+        """
         pricing_plan_subscription_details: Optional[
             PricingPlanSubscriptionDetails
         ]
@@ -127,6 +152,7 @@ class InvoiceItem(
         """
         type: Union[
             Literal[
+                "contract_details",
                 "pricing_plan_subscription_details",
                 "rate_card_subscription_details",
                 "schedule_details",
@@ -138,6 +164,7 @@ class InvoiceItem(
         The type of parent that generated this invoice item
         """
         _inner_class_types = {
+            "contract_details": ContractDetails,
             "pricing_plan_subscription_details": PricingPlanSubscriptionDetails,
             "rate_card_subscription_details": RateCardSubscriptionDetails,
             "schedule_details": ScheduleDetails,
@@ -345,7 +372,7 @@ class InvoiceItem(
     """
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     managed_payments: Optional[ManagedPayments]
     margins: Optional[List[ExpandableField["Margin"]]]

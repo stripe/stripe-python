@@ -103,15 +103,15 @@ class AccountTokenCreateParamsIdentityAttestationsOwnershipDeclaration(
 class AccountTokenCreateParamsIdentityAttestationsPersonsProvided(TypedDict):
     directors: NotRequired[bool]
     """
-    Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+    Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
     """
     executives: NotRequired[bool]
     """
-    Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+    Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
     """
     owners: NotRequired[bool]
     """
-    Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+    Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
     """
     ownership_exemption_reason: NotRequired[
         Literal[

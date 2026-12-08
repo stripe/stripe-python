@@ -16,6 +16,12 @@ if TYPE_CHECKING:
     from stripe.v2.core.vault._network_token_service import (
         NetworkTokenService as NetworkTokenService,
     )
+    from stripe.v2.core.vault._outbound_route import (
+        OutboundRoute as OutboundRoute,
+    )
+    from stripe.v2.core.vault._outbound_route_service import (
+        OutboundRouteService as OutboundRouteService,
+    )
     from stripe.v2.core.vault._us_bank_account import (
         UsBankAccount as UsBankAccount,
     )
@@ -33,6 +39,11 @@ _import_map = {
     "NetworkToken": ("stripe.v2.core.vault._network_token", False),
     "NetworkTokenService": (
         "stripe.v2.core.vault._network_token_service",
+        False,
+    ),
+    "OutboundRoute": ("stripe.v2.core.vault._outbound_route", False),
+    "OutboundRouteService": (
+        "stripe.v2.core.vault._outbound_route_service",
         False,
     ),
     "UsBankAccount": ("stripe.v2.core.vault._us_bank_account", False),
