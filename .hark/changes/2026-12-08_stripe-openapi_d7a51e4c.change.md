@@ -3,6 +3,7 @@ title: Update generated code
 pr_url: https://github.com/stripe/stripe-python/pull/2016
 semver_level: minor
 is_stripe_api_change: true
+released_in_version: 17.2.0a3
 ---
 
 * Add support for new resources `PricingExperimentAssignment`, `PricingExperiment`, `v2.core.AccountMerge`, `v2.core.AccountTaxInformationRequirementsUpdateResult`, and `v2.core.vault.OutboundRoute`
