@@ -846,6 +846,34 @@ class TestStripeObject(object):
         # Verify that we're actually deep copying nested values.
         assert id(nested) != id(copied.nested)
 
+    @pytest.mark.parametrize("copy_method", [copy, deepcopy])
+    def test_copy_preserves_resource_class(self, copy_method):
+        customer = stripe.Customer.construct_from(
+            {"id": "cus_1", "object": "customer"}, "mykey"
+        )
+
+        copied = copy_method(customer)
+
+        assert type(copied) is stripe.Customer
+        assert copied == customer
+        assert hasattr(copied, "delete")
+
+    @pytest.mark.parametrize("copy_method", [copy, deepcopy])
+    def test_copy_preserves_list_object_class(self, copy_method):
+        list_object = stripe.ListObject.construct_from(
+            {
+                "object": "list",
+                "data": [{"id": "cus_1"}],
+                "url": "/v1/customers",
+            },
+            "mykey",
+        )
+
+        copied = copy_method(list_object)
+
+        assert type(copied) is stripe.ListObject
+        assert [c.id for c in copied] == ["cus_1"]
+
     def test_to_dict_recursive(self):
         foo = StripeObject.construct_from({"value": "foo"}, "mykey")
         bar = StripeObject.construct_from({"value": "bar"}, "mykey")
