@@ -7,6 +7,7 @@ import threading
 import asyncio
 import ssl
 from http.client import HTTPResponse
+from urllib.parse import urlparse
 
 # Used for global variables
 import stripe  # noqa: IMP101
@@ -1479,12 +1480,9 @@ class AIOHTTPClient(HTTPClient):
         args = (method, url)
         kwargs = {}
         if self._proxy:
-            proxy_urls = set(self._proxy.values())
-            if len(proxy_urls) > 1:
-                raise ValueError(
-                    "AIOHTTPClient does not support different proxies for HTTP and HTTPS."
-                )
-            kwargs["proxy"] = proxy_urls.pop()
+            proxy_url = self._proxy.get(urlparse(url).scheme)
+            if proxy_url:
+                kwargs["proxy"] = proxy_url
         if self._timeout:
             kwargs["timeout"] = self._timeout
 

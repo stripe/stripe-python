@@ -2451,19 +2451,29 @@ class TestAIOHTTPClient(ClientTestBase):
             proxy={"https": "http://slap/"}, _lib=mocked_request_lib
         )
 
-        _, kwargs = client._get_request_args_kwargs(
+        _, https_kwargs = client._get_request_args_kwargs(
             "get", "https://foo", {}, None
         )
-        assert kwargs["proxy"] == "http://slap/"
+        _, http_kwargs = client._get_request_args_kwargs(
+            "get", "http://foo", {}, None
+        )
+        assert https_kwargs["proxy"] == "http://slap/"
+        assert "proxy" not in http_kwargs
 
-    def test_different_proxies_are_rejected(self, mocked_request_lib):
+    def test_each_scheme_uses_its_own_proxy(self, mocked_request_lib):
         client = self.REQUEST_CLIENT(
             proxy={"http": "http://slap/", "https": "http://slop/"},
             _lib=mocked_request_lib,
         )
 
-        with pytest.raises(ValueError):
-            client._get_request_args_kwargs("get", "https://foo", {}, None)
+        _, https_kwargs = client._get_request_args_kwargs(
+            "get", "https://foo", {}, None
+        )
+        _, http_kwargs = client._get_request_args_kwargs(
+            "get", "http://foo", {}, None
+        )
+        assert https_kwargs["proxy"] == "http://slop/"
+        assert http_kwargs["proxy"] == "http://slap/"
 
 
 class TestAIOHTTPClientRetryBehavior(TestAIOHTTPClient):
