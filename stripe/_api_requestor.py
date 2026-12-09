@@ -417,13 +417,17 @@ class _APIRequestor(object):
         try:
             error_data = resp["error"]
         except (KeyError, TypeError):
+            error_data = None
+
+        if not isinstance(error_data, (dict, str)):
             self._record_response_error(INVALID_RESPONSE)
             raise error.APIError(
-                "Invalid response object from API: %r (HTTP response code "
-                "was %d)" % (rbody, rcode),
+                f"Invalid response object from API: {rbody!r} (HTTP response "
+                f"code was {rcode})",
                 rbody,
                 rcode,
                 resp,
+                rheaders,
             )
 
         err = None
@@ -622,7 +626,7 @@ class _APIRequestor(object):
         elif error_code == "unsupported_response_type":
             return oauth_error.UnsupportedResponseTypeError(*args)
 
-        return None
+        return oauth_error.OAuthError(*args)
 
     AI_AGENTS = [
         # aiAgents: The beginning of the section generated from our OpenAPI spec
@@ -940,8 +944,8 @@ class _APIRequestor(object):
         log_info("Stripe API response", path=abs_url, response_code=rcode)
         log_debug("API response body", body=rcontent)
 
-        if "Request-Id" in rheaders:
-            request_id = rheaders["Request-Id"]
+        if "request-id" in rheaders:
+            request_id = rheaders["request-id"]
             log_debug(
                 "Dashboard link for request",
                 link=dashboard_link(request_id),
@@ -1024,8 +1028,8 @@ class _APIRequestor(object):
         log_info("Stripe API response", path=abs_url, response_code=rcode)
         log_debug("API response body", body=rcontent)
 
-        if "Request-Id" in rheaders:
-            request_id = rheaders["Request-Id"]
+        if "request-id" in rheaders:
+            request_id = rheaders["request-id"]
             log_debug(
                 "Dashboard link for request",
                 link=dashboard_link(request_id),
@@ -1056,11 +1060,11 @@ class _APIRequestor(object):
         except Exception:
             self._record_response_error(INVALID_RESPONSE)
             raise error.APIError(
-                "Invalid response body from API: %s "
-                "(HTTP response code was %d)" % (rbody, rcode),
+                f"Invalid response body from API: {rbody} "
+                f"(HTTP response code was {rcode})",
                 cast(bytes, rbody),
                 rcode,
-                rheaders,
+                headers=cast(Dict[str, str], rheaders),
             )
         if self._should_handle_code_as_error(rcode):
             self._record_response_error(API_ERROR)
