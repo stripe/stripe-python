@@ -28,7 +28,7 @@ class TransactionService(StripeService):
         options: Optional["RequestOptions"] = None,
     ) -> "Transaction":
         """
-        Refund a test-mode Transaction.
+        Refund a Transaction in a sandbox.
         """
         return cast(
             "Transaction",
@@ -51,7 +51,7 @@ class TransactionService(StripeService):
         options: Optional["RequestOptions"] = None,
     ) -> "Transaction":
         """
-        Refund a test-mode Transaction.
+        Refund a Transaction in a sandbox.
         """
         return cast(
             "Transaction",

@@ -4596,7 +4596,7 @@ class PaymentIntentModifyParamsPaymentMethodOptions(TypedDict):
         "Literal['']|PaymentIntentModifyParamsPaymentMethodOptionsShopeepay"
     ]
     """
-    If this is a `shopeepay` PaymentMethod, this sub-hash contains details about the ShopeePay payment method options.
+    If this is a `shopeepay` PaymentMethod, this sub-hash contains details about the ShopeePay / SPayLater payment method options.
     """
     sofort: NotRequired[
         "Literal['']|PaymentIntentModifyParamsPaymentMethodOptionsSofort"

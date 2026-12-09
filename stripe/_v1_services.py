@@ -78,6 +78,7 @@ if TYPE_CHECKING:
     from stripe._payout_service import PayoutService
     from stripe._plan_service import PlanService
     from stripe._price_service import PriceService
+    from stripe._pricing_experiment_service import PricingExperimentService
     from stripe._privacy_service import PrivacyService
     from stripe._product_catalog_service import ProductCatalogService
     from stripe._product_service import ProductService
@@ -248,6 +249,10 @@ _subservices = {
     "payouts": ["stripe._payout_service", "PayoutService"],
     "plans": ["stripe._plan_service", "PlanService"],
     "prices": ["stripe._price_service", "PriceService"],
+    "pricing_experiments": [
+        "stripe._pricing_experiment_service",
+        "PricingExperimentService",
+    ],
     "privacy": ["stripe._privacy_service", "PrivacyService"],
     "products": ["stripe._product_service", "ProductService"],
     "product_catalog": [
@@ -367,6 +372,7 @@ class V1Services(StripeService):
     payouts: "PayoutService"
     plans: "PlanService"
     prices: "PriceService"
+    pricing_experiments: "PricingExperimentService"
     privacy: "PrivacyService"
     products: "ProductService"
     product_catalog: "ProductCatalogService"

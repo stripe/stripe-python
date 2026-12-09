@@ -51,7 +51,7 @@ class CustomerCreateParams(RequestOptions):
         List["CustomerCreateParamsMarketingAttribution"]
     ]
     """
-    Advertising attribution information for this customer. Only one attribution is supported.
+    Advertising attribution information for this customer. Up to 10 attributions are supported.
     """
     metadata: NotRequired[
         "Literal['']|Dict[str, str]|UntypedStripeObject[str]"

@@ -41,7 +41,7 @@ class AuthorizationCaptureParams(TypedDict):
 class AuthorizationCaptureParamsNetworkData(TypedDict):
     acquirer_reference_number: NotRequired[str]
     """
-    Optional. A test value to populate network_data.acquirer_reference_number on the resulting Issuing Transaction. Must contain only digits and be at most 23 characters long. This value is intended only for integration validation in testmode and does not need to correspond to a real network-assigned acquirer reference number.
+    Optional. A test value to populate network_data.acquirer_reference_number on the resulting Issuing Transaction. Must contain only digits and be at most 23 characters long. This value is intended only for integration validation in a sandbox and doesn't need to correspond to a real network-assigned acquirer reference number.
     """
 
 

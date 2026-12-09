@@ -49,6 +49,31 @@ class InvoiceLineItem(UpdateableAPIResource["InvoiceLineItem"]):
         """
 
     class Parent(StripeObject):
+        class ContractDetails(StripeObject):
+            class Term(StripeObject):
+                role: Union[Literal["override", "source"], str]
+                """
+                Whether the term supplies the source price or an applied override.
+                """
+                term: str
+                """
+                The contract term applied to this item.
+                """
+
+            contract: str
+            """
+            The contract that generated this line item
+            """
+            invoice_item: str
+            """
+            The invoice item that generated this line item
+            """
+            terms: Optional[List[Term]]
+            """
+            The saved source term followed by applied override terms, or null when references were not recorded.
+            """
+            _inner_class_types = {"terms": Term}
+
         class InvoiceItemDetails(StripeObject):
             class ProrationDetails(StripeObject):
                 class CreditedItems(StripeObject):
@@ -193,6 +218,10 @@ class InvoiceLineItem(UpdateableAPIResource["InvoiceLineItem"]):
             """
             _inner_class_types = {"proration_details": ProrationDetails}
 
+        contract_details: Optional[ContractDetails]
+        """
+        Details about the contract that generated this line item
+        """
         invoice_item_details: Optional[InvoiceItemDetails]
         """
         Details about the invoice item that generated this line item
@@ -217,6 +246,7 @@ class InvoiceLineItem(UpdateableAPIResource["InvoiceLineItem"]):
         """
         type: Union[
             Literal[
+                "contract_details",
                 "invoice_item_details",
                 "pricing_plan_subscription_details",
                 "rate_card_subscription_details",
@@ -229,6 +259,7 @@ class InvoiceLineItem(UpdateableAPIResource["InvoiceLineItem"]):
         The type of parent that generated this line item
         """
         _inner_class_types = {
+            "contract_details": ContractDetails,
             "invoice_item_details": InvoiceItemDetails,
             "pricing_plan_subscription_details": PricingPlanSubscriptionDetails,
             "rate_card_subscription_details": RateCardSubscriptionDetails,
@@ -456,7 +487,7 @@ class InvoiceLineItem(UpdateableAPIResource["InvoiceLineItem"]):
     """
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     margin_amounts: Optional[List[MarginAmount]]
     """

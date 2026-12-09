@@ -4,6 +4,13 @@ from importlib import import_module
 from typing_extensions import TYPE_CHECKING
 
 if TYPE_CHECKING:
+    from stripe.params.v2.core.accounts._merge_create_params import (
+        MergeCreateParams as MergeCreateParams,
+        MergeCreateParamsSource as MergeCreateParamsSource,
+    )
+    from stripe.params.v2.core.accounts._merge_retrieve_params import (
+        MergeRetrieveParams as MergeRetrieveParams,
+    )
     from stripe.params.v2.core.accounts._person_create_params import (
         PersonCreateParams as PersonCreateParams,
         PersonCreateParamsAdditionalAddress as PersonCreateParamsAdditionalAddress,
@@ -94,6 +101,18 @@ if TYPE_CHECKING:
 
 # name -> (import_target, is_submodule)
 _import_map = {
+    "MergeCreateParams": (
+        "stripe.params.v2.core.accounts._merge_create_params",
+        False,
+    ),
+    "MergeCreateParamsSource": (
+        "stripe.params.v2.core.accounts._merge_create_params",
+        False,
+    ),
+    "MergeRetrieveParams": (
+        "stripe.params.v2.core.accounts._merge_retrieve_params",
+        False,
+    ),
     "PersonCreateParams": (
         "stripe.params.v2.core.accounts._person_create_params",
         False,

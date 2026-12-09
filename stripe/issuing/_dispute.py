@@ -540,7 +540,7 @@ class Dispute(
     """
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     loss_reason: Optional[
         Union[
@@ -847,7 +847,7 @@ class Dispute(
             cls, dispute: str, /, **params: Unpack["DisputeCloseParams"]
         ) -> "Dispute":
             """
-            Test helper: closes a test-mode Issuing dispute as won or lost.
+            Test helper: closes an Issuing dispute in a sandbox as won or lost.
             """
             return cast(
                 "Dispute",
@@ -866,21 +866,21 @@ class Dispute(
             dispute: str, /, **params: Unpack["DisputeCloseParams"]
         ) -> "Dispute":
             """
-            Test helper: closes a test-mode Issuing dispute as won or lost.
+            Test helper: closes an Issuing dispute in a sandbox as won or lost.
             """
             ...
 
         @overload
         def close(self, **params: Unpack["DisputeCloseParams"]) -> "Dispute":
             """
-            Test helper: closes a test-mode Issuing dispute as won or lost.
+            Test helper: closes an Issuing dispute in a sandbox as won or lost.
             """
             ...
 
         @class_method_variant("_cls_close")
         def close(self, **params: Unpack["DisputeCloseParams"]) -> "Dispute":
             """
-            Test helper: closes a test-mode Issuing dispute as won or lost.
+            Test helper: closes an Issuing dispute in a sandbox as won or lost.
             """
             return cast(
                 "Dispute",
@@ -898,7 +898,7 @@ class Dispute(
             cls, dispute: str, /, **params: Unpack["DisputeCloseParams"]
         ) -> "Dispute":
             """
-            Test helper: closes a test-mode Issuing dispute as won or lost.
+            Test helper: closes an Issuing dispute in a sandbox as won or lost.
             """
             return cast(
                 "Dispute",
@@ -917,7 +917,7 @@ class Dispute(
             dispute: str, /, **params: Unpack["DisputeCloseParams"]
         ) -> "Dispute":
             """
-            Test helper: closes a test-mode Issuing dispute as won or lost.
+            Test helper: closes an Issuing dispute in a sandbox as won or lost.
             """
             ...
 
@@ -926,7 +926,7 @@ class Dispute(
             self, **params: Unpack["DisputeCloseParams"]
         ) -> "Dispute":
             """
-            Test helper: closes a test-mode Issuing dispute as won or lost.
+            Test helper: closes an Issuing dispute in a sandbox as won or lost.
             """
             ...
 
@@ -935,7 +935,7 @@ class Dispute(
             self, **params: Unpack["DisputeCloseParams"]
         ) -> "Dispute":
             """
-            Test helper: closes a test-mode Issuing dispute as won or lost.
+            Test helper: closes an Issuing dispute in a sandbox as won or lost.
             """
             return cast(
                 "Dispute",
@@ -956,7 +956,7 @@ class Dispute(
             **params: Unpack["DisputeProvisionalCreditParams"],
         ) -> "Dispute":
             """
-            Test helper: overrides the grant_deadline and revocable_after timestamps on a test-mode Issuing dispute's provisional credit, allowing tests to simulate timer-driven status transitions without waiting for real regulatory deadlines to pass.
+            Test helper: overrides the grant_deadline and revocable_after timestamps on an Issuing dispute's provisional credit in a sandbox, allowing tests to simulate timer-driven status transitions without waiting for real regulatory deadlines to pass.
             """
             return cast(
                 "Dispute",
@@ -975,7 +975,7 @@ class Dispute(
             dispute: str, /, **params: Unpack["DisputeProvisionalCreditParams"]
         ) -> "Dispute":
             """
-            Test helper: overrides the grant_deadline and revocable_after timestamps on a test-mode Issuing dispute's provisional credit, allowing tests to simulate timer-driven status transitions without waiting for real regulatory deadlines to pass.
+            Test helper: overrides the grant_deadline and revocable_after timestamps on an Issuing dispute's provisional credit in a sandbox, allowing tests to simulate timer-driven status transitions without waiting for real regulatory deadlines to pass.
             """
             ...
 
@@ -984,7 +984,7 @@ class Dispute(
             self, **params: Unpack["DisputeProvisionalCreditParams"]
         ) -> "Dispute":
             """
-            Test helper: overrides the grant_deadline and revocable_after timestamps on a test-mode Issuing dispute's provisional credit, allowing tests to simulate timer-driven status transitions without waiting for real regulatory deadlines to pass.
+            Test helper: overrides the grant_deadline and revocable_after timestamps on an Issuing dispute's provisional credit in a sandbox, allowing tests to simulate timer-driven status transitions without waiting for real regulatory deadlines to pass.
             """
             ...
 
@@ -993,7 +993,7 @@ class Dispute(
             self, **params: Unpack["DisputeProvisionalCreditParams"]
         ) -> "Dispute":
             """
-            Test helper: overrides the grant_deadline and revocable_after timestamps on a test-mode Issuing dispute's provisional credit, allowing tests to simulate timer-driven status transitions without waiting for real regulatory deadlines to pass.
+            Test helper: overrides the grant_deadline and revocable_after timestamps on an Issuing dispute's provisional credit in a sandbox, allowing tests to simulate timer-driven status transitions without waiting for real regulatory deadlines to pass.
             """
             return cast(
                 "Dispute",
@@ -1014,7 +1014,7 @@ class Dispute(
             **params: Unpack["DisputeProvisionalCreditParams"],
         ) -> "Dispute":
             """
-            Test helper: overrides the grant_deadline and revocable_after timestamps on a test-mode Issuing dispute's provisional credit, allowing tests to simulate timer-driven status transitions without waiting for real regulatory deadlines to pass.
+            Test helper: overrides the grant_deadline and revocable_after timestamps on an Issuing dispute's provisional credit in a sandbox, allowing tests to simulate timer-driven status transitions without waiting for real regulatory deadlines to pass.
             """
             return cast(
                 "Dispute",
@@ -1033,7 +1033,7 @@ class Dispute(
             dispute: str, /, **params: Unpack["DisputeProvisionalCreditParams"]
         ) -> "Dispute":
             """
-            Test helper: overrides the grant_deadline and revocable_after timestamps on a test-mode Issuing dispute's provisional credit, allowing tests to simulate timer-driven status transitions without waiting for real regulatory deadlines to pass.
+            Test helper: overrides the grant_deadline and revocable_after timestamps on an Issuing dispute's provisional credit in a sandbox, allowing tests to simulate timer-driven status transitions without waiting for real regulatory deadlines to pass.
             """
             ...
 
@@ -1042,7 +1042,7 @@ class Dispute(
             self, **params: Unpack["DisputeProvisionalCreditParams"]
         ) -> "Dispute":
             """
-            Test helper: overrides the grant_deadline and revocable_after timestamps on a test-mode Issuing dispute's provisional credit, allowing tests to simulate timer-driven status transitions without waiting for real regulatory deadlines to pass.
+            Test helper: overrides the grant_deadline and revocable_after timestamps on an Issuing dispute's provisional credit in a sandbox, allowing tests to simulate timer-driven status transitions without waiting for real regulatory deadlines to pass.
             """
             ...
 
@@ -1051,7 +1051,7 @@ class Dispute(
             self, **params: Unpack["DisputeProvisionalCreditParams"]
         ) -> "Dispute":
             """
-            Test helper: overrides the grant_deadline and revocable_after timestamps on a test-mode Issuing dispute's provisional credit, allowing tests to simulate timer-driven status transitions without waiting for real regulatory deadlines to pass.
+            Test helper: overrides the grant_deadline and revocable_after timestamps on an Issuing dispute's provisional credit in a sandbox, allowing tests to simulate timer-driven status transitions without waiting for real regulatory deadlines to pass.
             """
             return cast(
                 "Dispute",
@@ -1074,7 +1074,7 @@ class Dispute(
             ],
         ) -> "Dispute":
             """
-            Test helper: populates network_lifecycle.dispute_response on a test-mode Visa Issuing Dispute using placeholder file tokens. Only supported for Visa disputes.
+            Test helper: populates network_lifecycle.dispute_response on a Visa Issuing Dispute in a sandbox using placeholder file tokens. Only supported for Visa disputes.
             """
             return cast(
                 "Dispute",
@@ -1097,7 +1097,7 @@ class Dispute(
             ],
         ) -> "Dispute":
             """
-            Test helper: populates network_lifecycle.dispute_response on a test-mode Visa Issuing Dispute using placeholder file tokens. Only supported for Visa disputes.
+            Test helper: populates network_lifecycle.dispute_response on a Visa Issuing Dispute in a sandbox using placeholder file tokens. Only supported for Visa disputes.
             """
             ...
 
@@ -1109,7 +1109,7 @@ class Dispute(
             ],
         ) -> "Dispute":
             """
-            Test helper: populates network_lifecycle.dispute_response on a test-mode Visa Issuing Dispute using placeholder file tokens. Only supported for Visa disputes.
+            Test helper: populates network_lifecycle.dispute_response on a Visa Issuing Dispute in a sandbox using placeholder file tokens. Only supported for Visa disputes.
             """
             ...
 
@@ -1123,7 +1123,7 @@ class Dispute(
             ],
         ) -> "Dispute":
             """
-            Test helper: populates network_lifecycle.dispute_response on a test-mode Visa Issuing Dispute using placeholder file tokens. Only supported for Visa disputes.
+            Test helper: populates network_lifecycle.dispute_response on a Visa Issuing Dispute in a sandbox using placeholder file tokens. Only supported for Visa disputes.
             """
             return cast(
                 "Dispute",
@@ -1146,7 +1146,7 @@ class Dispute(
             ],
         ) -> "Dispute":
             """
-            Test helper: populates network_lifecycle.dispute_response on a test-mode Visa Issuing Dispute using placeholder file tokens. Only supported for Visa disputes.
+            Test helper: populates network_lifecycle.dispute_response on a Visa Issuing Dispute in a sandbox using placeholder file tokens. Only supported for Visa disputes.
             """
             return cast(
                 "Dispute",
@@ -1169,7 +1169,7 @@ class Dispute(
             ],
         ) -> "Dispute":
             """
-            Test helper: populates network_lifecycle.dispute_response on a test-mode Visa Issuing Dispute using placeholder file tokens. Only supported for Visa disputes.
+            Test helper: populates network_lifecycle.dispute_response on a Visa Issuing Dispute in a sandbox using placeholder file tokens. Only supported for Visa disputes.
             """
             ...
 
@@ -1181,7 +1181,7 @@ class Dispute(
             ],
         ) -> "Dispute":
             """
-            Test helper: populates network_lifecycle.dispute_response on a test-mode Visa Issuing Dispute using placeholder file tokens. Only supported for Visa disputes.
+            Test helper: populates network_lifecycle.dispute_response on a Visa Issuing Dispute in a sandbox using placeholder file tokens. Only supported for Visa disputes.
             """
             ...
 
@@ -1195,7 +1195,7 @@ class Dispute(
             ],
         ) -> "Dispute":
             """
-            Test helper: populates network_lifecycle.dispute_response on a test-mode Visa Issuing Dispute using placeholder file tokens. Only supported for Visa disputes.
+            Test helper: populates network_lifecycle.dispute_response on a Visa Issuing Dispute in a sandbox using placeholder file tokens. Only supported for Visa disputes.
             """
             return cast(
                 "Dispute",
@@ -1218,7 +1218,7 @@ class Dispute(
             ],
         ) -> "Dispute":
             """
-            Test helper: populates network_lifecycle.pre_arbitration_response on a test-mode Visa Issuing Dispute using placeholder file tokens. Only supported for Visa disputes in the collaboration flow.
+            Test helper: populates network_lifecycle.pre_arbitration_response on a Visa Issuing Dispute in a sandbox using placeholder file tokens. Only supported for Visa disputes in the collaboration flow.
             """
             return cast(
                 "Dispute",
@@ -1241,7 +1241,7 @@ class Dispute(
             ],
         ) -> "Dispute":
             """
-            Test helper: populates network_lifecycle.pre_arbitration_response on a test-mode Visa Issuing Dispute using placeholder file tokens. Only supported for Visa disputes in the collaboration flow.
+            Test helper: populates network_lifecycle.pre_arbitration_response on a Visa Issuing Dispute in a sandbox using placeholder file tokens. Only supported for Visa disputes in the collaboration flow.
             """
             ...
 
@@ -1253,7 +1253,7 @@ class Dispute(
             ],
         ) -> "Dispute":
             """
-            Test helper: populates network_lifecycle.pre_arbitration_response on a test-mode Visa Issuing Dispute using placeholder file tokens. Only supported for Visa disputes in the collaboration flow.
+            Test helper: populates network_lifecycle.pre_arbitration_response on a Visa Issuing Dispute in a sandbox using placeholder file tokens. Only supported for Visa disputes in the collaboration flow.
             """
             ...
 
@@ -1267,7 +1267,7 @@ class Dispute(
             ],
         ) -> "Dispute":
             """
-            Test helper: populates network_lifecycle.pre_arbitration_response on a test-mode Visa Issuing Dispute using placeholder file tokens. Only supported for Visa disputes in the collaboration flow.
+            Test helper: populates network_lifecycle.pre_arbitration_response on a Visa Issuing Dispute in a sandbox using placeholder file tokens. Only supported for Visa disputes in the collaboration flow.
             """
             return cast(
                 "Dispute",
@@ -1290,7 +1290,7 @@ class Dispute(
             ],
         ) -> "Dispute":
             """
-            Test helper: populates network_lifecycle.pre_arbitration_response on a test-mode Visa Issuing Dispute using placeholder file tokens. Only supported for Visa disputes in the collaboration flow.
+            Test helper: populates network_lifecycle.pre_arbitration_response on a Visa Issuing Dispute in a sandbox using placeholder file tokens. Only supported for Visa disputes in the collaboration flow.
             """
             return cast(
                 "Dispute",
@@ -1313,7 +1313,7 @@ class Dispute(
             ],
         ) -> "Dispute":
             """
-            Test helper: populates network_lifecycle.pre_arbitration_response on a test-mode Visa Issuing Dispute using placeholder file tokens. Only supported for Visa disputes in the collaboration flow.
+            Test helper: populates network_lifecycle.pre_arbitration_response on a Visa Issuing Dispute in a sandbox using placeholder file tokens. Only supported for Visa disputes in the collaboration flow.
             """
             ...
 
@@ -1325,7 +1325,7 @@ class Dispute(
             ],
         ) -> "Dispute":
             """
-            Test helper: populates network_lifecycle.pre_arbitration_response on a test-mode Visa Issuing Dispute using placeholder file tokens. Only supported for Visa disputes in the collaboration flow.
+            Test helper: populates network_lifecycle.pre_arbitration_response on a Visa Issuing Dispute in a sandbox using placeholder file tokens. Only supported for Visa disputes in the collaboration flow.
             """
             ...
 
@@ -1339,7 +1339,7 @@ class Dispute(
             ],
         ) -> "Dispute":
             """
-            Test helper: populates network_lifecycle.pre_arbitration_response on a test-mode Visa Issuing Dispute using placeholder file tokens. Only supported for Visa disputes in the collaboration flow.
+            Test helper: populates network_lifecycle.pre_arbitration_response on a Visa Issuing Dispute in a sandbox using placeholder file tokens. Only supported for Visa disputes in the collaboration flow.
             """
             return cast(
                 "Dispute",
@@ -1362,7 +1362,7 @@ class Dispute(
             ],
         ) -> "Dispute":
             """
-            Test helper: populates network_lifecycle.pre_arbitration_submission on a test-mode Visa Issuing Dispute using placeholder file tokens. Only supported for Visa disputes.
+            Test helper: populates network_lifecycle.pre_arbitration_submission on a Visa Issuing Dispute in a sandbox using placeholder file tokens. Only supported for Visa disputes.
             """
             return cast(
                 "Dispute",
@@ -1385,7 +1385,7 @@ class Dispute(
             ],
         ) -> "Dispute":
             """
-            Test helper: populates network_lifecycle.pre_arbitration_submission on a test-mode Visa Issuing Dispute using placeholder file tokens. Only supported for Visa disputes.
+            Test helper: populates network_lifecycle.pre_arbitration_submission on a Visa Issuing Dispute in a sandbox using placeholder file tokens. Only supported for Visa disputes.
             """
             ...
 
@@ -1397,7 +1397,7 @@ class Dispute(
             ],
         ) -> "Dispute":
             """
-            Test helper: populates network_lifecycle.pre_arbitration_submission on a test-mode Visa Issuing Dispute using placeholder file tokens. Only supported for Visa disputes.
+            Test helper: populates network_lifecycle.pre_arbitration_submission on a Visa Issuing Dispute in a sandbox using placeholder file tokens. Only supported for Visa disputes.
             """
             ...
 
@@ -1411,7 +1411,7 @@ class Dispute(
             ],
         ) -> "Dispute":
             """
-            Test helper: populates network_lifecycle.pre_arbitration_submission on a test-mode Visa Issuing Dispute using placeholder file tokens. Only supported for Visa disputes.
+            Test helper: populates network_lifecycle.pre_arbitration_submission on a Visa Issuing Dispute in a sandbox using placeholder file tokens. Only supported for Visa disputes.
             """
             return cast(
                 "Dispute",
@@ -1434,7 +1434,7 @@ class Dispute(
             ],
         ) -> "Dispute":
             """
-            Test helper: populates network_lifecycle.pre_arbitration_submission on a test-mode Visa Issuing Dispute using placeholder file tokens. Only supported for Visa disputes.
+            Test helper: populates network_lifecycle.pre_arbitration_submission on a Visa Issuing Dispute in a sandbox using placeholder file tokens. Only supported for Visa disputes.
             """
             return cast(
                 "Dispute",
@@ -1457,7 +1457,7 @@ class Dispute(
             ],
         ) -> "Dispute":
             """
-            Test helper: populates network_lifecycle.pre_arbitration_submission on a test-mode Visa Issuing Dispute using placeholder file tokens. Only supported for Visa disputes.
+            Test helper: populates network_lifecycle.pre_arbitration_submission on a Visa Issuing Dispute in a sandbox using placeholder file tokens. Only supported for Visa disputes.
             """
             ...
 
@@ -1469,7 +1469,7 @@ class Dispute(
             ],
         ) -> "Dispute":
             """
-            Test helper: populates network_lifecycle.pre_arbitration_submission on a test-mode Visa Issuing Dispute using placeholder file tokens. Only supported for Visa disputes.
+            Test helper: populates network_lifecycle.pre_arbitration_submission on a Visa Issuing Dispute in a sandbox using placeholder file tokens. Only supported for Visa disputes.
             """
             ...
 
@@ -1483,7 +1483,7 @@ class Dispute(
             ],
         ) -> "Dispute":
             """
-            Test helper: populates network_lifecycle.pre_arbitration_submission on a test-mode Visa Issuing Dispute using placeholder file tokens. Only supported for Visa disputes.
+            Test helper: populates network_lifecycle.pre_arbitration_submission on a Visa Issuing Dispute in a sandbox using placeholder file tokens. Only supported for Visa disputes.
             """
             return cast(
                 "Dispute",

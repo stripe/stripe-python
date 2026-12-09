@@ -262,6 +262,10 @@ class VerificationReport(ListableAPIResource["VerificationReport"]):
         """
         The observed number of days the email address has existed.
         """
+        ownership_verified: Optional[bool]
+        """
+        Whether ownership of the email address has been verified.
+        """
         phone_match_confidence: Optional[
             Union[Literal["highest", "low", "normal", "unknown"], str]
         ]
@@ -425,6 +429,10 @@ class VerificationReport(ListableAPIResource["VerificationReport"]):
         observed_phone_tenure_days: Optional[float]
         """
         The observed number of days the person has owned the phone number.
+        """
+        ownership_verified: Optional[bool]
+        """
+        Whether ownership of the phone number has been verified.
         """
         phone: Optional[str]
         """
@@ -830,7 +838,7 @@ class VerificationReport(ListableAPIResource["VerificationReport"]):
     """
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     object: Literal["identity.verification_report"]
     """

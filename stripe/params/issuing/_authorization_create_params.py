@@ -15,6 +15,10 @@ class AuthorizationCreateParams(RequestOptions):
     """
     Detailed breakdown of amount components. These amounts are denominated in `currency` and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).
     """
+    atm_data: NotRequired["AuthorizationCreateParamsAtmData"]
+    """
+    Details about ATM activity to simulate. Only allowed when `merchant_data.category` is `automated_cash_disburse`.
+    """
     authorization_method: NotRequired[
         "Literal['chip', 'contactless', 'keyed_in', 'online', 'swipe']|str"
     ]
@@ -118,6 +122,17 @@ class AuthorizationCreateParamsAmountDetails(TypedDict):
     cashback_amount: NotRequired[int]
     """
     The amount of cash requested by the cardholder.
+    """
+
+
+class AuthorizationCreateParamsAtmData(TypedDict):
+    location_descriptor: NotRequired[str]
+    """
+    The ATM location to simulate, such as a street address or branch descriptor.
+    """
+    name_descriptor: NotRequired[str]
+    """
+    The ATM institution or operator name, label, or identifier to simulate.
     """
 
 

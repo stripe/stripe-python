@@ -126,6 +126,7 @@ if TYPE_CHECKING:
     from stripe._payout_service import PayoutService
     from stripe._plan_service import PlanService
     from stripe._price_service import PriceService
+    from stripe._pricing_experiment_service import PricingExperimentService
     from stripe._privacy_service import PrivacyService
     from stripe._product_service import ProductService
     from stripe._product_catalog_service import ProductCatalogService
@@ -1125,6 +1126,17 @@ class StripeClient(object):
     )
     def prices(self) -> "PriceService":
         return self.v1.prices
+
+    @property
+    @deprecated(
+        """
+        StripeClient.pricing_experiments is deprecated, use StripeClient.v1.pricing_experiments instead.
+          All functionality under it has been copied over to StripeClient.v1.pricing_experiments.
+          See [migration guide](https://github.com/stripe/stripe-python/wiki/v1-namespace-in-StripeClient) for more on this and tips on migrating to the new v1 namespace.
+        """,
+    )
+    def pricing_experiments(self) -> "PricingExperimentService":
+        return self.v1.pricing_experiments
 
     @property
     @deprecated(

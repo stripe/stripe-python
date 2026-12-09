@@ -34,6 +34,7 @@ class PaymentEvaluationCreateParams(RequestOptions):
             Union[
                 Literal[
                     "bank_initiated_return",
+                    "bot",
                     "card_testing",
                     "early_fraud_warning",
                     "fraudulent_dispute",
@@ -44,7 +45,7 @@ class PaymentEvaluationCreateParams(RequestOptions):
         ]
     ]
     """
-    The signals to return in the Payment Evaluation response. Must include `fraudulent_payment`. If omitted, only `fraudulent_payment` is returned.
+    The signals to return in the Payment Evaluation response. Must include `fraudulent_payment`. If omitted for a tokenized card payment, the default signals are `fraudulent_payment`, `fraudulent_dispute`, and `early_fraud_warning`.
     """
 
 

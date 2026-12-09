@@ -100,7 +100,7 @@ class IssuingAuthorizationEvaluationCreateParamsAuthorizationDetails(
     """
     reference: str
     """
-    User's specified unique ID for this authorization attempt (e.g., RRN or internal reference).
+    Unique ID you provide for this authorization attempt (for example, an RRN or an internal reference).
     """
 
 

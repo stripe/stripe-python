@@ -27,16 +27,16 @@ class Authorization(APIResource["Authorization"]):
     class AccountHolder(StripeObject):
         account: Optional[ExpandableField["Account"]]
         """
-        The ID of the Stripe account that this account belongs to. Only available when `account_holder.type` is `account`.
+        The ID of the Stripe account that is the account holder. Only available when `account_holder.type` is `account`.
         """
         customer: Optional[ExpandableField["Customer"]]
         """
-        The ID for an Account representing a customer that this account belongs to. Only available when `account_holder.type` is `customer`.
+        The ID for an Account representing a customer that is the account holder. Only available when `account_holder.type` is `customer`.
         """
         customer_account: Optional[str]
         type: Union[Literal["account", "customer"], str]
         """
-        Type of account holder that this account belongs to.
+        Type of account holder.
         """
 
     class StatusDetails(StripeObject):
@@ -78,7 +78,7 @@ class Authorization(APIResource["Authorization"]):
     """
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     object: Literal["financial_connections.authorization"]
     """

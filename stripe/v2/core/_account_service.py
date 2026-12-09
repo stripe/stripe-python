@@ -26,14 +26,22 @@ if TYPE_CHECKING:
     from stripe.params.v2.core._account_update_params import (
         AccountUpdateParams,
     )
+    from stripe.params.v2.core._account_update_tax_information_requirements_params import (
+        AccountUpdateTaxInformationRequirementsParams,
+    )
     from stripe.v2._list_object import ListObject
     from stripe.v2.core._account import Account
+    from stripe.v2.core._account_tax_information_requirements_update_result import (
+        AccountTaxInformationRequirementsUpdateResult,
+    )
+    from stripe.v2.core.accounts._merge_service import MergeService
     from stripe.v2.core.accounts._person_service import PersonService
     from stripe.v2.core.accounts._person_token_service import (
         PersonTokenService,
     )
 
 _subservices = {
+    "merges": ["stripe.v2.core.accounts._merge_service", "MergeService"],
     "persons": ["stripe.v2.core.accounts._person_service", "PersonService"],
     "person_tokens": [
         "stripe.v2.core.accounts._person_token_service",
@@ -43,6 +51,7 @@ _subservices = {
 
 
 class AccountService(StripeService):
+    merges: "MergeService"
     persons: "PersonService"
     person_tokens: "PersonTokenService"
 
@@ -389,6 +398,58 @@ class AccountService(StripeService):
             await self._request_async(
                 "post",
                 "/v2/core/accounts/{id}/unreject".format(id=sanitize_id(id)),
+                base_address="api",
+                params=params,
+                options=options,
+            ),
+        )
+
+    def update_tax_information_requirements(
+        self,
+        id: str,
+        /,
+        params: Optional[
+            "AccountUpdateTaxInformationRequirementsParams"
+        ] = None,
+        options: Optional["RequestOptions"] = None,
+    ) -> "AccountTaxInformationRequirementsUpdateResult":
+        """
+        Updates W-8/W-9 collection enrollment for an Account with a recipient configuration.
+        Requesting collection is not supported for Accounts with a merchant configuration.
+        """
+        return cast(
+            "AccountTaxInformationRequirementsUpdateResult",
+            self._request(
+                "post",
+                "/v2/core/accounts/{id}/update_tax_information_requirements".format(
+                    id=sanitize_id(id),
+                ),
+                base_address="api",
+                params=params,
+                options=options,
+            ),
+        )
+
+    async def update_tax_information_requirements_async(
+        self,
+        id: str,
+        /,
+        params: Optional[
+            "AccountUpdateTaxInformationRequirementsParams"
+        ] = None,
+        options: Optional["RequestOptions"] = None,
+    ) -> "AccountTaxInformationRequirementsUpdateResult":
+        """
+        Updates W-8/W-9 collection enrollment for an Account with a recipient configuration.
+        Requesting collection is not supported for Accounts with a merchant configuration.
+        """
+        return cast(
+            "AccountTaxInformationRequirementsUpdateResult",
+            await self._request_async(
+                "post",
+                "/v2/core/accounts/{id}/update_tax_information_requirements".format(
+                    id=sanitize_id(id),
+                ),
                 base_address="api",
                 params=params,
                 options=options,

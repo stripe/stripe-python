@@ -1062,6 +1062,24 @@ if TYPE_CHECKING:
     from stripe.events._v2_core_account_link_returned_event import (
         V2CoreAccountLinkReturnedEventNotification,
     )
+    from stripe.events._v2_core_account_merge_created_event import (
+        V2CoreAccountMergeCreatedEventNotification,
+    )
+    from stripe.events._v2_core_account_merge_failed_event import (
+        V2CoreAccountMergeFailedEventNotification,
+    )
+    from stripe.events._v2_core_account_merge_pending_event import (
+        V2CoreAccountMergePendingEventNotification,
+    )
+    from stripe.events._v2_core_account_merge_reverted_event import (
+        V2CoreAccountMergeRevertedEventNotification,
+    )
+    from stripe.events._v2_core_account_merge_succeeded_event import (
+        V2CoreAccountMergeSucceededEventNotification,
+    )
+    from stripe.events._v2_core_account_merge_updated_event import (
+        V2CoreAccountMergeUpdatedEventNotification,
+    )
     from stripe.events._v2_core_account_person_created_event import (
         V2CoreAccountPersonCreatedEventNotification,
     )
@@ -1250,6 +1268,15 @@ if TYPE_CHECKING:
     )
     from stripe.events._v2_core_vault_network_token_suspended_event import (
         V2CoreVaultNetworkTokenSuspendedEventNotification,
+    )
+    from stripe.events._v2_core_vault_outbound_route_created_event import (
+        V2CoreVaultOutboundRouteCreatedEventNotification,
+    )
+    from stripe.events._v2_core_vault_outbound_route_deleted_event import (
+        V2CoreVaultOutboundRouteDeletedEventNotification,
+    )
+    from stripe.events._v2_core_vault_outbound_route_updated_event import (
+        V2CoreVaultOutboundRouteUpdatedEventNotification,
     )
     from stripe.events._v2_data_query_run_created_event import (
         V2DataQueryRunCreatedEventNotification,
@@ -6318,6 +6345,84 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         )
         return func
 
+    def on_v2_core_account_merge_created(
+        self,
+        func: "Callable[[V2CoreAccountMergeCreatedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V2CoreAccountMergeCreatedEvent` (`v2.core.account_merge.created`) event notification.
+        """
+        self._register(
+            "v2.core.account_merge.created",
+            func,
+        )
+        return func
+
+    def on_v2_core_account_merge_failed(
+        self,
+        func: "Callable[[V2CoreAccountMergeFailedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V2CoreAccountMergeFailedEvent` (`v2.core.account_merge.failed`) event notification.
+        """
+        self._register(
+            "v2.core.account_merge.failed",
+            func,
+        )
+        return func
+
+    def on_v2_core_account_merge_pending(
+        self,
+        func: "Callable[[V2CoreAccountMergePendingEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V2CoreAccountMergePendingEvent` (`v2.core.account_merge.pending`) event notification.
+        """
+        self._register(
+            "v2.core.account_merge.pending",
+            func,
+        )
+        return func
+
+    def on_v2_core_account_merge_reverted(
+        self,
+        func: "Callable[[V2CoreAccountMergeRevertedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V2CoreAccountMergeRevertedEvent` (`v2.core.account_merge.reverted`) event notification.
+        """
+        self._register(
+            "v2.core.account_merge.reverted",
+            func,
+        )
+        return func
+
+    def on_v2_core_account_merge_succeeded(
+        self,
+        func: "Callable[[V2CoreAccountMergeSucceededEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V2CoreAccountMergeSucceededEvent` (`v2.core.account_merge.succeeded`) event notification.
+        """
+        self._register(
+            "v2.core.account_merge.succeeded",
+            func,
+        )
+        return func
+
+    def on_v2_core_account_merge_updated(
+        self,
+        func: "Callable[[V2CoreAccountMergeUpdatedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V2CoreAccountMergeUpdatedEvent` (`v2.core.account_merge.updated`) event notification.
+        """
+        self._register(
+            "v2.core.account_merge.updated",
+            func,
+        )
+        return func
+
     def on_v2_core_account_person_created(
         self,
         func: "Callable[[V2CoreAccountPersonCreatedEventNotification, StripeClient], CallbackReturn]",
@@ -7133,6 +7238,45 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         """
         self._register(
             "v2.core.vault.network_token.suspended",
+            func,
+        )
+        return func
+
+    def on_v2_core_vault_outbound_route_created(
+        self,
+        func: "Callable[[V2CoreVaultOutboundRouteCreatedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V2CoreVaultOutboundRouteCreatedEvent` (`v2.core.vault.outbound_route.created`) event notification.
+        """
+        self._register(
+            "v2.core.vault.outbound_route.created",
+            func,
+        )
+        return func
+
+    def on_v2_core_vault_outbound_route_deleted(
+        self,
+        func: "Callable[[V2CoreVaultOutboundRouteDeletedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V2CoreVaultOutboundRouteDeletedEvent` (`v2.core.vault.outbound_route.deleted`) event notification.
+        """
+        self._register(
+            "v2.core.vault.outbound_route.deleted",
+            func,
+        )
+        return func
+
+    def on_v2_core_vault_outbound_route_updated(
+        self,
+        func: "Callable[[V2CoreVaultOutboundRouteUpdatedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V2CoreVaultOutboundRouteUpdatedEvent` (`v2.core.vault.outbound_route.updated`) event notification.
+        """
+        self._register(
+            "v2.core.vault.outbound_route.updated",
             func,
         )
         return func

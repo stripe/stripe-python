@@ -786,6 +786,18 @@ class QuotePreviewInvoice(StripeObject):
             The billing group that generated this invoice
             """
 
+        class ContractDetails(StripeObject):
+            billing_reason: Union[
+                Literal["activate", "cancel", "cycle", "update"], str
+            ]
+            """
+            The reason the contract generated this invoice.
+            """
+            contract: str
+            """
+            The contract that generated this invoice
+            """
+
         class QuoteDetails(StripeObject):
             quote: str
             """
@@ -841,6 +853,10 @@ class QuotePreviewInvoice(StripeObject):
         """
         Details about the billing group that generated this invoice
         """
+        contract_details: Optional[ContractDetails]
+        """
+        Details about the contract that generated this invoice
+        """
         quote_details: Optional[QuoteDetails]
         """
         Details about the quote that generated this invoice
@@ -856,6 +872,7 @@ class QuotePreviewInvoice(StripeObject):
         type: Union[
             Literal[
                 "billing_group_details",
+                "contract_details",
                 "quote_details",
                 "schedule_details",
                 "subscription_details",
@@ -867,6 +884,7 @@ class QuotePreviewInvoice(StripeObject):
         """
         _inner_class_types = {
             "billing_group_details": BillingGroupDetails,
+            "contract_details": ContractDetails,
             "quote_details": QuoteDetails,
             "schedule_details": ScheduleDetails,
             "subscription_details": SubscriptionDetails,
@@ -1345,6 +1363,7 @@ class QuotePreviewInvoice(StripeObject):
                         "sofort",
                         "stripe_balance",
                         "swish",
+                        "toss_pay",
                         "touch_n_go",
                         "truemoney",
                         "twint",
@@ -1868,7 +1887,7 @@ class QuotePreviewInvoice(StripeObject):
     """
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     managed_payments: Optional[ManagedPayments]
     metadata: Optional[UntypedStripeObject[str]]

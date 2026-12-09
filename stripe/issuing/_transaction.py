@@ -673,7 +673,7 @@ class Transaction(
     """
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     merchant_amount: int
     """
@@ -906,7 +906,7 @@ class Transaction(
             **params: Unpack["TransactionRefundParams"],
         ) -> "Transaction":
             """
-            Refund a test-mode Transaction.
+            Refund a Transaction in a sandbox.
             """
             return cast(
                 "Transaction",
@@ -925,7 +925,7 @@ class Transaction(
             transaction: str, /, **params: Unpack["TransactionRefundParams"]
         ) -> "Transaction":
             """
-            Refund a test-mode Transaction.
+            Refund a Transaction in a sandbox.
             """
             ...
 
@@ -934,7 +934,7 @@ class Transaction(
             self, **params: Unpack["TransactionRefundParams"]
         ) -> "Transaction":
             """
-            Refund a test-mode Transaction.
+            Refund a Transaction in a sandbox.
             """
             ...
 
@@ -943,7 +943,7 @@ class Transaction(
             self, **params: Unpack["TransactionRefundParams"]
         ) -> "Transaction":
             """
-            Refund a test-mode Transaction.
+            Refund a Transaction in a sandbox.
             """
             return cast(
                 "Transaction",
@@ -964,7 +964,7 @@ class Transaction(
             **params: Unpack["TransactionRefundParams"],
         ) -> "Transaction":
             """
-            Refund a test-mode Transaction.
+            Refund a Transaction in a sandbox.
             """
             return cast(
                 "Transaction",
@@ -983,7 +983,7 @@ class Transaction(
             transaction: str, /, **params: Unpack["TransactionRefundParams"]
         ) -> "Transaction":
             """
-            Refund a test-mode Transaction.
+            Refund a Transaction in a sandbox.
             """
             ...
 
@@ -992,7 +992,7 @@ class Transaction(
             self, **params: Unpack["TransactionRefundParams"]
         ) -> "Transaction":
             """
-            Refund a test-mode Transaction.
+            Refund a Transaction in a sandbox.
             """
             ...
 
@@ -1001,7 +1001,7 @@ class Transaction(
             self, **params: Unpack["TransactionRefundParams"]
         ) -> "Transaction":
             """
-            Refund a test-mode Transaction.
+            Refund a Transaction in a sandbox.
             """
             return cast(
                 "Transaction",

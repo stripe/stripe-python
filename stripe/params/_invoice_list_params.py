@@ -16,6 +16,10 @@ class InvoiceListParams(RequestOptions):
     """
     The collection method of the invoice to retrieve. Either `charge_automatically` or `send_invoice`.
     """
+    contract: NotRequired[str]
+    """
+    Only return invoices for the contract specified by this contract ID.
+    """
     created: NotRequired["InvoiceListParamsCreated|int"]
     """
     Only return invoices that were created during the given date interval.

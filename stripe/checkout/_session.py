@@ -1602,6 +1602,10 @@ class Session(
                 """
                 The quantity for this subscription item.
                 """
+                tax_rates: Optional[List[str]]
+                """
+                The [tax rates](https://docs.stripe.com/api/tax_rates) which apply to this line item.
+                """
                 _inner_class_types = {
                     "adjustable_quantity": AdjustableQuantity,
                     "current_trial": CurrentTrial,
@@ -3898,7 +3902,7 @@ class Session(
     """
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     locale: Optional[
         Union[
@@ -4039,6 +4043,10 @@ class Session(
     """
     phone_number_collection: Optional[PhoneNumberCollection]
     presentment_details: Optional[PresentmentDetails]
+    pricing_experiment_assignment: Optional[str]
+    """
+    The ID of the pricing experiment assignment used to create this Checkout Session.
+    """
     recovered_from: Optional[str]
     """
     The ID of the original expired Checkout Session that triggered the recovery flow.

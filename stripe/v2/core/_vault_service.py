@@ -9,6 +9,9 @@ if TYPE_CHECKING:
         GbBankAccountService,
     )
     from stripe.v2.core.vault._network_token_service import NetworkTokenService
+    from stripe.v2.core.vault._outbound_route_service import (
+        OutboundRouteService,
+    )
     from stripe.v2.core.vault._us_bank_account_service import (
         UsBankAccountService,
     )
@@ -22,6 +25,10 @@ _subservices = {
         "stripe.v2.core.vault._network_token_service",
         "NetworkTokenService",
     ],
+    "outbound_routes": [
+        "stripe.v2.core.vault._outbound_route_service",
+        "OutboundRouteService",
+    ],
     "us_bank_accounts": [
         "stripe.v2.core.vault._us_bank_account_service",
         "UsBankAccountService",
@@ -32,6 +39,7 @@ _subservices = {
 class VaultService(StripeService):
     gb_bank_accounts: "GbBankAccountService"
     network_tokens: "NetworkTokenService"
+    outbound_routes: "OutboundRouteService"
     us_bank_accounts: "UsBankAccountService"
 
     def __init__(self, requestor):

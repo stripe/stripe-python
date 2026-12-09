@@ -1379,6 +1379,30 @@ if TYPE_CHECKING:
         V2CoreAccountLinkReturnedEvent as V2CoreAccountLinkReturnedEvent,
         V2CoreAccountLinkReturnedEventNotification as V2CoreAccountLinkReturnedEventNotification,
     )
+    from stripe.events._v2_core_account_merge_created_event import (
+        V2CoreAccountMergeCreatedEvent as V2CoreAccountMergeCreatedEvent,
+        V2CoreAccountMergeCreatedEventNotification as V2CoreAccountMergeCreatedEventNotification,
+    )
+    from stripe.events._v2_core_account_merge_failed_event import (
+        V2CoreAccountMergeFailedEvent as V2CoreAccountMergeFailedEvent,
+        V2CoreAccountMergeFailedEventNotification as V2CoreAccountMergeFailedEventNotification,
+    )
+    from stripe.events._v2_core_account_merge_pending_event import (
+        V2CoreAccountMergePendingEvent as V2CoreAccountMergePendingEvent,
+        V2CoreAccountMergePendingEventNotification as V2CoreAccountMergePendingEventNotification,
+    )
+    from stripe.events._v2_core_account_merge_reverted_event import (
+        V2CoreAccountMergeRevertedEvent as V2CoreAccountMergeRevertedEvent,
+        V2CoreAccountMergeRevertedEventNotification as V2CoreAccountMergeRevertedEventNotification,
+    )
+    from stripe.events._v2_core_account_merge_succeeded_event import (
+        V2CoreAccountMergeSucceededEvent as V2CoreAccountMergeSucceededEvent,
+        V2CoreAccountMergeSucceededEventNotification as V2CoreAccountMergeSucceededEventNotification,
+    )
+    from stripe.events._v2_core_account_merge_updated_event import (
+        V2CoreAccountMergeUpdatedEvent as V2CoreAccountMergeUpdatedEvent,
+        V2CoreAccountMergeUpdatedEventNotification as V2CoreAccountMergeUpdatedEventNotification,
+    )
     from stripe.events._v2_core_account_person_created_event import (
         V2CoreAccountPersonCreatedEvent as V2CoreAccountPersonCreatedEvent,
         V2CoreAccountPersonCreatedEventNotification as V2CoreAccountPersonCreatedEventNotification,
@@ -1630,6 +1654,18 @@ if TYPE_CHECKING:
     from stripe.events._v2_core_vault_network_token_suspended_event import (
         V2CoreVaultNetworkTokenSuspendedEvent as V2CoreVaultNetworkTokenSuspendedEvent,
         V2CoreVaultNetworkTokenSuspendedEventNotification as V2CoreVaultNetworkTokenSuspendedEventNotification,
+    )
+    from stripe.events._v2_core_vault_outbound_route_created_event import (
+        V2CoreVaultOutboundRouteCreatedEvent as V2CoreVaultOutboundRouteCreatedEvent,
+        V2CoreVaultOutboundRouteCreatedEventNotification as V2CoreVaultOutboundRouteCreatedEventNotification,
+    )
+    from stripe.events._v2_core_vault_outbound_route_deleted_event import (
+        V2CoreVaultOutboundRouteDeletedEvent as V2CoreVaultOutboundRouteDeletedEvent,
+        V2CoreVaultOutboundRouteDeletedEventNotification as V2CoreVaultOutboundRouteDeletedEventNotification,
+    )
+    from stripe.events._v2_core_vault_outbound_route_updated_event import (
+        V2CoreVaultOutboundRouteUpdatedEvent as V2CoreVaultOutboundRouteUpdatedEvent,
+        V2CoreVaultOutboundRouteUpdatedEventNotification as V2CoreVaultOutboundRouteUpdatedEventNotification,
     )
     from stripe.events._v2_data_query_run_created_event import (
         V2DataQueryRunCreatedEvent as V2DataQueryRunCreatedEvent,
@@ -4916,6 +4952,54 @@ _import_map = {
         "stripe.events._v2_core_account_link_returned_event",
         False,
     ),
+    "V2CoreAccountMergeCreatedEvent": (
+        "stripe.events._v2_core_account_merge_created_event",
+        False,
+    ),
+    "V2CoreAccountMergeCreatedEventNotification": (
+        "stripe.events._v2_core_account_merge_created_event",
+        False,
+    ),
+    "V2CoreAccountMergeFailedEvent": (
+        "stripe.events._v2_core_account_merge_failed_event",
+        False,
+    ),
+    "V2CoreAccountMergeFailedEventNotification": (
+        "stripe.events._v2_core_account_merge_failed_event",
+        False,
+    ),
+    "V2CoreAccountMergePendingEvent": (
+        "stripe.events._v2_core_account_merge_pending_event",
+        False,
+    ),
+    "V2CoreAccountMergePendingEventNotification": (
+        "stripe.events._v2_core_account_merge_pending_event",
+        False,
+    ),
+    "V2CoreAccountMergeRevertedEvent": (
+        "stripe.events._v2_core_account_merge_reverted_event",
+        False,
+    ),
+    "V2CoreAccountMergeRevertedEventNotification": (
+        "stripe.events._v2_core_account_merge_reverted_event",
+        False,
+    ),
+    "V2CoreAccountMergeSucceededEvent": (
+        "stripe.events._v2_core_account_merge_succeeded_event",
+        False,
+    ),
+    "V2CoreAccountMergeSucceededEventNotification": (
+        "stripe.events._v2_core_account_merge_succeeded_event",
+        False,
+    ),
+    "V2CoreAccountMergeUpdatedEvent": (
+        "stripe.events._v2_core_account_merge_updated_event",
+        False,
+    ),
+    "V2CoreAccountMergeUpdatedEventNotification": (
+        "stripe.events._v2_core_account_merge_updated_event",
+        False,
+    ),
     "V2CoreAccountPersonCreatedEvent": (
         "stripe.events._v2_core_account_person_created_event",
         False,
@@ -5418,6 +5502,30 @@ _import_map = {
     ),
     "V2CoreVaultNetworkTokenSuspendedEventNotification": (
         "stripe.events._v2_core_vault_network_token_suspended_event",
+        False,
+    ),
+    "V2CoreVaultOutboundRouteCreatedEvent": (
+        "stripe.events._v2_core_vault_outbound_route_created_event",
+        False,
+    ),
+    "V2CoreVaultOutboundRouteCreatedEventNotification": (
+        "stripe.events._v2_core_vault_outbound_route_created_event",
+        False,
+    ),
+    "V2CoreVaultOutboundRouteDeletedEvent": (
+        "stripe.events._v2_core_vault_outbound_route_deleted_event",
+        False,
+    ),
+    "V2CoreVaultOutboundRouteDeletedEventNotification": (
+        "stripe.events._v2_core_vault_outbound_route_deleted_event",
+        False,
+    ),
+    "V2CoreVaultOutboundRouteUpdatedEvent": (
+        "stripe.events._v2_core_vault_outbound_route_updated_event",
+        False,
+    ),
+    "V2CoreVaultOutboundRouteUpdatedEventNotification": (
+        "stripe.events._v2_core_vault_outbound_route_updated_event",
         False,
     ),
     "V2DataQueryRunCreatedEvent": (

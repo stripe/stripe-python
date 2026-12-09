@@ -14,6 +14,7 @@ if TYPE_CHECKING:
     from stripe._charge import Charge
     from stripe._file import File
     from stripe._payment_intent import PaymentIntent
+    from stripe._payment_record import PaymentRecord
     from stripe.params._dispute_close_params import DisputeCloseParams
     from stripe.params._dispute_list_params import DisputeListParams
     from stripe.params._dispute_modify_params import DisputeModifyParams
@@ -564,7 +565,7 @@ class Dispute(
     """
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     metadata: UntypedStripeObject[str]
     """
@@ -583,6 +584,10 @@ class Dispute(
     ID of the PaymentIntent that's disputed.
     """
     payment_method_details: Optional[PaymentMethodDetails]
+    payment_record: Optional[ExpandableField["PaymentRecord"]]
+    """
+    The PaymentRecord corresponding to the charge that is disputed. This field is populated only for payments with a corresponding PaymentRecord. Otherwise, it is null.
+    """
     reason: str
     """
     Reason given by cardholder for dispute. Possible values are `bank_cannot_process`, `check_returned`, `credit_not_processed`, `customer_initiated`, `debit_not_authorized`, `duplicate`, `fraudulent`, `general`, `incorrect_account_details`, `insufficient_funds`, `noncompliant`, `product_not_received`, `product_unacceptable`, `subscription_canceled`, or `unrecognized`. Learn more about [dispute reasons](https://docs.stripe.com/disputes/categories).

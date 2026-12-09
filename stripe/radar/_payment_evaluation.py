@@ -23,6 +23,18 @@ class PaymentEvaluation(CreateableAPIResource["PaymentEvaluation"]):
         "radar.payment_evaluation"
     )
 
+    class AdditionalDetails(StripeObject):
+        class NameVerification(StripeObject):
+            outcome: Literal[
+                "fail", "not_provided", "partial_match", "pass", "unavailable"
+            ]
+            """
+            The name verification result.
+            """
+
+        name_verification: Optional[NameVerification]
+        _inner_class_types = {"name_verification": NameVerification}
+
     class ClientDeviceMetadataDetails(StripeObject):
         class Data(StripeObject):
             ip: str
@@ -615,6 +627,30 @@ class PaymentEvaluation(CreateableAPIResource["PaymentEvaluation"]):
             Numeric score for this signal, returned with two decimal places. Possible values for evaluated payments are between 0 and 100, where higher scores indicate a higher likelihood of the signal being true.
             """
 
+        class Bot(StripeObject):
+            evaluated_at: int
+            """
+            The time when this signal was evaluated.
+            """
+            risk_level: Union[
+                Literal[
+                    "elevated",
+                    "highest",
+                    "low",
+                    "normal",
+                    "not_assessed",
+                    "unknown",
+                ],
+                str,
+            ]
+            """
+            Risk level of this signal, based on the score.
+            """
+            score: Optional[float]
+            """
+            Numeric score for this signal, returned with two decimal places. Possible values for evaluated payments are between 0 and 100, where higher scores indicate a higher likelihood of the signal being true.
+            """
+
         class CardTesting(StripeObject):
             evaluated_at: int
             """
@@ -715,6 +751,10 @@ class PaymentEvaluation(CreateableAPIResource["PaymentEvaluation"]):
         """
         A payment evaluation signal with evaluated_at, risk_level, and score fields.
         """
+        bot: Optional[Bot]
+        """
+        The likelihood that a bot, agent, or automated process is responsible for this `PaymentEvaluation`.
+        """
         card_testing: Optional[CardTesting]
         """
         The likelihood that this `PaymentEvaluation` is part of a card testing attack.
@@ -733,12 +773,14 @@ class PaymentEvaluation(CreateableAPIResource["PaymentEvaluation"]):
         """
         _inner_class_types = {
             "bank_initiated_return": BankInitiatedReturn,
+            "bot": Bot,
             "card_testing": CardTesting,
             "early_fraud_warning": EarlyFraudWarning,
             "fraudulent_dispute": FraudulentDispute,
             "fraudulent_payment": FraudulentPayment,
         }
 
+    additional_details: Optional[AdditionalDetails]
     client_device_metadata_details: Optional[ClientDeviceMetadataDetails]
     """
     Client device metadata attached to this payment evaluation.
@@ -761,7 +803,7 @@ class PaymentEvaluation(CreateableAPIResource["PaymentEvaluation"]):
     """
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     metadata: Optional[UntypedStripeObject[str]]
     """
@@ -797,6 +839,7 @@ class PaymentEvaluation(CreateableAPIResource["PaymentEvaluation"]):
             Union[
                 Literal[
                     "bank_initiated_return",
+                    "bot",
                     "card_testing",
                     "early_fraud_warning",
                     "fraudulent_dispute",
@@ -851,6 +894,7 @@ class PaymentEvaluation(CreateableAPIResource["PaymentEvaluation"]):
         )
 
     _inner_class_types = {
+        "additional_details": AdditionalDetails,
         "client_device_metadata_details": ClientDeviceMetadataDetails,
         "customer_details": CustomerDetails,
         "events": Event,

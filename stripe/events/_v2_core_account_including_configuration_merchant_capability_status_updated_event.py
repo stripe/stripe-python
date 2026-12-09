@@ -138,6 +138,7 @@ class V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEvent(
                 "oxxo_payments",
                 "p24_payments",
                 "payco_payments",
+                "payment_instruction",
                 "paynow_payments",
                 "stripe_balance.payouts",
                 "paypay_payments",

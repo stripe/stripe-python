@@ -32,7 +32,7 @@ class Certificate(
     ListableAPIResource["Certificate"],
 ):
     """
-    A Tax Certificate associates an uploaded exemption or resale certificate file with a customer's tax exemption. A tax exemption can have multiple certificates. Deleting a tax exemption also deletes its certificates, but retains their uploaded files.
+    A Tax Certificate associates an uploaded exemption or resale certificate file with a customer's tax exemption. A tax exemption can have at most one certificate with `deleted` set to `false`. Deleting a tax exemption also deletes its certificates, but retains their uploaded files.
     """
 
     OBJECT_NAME: ClassVar[Literal["tax.certificate"]] = "tax.certificate"
@@ -54,7 +54,7 @@ class Certificate(
     """
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     object: Literal["tax.certificate"]
     """
@@ -70,7 +70,7 @@ class Certificate(
         cls, **params: Unpack["CertificateCreateParams"]
     ) -> "Certificate":
         """
-        Creates a Tax Certificate associated with a tax exemption. Before creating the certificate, [upload a file](https://docs.stripe.com/api/files/create) with purpose tax_certificate.
+        Creates a Tax Certificate associated with a tax exemption. Before creating the certificate, [upload a file](https://docs.stripe.com/api/files/create) with purpose tax_certificate. A tax exemption can have at most one certificate with deleted set to false. Creating another certificate returns a tax_exemption_already_has_certificate error. To replace a certificate, upload the new file, delete the existing certificate, then create a new certificate. If creation fails after deletion, the exemption has no certificate until a create succeeds. Removing or replacing a certificate doesn't change the exemption or its tax treatment.
         """
         return cast(
             "Certificate",
@@ -86,7 +86,7 @@ class Certificate(
         cls, **params: Unpack["CertificateCreateParams"]
     ) -> "Certificate":
         """
-        Creates a Tax Certificate associated with a tax exemption. Before creating the certificate, [upload a file](https://docs.stripe.com/api/files/create) with purpose tax_certificate.
+        Creates a Tax Certificate associated with a tax exemption. Before creating the certificate, [upload a file](https://docs.stripe.com/api/files/create) with purpose tax_certificate. A tax exemption can have at most one certificate with deleted set to false. Creating another certificate returns a tax_exemption_already_has_certificate error. To replace a certificate, upload the new file, delete the existing certificate, then create a new certificate. If creation fails after deletion, the exemption has no certificate until a create succeeds. Removing or replacing a certificate doesn't change the exemption or its tax treatment.
         """
         return cast(
             "Certificate",
@@ -200,7 +200,7 @@ class Certificate(
         cls, **params: Unpack["CertificateListParams"]
     ) -> ListObject["Certificate"]:
         """
-        Lists a tax exemption's certificates, ordered from newest to oldest. The list excludes deleted certificates.
+        Lists a tax exemption's certificates, ordered from newest to oldest. The list excludes deleted certificates. The paginated list contains zero or one certificate.
         """
         result = cls._static_request(
             "get",
@@ -220,7 +220,7 @@ class Certificate(
         cls, **params: Unpack["CertificateListParams"]
     ) -> ListObject["Certificate"]:
         """
-        Lists a tax exemption's certificates, ordered from newest to oldest. The list excludes deleted certificates.
+        Lists a tax exemption's certificates, ordered from newest to oldest. The list excludes deleted certificates. The paginated list contains zero or one certificate.
         """
         result = await cls._static_request_async(
             "get",

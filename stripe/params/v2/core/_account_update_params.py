@@ -1372,6 +1372,12 @@ class AccountUpdateParamsConfigurationMerchantCapabilities(TypedDict):
     """
     Allow the merchant to process PAYCO payments.
     """
+    payment_instruction: NotRequired[
+        "AccountUpdateParamsConfigurationMerchantCapabilitiesPaymentInstruction"
+    ]
+    """
+    Allows an eligible account to perform Billing operations that facilitate money movement.
+    """
     paynow_payments: NotRequired[
         "AccountUpdateParamsConfigurationMerchantCapabilitiesPaynowPayments"
     ]
@@ -2791,6 +2797,39 @@ class AccountUpdateParamsConfigurationMerchantCapabilitiesPaycoPaymentsProtectio
 
 
 class AccountUpdateParamsConfigurationMerchantCapabilitiesPaycoPaymentsProtectionsPspMigration(
+    TypedDict,
+):
+    requested: bool
+    """
+    To request a protection, pass true.
+    """
+
+
+class AccountUpdateParamsConfigurationMerchantCapabilitiesPaymentInstruction(
+    TypedDict,
+):
+    protections: NotRequired[
+        "AccountUpdateParamsConfigurationMerchantCapabilitiesPaymentInstructionProtections"
+    ]
+    """
+    Protection types to request for this capability (e.g. "psp_migration").
+    """
+    requested: NotRequired[bool]
+    """
+    To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+    """
+
+
+class AccountUpdateParamsConfigurationMerchantCapabilitiesPaymentInstructionProtections(
+    TypedDict,
+):
+    psp_migration: "AccountUpdateParamsConfigurationMerchantCapabilitiesPaymentInstructionProtectionsPspMigration"
+    """
+    Parameter to request psp_migration protection.
+    """
+
+
+class AccountUpdateParamsConfigurationMerchantCapabilitiesPaymentInstructionProtectionsPspMigration(
     TypedDict,
 ):
     requested: bool
@@ -5641,6 +5680,18 @@ class AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorage(
 class AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInbound(
     TypedDict,
 ):
+    eur: NotRequired[
+        "AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundEur"
+    ]
+    """
+    Can receive consumer storage-type funds on Stripe in EUR.
+    """
+    gbp: NotRequired[
+        "AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundGbp"
+    ]
+    """
+    Can receive consumer storage-type funds on Stripe in GBP.
+    """
     usd: NotRequired[
         "AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundUsd"
     ]
@@ -5652,6 +5703,72 @@ class AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInb
     ]
     """
     Can receive consumer storage-type funds on Stripe in USDC.
+    """
+
+
+class AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundEur(
+    TypedDict,
+):
+    protections: NotRequired[
+        "AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundEurProtections"
+    ]
+    """
+    Protection types to request for this capability (e.g. "psp_migration").
+    """
+    requested: NotRequired[bool]
+    """
+    To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+    """
+
+
+class AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundEurProtections(
+    TypedDict,
+):
+    psp_migration: "AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundEurProtectionsPspMigration"
+    """
+    Parameter to request psp_migration protection.
+    """
+
+
+class AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundEurProtectionsPspMigration(
+    TypedDict,
+):
+    requested: bool
+    """
+    To request a protection, pass true.
+    """
+
+
+class AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundGbp(
+    TypedDict,
+):
+    protections: NotRequired[
+        "AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundGbpProtections"
+    ]
+    """
+    Protection types to request for this capability (e.g. "psp_migration").
+    """
+    requested: NotRequired[bool]
+    """
+    To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+    """
+
+
+class AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundGbpProtections(
+    TypedDict,
+):
+    psp_migration: "AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundGbpProtectionsPspMigration"
+    """
+    Parameter to request psp_migration protection.
+    """
+
+
+class AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInboundGbpProtectionsPspMigration(
+    TypedDict,
+):
+    requested: bool
+    """
+    To request a protection, pass true.
     """
 
 
@@ -5724,6 +5841,18 @@ class AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageInb
 class AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutbound(
     TypedDict,
 ):
+    eur: NotRequired[
+        "AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundEur"
+    ]
+    """
+    Can send consumer storage-type funds on Stripe in EUR.
+    """
+    gbp: NotRequired[
+        "AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundGbp"
+    ]
+    """
+    Can send consumer storage-type funds on Stripe in GBP.
+    """
     usd: NotRequired[
         "AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundUsd"
     ]
@@ -5735,6 +5864,72 @@ class AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOut
     ]
     """
     Can send consumer storage-type funds on Stripe in USDC.
+    """
+
+
+class AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundEur(
+    TypedDict,
+):
+    protections: NotRequired[
+        "AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundEurProtections"
+    ]
+    """
+    Protection types to request for this capability (e.g. "psp_migration").
+    """
+    requested: NotRequired[bool]
+    """
+    To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+    """
+
+
+class AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundEurProtections(
+    TypedDict,
+):
+    psp_migration: "AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundEurProtectionsPspMigration"
+    """
+    Parameter to request psp_migration protection.
+    """
+
+
+class AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundEurProtectionsPspMigration(
+    TypedDict,
+):
+    requested: bool
+    """
+    To request a protection, pass true.
+    """
+
+
+class AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundGbp(
+    TypedDict,
+):
+    protections: NotRequired[
+        "AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundGbpProtections"
+    ]
+    """
+    Protection types to request for this capability (e.g. "psp_migration").
+    """
+    requested: NotRequired[bool]
+    """
+    To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+    """
+
+
+class AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundGbpProtections(
+    TypedDict,
+):
+    psp_migration: "AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundGbpProtectionsPspMigration"
+    """
+    Parameter to request psp_migration protection.
+    """
+
+
+class AccountUpdateParamsConfigurationMoneyManagerCapabilitiesConsumerStorageOutboundGbpProtectionsPspMigration(
+    TypedDict,
+):
+    requested: bool
+    """
+    To request a protection, pass true.
     """
 
 
@@ -8878,15 +9073,15 @@ class AccountUpdateParamsIdentityAttestationsOwnershipDeclaration(TypedDict):
 class AccountUpdateParamsIdentityAttestationsPersonsProvided(TypedDict):
     directors: NotRequired[bool]
     """
-    Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+    Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
     """
     executives: NotRequired[bool]
     """
-    Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+    Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
     """
     owners: NotRequired[bool]
     """
-    Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+    Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
     """
     ownership_exemption_reason: NotRequired[
         Literal[

@@ -28,7 +28,7 @@ class PersonalizationDesignService(StripeService):
         options: Optional["RequestOptions"] = None,
     ) -> "PersonalizationDesign":
         """
-        Updates the status of the specified testmode personalization design object to active.
+        Updates the status of the specified personalization design object in a sandbox to active.
         """
         return cast(
             "PersonalizationDesign",
@@ -51,7 +51,7 @@ class PersonalizationDesignService(StripeService):
         options: Optional["RequestOptions"] = None,
     ) -> "PersonalizationDesign":
         """
-        Updates the status of the specified testmode personalization design object to active.
+        Updates the status of the specified personalization design object in a sandbox to active.
         """
         return cast(
             "PersonalizationDesign",
@@ -74,7 +74,7 @@ class PersonalizationDesignService(StripeService):
         options: Optional["RequestOptions"] = None,
     ) -> "PersonalizationDesign":
         """
-        Updates the status of the specified testmode personalization design object to inactive.
+        Updates the status of the specified personalization design object in a sandbox to inactive.
         """
         return cast(
             "PersonalizationDesign",
@@ -97,7 +97,7 @@ class PersonalizationDesignService(StripeService):
         options: Optional["RequestOptions"] = None,
     ) -> "PersonalizationDesign":
         """
-        Updates the status of the specified testmode personalization design object to inactive.
+        Updates the status of the specified personalization design object in a sandbox to inactive.
         """
         return cast(
             "PersonalizationDesign",
@@ -120,7 +120,7 @@ class PersonalizationDesignService(StripeService):
         options: Optional["RequestOptions"] = None,
     ) -> "PersonalizationDesign":
         """
-        Updates the status of the specified testmode personalization design object to rejected.
+        Updates the status of the specified personalization design object in a sandbox to rejected.
         """
         return cast(
             "PersonalizationDesign",
@@ -143,7 +143,7 @@ class PersonalizationDesignService(StripeService):
         options: Optional["RequestOptions"] = None,
     ) -> "PersonalizationDesign":
         """
-        Updates the status of the specified testmode personalization design object to rejected.
+        Updates the status of the specified personalization design object in a sandbox to rejected.
         """
         return cast(
             "PersonalizationDesign",
