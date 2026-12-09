@@ -1981,6 +1981,18 @@ class TestHTTPXClient(ClientTestBase):
         request_mock.AsyncClient().aclose.assert_called_once()
         request_mock.Client().close.assert_called_once()
 
+    @pytest.mark.anyio
+    async def test_close_async_without_sync_client(self, request_mock):
+        request_mock.AsyncClient().aclose = AsyncMock()
+        client = self.REQUEST_CLIENT(
+            allow_sync_methods=False, _lib=request_mock
+        )
+
+        await client.close_async()
+
+        request_mock.AsyncClient().aclose.assert_called_once()
+        request_mock.Client().close.assert_not_called()
+
     def test_allow_sync_methods(self, request_mock, mock_response):
         client = self.REQUEST_CLIENT(_lib=request_mock)
         assert client._client is None
