@@ -1065,6 +1065,26 @@ class TestAPIRequestor(object):
         with pytest.raises(stripe.oauth_error.InvalidGrantError):
             requestor.request("get", self.v1_path, {}, base_address="api")
 
+    def test_dashboard_link_logged_from_lowercase_request_id(
+        self, requestor, http_client_mock, mocker
+    ):
+        log_debug = mocker.patch("stripe._api_requestor.log_debug")
+        http_client_mock.stub_request(
+            "get",
+            path=self.v1_path,
+            rbody="{}",
+            rcode=200,
+            rheaders={"request-id": "req_123"},
+        )
+
+        requestor.request("get", self.v1_path, {}, base_address="api")
+
+        assert any(
+            call.args == ("Dashboard link for request",)
+            and "req_123" in call.kwargs["link"]
+            for call in log_debug.call_args_list
+        )
+
     def test_unrecognized_oauth_error(self, requestor, http_client_mock):
         http_client_mock.stub_request(
             "get",

@@ -944,8 +944,8 @@ class _APIRequestor(object):
         log_info("Stripe API response", path=abs_url, response_code=rcode)
         log_debug("API response body", body=rcontent)
 
-        if "Request-Id" in rheaders:
-            request_id = rheaders["Request-Id"]
+        if "request-id" in rheaders:
+            request_id = rheaders["request-id"]
             log_debug(
                 "Dashboard link for request",
                 link=dashboard_link(request_id),
@@ -1028,8 +1028,8 @@ class _APIRequestor(object):
         log_info("Stripe API response", path=abs_url, response_code=rcode)
         log_debug("API response body", body=rcontent)
 
-        if "Request-Id" in rheaders:
-            request_id = rheaders["Request-Id"]
+        if "request-id" in rheaders:
+            request_id = rheaders["request-id"]
             log_debug(
                 "Dashboard link for request",
                 link=dashboard_link(request_id),
