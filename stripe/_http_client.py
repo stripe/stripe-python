@@ -1302,8 +1302,7 @@ class HTTPXClient(HTTPClient):
             {
                 "headers": headers,
                 "content": post_data or None,
-                # Passed even when None, which is how httpx disables timeouts;
-                # omitting it would apply httpx's own 5 second default.
+                # When 'timeout' is None, httpx disables timeouts.
                 "timeout": self._timeout,
             },
         ]
