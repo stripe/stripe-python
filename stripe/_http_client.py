@@ -1482,8 +1482,8 @@ class AIOHTTPClient(HTTPClient):
             proxy_url = self._proxy.get(urlparse(url).scheme)
             if proxy_url:
                 kwargs["proxy"] = proxy_url
-        if self._timeout:
-            kwargs["timeout"] = self._timeout
+        # When 'timeout' is None, aiohttp disables timeouts.
+        kwargs["timeout"] = self._timeout
 
         kwargs["headers"] = headers
         kwargs["data"] = post_data

@@ -2458,6 +2458,14 @@ class TestAIOHTTPClient(ClientTestBase):
         # TODO
         pass
 
+    def test_timeout_none_is_forwarded(self, mocked_request_lib):
+        client = self.REQUEST_CLIENT(timeout=None, _lib=mocked_request_lib)
+
+        _, kwargs = client._get_request_args_kwargs(
+            "get", "http://foo", {}, None
+        )
+        assert kwargs["timeout"] is None
+
     def test_proxy_for_a_single_scheme(self, mocked_request_lib):
         client = self.REQUEST_CLIENT(
             proxy={"https": "http://slap/"}, _lib=mocked_request_lib
