@@ -237,15 +237,6 @@ class TestAPIRequestor(object):
             is_json=True,
         )
 
-    def test_unserializable_value_preview(self, requestor):
-        with pytest.raises(TypeError, match="date is not JSON serializable"):
-            requestor.request(
-                "post",
-                self.v2_path,
-                {"day": datetime.date(2024, 1, 2)},
-                base_address="api",
-            )
-
     def test_merging_expand_does_not_modify_params(self, requestor):
         params = {"expand": ["bar"]}
 

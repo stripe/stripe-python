@@ -53,20 +53,6 @@ def _make_suitable_for_json(value: Any) -> Any:
     return value
 
 
-def _json_default(value: Any) -> Any:
-    """
-    `default` hook for `json.dumps`. Unlike `_make_suitable_for_json`, it
-    rejects values it cannot convert: returning them unchanged makes
-    `json.dumps` fail with a misleading "Circular reference detected".
-    """
-    converted = _make_suitable_for_json(value)
-    if converted is value:
-        raise TypeError(
-            f"Object of type {type(value).__name__} is not JSON serializable"
-        )
-    return converted
-
-
 # Type for a request encoding schema node: either a leaf encoding string
 # (e.g. "int64_string") or a nested dict mapping field names to sub-schemas.
 _SchemaNode = Union[str, Dict[str, Any]]
