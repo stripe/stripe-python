@@ -6,9 +6,6 @@ from collections import OrderedDict
 from decimal import Decimal
 from typing import Any, Dict, Generator, Mapping, Optional, Tuple, Union
 
-# Resolved lazily at call time, since `stripe._stripe_object` imports this module
-import stripe  # noqa: IMP101
-
 
 def _encode_datetime(dttime: datetime.datetime):
     if dttime.tzinfo and dttime.tzinfo.utcoffset(dttime) is not None:
@@ -48,8 +45,6 @@ def _make_suitable_for_json(value: Any) -> Any:
         return _encode_datetime(value)
     if isinstance(value, Decimal):
         return _encode_decimal(value)
-    if isinstance(value, stripe.StripeObject):
-        return value.to_dict(for_json=True)
     return value
 
 
