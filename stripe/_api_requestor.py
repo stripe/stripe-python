@@ -738,6 +738,8 @@ class _APIRequestor(object):
         """
         Mechanism for issuing an API call.  Used by request_raw and request_raw_async.
         """
+        method = method.lower()
+
         if self.api_key == API_KEY_SERIALIZATION_CONSTANT:
             raise error.AuthenticationError(
                 "This object was unpickled without API credentials. "
@@ -789,9 +791,12 @@ class _APIRequestor(object):
             # this could theoretically work for other lists that we want to merge too, but that doesn't seem to be a use case
             # it never would have worked before, so I think we can start with `expand` and go from there
             if "expand" in existing_params and "expand" in params:
-                params["expand"] = list(  # type:ignore - this is a dict
-                    set([*existing_params["expand"], *params["expand"]])
-                )
+                params = {
+                    **params,
+                    "expand": list(
+                        set([*existing_params["expand"], *params["expand"]])
+                    ),
+                }
 
             params = {
                 **existing_params,
