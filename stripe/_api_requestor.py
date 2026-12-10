@@ -738,6 +738,8 @@ class _APIRequestor(object):
         """
         Mechanism for issuing an API call.  Used by request_raw and request_raw_async.
         """
+        method = method.lower()
+
         if self.api_key == API_KEY_SERIALIZATION_CONSTANT:
             raise error.AuthenticationError(
                 "This object was unpickled without API credentials. "

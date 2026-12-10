@@ -96,6 +96,27 @@ class TestApiEncode:
         )
         assert result == [("small", "0.0000001"), ("large", "1000")]
 
+    def test_encode_float_value_in_plain_notation(self):
+        result = list(
+            _api_encode({"small": 1e-7, "large": 1e16, "plain": 1.5})
+        )
+        assert result == [
+            ("small", "0.0000001"),
+            ("large", "10000000000000000"),
+            ("plain", "1.5"),
+        ]
+
+    def test_encode_non_finite_float_is_unchanged(self):
+        result = list(_api_encode({"value": float("inf")}))
+        assert result == [("value", "inf")]
+
+    def test_encode_list_with_decimal_and_float_values(self):
+        result = list(_api_encode({"amounts": [Decimal("0.0000001"), 1e-7]}))
+        assert result == [
+            ("amounts[0]", "0.0000001"),
+            ("amounts[1]", "0.0000001"),
+        ]
+
     def test_encode_list_with_boolean_values(self):
         """Booleans inside a list are encoded as lowercase strings, like top-level booleans."""
         result = list(_api_encode({"flags": [True, False]}))

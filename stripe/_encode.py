@@ -188,6 +188,8 @@ def _api_encode(
                     yield (encoded_key, _encode_datetime(sv))
                 elif isinstance(sv, bool):
                     yield (encoded_key, str(sv).lower())
+                elif isinstance(sv, (Decimal, float)):
+                    yield (encoded_key, _encode_decimal(sv))
                 else:
                     yield (encoded_key, sv)
         elif isinstance(value, dict) or hasattr(value, "_data"):
@@ -198,7 +200,7 @@ def _api_encode(
             yield (key, _encode_datetime(value))
         elif isinstance(value, bool):
             yield (key, str(value).lower())
-        elif isinstance(value, Decimal):
+        elif isinstance(value, (Decimal, float)):
             yield (key, _encode_decimal(value))
         else:
             yield (key, value)
