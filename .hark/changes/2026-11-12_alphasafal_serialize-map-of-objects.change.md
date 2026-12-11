@@ -1,4 +1,7 @@
 ---
-title: "Fix `str()`, `repr()` and `to_dict()` on objects with a map-of-objects field (e.g. `PromotionCode.restrictions.currency_options`), which raised `ValueError: Circular reference detected` or left nested objects unconverted, and stop a `null` value for such a field from breaking deserialization"
+title: "Fix serialization of map-of-objects fields (e.g. `PromotionCode.restrictions.currency_options`)"
 semver_level: patch
 ---
+
+- Fix `str()`, `repr()` and `to_dict()` raising `ValueError: Circular reference detected` or leaving nested objects unconverted.
+- Fix a `null` value for these fields breaking deserialization.
