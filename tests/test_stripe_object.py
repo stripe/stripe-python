@@ -575,6 +575,154 @@ class TestStripeObject(object):
             api_key="producer-key-sentinel",
         )
 
+    def test_restored_refresh_preserves_scope_and_expand(
+        self, http_client_mock
+    ):
+        http_client_mock.stub_request(
+            "get",
+            path="/v1/customers/resource",
+            query_string="expand[0]=sources",
+            rbody='{"id": "resource", "object": "customer"}',
+        )
+        customer = stripe.Customer.retrieve(
+            "resource",
+            api_key="producer-key-sentinel",
+            stripe_account="acct_saved",
+            stripe_context=stripe.StripeContext.parse("acct_saved/acct_child"),
+            stripe_version="2017-08-15",
+            headers={"X-Custom": "one-shot-header-sentinel"},
+            expand=["sources"],
+        )
+        serialized = pickle.dumps(customer)
+        assert b"producer-key-sentinel" not in serialized
+        assert b"one-shot-header-sentinel" not in serialized
+
+        restored = pickle.loads(serialized)
+        restored.reattach_api_key("worker-key-sentinel")
+        restored.refresh()
+
+        request = http_client_mock.get_last_call()
+        request.check(
+            method="get",
+            path="/v1/customers/resource",
+            query_string="expand[0]=sources",
+            api_key="worker-key-sentinel",
+            stripe_account="acct_saved",
+            stripe_context="acct_saved/acct_child",
+            stripe_version="2017-08-15",
+        )
+        assert request.get_raw_header("X-Custom") is None
+
+    def test_restored_refresh_preserves_requestor_context(
+        self, http_client_mock
+    ):
+        http_client_mock.stub_request(
+            "get",
+            path="/v1/customers/resource",
+            rbody='{"id": "resource", "object": "customer"}',
+        )
+        client = stripe.StripeClient(
+            "producer-key-sentinel",
+            stripe_context="acct_saved",
+            http_client=http_client_mock.get_mock_http_client(),
+        )
+        customer = client.v1.customers.retrieve("resource")
+
+        restored = pickle.loads(pickle.dumps(customer))
+        restored.reattach_api_key("worker-key-sentinel")
+        restored.refresh()
+
+        http_client_mock.get_last_call().check(
+            api_key="worker-key-sentinel",
+            stripe_context="acct_saved",
+        )
+
+    def test_restored_refresh_does_not_inherit_global_api_version(
+        self, http_client_mock, monkeypatch
+    ):
+        monkeypatch.setattr(stripe, "api_version", None)
+        customer = stripe.Customer("resource", api_key="producer-key-sentinel")
+        serialized = pickle.dumps(customer)
+
+        monkeypatch.setattr(stripe, "api_version", "2018-02-28")
+        restored = pickle.loads(serialized)
+        restored.reattach_api_key("worker-key-sentinel")
+        http_client_mock.stub_request(
+            "get",
+            path="/v1/customers/resource",
+            rbody='{"id": "resource", "object": "customer"}',
+        )
+
+        restored.refresh()
+
+        request = http_client_mock.get_last_call()
+        request.check(
+            method="get",
+            path="/v1/customers/resource",
+            api_key="worker-key-sentinel",
+        )
+        assert request.get_raw_header("Stripe-Version") is None
+
+    def test_new_pickle_remains_readable_by_legacy_reader(self, monkeypatch):
+        customer = stripe.Customer(
+            "resource", api_key="producer-key-sentinel", expand=["sources"]
+        )
+        customer.description = "An example customer"
+        serialized = pickle.dumps(customer)
+
+        def legacy_setstate(self, state):
+            self._data.update(state)
+            self._unsaved_values.update(state.keys())
+
+        monkeypatch.setattr(StripeObject, "__setstate__", legacy_setstate)
+        restored = pickle.loads(serialized)
+
+        assert restored.to_dict() == {
+            "id": "resource",
+            "description": "An example customer",
+        }
+
+    @pytest.mark.parametrize("saved_version", [None, "2017-08-15"])
+    def test_legacy_pickle_remains_readable(
+        self, http_client_mock, monkeypatch, saved_version
+    ):
+        class LegacyCustomerPickle:
+            def __reduce__(self):
+                return (
+                    stripe.Customer,
+                    (
+                        "resource",
+                        API_KEY_SERIALIZATION_CONSTANT,
+                        saved_version,
+                        "acct_saved",
+                    ),
+                    {"id": "resource", "object": "customer"},
+                )
+
+        monkeypatch.setattr(stripe, "api_version", None)
+        restored = pickle.loads(pickle.dumps(LegacyCustomerPickle()))
+        with pytest.raises(
+            stripe.AuthenticationError, match="reattach_api_key"
+        ):
+            restored.refresh()
+        http_client_mock.assert_no_request()
+
+        monkeypatch.setattr(stripe, "api_version", "2018-02-28")
+        restored.reattach_api_key("worker-key-sentinel")
+        http_client_mock.stub_request(
+            "get",
+            path="/v1/customers/resource",
+            rbody='{"id": "resource", "object": "customer"}',
+        )
+        restored.refresh()
+        http_client_mock.assert_requested(
+            "get",
+            path="/v1/customers/resource",
+            api_key="worker-key-sentinel",
+            stripe_account="acct_saved",
+            stripe_version=saved_version or "2018-02-28",
+        )
+
     def test_restored_save_uses_reattached_api_key(
         self, http_client_mock, restored_customer
     ):
@@ -697,6 +845,34 @@ class TestStripeObject(object):
 
         # Verify that we're actually deep copying nested values.
         assert id(nested) != id(copied.nested)
+
+    @pytest.mark.parametrize("copy_method", [copy, deepcopy])
+    def test_copy_preserves_resource_class(self, copy_method):
+        customer = stripe.Customer.construct_from(
+            {"id": "cus_1", "object": "customer"}, "mykey"
+        )
+
+        copied = copy_method(customer)
+
+        assert type(copied) is stripe.Customer
+        assert copied == customer
+        assert hasattr(copied, "delete")
+
+    @pytest.mark.parametrize("copy_method", [copy, deepcopy])
+    def test_copy_preserves_list_object_class(self, copy_method):
+        list_object = stripe.ListObject.construct_from(
+            {
+                "object": "list",
+                "data": [{"id": "cus_1"}],
+                "url": "/v1/customers",
+            },
+            "mykey",
+        )
+
+        copied = copy_method(list_object)
+
+        assert type(copied) is stripe.ListObject
+        assert [c.id for c in copied] == ["cus_1"]
 
     def test_to_dict_recursive(self):
         foo = StripeObject.construct_from({"value": "foo"}, "mykey")
