@@ -9,6 +9,7 @@ from typing import Any, Dict, List, Mapping, Optional, Tuple
 # Used for global variables
 import stripe  # noqa: IMP101
 from stripe._error import APIConnectionError
+from stripe import _util
 
 
 class RequestMetrics(object):
@@ -156,8 +157,8 @@ class _TelemetryRecorder(object):
             error = None
             if response is not None:
                 _, http_status, rheaders = response
-                if rheaders is not None and "Request-Id" in rheaders:
-                    request_id = rheaders["Request-Id"]
+                if rheaders is not None:
+                    request_id = _util.get_header(rheaders, "Request-Id")
             else:
                 error = classify_connection_error(connection_error)
 
