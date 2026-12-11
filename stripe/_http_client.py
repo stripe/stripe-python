@@ -1306,8 +1306,10 @@ class HTTPXClient(HTTPClient):
             {
                 "headers": headers,
                 "content": post_data or None,
-                # When 'timeout' is None, httpx disables timeouts.
-                "timeout": self._timeout,
+                # When 'timeout' is None, httpx disables timeouts. A falsy
+                # timeout (e.g. 0) is treated as "no timeout" too, rather than
+                # being passed through as a zero-second timeout.
+                "timeout": self._timeout or None,
             },
         ]
 
@@ -1486,8 +1488,7 @@ class AIOHTTPClient(HTTPClient):
             proxy_url = self._proxy.get(urlparse(url).scheme)
             if proxy_url:
                 kwargs["proxy"] = proxy_url
-        # When 'timeout' is None, aiohttp disables timeouts.
-        kwargs["timeout"] = self._timeout
+        kwargs["timeout"] = self._timeout or None
 
         kwargs["headers"] = headers
         kwargs["data"] = post_data

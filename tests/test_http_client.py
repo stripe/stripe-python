@@ -2253,6 +2253,16 @@ class TestHTTPXClientTimeout:
 
         assert client._timeout is timeout
 
+    @pytest.mark.parametrize("timeout", [None, 0, 0.0])
+    def test_falsy_timeout_disables_request_timeout(self, lib, timeout):
+        client = HTTPXClient(timeout=timeout, _lib=lib)
+
+        _, kwargs = client._get_request_args_kwargs(
+            "get", "https://foo", {}, None
+        )
+
+        assert kwargs["timeout"] is None
+
     def test_timeout_from_other_lib_is_converted(self, lib, other_lib):
         timeout = other_lib.Timeout(30.0, connect=5.0, read=10.0)
 
@@ -2504,6 +2514,17 @@ class TestAIOHTTPClient(ClientTestBase):
 
     def test_timeout_none_is_forwarded(self, mocked_request_lib):
         client = self.REQUEST_CLIENT(timeout=None, _lib=mocked_request_lib)
+
+        _, kwargs = client._get_request_args_kwargs(
+            "get", "http://foo", {}, None
+        )
+        assert kwargs["timeout"] is None
+
+    @pytest.mark.parametrize("timeout", [0, 0.0])
+    def test_zero_timeout_is_forwarded_as_none(
+        self, mocked_request_lib, timeout
+    ):
+        client = self.REQUEST_CLIENT(timeout=timeout, _lib=mocked_request_lib)
 
         _, kwargs = client._get_request_args_kwargs(
             "get", "http://foo", {}, None
