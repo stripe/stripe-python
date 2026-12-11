@@ -1987,6 +1987,56 @@ class TestHTTPXClient(ClientTestBase):
         # TODO
         pass
 
+    def test_timeout_none_is_forwarded(self, request_mock):
+        client = self.REQUEST_CLIENT(timeout=None, _lib=request_mock)
+
+        _, kwargs = client._get_request_args_kwargs(
+            "get", "http://foo", {}, None
+        )
+        assert kwargs["timeout"] is None
+
+    @pytest.mark.anyio
+    async def test_proxy_request_with_real_httpx(self):
+        # Nothing listens on port 9, so the request fails, but it has to fail
+        # while connecting to the proxy rather than while building the call.
+        client = _http_client.HTTPXClient(
+            proxy="http://127.0.0.1:9", allow_sync_methods=True
+        )
+
+        with pytest.raises(stripe.APIConnectionError) as excinfo:
+            await client.request_async("get", "http://stripe.invalid/", {})
+        assert not isinstance(excinfo.value.__cause__, TypeError)
+
+        with pytest.raises(stripe.APIConnectionError) as excinfo:
+            client.request("get", "http://stripe.invalid/", {})
+        assert not isinstance(excinfo.value.__cause__, TypeError)
+
+        await client.close_async()
+
+    @pytest.mark.anyio
+    async def test_close_async_closes_both_clients(self, request_mock):
+        request_mock.AsyncClient().aclose = AsyncMock()
+        client = self.REQUEST_CLIENT(
+            allow_sync_methods=True, _lib=request_mock
+        )
+
+        await client.close_async()
+
+        request_mock.AsyncClient().aclose.assert_called_once()
+        request_mock.Client().close.assert_called_once()
+
+    @pytest.mark.anyio
+    async def test_close_async_without_sync_client(self, request_mock):
+        request_mock.AsyncClient().aclose = AsyncMock()
+        client = self.REQUEST_CLIENT(
+            allow_sync_methods=False, _lib=request_mock
+        )
+
+        await client.close_async()
+
+        request_mock.AsyncClient().aclose.assert_called_once()
+        request_mock.Client().close.assert_not_called()
+
     def test_allow_sync_methods(self, request_mock, mock_response):
         client = self.REQUEST_CLIENT(_lib=request_mock)
         assert client._client is None
@@ -2202,6 +2252,16 @@ class TestHTTPXClientTimeout:
         client = HTTPXClient(timeout=timeout, _lib=lib)
 
         assert client._timeout is timeout
+
+    @pytest.mark.parametrize("timeout", [None, 0, 0.0])
+    def test_falsy_timeout_disables_request_timeout(self, lib, timeout):
+        client = HTTPXClient(timeout=timeout, _lib=lib)
+
+        _, kwargs = client._get_request_args_kwargs(
+            "get", "https://foo", {}, None
+        )
+
+        assert kwargs["timeout"] is None
 
     def test_timeout_from_other_lib_is_converted(self, lib, other_lib):
         timeout = other_lib.Timeout(30.0, connect=5.0, read=10.0)
@@ -2451,6 +2511,54 @@ class TestAIOHTTPClient(ClientTestBase):
     async def test_request_stream_forwards_stream_param(self):
         # TODO
         pass
+
+    def test_timeout_none_is_forwarded(self, mocked_request_lib):
+        client = self.REQUEST_CLIENT(timeout=None, _lib=mocked_request_lib)
+
+        _, kwargs = client._get_request_args_kwargs(
+            "get", "http://foo", {}, None
+        )
+        assert kwargs["timeout"] is None
+
+    @pytest.mark.parametrize("timeout", [0, 0.0])
+    def test_zero_timeout_is_forwarded_as_none(
+        self, mocked_request_lib, timeout
+    ):
+        client = self.REQUEST_CLIENT(timeout=timeout, _lib=mocked_request_lib)
+
+        _, kwargs = client._get_request_args_kwargs(
+            "get", "http://foo", {}, None
+        )
+        assert kwargs["timeout"] is None
+
+    def test_proxy_for_a_single_scheme(self, mocked_request_lib):
+        client = self.REQUEST_CLIENT(
+            proxy={"https": "http://slap/"}, _lib=mocked_request_lib
+        )
+
+        _, https_kwargs = client._get_request_args_kwargs(
+            "get", "https://foo", {}, None
+        )
+        _, http_kwargs = client._get_request_args_kwargs(
+            "get", "http://foo", {}, None
+        )
+        assert https_kwargs["proxy"] == "http://slap/"
+        assert "proxy" not in http_kwargs
+
+    def test_each_scheme_uses_its_own_proxy(self, mocked_request_lib):
+        client = self.REQUEST_CLIENT(
+            proxy={"http": "http://slap/", "https": "http://slop/"},
+            _lib=mocked_request_lib,
+        )
+
+        _, https_kwargs = client._get_request_args_kwargs(
+            "get", "https://foo", {}, None
+        )
+        _, http_kwargs = client._get_request_args_kwargs(
+            "get", "http://foo", {}, None
+        )
+        assert https_kwargs["proxy"] == "http://slop/"
+        assert http_kwargs["proxy"] == "http://slap/"
 
 
 class TestAIOHTTPClientRetryBehavior(TestAIOHTTPClient):

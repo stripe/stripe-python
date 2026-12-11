@@ -7,6 +7,7 @@ import threading
 import asyncio
 import ssl
 from http.client import HTTPResponse
+from urllib.parse import urlparse
 
 # Used for global variables
 import stripe  # noqa: IMP101
@@ -1298,15 +1299,18 @@ class HTTPXClient(HTTPClient):
     def _get_request_args_kwargs(
         self, method: str, url: str, headers: Mapping[str, str], post_data
     ):
-        kwargs = {}
-
-        if self._timeout:
-            kwargs["timeout"] = self._timeout
         # `post_data` is an already-encoded body, which httpx takes as
         # `content`; passing it as `data` is deprecated.
         return [
             (method, url),
-            {"headers": headers, "content": post_data or None, **kwargs},
+            {
+                "headers": headers,
+                "content": post_data or None,
+                # When 'timeout' is None, httpx disables timeouts. A falsy
+                # timeout (e.g. 0) is treated as "no timeout" too, rather than
+                # being passed through as a zero-second timeout.
+                "timeout": self._timeout or None,
+            },
         ]
 
     def request(
@@ -1414,6 +1418,8 @@ class HTTPXClient(HTTPClient):
 
     async def close_async(self):
         await self._client_async.aclose()
+        if self._client is not None:
+            self._client.close()
 
 
 class AIOHTTPClient(HTTPClient):
@@ -1459,9 +1465,7 @@ class AIOHTTPClient(HTTPClient):
                         ssl=ssl_context
                     )
                 else:
-                    kwargs["connector"] = self.aiohttp.TCPConnector(
-                        verify_ssl=False
-                    )
+                    kwargs["connector"] = self.aiohttp.TCPConnector(ssl=False)
 
                 self._cached_session = self.aiohttp.ClientSession(**kwargs)
 
@@ -1481,13 +1485,10 @@ class AIOHTTPClient(HTTPClient):
         args = (method, url)
         kwargs = {}
         if self._proxy:
-            if self._proxy["http"] != self._proxy["https"]:
-                raise ValueError(
-                    "AIOHTTPClient does not support different proxies for HTTP and HTTPS."
-                )
-            kwargs["proxy"] = self._proxy["https"]
-        if self._timeout:
-            kwargs["timeout"] = self._timeout
+            proxy_url = self._proxy.get(urlparse(url).scheme)
+            if proxy_url:
+                kwargs["proxy"] = proxy_url
+        kwargs["timeout"] = self._timeout or None
 
         kwargs["headers"] = headers
         kwargs["data"] = post_data
