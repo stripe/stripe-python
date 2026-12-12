@@ -203,7 +203,7 @@ class TestClockService(StripeService):
         options: Optional["RequestOptions"] = None,
     ) -> "TestClock":
         """
-        Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to Ready.
+        Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to ready.
         """
         return cast(
             "TestClock",
@@ -226,7 +226,7 @@ class TestClockService(StripeService):
         options: Optional["RequestOptions"] = None,
     ) -> "TestClock":
         """
-        Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to Ready.
+        Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to ready.
         """
         return cast(
             "TestClock",

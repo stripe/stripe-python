@@ -58,7 +58,8 @@ class TermService(StripeService):
         options: Optional["RequestOptions"] = None,
     ) -> "ListObject[ContractTerm]":
         """
-        List the terms on a contract, optionally filtered by type.
+        Returns the terms of a contract. To list only one kind of term, set `type`. For example, set `type` to
+        `pricing_override` to list only the pricing override terms.
         """
         return cast(
             "ListObject[ContractTerm]",
@@ -81,7 +82,8 @@ class TermService(StripeService):
         options: Optional["RequestOptions"] = None,
     ) -> "ListObject[ContractTerm]":
         """
-        List the terms on a contract, optionally filtered by type.
+        Returns the terms of a contract. To list only one kind of term, set `type`. For example, set `type` to
+        `pricing_override` to list only the pricing override terms.
         """
         return cast(
             "ListObject[ContractTerm]",
@@ -105,7 +107,7 @@ class TermService(StripeService):
         options: Optional["RequestOptions"] = None,
     ) -> "ContractTerm":
         """
-        Retrieve a term on a contract.
+        Retrieves a term of a contract by its ID.
         """
         return cast(
             "ContractTerm",
@@ -130,7 +132,7 @@ class TermService(StripeService):
         options: Optional["RequestOptions"] = None,
     ) -> "ContractTerm":
         """
-        Retrieve a term on a contract.
+        Retrieves a term of a contract by its ID.
         """
         return cast(
             "ContractTerm",

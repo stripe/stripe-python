@@ -256,6 +256,24 @@ class PaymentRecordReportPaymentAttemptParamsPaymentMethodDetailsCard(
     """
     Verification checks performed on the card.
     """
+    mcc: NotRequired[str]
+    """
+    The merchant category code (MCC) for this payment attempt, as a four-digit string. For example, `5812`.
+    """
+    network: NotRequired[
+        "Literal['amex', 'cartes_bancaires', 'diners', 'discover', 'eftpos_au', 'interac', 'jcb', 'link', 'mastercard', 'unionpay', 'unknown', 'visa']|str"
+    ]
+    """
+    Identifies which network this charge was processed on. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `interac`, `jcb`, `link`, `mastercard`, `unionpay`, `visa`, or `unknown`.
+    """
+    network_advice_code: NotRequired[str]
+    """
+    Advice code from the card network for the failed payment.
+    """
+    network_decline_code: NotRequired[str]
+    """
+    Decline code from the card network for the failed payment.
+    """
     three_d_secure: NotRequired[
         "PaymentRecordReportPaymentAttemptParamsPaymentMethodDetailsCardThreeDSecure"
     ]

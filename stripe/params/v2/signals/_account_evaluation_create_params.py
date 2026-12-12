@@ -95,26 +95,19 @@ class AccountEvaluationCreateParamsAccountActivityDetailsData(TypedDict):
     """
     type: Union[
         Literal[
-            "account_restricted",
-            "account_reviewed",
-            "account_suspended",
             "account_takeover_confirmation",
             "account_takeover_mitigation",
             "account_takeover_report",
             "credential_change",
-            "custom_marketing_action",
             "login_attempt",
-            "login_decision",
             "mfa_addition",
             "mfa_removal",
             "registration_attempt",
-            "registration_decision",
         ],
         str,
     ]
     """
-    The type of activity. Supports registration_attempt, login_attempt, mfa_addition, mfa_removal,
-    credential_change, account_takeover_report, account_takeover_confirmation, or account_takeover_mitigation.
+    The type of activity reported inline.
     """
 
 

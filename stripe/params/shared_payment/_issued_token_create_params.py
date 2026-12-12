@@ -31,7 +31,11 @@ class IssuedTokenCreateParams(RequestOptions):
     """
     seller_details: NotRequired["IssuedTokenCreateParamsSellerDetails"]
     """
+    {% if $features.spt_issuer_scoped_creation_lifecycle %}
+    The recipient of the SharedPaymentIssuedToken. Omit this parameter or set `seller_details.network_business_profile` to your account's own business profile to create a token that you resolve yourself.
+    {% else /%}
     Seller details of the SharedPaymentIssuedToken, including network_id and external_id.
+    {% /if %}
     """
     setup_future_usage: NotRequired[Literal["on_session"]]
     """

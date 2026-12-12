@@ -1963,7 +1963,7 @@ class QuotePreviewInvoice(StripeObject):
         Union[Literal["draft", "open", "paid", "uncollectible", "void"], str]
     ]
     """
-    The status of the invoice, one of `draft`, `open`, `paid`, `uncollectible`, or `void`. [Learn more](https://docs.stripe.com/billing/invoices/workflow#workflow-overview)
+    The status of the invoice, one of `draft`, `open`, `paid`, `uncollectible`, or `void`. [Learn more](https://docs.stripe.com/invoicing/overview#invoice-statuses)
     """
     status_details: Optional[StatusDetails]
     status_transitions: StatusTransitions

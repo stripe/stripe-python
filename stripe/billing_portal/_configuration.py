@@ -55,6 +55,12 @@ class Configuration(
         """
 
     class Features(StripeObject):
+        class BrowserBinding(StripeObject):
+            enabled: bool
+            """
+            Whether the feature is enabled.
+            """
+
         class CustomerUpdate(StripeObject):
             allowed_updates: List[
                 Union[
@@ -177,7 +183,7 @@ class Configuration(
                 class AdjustableQuantity(StripeObject):
                     enabled: bool
                     """
-                    If true, the quantity can be adjusted to any non-negative integer.
+                    If true, the quantity can be adjusted to any integer between `minimum` and `maximum`.
                     """
                     maximum: Optional[int]
                     """
@@ -257,6 +263,7 @@ class Configuration(
                 "schedule_at_period_end": ScheduleAtPeriodEnd,
             }
 
+        browser_binding: Optional[BrowserBinding]
         customer_update: CustomerUpdate
         invoice_history: InvoiceHistory
         payment_method_update: PaymentMethodUpdate
@@ -264,6 +271,7 @@ class Configuration(
         subscription_pause: SubscriptionPause
         subscription_update: SubscriptionUpdate
         _inner_class_types = {
+            "browser_binding": BrowserBinding,
             "customer_update": CustomerUpdate,
             "invoice_history": InvoiceHistory,
             "payment_method_update": PaymentMethodUpdate,

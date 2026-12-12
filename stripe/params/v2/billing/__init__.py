@@ -91,13 +91,8 @@ if TYPE_CHECKING:
         ContractCreateParamsBillingCycleAnchor as ContractCreateParamsBillingCycleAnchor,
         ContractCreateParamsBillingCycleAnchorConfig as ContractCreateParamsBillingCycleAnchorConfig,
         ContractCreateParamsBillingSettings as ContractCreateParamsBillingSettings,
-        ContractCreateParamsBillingSettingsBillSettingsDetails as ContractCreateParamsBillingSettingsBillSettingsDetails,
-        ContractCreateParamsBillingSettingsBillSettingsDetailsCalculation as ContractCreateParamsBillingSettingsBillSettingsDetailsCalculation,
-        ContractCreateParamsBillingSettingsBillSettingsDetailsCalculationTax as ContractCreateParamsBillingSettingsBillSettingsDetailsCalculationTax,
-        ContractCreateParamsBillingSettingsBillSettingsDetailsInvoice as ContractCreateParamsBillingSettingsBillSettingsDetailsInvoice,
-        ContractCreateParamsBillingSettingsBillSettingsDetailsInvoiceTimeUntilDue as ContractCreateParamsBillingSettingsBillSettingsDetailsInvoiceTimeUntilDue,
-        ContractCreateParamsBillingSettingsBillingProfileDetails as ContractCreateParamsBillingSettingsBillingProfileDetails,
-        ContractCreateParamsBillingSettingsCollectionSettingsDetails as ContractCreateParamsBillingSettingsCollectionSettingsDetails,
+        ContractCreateParamsBillingSettingsInvoiceTimeUntilDue as ContractCreateParamsBillingSettingsInvoiceTimeUntilDue,
+        ContractCreateParamsBillingSettingsTax as ContractCreateParamsBillingSettingsTax,
         ContractCreateParamsTerm as ContractCreateParamsTerm,
         ContractCreateParamsTermPricingOverride as ContractCreateParamsTermPricingOverride,
         ContractCreateParamsTermPricingOverrideCriterion as ContractCreateParamsTermPricingOverrideCriterion,
@@ -167,13 +162,8 @@ if TYPE_CHECKING:
         ContractUpdateParamsActionUpdateTermScheduledFeeServicePeriodStartsAt as ContractUpdateParamsActionUpdateTermScheduledFeeServicePeriodStartsAt,
         ContractUpdateParamsActionUpdateTermTerm as ContractUpdateParamsActionUpdateTermTerm,
         ContractUpdateParamsBillingSettings as ContractUpdateParamsBillingSettings,
-        ContractUpdateParamsBillingSettingsBillSettingsDetails as ContractUpdateParamsBillingSettingsBillSettingsDetails,
-        ContractUpdateParamsBillingSettingsBillSettingsDetailsCalculation as ContractUpdateParamsBillingSettingsBillSettingsDetailsCalculation,
-        ContractUpdateParamsBillingSettingsBillSettingsDetailsCalculationTax as ContractUpdateParamsBillingSettingsBillSettingsDetailsCalculationTax,
-        ContractUpdateParamsBillingSettingsBillSettingsDetailsInvoice as ContractUpdateParamsBillingSettingsBillSettingsDetailsInvoice,
-        ContractUpdateParamsBillingSettingsBillSettingsDetailsInvoiceTimeUntilDue as ContractUpdateParamsBillingSettingsBillSettingsDetailsInvoiceTimeUntilDue,
-        ContractUpdateParamsBillingSettingsBillingProfileDetails as ContractUpdateParamsBillingSettingsBillingProfileDetails,
-        ContractUpdateParamsBillingSettingsCollectionSettingsDetails as ContractUpdateParamsBillingSettingsCollectionSettingsDetails,
+        ContractUpdateParamsBillingSettingsInvoiceTimeUntilDue as ContractUpdateParamsBillingSettingsInvoiceTimeUntilDue,
+        ContractUpdateParamsBillingSettingsTax as ContractUpdateParamsBillingSettingsTax,
     )
     from stripe.params.v2.billing._custom_pricing_unit_create_params import (
         CustomPricingUnitCreateParams as CustomPricingUnitCreateParams,
@@ -297,8 +287,8 @@ if TYPE_CHECKING:
         IntentCreateParamsActionSubscribePricingPlanSubscriptionDetailsOverridesPartialPeriodBehavior as IntentCreateParamsActionSubscribePricingPlanSubscriptionDetailsOverridesPartialPeriodBehavior,
         IntentCreateParamsActionSubscribePricingPlanSubscriptionDetailsOverridesPartialPeriodBehaviorLicenseFee as IntentCreateParamsActionSubscribePricingPlanSubscriptionDetailsOverridesPartialPeriodBehaviorLicenseFee,
         IntentCreateParamsActionSubscribePricingPlanSubscriptionDetailsOverridesPartialPeriodBehaviorRecurringCreditGrant as IntentCreateParamsActionSubscribePricingPlanSubscriptionDetailsOverridesPartialPeriodBehaviorRecurringCreditGrant,
-        IntentCreateParamsActionSubscribeV1SubscriptionDetails as IntentCreateParamsActionSubscribeV1SubscriptionDetails,
-        IntentCreateParamsActionSubscribeV1SubscriptionDetailsItem as IntentCreateParamsActionSubscribeV1SubscriptionDetailsItem,
+        IntentCreateParamsActionSubscribeSubscriptionDetails as IntentCreateParamsActionSubscribeSubscriptionDetails,
+        IntentCreateParamsActionSubscribeSubscriptionDetailsItem as IntentCreateParamsActionSubscribeSubscriptionDetailsItem,
         IntentCreateParamsBillingGroupData as IntentCreateParamsBillingGroupData,
         IntentCreateParamsBillingGroupDataBillingSettings as IntentCreateParamsBillingGroupDataBillingSettings,
         IntentCreateParamsBillingGroupDataBillingSettingsEmailDelivery as IntentCreateParamsBillingGroupDataBillingSettingsEmailDelivery,
@@ -755,31 +745,11 @@ _import_map = {
         "stripe.params.v2.billing._contract_create_params",
         False,
     ),
-    "ContractCreateParamsBillingSettingsBillSettingsDetails": (
+    "ContractCreateParamsBillingSettingsInvoiceTimeUntilDue": (
         "stripe.params.v2.billing._contract_create_params",
         False,
     ),
-    "ContractCreateParamsBillingSettingsBillSettingsDetailsCalculation": (
-        "stripe.params.v2.billing._contract_create_params",
-        False,
-    ),
-    "ContractCreateParamsBillingSettingsBillSettingsDetailsCalculationTax": (
-        "stripe.params.v2.billing._contract_create_params",
-        False,
-    ),
-    "ContractCreateParamsBillingSettingsBillSettingsDetailsInvoice": (
-        "stripe.params.v2.billing._contract_create_params",
-        False,
-    ),
-    "ContractCreateParamsBillingSettingsBillSettingsDetailsInvoiceTimeUntilDue": (
-        "stripe.params.v2.billing._contract_create_params",
-        False,
-    ),
-    "ContractCreateParamsBillingSettingsBillingProfileDetails": (
-        "stripe.params.v2.billing._contract_create_params",
-        False,
-    ),
-    "ContractCreateParamsBillingSettingsCollectionSettingsDetails": (
+    "ContractCreateParamsBillingSettingsTax": (
         "stripe.params.v2.billing._contract_create_params",
         False,
     ),
@@ -1027,31 +997,11 @@ _import_map = {
         "stripe.params.v2.billing._contract_update_params",
         False,
     ),
-    "ContractUpdateParamsBillingSettingsBillSettingsDetails": (
+    "ContractUpdateParamsBillingSettingsInvoiceTimeUntilDue": (
         "stripe.params.v2.billing._contract_update_params",
         False,
     ),
-    "ContractUpdateParamsBillingSettingsBillSettingsDetailsCalculation": (
-        "stripe.params.v2.billing._contract_update_params",
-        False,
-    ),
-    "ContractUpdateParamsBillingSettingsBillSettingsDetailsCalculationTax": (
-        "stripe.params.v2.billing._contract_update_params",
-        False,
-    ),
-    "ContractUpdateParamsBillingSettingsBillSettingsDetailsInvoice": (
-        "stripe.params.v2.billing._contract_update_params",
-        False,
-    ),
-    "ContractUpdateParamsBillingSettingsBillSettingsDetailsInvoiceTimeUntilDue": (
-        "stripe.params.v2.billing._contract_update_params",
-        False,
-    ),
-    "ContractUpdateParamsBillingSettingsBillingProfileDetails": (
-        "stripe.params.v2.billing._contract_update_params",
-        False,
-    ),
-    "ContractUpdateParamsBillingSettingsCollectionSettingsDetails": (
+    "ContractUpdateParamsBillingSettingsTax": (
         "stripe.params.v2.billing._contract_update_params",
         False,
     ),
@@ -1448,11 +1398,11 @@ _import_map = {
         "stripe.params.v2.billing._intent_create_params",
         False,
     ),
-    "IntentCreateParamsActionSubscribeV1SubscriptionDetails": (
+    "IntentCreateParamsActionSubscribeSubscriptionDetails": (
         "stripe.params.v2.billing._intent_create_params",
         False,
     ),
-    "IntentCreateParamsActionSubscribeV1SubscriptionDetailsItem": (
+    "IntentCreateParamsActionSubscribeSubscriptionDetailsItem": (
         "stripe.params.v2.billing._intent_create_params",
         False,
     ),

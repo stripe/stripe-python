@@ -44,7 +44,7 @@ class DebitReversal(
     class StatusTransitions(StripeObject):
         completed_at: Optional[int]
         """
-        Timestamp describing when the DebitReversal changed status to `completed`.
+        Timestamp describing when the DebitReversal reached its final status.
         """
 
     amount: int

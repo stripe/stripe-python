@@ -131,6 +131,7 @@ class V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEvent(
                 "link_payments",
                 "mb_way_payments",
                 "mobilepay_payments",
+                "momo_payments",
                 "multibanco_payments",
                 "mx_bank_transfer_payments",
                 "naver_pay_payments",

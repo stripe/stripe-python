@@ -6,11 +6,11 @@ from typing_extensions import Literal, NotRequired, TypedDict
 class TermListContractTermsParams(TypedDict):
     limit: NotRequired[int]
     """
-    Maximum results per page.
+    The maximum number of terms to return on one page.
     """
     type: NotRequired[
         "Literal['pricing_override', 'recurring_price', 'scheduled_fee']|str"
     ]
     """
-    Filter terms by type.
+    Only return terms of this type, for example `pricing_override`.
     """

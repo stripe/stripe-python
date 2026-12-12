@@ -568,6 +568,22 @@ class Charge(
                 """
 
             class NetworkToken(StripeObject):
+                exp_month: Optional[int]
+                """
+                Two-digit number representing the network token's expiration month.
+                """
+                exp_year: Optional[int]
+                """
+                Four-digit number representing the network token's expiration year.
+                """
+                fingerprint: Optional[str]
+                """
+                Uniquely identifies this particular network token number.
+                """
+                last4: Optional[str]
+                """
+                The last four digits of the network token.
+                """
                 used: bool
                 """
                 Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
@@ -707,6 +723,22 @@ class Charge(
                                 """
 
                             class NetworkToken(StripeObject):
+                                exp_month: Optional[int]
+                                """
+                                Two-digit number representing the network token's expiration month.
+                                """
+                                exp_year: Optional[int]
+                                """
+                                Four-digit number representing the network token's expiration year.
+                                """
+                                fingerprint: Optional[str]
+                                """
+                                Uniquely identifies this particular network token number.
+                                """
+                                last4: Optional[str]
+                                """
+                                The last four digits of the network token.
+                                """
                                 used: bool
                                 """
                                 Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
@@ -2177,6 +2209,22 @@ class Charge(
                         """
 
                     class NetworkToken(StripeObject):
+                        exp_month: Optional[int]
+                        """
+                        Two-digit number representing the network token's expiration month.
+                        """
+                        exp_year: Optional[int]
+                        """
+                        Four-digit number representing the network token's expiration year.
+                        """
+                        fingerprint: Optional[str]
+                        """
+                        Uniquely identifies this particular network token number.
+                        """
+                        last4: Optional[str]
+                        """
+                        The last four digits of the network token.
+                        """
                         used: bool
                         """
                         Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
@@ -2914,6 +2962,10 @@ class Charge(
             """
             ID of the [location](https://docs.stripe.com/api/terminal/locations) that this transaction's reader is assigned to.
             """
+            mandate: Optional[str]
+            """
+            ID of the mandate used for this payment, if any.
+            """
             payment_reference: Optional[str]
             """
             Payer bank reference number for the payment
@@ -2994,6 +3046,53 @@ class Charge(
             """
             Routing number of the bank account.
             """
+
+        class Vipps(StripeObject):
+            class Card(StripeObject):
+                brand: Optional[str]
+                """
+                Brand of the card used in the transaction
+                """
+                country: Optional[str]
+                """
+                Two-letter ISO code representing the country of the card
+                """
+                exp_month: Optional[int]
+                """
+                Two digit number representing the card's expiration month
+                """
+                exp_year: Optional[int]
+                """
+                Two digit number representing the card's expiration year
+                """
+                last4: Optional[str]
+                """
+                The last 4 digits of the card
+                """
+
+            class Multicapture(StripeObject):
+                status: Optional[str]
+                """
+                Indicates whether multicapture is supported. Can be `available` or `unavailable`.
+                """
+
+            card: Optional[Card]
+            """
+            Internal card details
+            """
+            mandate: Optional[str]
+            """
+            ID of the multi-use Mandate created by, or used to make, this Vipps payment.
+            """
+            multicapture: Optional[Multicapture]
+            """
+            Information about the multicapture capability of the payment method.
+            """
+            reference: Optional[str]
+            """
+            The order reference that will be displayed to customers in the Vipps application
+            """
+            _inner_class_types = {"card": Card, "multicapture": Multicapture}
 
         class Wechat(StripeObject):
             pass
@@ -3106,6 +3205,7 @@ class Charge(
         """
         upi: Optional[Upi]
         us_bank_account: Optional[UsBankAccount]
+        vipps: Optional[Vipps]
         wechat: Optional[Wechat]
         wechat_pay: Optional[WechatPay]
         zip: Optional[Zip]
@@ -3187,6 +3287,7 @@ class Charge(
             "twint": Twint,
             "upi": Upi,
             "us_bank_account": UsBankAccount,
+            "vipps": Vipps,
             "wechat": Wechat,
             "wechat_pay": WechatPay,
             "zip": Zip,

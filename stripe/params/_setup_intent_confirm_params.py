@@ -1340,6 +1340,10 @@ class SetupIntentConfirmParamsPaymentMethodOptions(TypedDict):
     """
     If this is a `us_bank_account` SetupIntent, this sub-hash contains details about the US bank account payment method options.
     """
+    vipps: NotRequired["SetupIntentConfirmParamsPaymentMethodOptionsVipps"]
+    """
+    Details of the Vipps agreement to create.
+    """
 
 
 class SetupIntentConfirmParamsPaymentMethodOptionsAcssDebit(TypedDict):
@@ -1477,6 +1481,12 @@ class SetupIntentConfirmParamsPaymentMethodOptionsCard(TypedDict):
     """
     Selected network to process this SetupIntent on. Depends on the available networks of the card attached to the SetupIntent. Can be only set confirm-time.
     """
+    network_token: NotRequired[
+        "SetupIntentConfirmParamsPaymentMethodOptionsCardNetworkToken"
+    ]
+    """
+    Network Token specific transaction options.
+    """
     request_three_d_secure: NotRequired[
         "Literal['any', 'automatic', 'challenge']|str"
     ]
@@ -1540,6 +1550,31 @@ class SetupIntentConfirmParamsPaymentMethodOptionsCardMandateOptions(
     supported_types: NotRequired[List[Literal["india"]]]
     """
     Specifies the type of mandates supported. Possible values are `india`.
+    """
+
+
+class SetupIntentConfirmParamsPaymentMethodOptionsCardNetworkToken(TypedDict):
+    cryptogram: str
+    """
+    The cryptogram, also known as the "token authentication verification value" (TAVV).
+    This value is base64-encoded and is retrieved from your Token Service
+    Provider.
+    """
+    dynamic_cvc: NotRequired[str]
+    """
+    The dynamic CVC (dCVC) for an externally provisioned American Express or
+    Discover network token. This is a 3 to 6 digit one-time value retrieved from
+    your Token Service Provider, and is the credential those networks use in
+    place of a cryptogram. It is not the card's CVC.
+    """
+    electronic_commerce_indicator: NotRequired[
+        "Literal['02', '05', '06', '07', '20']|str"
+    ]
+    """
+    The Electronic Commerce Indicator (ECI) is returned by your Token Service
+    Provider along with a cryptogram for some networks. Please note that if
+    used alongside 3-D Secure, this ECI should still be the ECI returned by
+    your Token Service Provider.
     """
 
 
@@ -2015,14 +2050,40 @@ class SetupIntentConfirmParamsPaymentMethodOptionsUsBankAccountNetworks(
     """
 
 
+class SetupIntentConfirmParamsPaymentMethodOptionsVipps(TypedDict):
+    mandate_options: NotRequired[
+        "SetupIntentConfirmParamsPaymentMethodOptionsVippsMandateOptions"
+    ]
+    """
+    Details of the Vipps agreement to create.
+    """
+
+
+class SetupIntentConfirmParamsPaymentMethodOptionsVippsMandateOptions(
+    TypedDict,
+):
+    currency: NotRequired[str]
+    """
+    Three-letter ISO currency code for the agreement, in lowercase.
+    """
+    management_url: NotRequired[str]
+    """
+    HTTPS URL where the customer can manage the agreement. Required for Norwegian merchants.
+    """
+    product_name: NotRequired[str]
+    """
+    Product name displayed when the customer approves the agreement.
+    """
+
+
 class SetupIntentConfirmParamsRadarOptions(TypedDict):
-    is_free_trial_transaction: NotRequired[bool]
+    is_free_trial: NotRequired[bool]
     """
     Whether this transaction starts a free trial. Set to `true` for a free trial or `false` otherwise. If omitted, retains the previously set value. If never set, Stripe uses Billing or metadata to determine trial status.
     """
-    session: NotRequired[str]
+    is_free_trial_transaction: NotRequired[bool]
     """
-    A [Radar Session](https://docs.stripe.com/radar/radar-session) is a snapshot of the browser metadata and device details that help Radar make more accurate predictions on your payments.
+    Deprecated. Use `is_free_trial` instead, which takes precedence when both are provided.
     """
 
 

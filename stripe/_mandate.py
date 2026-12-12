@@ -367,6 +367,9 @@ class Mandate(ListableAPIResource["Mandate"]):
             The URL of the mandate. This URL generally contains sensitive information about the customer and should be shared with them exclusively.
             """
 
+        class Swish(StripeObject):
+            pass
+
         class TossPay(StripeObject):
             buyer_id: Optional[str]
             """
@@ -400,6 +403,16 @@ class Mandate(ListableAPIResource["Mandate"]):
             Mandate collection method
             """
 
+        class Vipps(StripeObject):
+            management_url: Optional[str]
+            """
+            HTTPS URL where the customer can manage the agreement.
+            """
+            product_name: str
+            """
+            Product name displayed when the customer approved the agreement.
+            """
+
         acss_debit: Optional[AcssDebit]
         aeon_pay: Optional[AeonPay]
         amazon_pay: Optional[AmazonPay]
@@ -423,6 +436,7 @@ class Mandate(ListableAPIResource["Mandate"]):
         rakuten_pay: Optional[RakutenPay]
         revolut_pay: Optional[RevolutPay]
         sepa_debit: Optional[SepaDebit]
+        swish: Optional[Swish]
         toss_pay: Optional[TossPay]
         twint: Optional[Twint]
         type: str
@@ -431,6 +445,7 @@ class Mandate(ListableAPIResource["Mandate"]):
         """
         upi: Optional[Upi]
         us_bank_account: Optional[UsBankAccount]
+        vipps: Optional[Vipps]
         _inner_class_types = {
             "acss_debit": AcssDebit,
             "aeon_pay": AeonPay,
@@ -455,10 +470,12 @@ class Mandate(ListableAPIResource["Mandate"]):
             "rakuten_pay": RakutenPay,
             "revolut_pay": RevolutPay,
             "sepa_debit": SepaDebit,
+            "swish": Swish,
             "toss_pay": TossPay,
             "twint": Twint,
             "upi": Upi,
             "us_bank_account": UsBankAccount,
+            "vipps": Vipps,
         }
 
     class SingleUse(StripeObject):

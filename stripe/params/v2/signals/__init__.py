@@ -10,8 +10,6 @@ if TYPE_CHECKING:
         AccountActivityCreateParamsAccountDetailsData as AccountActivityCreateParamsAccountDetailsData,
         AccountActivityCreateParamsAccountDetailsDataDefaults as AccountActivityCreateParamsAccountDetailsDataDefaults,
         AccountActivityCreateParamsAccountDetailsDataDefaultsProfile as AccountActivityCreateParamsAccountDetailsDataDefaultsProfile,
-        AccountActivityCreateParamsAccountDetailsDataIdentity as AccountActivityCreateParamsAccountDetailsDataIdentity,
-        AccountActivityCreateParamsAccountDetailsDataIdentityBusinessDetails as AccountActivityCreateParamsAccountDetailsDataIdentityBusinessDetails,
         AccountActivityCreateParamsAccountRestricted as AccountActivityCreateParamsAccountRestricted,
         AccountActivityCreateParamsAccountReviewed as AccountActivityCreateParamsAccountReviewed,
         AccountActivityCreateParamsAccountSuspended as AccountActivityCreateParamsAccountSuspended,
@@ -65,6 +63,7 @@ if TYPE_CHECKING:
     from stripe.params.v2.signals._account_signal_list_params import (
         AccountSignalListParams as AccountSignalListParams,
         AccountSignalListParamsAccountDetails as AccountSignalListParamsAccountDetails,
+        AccountSignalListParamsCreated as AccountSignalListParamsCreated,
     )
     from stripe.params.v2.signals._account_signal_retrieve_params import (
         AccountSignalRetrieveParams as AccountSignalRetrieveParams,
@@ -104,14 +103,6 @@ _import_map = {
         False,
     ),
     "AccountActivityCreateParamsAccountDetailsDataDefaultsProfile": (
-        "stripe.params.v2.signals._account_activity_create_params",
-        False,
-    ),
-    "AccountActivityCreateParamsAccountDetailsDataIdentity": (
-        "stripe.params.v2.signals._account_activity_create_params",
-        False,
-    ),
-    "AccountActivityCreateParamsAccountDetailsDataIdentityBusinessDetails": (
         "stripe.params.v2.signals._account_activity_create_params",
         False,
     ),
@@ -284,6 +275,10 @@ _import_map = {
         False,
     ),
     "AccountSignalListParamsAccountDetails": (
+        "stripe.params.v2.signals._account_signal_list_params",
+        False,
+    ),
+    "AccountSignalListParamsCreated": (
         "stripe.params.v2.signals._account_signal_list_params",
         False,
     ),

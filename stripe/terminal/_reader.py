@@ -647,11 +647,25 @@ class Reader(
                 """
                 Override showing a tipping selection screen on this transaction.
                 """
+                surcharge_notice: Optional[str]
+                """
+                Surcharge notice to be displayed to the cardholder on the reader screen.
+                """
                 tipping: Optional[Tipping]
                 """
                 Represents a per-transaction tipping configuration
                 """
                 _inner_class_types = {"tipping": Tipping}
+
+            class Surcharge(StripeObject):
+                maximum_amount: Optional[int]
+                """
+                The maximum surcharge amount allowed for this PaymentIntent. Not returned when surcharge validation is disabled.
+                """
+                status: Union[Literal["available", "unavailable"], str]
+                """
+                Whether a surcharge can be applied to this PaymentIntent.
+                """
 
             account: Optional[str]
             """
@@ -660,6 +674,10 @@ class Reader(
             collect_config: Optional[CollectConfig]
             """
             Represents a per-transaction override of a reader configuration
+            """
+            currency: Optional[str]
+            """
+            Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
             """
             payment_intent: ExpandableField["PaymentIntent"]
             """
@@ -673,14 +691,51 @@ class Reader(
 
             Related guides: [Payment Methods](https://docs.stripe.com/payments/payment-methods) and [More Payment Scenarios](https://docs.stripe.com/payments/more-payment-scenarios).
             """
-            _inner_class_types = {"collect_config": CollectConfig}
+            surcharge: Optional[Surcharge]
+            """
+            Represents a surcharge to be displayed on the reader
+            """
+            _inner_class_types = {
+                "collect_config": CollectConfig,
+                "surcharge": Surcharge,
+            }
 
         class ConfirmPaymentIntent(StripeObject):
             class ConfirmConfig(StripeObject):
+                class Surcharge(StripeObject):
+                    class Consent(StripeObject):
+                        collection: Union[Literal["disabled", "enabled"], str]
+                        """
+                        Surcharge amount to be used when confirming the PaymentIntent
+                        """
+                        notice: Optional[str]
+                        """
+                        The notice to display to the customer when collecting consent for surcharging.
+                        """
+
+                    amount: int
+                    """
+                    Surcharge amount to be used when confirming the PaymentIntent
+                    """
+                    consent: Optional[Consent]
+                    """
+                    The consent information for the surcharge.
+                    """
+                    _inner_class_types = {"consent": Consent}
+
+                amount_surcharge: Optional[int]
+                """
+                Surcharge amount to be used when confirming the PaymentIntent
+                """
                 return_url: Optional[str]
                 """
                 If the customer doesn't abandon authenticating the payment, they're redirected to this URL after completion.
                 """
+                surcharge: Optional[Surcharge]
+                """
+                Configure surcharge related parameters for the transaction.
+                """
+                _inner_class_types = {"surcharge": Surcharge}
 
             account: Optional[str]
             """
@@ -689,6 +744,10 @@ class Reader(
             confirm_config: Optional[ConfirmConfig]
             """
             Represents a per-transaction override of a reader configuration
+            """
+            currency: Optional[str]
+            """
+            Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
             """
             payment_intent: ExpandableField["PaymentIntent"]
             """

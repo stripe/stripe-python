@@ -1580,6 +1580,9 @@ class PaymentIntent(
             The URL you must redirect your customer to in order to authenticate the payment.
             """
 
+        class SwishAwaitAuthorization(StripeObject):
+            pass
+
         class SwishHandleRedirectOrDisplayQrCode(StripeObject):
             class QrCode(StripeObject):
                 data: str
@@ -1757,6 +1760,7 @@ class PaymentIntent(
         pix_display_qr_code: Optional[PixDisplayQrCode]
         promptpay_display_qr_code: Optional[PromptpayDisplayQrCode]
         redirect_to_url: Optional[RedirectToUrl]
+        swish_await_authorization: Optional[SwishAwaitAuthorization]
         swish_handle_redirect_or_display_qr_code: Optional[
             SwishHandleRedirectOrDisplayQrCode
         ]
@@ -1797,6 +1801,7 @@ class PaymentIntent(
             "pix_display_qr_code": PixDisplayQrCode,
             "promptpay_display_qr_code": PromptpayDisplayQrCode,
             "redirect_to_url": RedirectToUrl,
+            "swish_await_authorization": SwishAwaitAuthorization,
             "swish_handle_redirect_or_display_qr_code": SwishHandleRedirectOrDisplayQrCode,
             "upi_handle_redirect_or_display_qr_code": UpiHandleRedirectOrDisplayQrCode,
             "verify_with_microdeposits": VerifyWithMicrodeposits,
@@ -5443,6 +5448,16 @@ class PaymentIntent(
             }
 
         class Vipps(StripeObject):
+            class MandateOptions(StripeObject):
+                management_url: Optional[str]
+                """
+                HTTPS URL where the customer can manage the agreement. Required for Norwegian merchants.
+                """
+                product_name: Optional[str]
+                """
+                Product name displayed when the customer approves the agreement.
+                """
+
             class PaymentDetails(StripeObject):
                 class MoneyServices(StripeObject):
                     class AccountFunding(StripeObject):
@@ -5471,6 +5486,7 @@ class PaymentIntent(
             """
             Controls when the funds will be captured from the customer's account.
             """
+            mandate_options: Optional[MandateOptions]
             payment_details: Optional[PaymentDetails]
             request_multicapture: Optional[
                 Union[Literal["if_available", "never"], str]
@@ -5478,7 +5494,9 @@ class PaymentIntent(
             """
             Request ability to make [multiple captures](https://docs.stripe.com/payments/multicapture) for this PaymentIntent.
             """
-            setup_future_usage: Optional[Literal["none"]]
+            setup_future_usage: Optional[
+                Union[Literal["none", "off_session"], str]
+            ]
             """
             Indicates that you intend to make future payments with this PaymentIntent's payment method.
 
@@ -5488,7 +5506,10 @@ class PaymentIntent(
 
             When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
             """
-            _inner_class_types = {"payment_details": PaymentDetails}
+            _inner_class_types = {
+                "mandate_options": MandateOptions,
+                "payment_details": PaymentDetails,
+            }
 
         class WechatPay(StripeObject):
             app_id: Optional[str]
@@ -5720,12 +5741,6 @@ class PaymentIntent(
         Type of the payment method for which payment is in `processing` state, one of `card`.
         """
         _inner_class_types = {"card": Card}
-
-    class RadarOptions(StripeObject):
-        is_free_trial_transaction: Optional[bool]
-        """
-        The value you provided for whether this transaction starts a free trial. This field is omitted if you haven't explicitly set it.
-        """
 
     class Redaction(StripeObject):
         status: Union[Literal["processing", "redacted", "validated"], str]
@@ -6196,10 +6211,6 @@ class PaymentIntent(
     processing: Optional[Processing]
     """
     If present, this property tells you about the processing state of the payment.
-    """
-    radar_options: Optional[RadarOptions]
-    """
-    Options to configure Radar.
     """
     receipt_email: Optional[str]
     """
@@ -8379,7 +8390,6 @@ class PaymentIntent(
         "payments_orchestration": PaymentsOrchestration,
         "presentment_details": PresentmentDetails,
         "processing": Processing,
-        "radar_options": RadarOptions,
         "redaction": Redaction,
         "shipping": Shipping,
         "transfer_data": TransferData,

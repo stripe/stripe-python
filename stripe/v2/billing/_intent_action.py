@@ -290,7 +290,7 @@ class IntentAction(StripeObject):
         Details for deactivating a Pricing Plan Subscription.
         """
         type: Literal[
-            "pricing_plan_subscription_details", "v1_subscription_details"
+            "pricing_plan_subscription_details", "subscription_details"
         ]
         """
         Type of the action details.
@@ -423,7 +423,7 @@ class IntentAction(StripeObject):
         Details for modifying a Pricing Plan Subscription.
         """
         type: Literal[
-            "pricing_plan_subscription_details", "v1_subscription_details"
+            "pricing_plan_subscription_details", "subscription_details"
         ]
         """
         Type of the action details.
@@ -567,7 +567,7 @@ class IntentAction(StripeObject):
                 "overrides": Overrides,
             }
 
-        class V1SubscriptionDetails(StripeObject):
+        class SubscriptionDetails(StripeObject):
             class Item(StripeObject):
                 metadata: Optional[UntypedStripeObject[str]]
                 """
@@ -595,6 +595,11 @@ class IntentAction(StripeObject):
             """
             Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
             """
+            subscription: Optional[str]
+            """
+            The ID of the created Subscription. This is only present once the
+            Billing Intent is committed and the Subscription is created.
+            """
             _inner_class_types = {"items": Item}
 
         collect_at: Union[Literal["next_billing_date", "on_effective_at"], str]
@@ -611,20 +616,20 @@ class IntentAction(StripeObject):
         """
         Details for subscribing to a Pricing Plan.
         """
+        subscription_details: Optional[SubscriptionDetails]
+        """
+        Details for subscribing to a subscription.
+        """
         type: Literal[
-            "pricing_plan_subscription_details", "v1_subscription_details"
+            "pricing_plan_subscription_details", "subscription_details"
         ]
         """
         Type of the action details.
         """
-        v1_subscription_details: Optional[V1SubscriptionDetails]
-        """
-        Details for subscribing to a V1 subscription.
-        """
         _inner_class_types = {
             "effective_at": EffectiveAt,
             "pricing_plan_subscription_details": PricingPlanSubscriptionDetails,
-            "v1_subscription_details": V1SubscriptionDetails,
+            "subscription_details": SubscriptionDetails,
         }
 
     apply: Optional[Apply]

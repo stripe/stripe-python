@@ -17,15 +17,24 @@ if TYPE_CHECKING:
         OffSessionPaymentCreateParamsAmountDetailsLineItemTax as OffSessionPaymentCreateParamsAmountDetailsLineItemTax,
         OffSessionPaymentCreateParamsAmountDetailsShipping as OffSessionPaymentCreateParamsAmountDetailsShipping,
         OffSessionPaymentCreateParamsAmountDetailsTax as OffSessionPaymentCreateParamsAmountDetailsTax,
+        OffSessionPaymentCreateParamsAutomaticTax as OffSessionPaymentCreateParamsAutomaticTax,
+        OffSessionPaymentCreateParamsItem as OffSessionPaymentCreateParamsItem,
+        OffSessionPaymentCreateParamsItemOneTimePrice as OffSessionPaymentCreateParamsItemOneTimePrice,
+        OffSessionPaymentCreateParamsItemOneTimePriceItem as OffSessionPaymentCreateParamsItemOneTimePriceItem,
+        OffSessionPaymentCreateParamsItemOneTimePriceItemPriceData as OffSessionPaymentCreateParamsItemOneTimePriceItemPriceData,
+        OffSessionPaymentCreateParamsItemOneTimePriceItemPriceDataProductData as OffSessionPaymentCreateParamsItemOneTimePriceItemPriceDataProductData,
+        OffSessionPaymentCreateParamsItemOneTimePriceItemPriceDataProductDataTaxDetails as OffSessionPaymentCreateParamsItemOneTimePriceItemPriceDataProductDataTaxDetails,
         OffSessionPaymentCreateParamsPaymentDetails as OffSessionPaymentCreateParamsPaymentDetails,
         OffSessionPaymentCreateParamsPaymentMethodData as OffSessionPaymentCreateParamsPaymentMethodData,
         OffSessionPaymentCreateParamsPaymentMethodDataBillingDetails as OffSessionPaymentCreateParamsPaymentMethodDataBillingDetails,
         OffSessionPaymentCreateParamsPaymentMethodDataBillingDetailsAddress as OffSessionPaymentCreateParamsPaymentMethodDataBillingDetailsAddress,
         OffSessionPaymentCreateParamsPaymentMethodDataCard as OffSessionPaymentCreateParamsPaymentMethodDataCard,
+        OffSessionPaymentCreateParamsPaymentMethodDataCardNetworkToken as OffSessionPaymentCreateParamsPaymentMethodDataCardNetworkToken,
         OffSessionPaymentCreateParamsPaymentMethodOptions as OffSessionPaymentCreateParamsPaymentMethodOptions,
         OffSessionPaymentCreateParamsPaymentMethodOptionsCard as OffSessionPaymentCreateParamsPaymentMethodOptionsCard,
         OffSessionPaymentCreateParamsPaymentsOrchestration as OffSessionPaymentCreateParamsPaymentsOrchestration,
-        OffSessionPaymentCreateParamsRetryDetails as OffSessionPaymentCreateParamsRetryDetails,
+        OffSessionPaymentCreateParamsRawAmount as OffSessionPaymentCreateParamsRawAmount,
+        OffSessionPaymentCreateParamsRetries as OffSessionPaymentCreateParamsRetries,
         OffSessionPaymentCreateParamsTransferData as OffSessionPaymentCreateParamsTransferData,
     )
     from stripe.params.v2.payments._off_session_payment_list_params import (
@@ -39,6 +48,9 @@ if TYPE_CHECKING:
     )
     from stripe.params.v2.payments._off_session_payment_retrieve_params import (
         OffSessionPaymentRetrieveParams as OffSessionPaymentRetrieveParams,
+    )
+    from stripe.params.v2.payments._off_session_payment_update_params import (
+        OffSessionPaymentUpdateParams as OffSessionPaymentUpdateParams,
     )
     from stripe.params.v2.payments._settlement_allocation_intent_cancel_params import (
         SettlementAllocationIntentCancelParams as SettlementAllocationIntentCancelParams,
@@ -93,6 +105,34 @@ _import_map = {
         "stripe.params.v2.payments._off_session_payment_create_params",
         False,
     ),
+    "OffSessionPaymentCreateParamsAutomaticTax": (
+        "stripe.params.v2.payments._off_session_payment_create_params",
+        False,
+    ),
+    "OffSessionPaymentCreateParamsItem": (
+        "stripe.params.v2.payments._off_session_payment_create_params",
+        False,
+    ),
+    "OffSessionPaymentCreateParamsItemOneTimePrice": (
+        "stripe.params.v2.payments._off_session_payment_create_params",
+        False,
+    ),
+    "OffSessionPaymentCreateParamsItemOneTimePriceItem": (
+        "stripe.params.v2.payments._off_session_payment_create_params",
+        False,
+    ),
+    "OffSessionPaymentCreateParamsItemOneTimePriceItemPriceData": (
+        "stripe.params.v2.payments._off_session_payment_create_params",
+        False,
+    ),
+    "OffSessionPaymentCreateParamsItemOneTimePriceItemPriceDataProductData": (
+        "stripe.params.v2.payments._off_session_payment_create_params",
+        False,
+    ),
+    "OffSessionPaymentCreateParamsItemOneTimePriceItemPriceDataProductDataTaxDetails": (
+        "stripe.params.v2.payments._off_session_payment_create_params",
+        False,
+    ),
     "OffSessionPaymentCreateParamsPaymentDetails": (
         "stripe.params.v2.payments._off_session_payment_create_params",
         False,
@@ -113,6 +153,10 @@ _import_map = {
         "stripe.params.v2.payments._off_session_payment_create_params",
         False,
     ),
+    "OffSessionPaymentCreateParamsPaymentMethodDataCardNetworkToken": (
+        "stripe.params.v2.payments._off_session_payment_create_params",
+        False,
+    ),
     "OffSessionPaymentCreateParamsPaymentMethodOptions": (
         "stripe.params.v2.payments._off_session_payment_create_params",
         False,
@@ -125,7 +169,11 @@ _import_map = {
         "stripe.params.v2.payments._off_session_payment_create_params",
         False,
     ),
-    "OffSessionPaymentCreateParamsRetryDetails": (
+    "OffSessionPaymentCreateParamsRawAmount": (
+        "stripe.params.v2.payments._off_session_payment_create_params",
+        False,
+    ),
+    "OffSessionPaymentCreateParamsRetries": (
         "stripe.params.v2.payments._off_session_payment_create_params",
         False,
     ),
@@ -147,6 +195,10 @@ _import_map = {
     ),
     "OffSessionPaymentRetrieveParams": (
         "stripe.params.v2.payments._off_session_payment_retrieve_params",
+        False,
+    ),
+    "OffSessionPaymentUpdateParams": (
+        "stripe.params.v2.payments._off_session_payment_update_params",
         False,
     ),
     "SettlementAllocationIntentCancelParams": (

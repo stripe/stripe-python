@@ -25,7 +25,7 @@ class ConfigurationCreateParams(RequestOptions):
     """
     login_page: NotRequired["ConfigurationCreateParamsLoginPage"]
     """
-    The hosted login page for this configuration. Learn more about the portal login page in our [integration docs](https://stripe.com/docs/billing/subscriptions/integrating-customer-portal#share).
+    The hosted login page for this configuration. Learn more about the portal login page in our [integration docs](https://docs.stripe.com/customer-management/activate-no-code-customer-portal#share).
     """
     metadata: NotRequired["Dict[str, str]|UntypedStripeObject[str]"]
     """
@@ -281,7 +281,7 @@ class ConfigurationCreateParamsFeaturesSubscriptionUpdateProductAdjustableQuanti
 ):
     enabled: bool
     """
-    Set to true if the quantity can be adjusted to any non-negative integer.
+    Set to true if the quantity can be adjusted within the `minimum` and `maximum` bounds.
     """
     maximum: NotRequired[int]
     """

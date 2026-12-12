@@ -174,7 +174,7 @@ class OutboundTransfer(StripeObject):
 
         credited: Amount
         """
-        The monetary amount being credited to the destination.
+        The monetary amount being credited to the payout method.
         """
         payout_method: str
         """
@@ -244,10 +244,6 @@ class OutboundTransfer(StripeObject):
     object: Literal["v2.money_management.outbound_transfer"]
     """
     String representing the object's type. Objects of the same type share the same value of the object field.
-    """
-    receipt_url: Optional[str]
-    """
-    A link to the Stripe-hosted receipt for this OutboundTransfer. The receipt link remains active for 60 days from the OutboundTransfer creation date. After this period, the link will expire and the receipt url value will be null.
     """
     recipient_verification: Optional[str]
     """

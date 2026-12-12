@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 # File generated from our OpenAPI spec
 from stripe._createable_api_resource import CreateableAPIResource
-from typing import ClassVar, cast
+from stripe._stripe_object import StripeObject
+from typing import ClassVar, Optional, cast
 from typing_extensions import Literal, Unpack, TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -19,6 +20,17 @@ class AccountLink(CreateableAPIResource["AccountLink"]):
     """
 
     OBJECT_NAME: ClassVar[Literal["account_link"]] = "account_link"
+
+    class CollectionOptions(StripeObject):
+        external_account_collection: bool
+        """
+        Whether the platform asked Connect Onboarding to collect external account information from the connected account. Defaults to `true` when not specified.
+        """
+
+    collection_options: Optional[CollectionOptions]
+    """
+    The collection options requested for this link. Present for `account_onboarding` and `account_update` links.
+    """
     created: int
     """
     Time at which the object was created. Measured in seconds since the Unix epoch.
@@ -67,3 +79,5 @@ class AccountLink(CreateableAPIResource["AccountLink"]):
                 params=params,
             ),
         )
+
+    _inner_class_types = {"collection_options": CollectionOptions}

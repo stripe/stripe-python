@@ -448,6 +448,10 @@ OBJECT_CLASSES: Dict[str, Tuple[str, str]] = {
         "stripe.terminal._connection_token",
         "ConnectionToken",
     ),
+    "terminal.device_asset_version": (
+        "stripe.terminal._device_asset_version",
+        "DeviceAssetVersion",
+    ),
     "terminal.location": ("stripe.terminal._location", "Location"),
     "terminal.onboarding_link": (
         "stripe.terminal._onboarding_link",
@@ -714,6 +718,15 @@ V2_OBJECT_CLASSES: Dict[str, Tuple[str, str]] = {
     "v2.data.search_result_list": (
         "stripe.v2.data._search_result_list",
         "SearchResultList",
+    ),
+    "v2.extend.extension": ("stripe.v2.extend._extension", "Extension"),
+    "v2.extend.extension_run": (
+        "stripe.v2.extend._extension_run",
+        "ExtensionRun",
+    ),
+    "v2.extend.extension_version": (
+        "stripe.v2.extend._extension_version",
+        "ExtensionVersion",
     ),
     "v2.extend.object_definition": (
         "stripe.v2.extend._object_definition",

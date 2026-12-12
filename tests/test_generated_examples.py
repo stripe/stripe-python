@@ -43764,6 +43764,7 @@ class TestGeneratedExamples(object):
             {
                 "contract_number": "contract_number",
                 "currency": "usd",
+                "customer": "customer",
             }
         )
         http_client_mock.assert_requested(
@@ -43771,7 +43772,7 @@ class TestGeneratedExamples(object):
             path="/v2/billing/contracts",
             query_string="",
             api_base="https://api.stripe.com",
-            post_data='{"contract_number":"contract_number","currency":"usd"}',
+            post_data='{"contract_number":"contract_number","currency":"usd","customer":"customer"}',
             is_json=True,
         )
 
@@ -44382,8 +44383,7 @@ class TestGeneratedExamples(object):
                                 "pricing_plan": "pricing_plan",
                                 "pricing_plan_version": "pricing_plan_version",
                             },
-                            "type": "pricing_plan_subscription_details",
-                            "v1_subscription_details": {
+                            "subscription_details": {
                                 "description": "description",
                                 "items": [
                                     {
@@ -44394,6 +44394,7 @@ class TestGeneratedExamples(object):
                                 ],
                                 "metadata": {"key": "metadata"},
                             },
+                            "type": "pricing_plan_subscription_details",
                         },
                         "type": "apply",
                     },
@@ -44406,7 +44407,7 @@ class TestGeneratedExamples(object):
             path="/v2/billing/intents",
             query_string="",
             api_base="https://api.stripe.com",
-            post_data='{"actions":[{"apply":{"discount":{"coupon":"coupon","promotion_code":"promotion_code","type":"coupon"},"effective_at":{"timestamp":"1970-01-01T15:18:46.294Z","type":"current_billing_period_end"},"invoice_discount_rule":{"applies_to":"cadence","percent_off":{"maximum_applications":{"type":"indefinite"},"percent_off":"991934883.3333334"},"type":"percent_off"},"spend_modifier_rule":{"applies_to":"cadence","max_billing_period_spend":{"amount":{"custom_pricing_unit":{"id":"obj_123","value":"value"},"type":"custom_pricing_unit"},"custom_pricing_unit_overage_rate":{"id":"obj_123"}},"type":"max_billing_period_spend"},"type":"discount"},"deactivate":{"cancellation_details":{"comment":"comment","feedback":"other"},"collect_at":"next_billing_date","effective_at":{"timestamp":"1970-01-01T15:18:46.294Z","type":"on_reserve"},"pricing_plan_subscription_details":{"overrides":{"partial_period_behaviors":[{"license_fee":{"credit_proration_behavior":"prorated"},"type":"license_fee"}]},"pricing_plan_subscription":"pricing_plan_subscription"},"type":"pricing_plan_subscription_details"},"modify":{"collect_at":"next_billing_date","effective_at":{"timestamp":"1970-01-01T15:18:46.294Z","type":"current_billing_period_start"},"pricing_plan_subscription_details":{"component_configurations":[{"lookup_key":"lookup_key","pricing_plan_component":"pricing_plan_component","quantity":1285004149}],"new_pricing_plan":"new_pricing_plan","new_pricing_plan_version":"new_pricing_plan_version","overrides":{"partial_period_behaviors":[{"license_fee":{"credit_proration_behavior":"prorated","debit_proration_behavior":"none"},"recurring_credit_grant":{"create_behavior":"none"},"type":"license_fee"}]},"pricing_plan_subscription":"pricing_plan_subscription"},"type":"pricing_plan_subscription_details"},"remove":{"effective_at":{"type":"current_billing_period_end"},"invoice_discount_rule":"invoice_discount_rule","spend_modifier_rule":"spend_modifier_rule","type":"invoice_discount_rule"},"subscribe":{"collect_at":"next_billing_date","effective_at":{"timestamp":"1970-01-01T15:18:46.294Z","type":"current_billing_period_start"},"pricing_plan_subscription_details":{"component_configurations":[{"lookup_key":"lookup_key","pricing_plan_component":"pricing_plan_component","quantity":1285004149}],"metadata":{"key":"metadata"},"overrides":{"partial_period_behaviors":[{"license_fee":{"debit_proration_behavior":"none"},"recurring_credit_grant":{"create_behavior":"none"},"type":"license_fee"}]},"pricing_plan":"pricing_plan","pricing_plan_version":"pricing_plan_version"},"type":"pricing_plan_subscription_details","v1_subscription_details":{"description":"description","items":[{"metadata":{"key":"metadata"},"price":"price","quantity":1285004149}],"metadata":{"key":"metadata"}}},"type":"apply"}],"currency":"usd"}',
+            post_data='{"actions":[{"apply":{"discount":{"coupon":"coupon","promotion_code":"promotion_code","type":"coupon"},"effective_at":{"timestamp":"1970-01-01T15:18:46.294Z","type":"current_billing_period_end"},"invoice_discount_rule":{"applies_to":"cadence","percent_off":{"maximum_applications":{"type":"indefinite"},"percent_off":"991934883.3333334"},"type":"percent_off"},"spend_modifier_rule":{"applies_to":"cadence","max_billing_period_spend":{"amount":{"custom_pricing_unit":{"id":"obj_123","value":"value"},"type":"custom_pricing_unit"},"custom_pricing_unit_overage_rate":{"id":"obj_123"}},"type":"max_billing_period_spend"},"type":"discount"},"deactivate":{"cancellation_details":{"comment":"comment","feedback":"other"},"collect_at":"next_billing_date","effective_at":{"timestamp":"1970-01-01T15:18:46.294Z","type":"on_reserve"},"pricing_plan_subscription_details":{"overrides":{"partial_period_behaviors":[{"license_fee":{"credit_proration_behavior":"prorated"},"type":"license_fee"}]},"pricing_plan_subscription":"pricing_plan_subscription"},"type":"pricing_plan_subscription_details"},"modify":{"collect_at":"next_billing_date","effective_at":{"timestamp":"1970-01-01T15:18:46.294Z","type":"current_billing_period_start"},"pricing_plan_subscription_details":{"component_configurations":[{"lookup_key":"lookup_key","pricing_plan_component":"pricing_plan_component","quantity":1285004149}],"new_pricing_plan":"new_pricing_plan","new_pricing_plan_version":"new_pricing_plan_version","overrides":{"partial_period_behaviors":[{"license_fee":{"credit_proration_behavior":"prorated","debit_proration_behavior":"none"},"recurring_credit_grant":{"create_behavior":"none"},"type":"license_fee"}]},"pricing_plan_subscription":"pricing_plan_subscription"},"type":"pricing_plan_subscription_details"},"remove":{"effective_at":{"type":"current_billing_period_end"},"invoice_discount_rule":"invoice_discount_rule","spend_modifier_rule":"spend_modifier_rule","type":"invoice_discount_rule"},"subscribe":{"collect_at":"next_billing_date","effective_at":{"timestamp":"1970-01-01T15:18:46.294Z","type":"current_billing_period_start"},"pricing_plan_subscription_details":{"component_configurations":[{"lookup_key":"lookup_key","pricing_plan_component":"pricing_plan_component","quantity":1285004149}],"metadata":{"key":"metadata"},"overrides":{"partial_period_behaviors":[{"license_fee":{"debit_proration_behavior":"none"},"recurring_credit_grant":{"create_behavior":"none"},"type":"license_fee"}]},"pricing_plan":"pricing_plan","pricing_plan_version":"pricing_plan_version"},"subscription_details":{"description":"description","items":[{"metadata":{"key":"metadata"},"price":"price","quantity":1285004149}],"metadata":{"key":"metadata"}},"type":"pricing_plan_subscription_details"},"type":"apply"}],"currency":"usd"}',
             is_json=True,
         )
 
@@ -48119,6 +48120,114 @@ class TestGeneratedExamples(object):
             api_base="https://api.stripe.com",
         )
 
+    def test_v2_extend_extension_get_service(
+        self, http_client_mock: HTTPClientMock
+    ) -> None:
+        http_client_mock.stub_request(
+            "get",
+            "/v2/extend/extensions",
+        )
+        client = StripeClient(
+            "sk_test_123",
+            http_client=http_client_mock.get_mock_http_client(),
+        )
+
+        client.v2.extend.extensions.list()
+        http_client_mock.assert_requested(
+            "get",
+            path="/v2/extend/extensions",
+            query_string="",
+            api_base="https://api.stripe.com",
+        )
+
+    def test_v2_extend_extension_get_2_service(
+        self, http_client_mock: HTTPClientMock
+    ) -> None:
+        http_client_mock.stub_request(
+            "get",
+            "/v2/extend/extensions/extension_id_123",
+        )
+        client = StripeClient(
+            "sk_test_123",
+            http_client=http_client_mock.get_mock_http_client(),
+        )
+
+        client.v2.extend.extensions.retrieve("extension_id_123")
+        http_client_mock.assert_requested(
+            "get",
+            path="/v2/extend/extensions/extension_id_123",
+            query_string="",
+            api_base="https://api.stripe.com",
+        )
+
+    def test_v2_extend_extensions_version_get_service(
+        self, http_client_mock: HTTPClientMock
+    ) -> None:
+        http_client_mock.stub_request(
+            "get",
+            "/v2/extend/extensions/extension_id_123/versions",
+        )
+        client = StripeClient(
+            "sk_test_123",
+            http_client=http_client_mock.get_mock_http_client(),
+        )
+
+        client.v2.extend.extensions.versions.list("extension_id_123")
+        http_client_mock.assert_requested(
+            "get",
+            path="/v2/extend/extensions/extension_id_123/versions",
+            query_string="",
+            api_base="https://api.stripe.com",
+        )
+
+    def test_v2_extend_extensions_version_get_2_service(
+        self, http_client_mock: HTTPClientMock
+    ) -> None:
+        http_client_mock.stub_request(
+            "get",
+            "/v2/extend/extensions/extension_id_123/versions/extension_version_id_123",
+        )
+        client = StripeClient(
+            "sk_test_123",
+            http_client=http_client_mock.get_mock_http_client(),
+        )
+
+        client.v2.extend.extensions.versions.retrieve(
+            "extension_id_123",
+            "extension_version_id_123",
+        )
+        http_client_mock.assert_requested(
+            "get",
+            path="/v2/extend/extensions/extension_id_123/versions/extension_version_id_123",
+            query_string="",
+            api_base="https://api.stripe.com",
+        )
+
+    def test_v2_extend_extensions_version_post_service(
+        self, http_client_mock: HTTPClientMock
+    ) -> None:
+        http_client_mock.stub_request(
+            "post",
+            "/v2/extend/extensions/extension_id_123/versions/extension_version_id_123/invoke",
+        )
+        client = StripeClient(
+            "sk_test_123",
+            http_client=http_client_mock.get_mock_http_client(),
+        )
+
+        client.v2.extend.extensions.versions.invoke(
+            "extension_id_123",
+            "extension_version_id_123",
+        )
+        http_client_mock.assert_requested(
+            "post",
+            path="/v2/extend/extensions/extension_id_123/versions/extension_version_id_123/invoke",
+            query_string="",
+            api_base="https://api.stripe.com",
+            post_data="{}",
+            is_json=True,
+        )
+
     def test_v2_extend_object_definition_get_service(
         self, http_client_mock: HTTPClientMock
     ) -> None:
@@ -49686,6 +49795,54 @@ class TestGeneratedExamples(object):
             is_json=True,
         )
 
+    def test_v2_money_management_outbound_setup_intent_post_2_service(
+        self, http_client_mock: HTTPClientMock
+    ) -> None:
+        http_client_mock.stub_request(
+            "post",
+            "/v2/money_management/outbound_setup_intents/create_from_financial_connections",
+        )
+        client = StripeClient(
+            "sk_test_123",
+            http_client=http_client_mock.get_mock_http_client(),
+        )
+
+        client.v2.money_management.outbound_setup_intents.create_from_financial_connections()
+        http_client_mock.assert_requested(
+            "post",
+            path="/v2/money_management/outbound_setup_intents/create_from_financial_connections",
+            query_string="",
+            api_base="https://api.stripe.com",
+            post_data="{}",
+            is_json=True,
+        )
+
+    def test_v2_money_management_outbound_setup_intent_post_3_service(
+        self, http_client_mock: HTTPClientMock
+    ) -> None:
+        http_client_mock.stub_request(
+            "post",
+            "/v2/money_management/outbound_setup_intents/create_from_token",
+        )
+        client = StripeClient(
+            "sk_test_123",
+            http_client=http_client_mock.get_mock_http_client(),
+        )
+
+        client.v2.money_management.outbound_setup_intents.create_from_token(
+            {
+                "token": "token",
+            }
+        )
+        http_client_mock.assert_requested(
+            "post",
+            path="/v2/money_management/outbound_setup_intents/create_from_token",
+            query_string="",
+            api_base="https://api.stripe.com",
+            post_data='{"token":"token"}',
+            is_json=True,
+        )
+
     def test_v2_money_management_outbound_setup_intent_get_2_service(
         self, http_client_mock: HTTPClientMock
     ) -> None:
@@ -49706,7 +49863,7 @@ class TestGeneratedExamples(object):
             api_base="https://api.stripe.com",
         )
 
-    def test_v2_money_management_outbound_setup_intent_post_2_service(
+    def test_v2_money_management_outbound_setup_intent_post_4_service(
         self, http_client_mock: HTTPClientMock
     ) -> None:
         http_client_mock.stub_request(
@@ -49728,7 +49885,7 @@ class TestGeneratedExamples(object):
             is_json=True,
         )
 
-    def test_v2_money_management_outbound_setup_intent_post_3_service(
+    def test_v2_money_management_outbound_setup_intent_post_5_service(
         self, http_client_mock: HTTPClientMock
     ) -> None:
         http_client_mock.stub_request(
@@ -51321,9 +51478,7 @@ class TestGeneratedExamples(object):
 
         client.v2.payments.off_session_payments.create(
             {
-                "amount": {"currency": "USD", "value": 96},
-                "cadence": "unscheduled",
-                "customer": "customer",
+                "retries": {"enabled": True, "retry_policy": "retry_policy"},
             }
         )
         http_client_mock.assert_requested(
@@ -51331,7 +51486,7 @@ class TestGeneratedExamples(object):
             path="/v2/payments/off_session_payments",
             query_string="",
             api_base="https://api.stripe.com",
-            post_data='{"amount":{"currency":"USD","value":96},"cadence":"unscheduled","customer":"customer"}',
+            post_data='{"retries":{"enabled":true,"retry_policy":"retry_policy"}}',
             is_json=True,
         )
 
@@ -51360,6 +51515,28 @@ class TestGeneratedExamples(object):
     ) -> None:
         http_client_mock.stub_request(
             "post",
+            "/v2/payments/off_session_payments/id_123",
+        )
+        client = StripeClient(
+            "sk_test_123",
+            http_client=http_client_mock.get_mock_http_client(),
+        )
+
+        client.v2.payments.off_session_payments.update("id_123")
+        http_client_mock.assert_requested(
+            "post",
+            path="/v2/payments/off_session_payments/id_123",
+            query_string="",
+            api_base="https://api.stripe.com",
+            post_data="{}",
+            is_json=True,
+        )
+
+    def test_v2_payments_off_session_payment_post_3_service(
+        self, http_client_mock: HTTPClientMock
+    ) -> None:
+        http_client_mock.stub_request(
+            "post",
             "/v2/payments/off_session_payments/id_123/cancel",
         )
         client = StripeClient(
@@ -51377,7 +51554,7 @@ class TestGeneratedExamples(object):
             is_json=True,
         )
 
-    def test_v2_payments_off_session_payment_post_3_service(
+    def test_v2_payments_off_session_payment_post_4_service(
         self, http_client_mock: HTTPClientMock
     ) -> None:
         http_client_mock.stub_request(
@@ -51399,7 +51576,7 @@ class TestGeneratedExamples(object):
             is_json=True,
         )
 
-    def test_v2_payments_off_session_payment_post_4_service(
+    def test_v2_payments_off_session_payment_post_5_service(
         self, http_client_mock: HTTPClientMock
     ) -> None:
         http_client_mock.stub_request(
@@ -52473,18 +52650,26 @@ class TestGeneratedExamples(object):
         http_client_mock.stub_request(
             "get",
             "/v2/signals/account_signals",
-            "type[0]=account_takeover",
+            "account_details[account]=account&account_details[customer]=customer&type[0]=account_takeover",
         )
         client = StripeClient(
             "sk_test_123",
             http_client=http_client_mock.get_mock_http_client(),
         )
 
-        client.v2.signals.account_signals.list({"type": ["account_takeover"]})
+        client.v2.signals.account_signals.list(
+            {
+                "account_details": {
+                    "account": "account",
+                    "customer": "customer",
+                },
+                "type": ["account_takeover"],
+            }
+        )
         http_client_mock.assert_requested(
             "get",
             path="/v2/signals/account_signals",
-            query_string="type[0]=account_takeover",
+            query_string="account_details[account]=account&account_details[customer]=customer&type[0]=account_takeover",
             api_base="https://api.stripe.com",
         )
 
@@ -52978,6 +53163,7 @@ class TestGeneratedExamples(object):
                 {
                     "contract_number": "contract_number",
                     "currency": "usd",
+                    "customer": "customer",
                 }
             )
         except _error.AlreadyExistsError:
@@ -52987,7 +53173,7 @@ class TestGeneratedExamples(object):
             path="/v2/billing/contracts",
             query_string="",
             api_base="https://api.stripe.com",
-            post_data='{"contract_number":"contract_number","currency":"usd"}',
+            post_data='{"contract_number":"contract_number","currency":"usd","customer":"customer"}',
             is_json=True,
         )
 
@@ -53022,7 +53208,7 @@ class TestGeneratedExamples(object):
         self, http_client_mock: HTTPClientMock
     ) -> None:
         http_client_mock.stub_request(
-            "post",
+            "delete",
             "/v2/billing/contracts/id_123",
             rbody='{"error":{"type":"cannot_proceed","code":"card_brand_not_supported"}}',
             rcode=400,
@@ -53033,16 +53219,14 @@ class TestGeneratedExamples(object):
         )
 
         try:
-            client.v2.billing.contracts.update("id_123")
+            client.v2.billing.contracts.delete("id_123")
         except _error.CannotProceedError:
             pass
         http_client_mock.assert_requested(
-            "post",
+            "delete",
             path="/v2/billing/contracts/id_123",
             query_string="",
             api_base="https://api.stripe.com",
-            post_data="{}",
-            is_json=True,
         )
 
     def test_capability_not_enabled_error_service(
@@ -53113,7 +53297,7 @@ class TestGeneratedExamples(object):
     ) -> None:
         http_client_mock.stub_request(
             "post",
-            "/v2/money_management/currency_conversions",
+            "/v2/money_management/financial_accounts",
             rbody='{"error":{"type":"feature_not_enabled","code":"funding_intent_settlement_timing_not_available_for_account_type"}}',
             rcode=400,
         )
@@ -53123,20 +53307,19 @@ class TestGeneratedExamples(object):
         )
 
         try:
-            client.v2.money_management.currency_conversions.create(
+            client.v2.money_management.financial_accounts.create(
                 {
-                    "from": {},
-                    "to": {},
+                    "type": "credit",
                 }
             )
         except _error.FeatureNotEnabledError:
             pass
         http_client_mock.assert_requested(
             "post",
-            path="/v2/money_management/currency_conversions",
+            path="/v2/money_management/financial_accounts",
             query_string="",
             api_base="https://api.stripe.com",
-            post_data='{"from":{},"to":{}}',
+            post_data='{"type":"credit"}',
             is_json=True,
         )
 
@@ -53527,7 +53710,7 @@ class TestGeneratedExamples(object):
     ) -> None:
         http_client_mock.stub_request(
             "post",
-            "/v2/money_management/financial_accounts/id_123/wallet_export/export_credentials",
+            "/v2/core/vault/network_tokens",
             rbody='{"error":{"type":"service_unavailable","code":"financial_account_wallet_export_temporarily_unavailable"}}',
             rcode=400,
         )
@@ -53537,23 +53720,15 @@ class TestGeneratedExamples(object):
         )
 
         try:
-            client.v2.money_management.financial_accounts.wallet_export.export_credentials(
-                "id_123",
-                {
-                    "encryption": {
-                        "recipient_public_key": "recipient_public_key",
-                        "type": "hpke",
-                    },
-                },
-            )
+            client.v2.core.vault.network_tokens.create({"type": "card"})
         except _error.ServiceUnavailableError:
             pass
         http_client_mock.assert_requested(
             "post",
-            path="/v2/money_management/financial_accounts/id_123/wallet_export/export_credentials",
+            path="/v2/core/vault/network_tokens",
             query_string="",
             api_base="https://api.stripe.com",
-            post_data='{"encryption":{"recipient_public_key":"recipient_public_key","type":"hpke"}}',
+            post_data='{"type":"card"}',
             is_json=True,
         )
 

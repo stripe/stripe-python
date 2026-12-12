@@ -7,10 +7,6 @@ from typing_extensions import Literal, NotRequired, TypedDict
 
 
 class OffSessionPaymentCreateParams(TypedDict):
-    amount: AmountParam
-    """
-    Amount intended to be collected by this payment.
-    """
     amount_details: NotRequired["OffSessionPaymentCreateParamsAmountDetails"]
     """
     Provides industry-specific information about the amount.
@@ -20,23 +16,42 @@ class OffSessionPaymentCreateParams(TypedDict):
     The amount of the application fee (if any) that will be requested to be applied to the
     payment and transferred to the application owner's Stripe account.
     """
-    cadence: Union[Literal["recurring", "unscheduled"], str]
+    automatic_tax: NotRequired["OffSessionPaymentCreateParamsAutomaticTax"]
     """
-    The frequency of the underlying payment.
+    Settings for automatic tax calculation. You can only use this parameter with `items`.
     """
-    customer: str
+    currency: NotRequired[str]
+    """
+    Three-letter ISO currency code, in lowercase.
+    """
+    customer: NotRequired[str]
     """
     ID of the Customer to which this OffSessionPayment belongs.
+    Provide exactly one of customer or customer_account.
+    """
+    customer_account: NotRequired[str]
+    """
+    ID of the Account representing the customer to which this OffSessionPayment belongs.
+    Provide exactly one of customer or customer_account.
+    Payment methods attached to other Accounts cannot be used with this OffSessionPayment.
     """
     description: NotRequired[str]
     """
     An arbitrary string attached to the object. Often useful for displaying to users.
+    """
+    future_payment_context: NotRequired[str]
+    """
+    ID of the FuturePaymentContext associated with this OffSessionPayment. Provide `items` when you set this parameter.
     """
     include: NotRequired[
         List[Literal["latest_payment_attempt_record_details"]]
     ]
     """
     Additional fields to include in the response.
+    """
+    items: NotRequired[List["OffSessionPaymentCreateParamsItem"]]
+    """
+    A list of items the customer will purchase. Provide exactly one of `raw_amount` or `items`.
     """
     metadata: NotRequired["Dict[str, str]|UntypedStripeObject[str]"]
     """
@@ -75,9 +90,13 @@ class OffSessionPaymentCreateParams(TypedDict):
     """
     Details about the payments orchestration configuration.
     """
-    retry_details: NotRequired["OffSessionPaymentCreateParamsRetryDetails"]
+    raw_amount: NotRequired["OffSessionPaymentCreateParamsRawAmount"]
     """
-    Details about the OffSessionPayment retries.
+    The amount to collect without itemization. Provide exactly one of `raw_amount` or `items`.
+    """
+    retries: "OffSessionPaymentCreateParamsRetries"
+    """
+    Retry configuration for this OffSessionPayment.
     """
     statement_descriptor: NotRequired[str]
     """
@@ -194,6 +213,135 @@ class OffSessionPaymentCreateParamsAmountDetailsTax(TypedDict):
     """
 
 
+class OffSessionPaymentCreateParamsAutomaticTax(TypedDict):
+    enabled: bool
+    """
+    Whether to automatically calculate taxes for this OffSessionPayment.
+    """
+
+
+class OffSessionPaymentCreateParamsItem(TypedDict):
+    one_time_price: "OffSessionPaymentCreateParamsItemOneTimePrice"
+    """
+    Configuration for the one-time price item.
+    """
+    type: Union[Literal["one_time_price"], str]
+    """
+    The type of item. Currently, only `one_time_price` is supported.
+    """
+
+
+class OffSessionPaymentCreateParamsItemOneTimePrice(TypedDict):
+    description: NotRequired[str]
+    """
+    A description of this item group.
+    """
+    items: List["OffSessionPaymentCreateParamsItemOneTimePriceItem"]
+    """
+    The list of one-time prices and quantities the customer will purchase. Contains 1 to 10 items.
+    """
+    metadata: NotRequired["Dict[str, str]|UntypedStripeObject[str]"]
+    """
+    Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to this item group.
+    This can be useful for storing additional information about the item group in a structured format.
+    """
+
+
+class OffSessionPaymentCreateParamsItemOneTimePriceItem(TypedDict):
+    price: NotRequired[str]
+    """
+    The ID of an existing one-time [Price](https://docs.stripe.com/api/prices).
+    Provide exactly one of `price` or `price_data`.
+    """
+    price_data: NotRequired[
+        "OffSessionPaymentCreateParamsItemOneTimePriceItemPriceData"
+    ]
+    """
+    Data used to generate a new one-time [Price](https://docs.stripe.com/api/prices) object inline.
+    Provide exactly one of `price` or `price_data`.
+    """
+    quantity: int
+    """
+    Quantity for this item.
+    """
+
+
+class OffSessionPaymentCreateParamsItemOneTimePriceItemPriceData(TypedDict):
+    product: NotRequired[str]
+    """
+    The ID of the [Product](https://docs.stripe.com/api/products) that this
+    [Price](https://docs.stripe.com/api/prices) will belong to.
+    Provide exactly one of `product` or `product_data`.
+    """
+    product_data: NotRequired[
+        "OffSessionPaymentCreateParamsItemOneTimePriceItemPriceDataProductData"
+    ]
+    """
+    Data used to generate a new [Product](https://docs.stripe.com/api/products) object inline.
+    Provide exactly one of `product` or `product_data`.
+    """
+    tax_behavior: NotRequired[
+        "Literal['exclusive', 'inclusive', 'unspecified']|str"
+    ]
+    """
+    Specifies whether the price is considered inclusive of taxes or exclusive of taxes.
+    One of `inclusive`, `exclusive`, or `unspecified`.
+    """
+    unit_amount: AmountParam
+    """
+    The amount to charge per unit and its currency. Specify `value` as a non-negative integer in
+    the currency's minor unit (for example, `100` for USD 1.00).
+    """
+
+
+class OffSessionPaymentCreateParamsItemOneTimePriceItemPriceDataProductData(
+    TypedDict,
+):
+    description: NotRequired[str]
+    """
+    The product's description, meant to be displayable to the customer.
+    Use this field to optionally store a long form explanation of the product being sold for your own rendering purposes.
+    """
+    images: NotRequired[List[str]]
+    """
+    A list of URLs of images for this product, meant to be displayable to the customer.
+    """
+    metadata: NotRequired["Dict[str, str]|UntypedStripeObject[str]"]
+    """
+    Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to the product.
+    This can be useful for storing additional information about the product in a structured format.
+    """
+    name: str
+    """
+    The product's name, meant to be displayable to the customer.
+    """
+    tax_details: NotRequired[
+        "OffSessionPaymentCreateParamsItemOneTimePriceItemPriceDataProductDataTaxDetails"
+    ]
+    """
+    Tax details for this product, including the [tax code](https://docs.stripe.com/tax/tax-codes)
+    and an optional performance location.
+    """
+    unit_label: NotRequired[str]
+    """
+    A label that represents units of this product, such as seats or licenses.
+    """
+
+
+class OffSessionPaymentCreateParamsItemOneTimePriceItemPriceDataProductDataTaxDetails(
+    TypedDict,
+):
+    performance_location: NotRequired[str]
+    """
+    A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-for-tickets/reference/tax-location-performance),
+    this is required, optional, or not supported.
+    """
+    tax_code: NotRequired[str]
+    """
+    A [tax code](https://docs.stripe.com/tax/tax-categories) ID.
+    """
+
+
 class OffSessionPaymentCreateParamsPaymentDetails(TypedDict):
     customer_reference: NotRequired[str]
     """
@@ -282,9 +430,42 @@ class OffSessionPaymentCreateParamsPaymentMethodDataCard(TypedDict):
     """
     The card expiration year.
     """
+    last4: NotRequired[str]
+    """
+    The last four digits of the underlying card number.
+    """
+    network_token: NotRequired[
+        "OffSessionPaymentCreateParamsPaymentMethodDataCardNetworkToken"
+    ]
+    """
+    The network token credential to use with the card.
+    """
     number: NotRequired[str]
     """
     The card number.
+    """
+
+
+class OffSessionPaymentCreateParamsPaymentMethodDataCardNetworkToken(
+    TypedDict
+):
+    exp_month: str
+    """
+    Two-digit number representing the network token's expiration month.
+    """
+    exp_year: str
+    """
+    Four-digit number representing the network token's expiration year.
+    """
+    number: str
+    """
+    The full network token number.
+    """
+    tokenization_method: Literal[
+        "apple_pay", "google_pay_dpan", "google_pay_ecommerce_token"
+    ]
+    """
+    The tokenization method used to generate the network token.
     """
 
 
@@ -309,6 +490,10 @@ class OffSessionPaymentCreateParamsPaymentMethodOptionsCard(TypedDict):
     Note that you should pass in a Network Transaction ID if you have one, regardless of whether this is a
     Customer-Initiated Transaction (CIT) or a Merchant-Initiated Transaction (MIT).
     """
+    stored_credential_usage: Union[Literal["recurring", "unscheduled"], str]
+    """
+    Indicates whether the saved card is used for a recurring or unscheduled payment.
+    """
 
 
 class OffSessionPaymentCreateParamsPaymentsOrchestration(TypedDict):
@@ -318,14 +503,21 @@ class OffSessionPaymentCreateParamsPaymentsOrchestration(TypedDict):
     """
 
 
-class OffSessionPaymentCreateParamsRetryDetails(TypedDict):
+class OffSessionPaymentCreateParamsRawAmount(TypedDict):
+    amount: AmountParam
+    """
+    The amount to collect and its currency.
+    """
+
+
+class OffSessionPaymentCreateParamsRetries(TypedDict):
+    enabled: bool
+    """
+    Whether Stripe should retry failed payment attempts.
+    """
     retry_policy: NotRequired[str]
     """
     The pre-configured retry policy to use for the payment.
-    """
-    retry_strategy: NotRequired["Literal['best_available', 'none']|str"]
-    """
-    Indicates the strategy for how you want Stripe to retry the payment.
     """
 
 

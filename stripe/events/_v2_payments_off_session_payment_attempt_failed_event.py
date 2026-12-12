@@ -88,10 +88,6 @@ class V2PaymentsOffSessionPaymentAttemptFailedEvent(Event):
         """
         The ID of the Charge associated with this attempt.
         """
-        last_attempt_error: str
-        """
-        The payment error from the failed attempt.
-        """
         payment_attempt_record: str
         """
         The ID of the payment attempt record associated with this failed attempt.

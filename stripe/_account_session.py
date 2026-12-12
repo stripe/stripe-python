@@ -99,7 +99,7 @@ class AccountSession(CreateableAPIResource["AccountSession"]):
                 """
                 instant_payouts: bool
                 """
-                Whether to allow creation of instant payouts. The default value is `enabled` when Stripe is responsible for negative account balances, and `use_dashboard_rules` otherwise.
+                Whether to allow creation of instant payouts. Defaults to `true` when `controller.losses.payments` is set to `stripe` for the account, otherwise `false`.
                 """
                 standard_payouts: bool
                 """
@@ -380,7 +380,7 @@ class AccountSession(CreateableAPIResource["AccountSession"]):
                 """
                 instant_payouts: bool
                 """
-                Whether to allow creation of instant payouts. The default value is `enabled` when Stripe is responsible for negative account balances, and `use_dashboard_rules` otherwise.
+                Whether to allow creation of instant payouts. Defaults to `true` when `controller.losses.payments` is set to `stripe` for the account, otherwise `false`.
                 """
 
             enabled: bool
@@ -613,7 +613,7 @@ class AccountSession(CreateableAPIResource["AccountSession"]):
                 """
                 instant_payouts: bool
                 """
-                Whether to allow creation of instant payouts. The default value is `enabled` when Stripe is responsible for negative account balances, and `use_dashboard_rules` otherwise.
+                Whether to allow creation of instant payouts. Defaults to `true` when `controller.losses.payments` is set to `stripe` for the account, otherwise `false`.
                 """
                 standard_payouts: bool
                 """

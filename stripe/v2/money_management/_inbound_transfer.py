@@ -197,10 +197,6 @@ class InboundTransfer(StripeObject):
     """
     String representing the object's type. Objects of the same type share the same value of the object field.
     """
-    receipt_url: Optional[str]
-    """
-    A hosted transaction receipt URL that is provided when money movement is considered regulated under Stripe's money transmission licenses.
-    """
     statement_descriptor: Optional[str]
     """
     The statement descriptor surfaced on the payer's bank statement. Echoes the submitted value.

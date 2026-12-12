@@ -45,17 +45,47 @@ if TYPE_CHECKING:
     from stripe.events._v1_account_application_deauthorized_event import (
         V1AccountApplicationDeauthorizedEventNotification,
     )
+    from stripe.events._v1_account_business_type_changed_event import (
+        V1AccountBusinessTypeChangedEventNotification,
+    )
+    from stripe.events._v1_account_details_submitted_event import (
+        V1AccountDetailsSubmittedEventNotification,
+    )
     from stripe.events._v1_account_external_account_created_event import (
         V1AccountExternalAccountCreatedEventNotification,
+    )
+    from stripe.events._v1_account_external_account_default_for_currency_changed_event import (
+        V1AccountExternalAccountDefaultForCurrencyChangedEventNotification,
     )
     from stripe.events._v1_account_external_account_deleted_event import (
         V1AccountExternalAccountDeletedEventNotification,
     )
+    from stripe.events._v1_account_external_account_errored_event import (
+        V1AccountExternalAccountErroredEventNotification,
+    )
+    from stripe.events._v1_account_external_account_payout_method_added_event import (
+        V1AccountExternalAccountPayoutMethodAddedEventNotification,
+    )
+    from stripe.events._v1_account_external_account_payout_method_removed_event import (
+        V1AccountExternalAccountPayoutMethodRemovedEventNotification,
+    )
+    from stripe.events._v1_account_external_account_tokenized_account_number_deactivated_event import (
+        V1AccountExternalAccountTokenizedAccountNumberDeactivatedEventNotification,
+    )
     from stripe.events._v1_account_external_account_updated_event import (
         V1AccountExternalAccountUpdatedEventNotification,
     )
+    from stripe.events._v1_account_external_account_verification_failed_event import (
+        V1AccountExternalAccountVerificationFailedEventNotification,
+    )
+    from stripe.events._v1_account_requirements_changed_event import (
+        V1AccountRequirementsChangedEventNotification,
+    )
     from stripe.events._v1_account_signals_including_delinquency_created_event import (
         V1AccountSignalsIncludingDelinquencyCreatedEventNotification,
+    )
+    from stripe.events._v1_account_tos_acceptance_changed_event import (
+        V1AccountTosAcceptanceChangedEventNotification,
     )
     from stripe.events._v1_account_updated_event import (
         V1AccountUpdatedEventNotification,
@@ -84,8 +114,14 @@ if TYPE_CHECKING:
     from stripe.events._v1_billing_credit_grant_created_event import (
         V1BillingCreditGrantCreatedEventNotification,
     )
+    from stripe.events._v1_billing_credit_grant_expires_at_changed_event import (
+        V1BillingCreditGrantExpiresAtChangedEventNotification,
+    )
     from stripe.events._v1_billing_credit_grant_updated_event import (
         V1BillingCreditGrantUpdatedEventNotification,
+    )
+    from stripe.events._v1_billing_credit_grant_voided_event import (
+        V1BillingCreditGrantVoidedEventNotification,
     )
     from stripe.events._v1_billing_meter_created_event import (
         V1BillingMeterCreatedEventNotification,
@@ -108,11 +144,32 @@ if TYPE_CHECKING:
     from stripe.events._v1_billing_portal_configuration_created_event import (
         V1BillingPortalConfigurationCreatedEventNotification,
     )
+    from stripe.events._v1_billing_portal_configuration_deactivated_event import (
+        V1BillingPortalConfigurationDeactivatedEventNotification,
+    )
+    from stripe.events._v1_billing_portal_configuration_features_changed_event import (
+        V1BillingPortalConfigurationFeaturesChangedEventNotification,
+    )
+    from stripe.events._v1_billing_portal_configuration_reactivated_event import (
+        V1BillingPortalConfigurationReactivatedEventNotification,
+    )
     from stripe.events._v1_billing_portal_configuration_updated_event import (
         V1BillingPortalConfigurationUpdatedEventNotification,
     )
     from stripe.events._v1_billing_portal_session_created_event import (
         V1BillingPortalSessionCreatedEventNotification,
+    )
+    from stripe.events._v1_capability_active_event import (
+        V1CapabilityActiveEventNotification,
+    )
+    from stripe.events._v1_capability_inactive_event import (
+        V1CapabilityInactiveEventNotification,
+    )
+    from stripe.events._v1_capability_requirements_changed_event import (
+        V1CapabilityRequirementsChangedEventNotification,
+    )
+    from stripe.events._v1_capability_unrequested_event import (
+        V1CapabilityUnrequestedEventNotification,
     )
     from stripe.events._v1_capability_updated_event import (
         V1CapabilityUpdatedEventNotification,
@@ -120,8 +177,17 @@ if TYPE_CHECKING:
     from stripe.events._v1_cash_balance_funds_available_event import (
         V1CashBalanceFundsAvailableEventNotification,
     )
+    from stripe.events._v1_charge_balance_transaction_created_event import (
+        V1ChargeBalanceTransactionCreatedEventNotification,
+    )
     from stripe.events._v1_charge_captured_event import (
         V1ChargeCapturedEventNotification,
+    )
+    from stripe.events._v1_charge_dispute_appeal_needs_response_event import (
+        V1ChargeDisputeAppealNeedsResponseEventNotification,
+    )
+    from stripe.events._v1_charge_dispute_appeal_under_review_event import (
+        V1ChargeDisputeAppealUnderReviewEventNotification,
     )
     from stripe.events._v1_charge_dispute_closed_event import (
         V1ChargeDisputeClosedEventNotification,
@@ -129,14 +195,56 @@ if TYPE_CHECKING:
     from stripe.events._v1_charge_dispute_created_event import (
         V1ChargeDisputeCreatedEventNotification,
     )
+    from stripe.events._v1_charge_disputed_event import (
+        V1ChargeDisputedEventNotification,
+    )
+    from stripe.events._v1_charge_dispute_enhanced_eligibility_changed_event import (
+        V1ChargeDisputeEnhancedEligibilityChangedEventNotification,
+    )
+    from stripe.events._v1_charge_dispute_evidence_due_by_changed_event import (
+        V1ChargeDisputeEvidenceDueByChangedEventNotification,
+    )
     from stripe.events._v1_charge_dispute_funds_reinstated_event import (
         V1ChargeDisputeFundsReinstatedEventNotification,
     )
     from stripe.events._v1_charge_dispute_funds_withdrawn_event import (
         V1ChargeDisputeFundsWithdrawnEventNotification,
     )
+    from stripe.events._v1_charge_dispute_lost_event import (
+        V1ChargeDisputeLostEventNotification,
+    )
+    from stripe.events._v1_charge_dispute_needs_response_event import (
+        V1ChargeDisputeNeedsResponseEventNotification,
+    )
+    from stripe.events._v1_charge_dispute_prevented_event import (
+        V1ChargeDisputePreventedEventNotification,
+    )
+    from stripe.events._v1_charge_dispute_smart_disputes_available_event import (
+        V1ChargeDisputeSmartDisputesAvailableEventNotification,
+    )
+    from stripe.events._v1_charge_dispute_smart_disputes_requires_evidence_event import (
+        V1ChargeDisputeSmartDisputesRequiresEvidenceEventNotification,
+    )
+    from stripe.events._v1_charge_dispute_smart_disputes_unavailable_event import (
+        V1ChargeDisputeSmartDisputesUnavailableEventNotification,
+    )
+    from stripe.events._v1_charge_dispute_under_review_event import (
+        V1ChargeDisputeUnderReviewEventNotification,
+    )
     from stripe.events._v1_charge_dispute_updated_event import (
         V1ChargeDisputeUpdatedEventNotification,
+    )
+    from stripe.events._v1_charge_dispute_warning_closed_event import (
+        V1ChargeDisputeWarningClosedEventNotification,
+    )
+    from stripe.events._v1_charge_dispute_warning_needs_response_event import (
+        V1ChargeDisputeWarningNeedsResponseEventNotification,
+    )
+    from stripe.events._v1_charge_dispute_warning_under_review_event import (
+        V1ChargeDisputeWarningUnderReviewEventNotification,
+    )
+    from stripe.events._v1_charge_dispute_won_event import (
+        V1ChargeDisputeWonEventNotification,
     )
     from stripe.events._v1_charge_expired_event import (
         V1ChargeExpiredEventNotification,
@@ -144,8 +252,17 @@ if TYPE_CHECKING:
     from stripe.events._v1_charge_failed_event import (
         V1ChargeFailedEventNotification,
     )
+    from stripe.events._v1_charge_fraud_details_updated_event import (
+        V1ChargeFraudDetailsUpdatedEventNotification,
+    )
     from stripe.events._v1_charge_pending_event import (
         V1ChargePendingEventNotification,
+    )
+    from stripe.events._v1_charge_reauthorization_failed_event import (
+        V1ChargeReauthorizationFailedEventNotification,
+    )
+    from stripe.events._v1_charge_reauthorization_succeeded_event import (
+        V1ChargeReauthorizationSucceededEventNotification,
     )
     from stripe.events._v1_charge_refunded_event import (
         V1ChargeRefundedEventNotification,
@@ -167,6 +284,9 @@ if TYPE_CHECKING:
     )
     from stripe.events._v1_checkout_session_completed_event import (
         V1CheckoutSessionCompletedEventNotification,
+    )
+    from stripe.events._v1_checkout_session_created_event import (
+        V1CheckoutSessionCreatedEventNotification,
     )
     from stripe.events._v1_checkout_session_expired_event import (
         V1CheckoutSessionExpiredEventNotification,
@@ -210,17 +330,53 @@ if TYPE_CHECKING:
     from stripe.events._v1_credit_note_voided_event import (
         V1CreditNoteVoidedEventNotification,
     )
+    from stripe.events._v1_customer_address_changed_event import (
+        V1CustomerAddressChangedEventNotification,
+    )
     from stripe.events._v1_customer_cash_balance_transaction_created_event import (
         V1CustomerCashBalanceTransactionCreatedEventNotification,
     )
     from stripe.events._v1_customer_created_event import (
         V1CustomerCreatedEventNotification,
     )
+    from stripe.events._v1_customer_default_source_changed_event import (
+        V1CustomerDefaultSourceChangedEventNotification,
+    )
     from stripe.events._v1_customer_deleted_event import (
         V1CustomerDeletedEventNotification,
     )
+    from stripe.events._v1_customer_delinquent_event import (
+        V1CustomerDelinquentEventNotification,
+    )
     from stripe.events._v1_customer_discount_source_changed_event import (
         V1CustomerDiscountSourceChangedEventNotification,
+    )
+    from stripe.events._v1_customer_invoice_settings_changed_event import (
+        V1CustomerInvoiceSettingsChangedEventNotification,
+    )
+    from stripe.events._v1_customer_no_longer_delinquent_event import (
+        V1CustomerNoLongerDelinquentEventNotification,
+    )
+    from stripe.events._v1_customer_no_longer_tax_exempt_event import (
+        V1CustomerNoLongerTaxExemptEventNotification,
+    )
+    from stripe.events._v1_customer_source_errored_event import (
+        V1CustomerSourceErroredEventNotification,
+    )
+    from stripe.events._v1_customer_source_expiration_changed_event import (
+        V1CustomerSourceExpirationChangedEventNotification,
+    )
+    from stripe.events._v1_customer_source_tokenized_account_number_deactivated_event import (
+        V1CustomerSourceTokenizedAccountNumberDeactivatedEventNotification,
+    )
+    from stripe.events._v1_customer_source_validated_event import (
+        V1CustomerSourceValidatedEventNotification,
+    )
+    from stripe.events._v1_customer_source_verification_failed_event import (
+        V1CustomerSourceVerificationFailedEventNotification,
+    )
+    from stripe.events._v1_customer_source_verified_event import (
+        V1CustomerSourceVerifiedEventNotification,
     )
     from stripe.events._v1_customer_subscription_active_event import (
         V1CustomerSubscriptionActiveEventNotification,
@@ -273,6 +429,9 @@ if TYPE_CHECKING:
     from stripe.events._v1_customer_subscription_resumed_event import (
         V1CustomerSubscriptionResumedEventNotification,
     )
+    from stripe.events._v1_customer_subscription_trial_end_changed_event import (
+        V1CustomerSubscriptionTrialEndChangedEventNotification,
+    )
     from stripe.events._v1_customer_subscription_trialing_event import (
         V1CustomerSubscriptionTrialingEventNotification,
     )
@@ -285,14 +444,29 @@ if TYPE_CHECKING:
     from stripe.events._v1_customer_subscription_updated_event import (
         V1CustomerSubscriptionUpdatedEventNotification,
     )
+    from stripe.events._v1_customer_tax_exempt_event import (
+        V1CustomerTaxExemptEventNotification,
+    )
+    from stripe.events._v1_customer_tax_exempt_reverse_event import (
+        V1CustomerTaxExemptReverseEventNotification,
+    )
     from stripe.events._v1_customer_tax_id_created_event import (
         V1CustomerTaxIdCreatedEventNotification,
     )
     from stripe.events._v1_customer_tax_id_deleted_event import (
         V1CustomerTaxIdDeletedEventNotification,
     )
+    from stripe.events._v1_customer_tax_id_unavailable_event import (
+        V1CustomerTaxIdUnavailableEventNotification,
+    )
+    from stripe.events._v1_customer_tax_id_unverified_event import (
+        V1CustomerTaxIdUnverifiedEventNotification,
+    )
     from stripe.events._v1_customer_tax_id_updated_event import (
         V1CustomerTaxIdUpdatedEventNotification,
+    )
+    from stripe.events._v1_customer_tax_id_verified_event import (
+        V1CustomerTaxIdVerifiedEventNotification,
     )
     from stripe.events._v1_customer_updated_event import (
         V1CustomerUpdatedEventNotification,
@@ -486,23 +660,89 @@ if TYPE_CHECKING:
     from stripe.events._v1_invoice_will_be_due_event import (
         V1InvoiceWillBeDueEventNotification,
     )
+    from stripe.events._v1_issuing_authorization_closed_event import (
+        V1IssuingAuthorizationClosedEventNotification,
+    )
     from stripe.events._v1_issuing_authorization_created_event import (
         V1IssuingAuthorizationCreatedEventNotification,
+    )
+    from stripe.events._v1_issuing_authorization_expired_event import (
+        V1IssuingAuthorizationExpiredEventNotification,
     )
     from stripe.events._v1_issuing_authorization_request_event import (
         V1IssuingAuthorizationRequestEventNotification,
     )
+    from stripe.events._v1_issuing_authorization_reversed_event import (
+        V1IssuingAuthorizationReversedEventNotification,
+    )
     from stripe.events._v1_issuing_authorization_updated_event import (
         V1IssuingAuthorizationUpdatedEventNotification,
+    )
+    from stripe.events._v1_issuing_card_activated_event import (
+        V1IssuingCardActivatedEventNotification,
+    )
+    from stripe.events._v1_issuing_card_canceled_event import (
+        V1IssuingCardCanceledEventNotification,
+    )
+    from stripe.events._v1_issuing_card_card_delivered_event import (
+        V1IssuingCardCardDeliveredEventNotification,
+    )
+    from stripe.events._v1_issuing_card_card_delivery_failed_event import (
+        V1IssuingCardCardDeliveryFailedEventNotification,
+    )
+    from stripe.events._v1_issuing_card_card_returned_event import (
+        V1IssuingCardCardReturnedEventNotification,
+    )
+    from stripe.events._v1_issuing_card_card_shipped_event import (
+        V1IssuingCardCardShippedEventNotification,
     )
     from stripe.events._v1_issuing_card_created_event import (
         V1IssuingCardCreatedEventNotification,
     )
+    from stripe.events._v1_issuing_card_deactivated_event import (
+        V1IssuingCardDeactivatedEventNotification,
+    )
+    from stripe.events._v1_issuing_cardholder_activated_event import (
+        V1IssuingCardholderActivatedEventNotification,
+    )
+    from stripe.events._v1_issuing_cardholder_billing_address_changed_event import (
+        V1IssuingCardholderBillingAddressChangedEventNotification,
+    )
+    from stripe.events._v1_issuing_cardholder_blocked_event import (
+        V1IssuingCardholderBlockedEventNotification,
+    )
     from stripe.events._v1_issuing_cardholder_created_event import (
         V1IssuingCardholderCreatedEventNotification,
     )
+    from stripe.events._v1_issuing_cardholder_deactivated_event import (
+        V1IssuingCardholderDeactivatedEventNotification,
+    )
+    from stripe.events._v1_issuing_cardholder_requirements_changed_event import (
+        V1IssuingCardholderRequirementsChangedEventNotification,
+    )
+    from stripe.events._v1_issuing_cardholder_spending_controls_changed_event import (
+        V1IssuingCardholderSpendingControlsChangedEventNotification,
+    )
     from stripe.events._v1_issuing_cardholder_updated_event import (
         V1IssuingCardholderUpdatedEventNotification,
+    )
+    from stripe.events._v1_issuing_card_offline_pin_active_event import (
+        V1IssuingCardOfflinePinActiveEventNotification,
+    )
+    from stripe.events._v1_issuing_card_offline_pin_blocked_event import (
+        V1IssuingCardOfflinePinBlockedEventNotification,
+    )
+    from stripe.events._v1_issuing_card_offline_pin_updating_event import (
+        V1IssuingCardOfflinePinUpdatingEventNotification,
+    )
+    from stripe.events._v1_issuing_card_online_pin_active_event import (
+        V1IssuingCardOnlinePinActiveEventNotification,
+    )
+    from stripe.events._v1_issuing_card_online_pin_blocked_event import (
+        V1IssuingCardOnlinePinBlockedEventNotification,
+    )
+    from stripe.events._v1_issuing_card_replaced_event import (
+        V1IssuingCardReplacedEventNotification,
     )
     from stripe.events._v1_issuing_card_updated_event import (
         V1IssuingCardUpdatedEventNotification,
@@ -513,11 +753,17 @@ if TYPE_CHECKING:
     from stripe.events._v1_issuing_dispute_created_event import (
         V1IssuingDisputeCreatedEventNotification,
     )
+    from stripe.events._v1_issuing_dispute_expired_event import (
+        V1IssuingDisputeExpiredEventNotification,
+    )
     from stripe.events._v1_issuing_dispute_funds_reinstated_event import (
         V1IssuingDisputeFundsReinstatedEventNotification,
     )
     from stripe.events._v1_issuing_dispute_funds_rescinded_event import (
         V1IssuingDisputeFundsRescindedEventNotification,
+    )
+    from stripe.events._v1_issuing_dispute_lost_event import (
+        V1IssuingDisputeLostEventNotification,
     )
     from stripe.events._v1_issuing_dispute_submitted_event import (
         V1IssuingDisputeSubmittedEventNotification,
@@ -525,8 +771,14 @@ if TYPE_CHECKING:
     from stripe.events._v1_issuing_dispute_updated_event import (
         V1IssuingDisputeUpdatedEventNotification,
     )
+    from stripe.events._v1_issuing_dispute_won_event import (
+        V1IssuingDisputeWonEventNotification,
+    )
     from stripe.events._v1_issuing_personalization_design_activated_event import (
         V1IssuingPersonalizationDesignActivatedEventNotification,
+    )
+    from stripe.events._v1_issuing_personalization_design_created_event import (
+        V1IssuingPersonalizationDesignCreatedEventNotification,
     )
     from stripe.events._v1_issuing_personalization_design_deactivated_event import (
         V1IssuingPersonalizationDesignDeactivatedEventNotification,
@@ -537,8 +789,20 @@ if TYPE_CHECKING:
     from stripe.events._v1_issuing_personalization_design_updated_event import (
         V1IssuingPersonalizationDesignUpdatedEventNotification,
     )
+    from stripe.events._v1_issuing_token_activated_event import (
+        V1IssuingTokenActivatedEventNotification,
+    )
     from stripe.events._v1_issuing_token_created_event import (
         V1IssuingTokenCreatedEventNotification,
+    )
+    from stripe.events._v1_issuing_token_deleted_event import (
+        V1IssuingTokenDeletedEventNotification,
+    )
+    from stripe.events._v1_issuing_token_migrated_event import (
+        V1IssuingTokenMigratedEventNotification,
+    )
+    from stripe.events._v1_issuing_token_suspended_event import (
+        V1IssuingTokenSuspendedEventNotification,
     )
     from stripe.events._v1_issuing_token_updated_event import (
         V1IssuingTokenUpdatedEventNotification,
@@ -546,14 +810,62 @@ if TYPE_CHECKING:
     from stripe.events._v1_issuing_transaction_created_event import (
         V1IssuingTransactionCreatedEventNotification,
     )
+    from stripe.events._v1_issuing_transaction_dispute_linked_event import (
+        V1IssuingTransactionDisputeLinkedEventNotification,
+    )
     from stripe.events._v1_issuing_transaction_purchase_details_receipt_updated_event import (
         V1IssuingTransactionPurchaseDetailsReceiptUpdatedEventNotification,
     )
     from stripe.events._v1_issuing_transaction_updated_event import (
         V1IssuingTransactionUpdatedEventNotification,
     )
+    from stripe.events._v1_mandate_active_event import (
+        V1MandateActiveEventNotification,
+    )
+    from stripe.events._v1_mandate_inactive_event import (
+        V1MandateInactiveEventNotification,
+    )
+    from stripe.events._v1_mandate_pending_event import (
+        V1MandatePendingEventNotification,
+    )
     from stripe.events._v1_mandate_updated_event import (
         V1MandateUpdatedEventNotification,
+    )
+    from stripe.events._v1_payment_attempt_record_entry_anomalous_guaranteed_event import (
+        V1PaymentAttemptRecordEntryAnomalousGuaranteedEventNotification,
+    )
+    from stripe.events._v1_payment_attempt_record_entry_authenticated_event import (
+        V1PaymentAttemptRecordEntryAuthenticatedEventNotification,
+    )
+    from stripe.events._v1_payment_attempt_record_entry_authorized_event import (
+        V1PaymentAttemptRecordEntryAuthorizedEventNotification,
+    )
+    from stripe.events._v1_payment_attempt_record_entry_canceled_event import (
+        V1PaymentAttemptRecordEntryCanceledEventNotification,
+    )
+    from stripe.events._v1_payment_attempt_record_entry_capture_initiated_event import (
+        V1PaymentAttemptRecordEntryCaptureInitiatedEventNotification,
+    )
+    from stripe.events._v1_payment_attempt_record_entry_capture_settled_event import (
+        V1PaymentAttemptRecordEntryCaptureSettledEventNotification,
+    )
+    from stripe.events._v1_payment_attempt_record_entry_failed_event import (
+        V1PaymentAttemptRecordEntryFailedEventNotification,
+    )
+    from stripe.events._v1_payment_attempt_record_entry_guaranteed_event import (
+        V1PaymentAttemptRecordEntryGuaranteedEventNotification,
+    )
+    from stripe.events._v1_payment_attempt_record_entry_initiated_event import (
+        V1PaymentAttemptRecordEntryInitiatedEventNotification,
+    )
+    from stripe.events._v1_payment_attempt_record_entry_refunded_event import (
+        V1PaymentAttemptRecordEntryRefundedEventNotification,
+    )
+    from stripe.events._v1_payment_attempt_record_entry_refund_failed_event import (
+        V1PaymentAttemptRecordEntryRefundFailedEventNotification,
+    )
+    from stripe.events._v1_payment_attempt_record_entry_refund_initiated_event import (
+        V1PaymentAttemptRecordEntryRefundInitiatedEventNotification,
     )
     from stripe.events._v1_payment_intent_amount_capturable_updated_event import (
         V1PaymentIntentAmountCapturableUpdatedEventNotification,
@@ -576,20 +888,38 @@ if TYPE_CHECKING:
     from stripe.events._v1_payment_intent_requires_action_event import (
         V1PaymentIntentRequiresActionEventNotification,
     )
+    from stripe.events._v1_payment_intent_requires_capture_event import (
+        V1PaymentIntentRequiresCaptureEventNotification,
+    )
+    from stripe.events._v1_payment_intent_requires_reauthorization_event import (
+        V1PaymentIntentRequiresReauthorizationEventNotification,
+    )
     from stripe.events._v1_payment_intent_succeeded_event import (
         V1PaymentIntentSucceededEventNotification,
+    )
+    from stripe.events._v1_payment_link_activated_event import (
+        V1PaymentLinkActivatedEventNotification,
     )
     from stripe.events._v1_payment_link_created_event import (
         V1PaymentLinkCreatedEventNotification,
     )
+    from stripe.events._v1_payment_link_deactivated_event import (
+        V1PaymentLinkDeactivatedEventNotification,
+    )
     from stripe.events._v1_payment_link_updated_event import (
         V1PaymentLinkUpdatedEventNotification,
+    )
+    from stripe.events._v1_payment_method_allow_redisplay_changed_event import (
+        V1PaymentMethodAllowRedisplayChangedEventNotification,
     )
     from stripe.events._v1_payment_method_attached_event import (
         V1PaymentMethodAttachedEventNotification,
     )
     from stripe.events._v1_payment_method_automatically_updated_event import (
         V1PaymentMethodAutomaticallyUpdatedEventNotification,
+    )
+    from stripe.events._v1_payment_method_created_event import (
+        V1PaymentMethodCreatedEventNotification,
     )
     from stripe.events._v1_payment_method_detached_event import (
         V1PaymentMethodDetachedEventNotification,
@@ -606,6 +936,9 @@ if TYPE_CHECKING:
     from stripe.events._v1_payout_failed_event import (
         V1PayoutFailedEventNotification,
     )
+    from stripe.events._v1_payout_in_transit_event import (
+        V1PayoutInTransitEventNotification,
+    )
     from stripe.events._v1_payout_paid_event import (
         V1PayoutPaidEventNotification,
     )
@@ -615,11 +948,23 @@ if TYPE_CHECKING:
     from stripe.events._v1_payout_updated_event import (
         V1PayoutUpdatedEventNotification,
     )
+    from stripe.events._v1_person_address_changed_event import (
+        V1PersonAddressChangedEventNotification,
+    )
     from stripe.events._v1_person_created_event import (
         V1PersonCreatedEventNotification,
     )
     from stripe.events._v1_person_deleted_event import (
         V1PersonDeletedEventNotification,
+    )
+    from stripe.events._v1_person_id_number_changed_event import (
+        V1PersonIdNumberChangedEventNotification,
+    )
+    from stripe.events._v1_person_relationship_changed_event import (
+        V1PersonRelationshipChangedEventNotification,
+    )
+    from stripe.events._v1_person_requirements_changed_event import (
+        V1PersonRequirementsChangedEventNotification,
     )
     from stripe.events._v1_person_updated_event import (
         V1PersonUpdatedEventNotification,
@@ -696,11 +1041,17 @@ if TYPE_CHECKING:
     from stripe.events._v1_quote_finalized_event import (
         V1QuoteFinalizedEventNotification,
     )
+    from stripe.events._v1_radar_early_fraud_warning_actionable_changed_event import (
+        V1RadarEarlyFraudWarningActionableChangedEventNotification,
+    )
     from stripe.events._v1_radar_early_fraud_warning_created_event import (
         V1RadarEarlyFraudWarningCreatedEventNotification,
     )
     from stripe.events._v1_radar_early_fraud_warning_updated_event import (
         V1RadarEarlyFraudWarningUpdatedEventNotification,
+    )
+    from stripe.events._v1_refund_canceled_event import (
+        V1RefundCanceledEventNotification,
     )
     from stripe.events._v1_refund_created_event import (
         V1RefundCreatedEventNotification,
@@ -708,8 +1059,29 @@ if TYPE_CHECKING:
     from stripe.events._v1_refund_failed_event import (
         V1RefundFailedEventNotification,
     )
+    from stripe.events._v1_refund_pending_event import (
+        V1RefundPendingEventNotification,
+    )
+    from stripe.events._v1_refund_requires_action_event import (
+        V1RefundRequiresActionEventNotification,
+    )
+    from stripe.events._v1_refund_succeeded_event import (
+        V1RefundSucceededEventNotification,
+    )
     from stripe.events._v1_refund_updated_event import (
         V1RefundUpdatedEventNotification,
+    )
+    from stripe.events._v1_reporting_report_type_data_available_event import (
+        V1ReportingReportTypeDataAvailableEventNotification,
+    )
+    from stripe.events._v1_reserve_hold_release_schedule_changed_event import (
+        V1ReserveHoldReleaseScheduleChangedEventNotification,
+    )
+    from stripe.events._v1_reserve_plan_percent_changed_event import (
+        V1ReservePlanPercentChangedEventNotification,
+    )
+    from stripe.events._v1_review_approved_event import (
+        V1ReviewApprovedEventNotification,
     )
     from stripe.events._v1_review_closed_event import (
         V1ReviewClosedEventNotification,
@@ -723,8 +1095,17 @@ if TYPE_CHECKING:
     from stripe.events._v1_setup_intent_created_event import (
         V1SetupIntentCreatedEventNotification,
     )
+    from stripe.events._v1_setup_intent_processing_event import (
+        V1SetupIntentProcessingEventNotification,
+    )
     from stripe.events._v1_setup_intent_requires_action_event import (
         V1SetupIntentRequiresActionEventNotification,
+    )
+    from stripe.events._v1_setup_intent_requires_confirmation_event import (
+        V1SetupIntentRequiresConfirmationEventNotification,
+    )
+    from stripe.events._v1_setup_intent_requires_payment_method_event import (
+        V1SetupIntentRequiresPaymentMethodEventNotification,
     )
     from stripe.events._v1_setup_intent_setup_failed_event import (
         V1SetupIntentSetupFailedEventNotification,
@@ -741,11 +1122,35 @@ if TYPE_CHECKING:
     from stripe.events._v1_source_chargeable_event import (
         V1SourceChargeableEventNotification,
     )
+    from stripe.events._v1_source_consumed_event import (
+        V1SourceConsumedEventNotification,
+    )
     from stripe.events._v1_source_failed_event import (
         V1SourceFailedEventNotification,
     )
+    from stripe.events._v1_source_mandate_notification_pending_event import (
+        V1SourceMandateNotificationPendingEventNotification,
+    )
+    from stripe.events._v1_source_mandate_notification_submitted_event import (
+        V1SourceMandateNotificationSubmittedEventNotification,
+    )
+    from stripe.events._v1_source_mandate_revoked_event import (
+        V1SourceMandateRevokedEventNotification,
+    )
+    from stripe.events._v1_source_pending_event import (
+        V1SourcePendingEventNotification,
+    )
     from stripe.events._v1_source_refund_attributes_required_event import (
         V1SourceRefundAttributesRequiredEventNotification,
+    )
+    from stripe.events._v1_source_transaction_failed_event import (
+        V1SourceTransactionFailedEventNotification,
+    )
+    from stripe.events._v1_source_transaction_pending_event import (
+        V1SourceTransactionPendingEventNotification,
+    )
+    from stripe.events._v1_source_transaction_succeeded_event import (
+        V1SourceTransactionSucceededEventNotification,
     )
     from stripe.events._v1_subscription_schedule_aborted_event import (
         V1SubscriptionScheduleAbortedEventNotification,
@@ -774,6 +1179,9 @@ if TYPE_CHECKING:
     from stripe.events._v1_subscription_schedule_phase_removed_event import (
         V1SubscriptionSchedulePhaseRemovedEventNotification,
     )
+    from stripe.events._v1_subscription_schedule_phase_started_event import (
+        V1SubscriptionSchedulePhaseStartedEventNotification,
+    )
     from stripe.events._v1_subscription_schedule_phase_trial_end_changed_event import (
         V1SubscriptionSchedulePhaseTrialEndChangedEventNotification,
     )
@@ -783,11 +1191,23 @@ if TYPE_CHECKING:
     from stripe.events._v1_subscription_schedule_updated_event import (
         V1SubscriptionScheduleUpdatedEventNotification,
     )
+    from stripe.events._v1_tax_rate_activated_event import (
+        V1TaxRateActivatedEventNotification,
+    )
     from stripe.events._v1_tax_rate_created_event import (
         V1TaxRateCreatedEventNotification,
     )
+    from stripe.events._v1_tax_rate_deactivated_event import (
+        V1TaxRateDeactivatedEventNotification,
+    )
     from stripe.events._v1_tax_rate_updated_event import (
         V1TaxRateUpdatedEventNotification,
+    )
+    from stripe.events._v1_tax_settings_active_event import (
+        V1TaxSettingsActiveEventNotification,
+    )
+    from stripe.events._v1_tax_settings_pending_event import (
+        V1TaxSettingsPendingEventNotification,
     )
     from stripe.events._v1_tax_settings_updated_event import (
         V1TaxSettingsUpdatedEventNotification,
@@ -839,6 +1259,12 @@ if TYPE_CHECKING:
     )
     from stripe.events._v1_transfer_updated_event import (
         V1TransferUpdatedEventNotification,
+    )
+    from stripe.events._v1_treasury_received_debit_failed_event import (
+        V1TreasuryReceivedDebitFailedEventNotification,
+    )
+    from stripe.events._v1_treasury_received_debit_succeeded_event import (
+        V1TreasuryReceivedDebitSucceededEventNotification,
     )
     from stripe.events._v2_billing_contract_activated_event import (
         V2BillingContractActivatedEventNotification,
@@ -1014,8 +1440,14 @@ if TYPE_CHECKING:
     from stripe.events._v2_core_account_closed_event import (
         V2CoreAccountClosedEventNotification,
     )
+    from stripe.events._v2_core_account_connected_event import (
+        V2CoreAccountConnectedEventNotification,
+    )
     from stripe.events._v2_core_account_created_event import (
         V2CoreAccountCreatedEventNotification,
+    )
+    from stripe.events._v2_core_account_disconnected_event import (
+        V2CoreAccountDisconnectedEventNotification,
     )
     from stripe.events._v2_core_account_including_configuration_card_creator_capability_status_updated_event import (
         V2CoreAccountIncludingConfigurationCardCreatorCapabilityStatusUpdatedEventNotification,
@@ -1236,6 +1668,12 @@ if TYPE_CHECKING:
     from stripe.events._v2_core_health_payment_method_error_resolved_event import (
         V2CoreHealthPaymentMethodErrorResolvedEventNotification,
     )
+    from stripe.events._v2_core_health_payment_method_maintenance_window_rescheduled_event import (
+        V2CoreHealthPaymentMethodMaintenanceWindowRescheduledEventNotification,
+    )
+    from stripe.events._v2_core_health_payment_method_maintenance_window_scheduled_event import (
+        V2CoreHealthPaymentMethodMaintenanceWindowScheduledEventNotification,
+    )
     from stripe.events._v2_core_health_sepa_debit_delayed_firing_event import (
         V2CoreHealthSepaDebitDelayedFiringEventNotification,
     )
@@ -1268,6 +1706,9 @@ if TYPE_CHECKING:
     )
     from stripe.events._v2_core_vault_network_token_suspended_event import (
         V2CoreVaultNetworkTokenSuspendedEventNotification,
+    )
+    from stripe.events._v2_core_vault_network_token_underlying_card_updated_event import (
+        V2CoreVaultNetworkTokenUnderlyingCardUpdatedEventNotification,
     )
     from stripe.events._v2_core_vault_outbound_route_created_event import (
         V2CoreVaultOutboundRouteCreatedEventNotification,
@@ -1938,6 +2379,32 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         )
         return func
 
+    def on_v1_account_business_type_changed(
+        self,
+        func: "Callable[[V1AccountBusinessTypeChangedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1AccountBusinessTypeChangedEvent` (`v1.account.business_type_changed`) event notification.
+        """
+        self._register(
+            "v1.account.business_type_changed",
+            func,
+        )
+        return func
+
+    def on_v1_account_details_submitted(
+        self,
+        func: "Callable[[V1AccountDetailsSubmittedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1AccountDetailsSubmittedEvent` (`v1.account.details_submitted`) event notification.
+        """
+        self._register(
+            "v1.account.details_submitted",
+            func,
+        )
+        return func
+
     def on_v1_account_external_account_created(
         self,
         func: "Callable[[V1AccountExternalAccountCreatedEventNotification, StripeClient], CallbackReturn]",
@@ -1947,6 +2414,19 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         """
         self._register(
             "v1.account.external_account.created",
+            func,
+        )
+        return func
+
+    def on_v1_account_external_account_default_for_currency_changed(
+        self,
+        func: "Callable[[V1AccountExternalAccountDefaultForCurrencyChangedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1AccountExternalAccountDefaultForCurrencyChangedEvent` (`v1.account.external_account.default_for_currency_changed`) event notification.
+        """
+        self._register(
+            "v1.account.external_account.default_for_currency_changed",
             func,
         )
         return func
@@ -1964,6 +2444,58 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         )
         return func
 
+    def on_v1_account_external_account_errored(
+        self,
+        func: "Callable[[V1AccountExternalAccountErroredEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1AccountExternalAccountErroredEvent` (`v1.account.external_account.errored`) event notification.
+        """
+        self._register(
+            "v1.account.external_account.errored",
+            func,
+        )
+        return func
+
+    def on_v1_account_external_account_payout_method_added(
+        self,
+        func: "Callable[[V1AccountExternalAccountPayoutMethodAddedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1AccountExternalAccountPayoutMethodAddedEvent` (`v1.account.external_account.payout_method_added`) event notification.
+        """
+        self._register(
+            "v1.account.external_account.payout_method_added",
+            func,
+        )
+        return func
+
+    def on_v1_account_external_account_payout_method_removed(
+        self,
+        func: "Callable[[V1AccountExternalAccountPayoutMethodRemovedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1AccountExternalAccountPayoutMethodRemovedEvent` (`v1.account.external_account.payout_method_removed`) event notification.
+        """
+        self._register(
+            "v1.account.external_account.payout_method_removed",
+            func,
+        )
+        return func
+
+    def on_v1_account_external_account_tokenized_account_number_deactivated(
+        self,
+        func: "Callable[[V1AccountExternalAccountTokenizedAccountNumberDeactivatedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1AccountExternalAccountTokenizedAccountNumberDeactivatedEvent` (`v1.account.external_account.tokenized_account_number_deactivated`) event notification.
+        """
+        self._register(
+            "v1.account.external_account.tokenized_account_number_deactivated",
+            func,
+        )
+        return func
+
     def on_v1_account_external_account_updated(
         self,
         func: "Callable[[V1AccountExternalAccountUpdatedEventNotification, StripeClient], CallbackReturn]",
@@ -1977,6 +2509,32 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         )
         return func
 
+    def on_v1_account_external_account_verification_failed(
+        self,
+        func: "Callable[[V1AccountExternalAccountVerificationFailedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1AccountExternalAccountVerificationFailedEvent` (`v1.account.external_account.verification_failed`) event notification.
+        """
+        self._register(
+            "v1.account.external_account.verification_failed",
+            func,
+        )
+        return func
+
+    def on_v1_account_requirements_changed(
+        self,
+        func: "Callable[[V1AccountRequirementsChangedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1AccountRequirementsChangedEvent` (`v1.account.requirements_changed`) event notification.
+        """
+        self._register(
+            "v1.account.requirements_changed",
+            func,
+        )
+        return func
+
     def on_v1_account_signals_including_delinquency_created(
         self,
         func: "Callable[[V1AccountSignalsIncludingDelinquencyCreatedEventNotification, StripeClient], CallbackReturn]",
@@ -1986,6 +2544,19 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         """
         self._register(
             "v1.account_signals[delinquency].created",
+            func,
+        )
+        return func
+
+    def on_v1_account_tos_acceptance_changed(
+        self,
+        func: "Callable[[V1AccountTosAcceptanceChangedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1AccountTosAcceptanceChangedEvent` (`v1.account.tos_acceptance_changed`) event notification.
+        """
+        self._register(
+            "v1.account.tos_acceptance_changed",
             func,
         )
         return func
@@ -2107,6 +2678,19 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         )
         return func
 
+    def on_v1_billing_credit_grant_expires_at_changed(
+        self,
+        func: "Callable[[V1BillingCreditGrantExpiresAtChangedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1BillingCreditGrantExpiresAtChangedEvent` (`v1.billing.credit_grant.expires_at_changed`) event notification.
+        """
+        self._register(
+            "v1.billing.credit_grant.expires_at_changed",
+            func,
+        )
+        return func
+
     def on_v1_billing_credit_grant_updated(
         self,
         func: "Callable[[V1BillingCreditGrantUpdatedEventNotification, StripeClient], CallbackReturn]",
@@ -2116,6 +2700,19 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         """
         self._register(
             "v1.billing.credit_grant.updated",
+            func,
+        )
+        return func
+
+    def on_v1_billing_credit_grant_voided(
+        self,
+        func: "Callable[[V1BillingCreditGrantVoidedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1BillingCreditGrantVoidedEvent` (`v1.billing.credit_grant.voided`) event notification.
+        """
+        self._register(
+            "v1.billing.credit_grant.voided",
             func,
         )
         return func
@@ -2211,6 +2808,45 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         )
         return func
 
+    def on_v1_billing_portal_configuration_deactivated(
+        self,
+        func: "Callable[[V1BillingPortalConfigurationDeactivatedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1BillingPortalConfigurationDeactivatedEvent` (`v1.billing_portal.configuration.deactivated`) event notification.
+        """
+        self._register(
+            "v1.billing_portal.configuration.deactivated",
+            func,
+        )
+        return func
+
+    def on_v1_billing_portal_configuration_features_changed(
+        self,
+        func: "Callable[[V1BillingPortalConfigurationFeaturesChangedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1BillingPortalConfigurationFeaturesChangedEvent` (`v1.billing_portal.configuration.features_changed`) event notification.
+        """
+        self._register(
+            "v1.billing_portal.configuration.features_changed",
+            func,
+        )
+        return func
+
+    def on_v1_billing_portal_configuration_reactivated(
+        self,
+        func: "Callable[[V1BillingPortalConfigurationReactivatedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1BillingPortalConfigurationReactivatedEvent` (`v1.billing_portal.configuration.reactivated`) event notification.
+        """
+        self._register(
+            "v1.billing_portal.configuration.reactivated",
+            func,
+        )
+        return func
+
     def on_v1_billing_portal_configuration_updated(
         self,
         func: "Callable[[V1BillingPortalConfigurationUpdatedEventNotification, StripeClient], CallbackReturn]",
@@ -2233,6 +2869,58 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         """
         self._register(
             "v1.billing_portal.session.created",
+            func,
+        )
+        return func
+
+    def on_v1_capability_active(
+        self,
+        func: "Callable[[V1CapabilityActiveEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1CapabilityActiveEvent` (`v1.capability.active`) event notification.
+        """
+        self._register(
+            "v1.capability.active",
+            func,
+        )
+        return func
+
+    def on_v1_capability_inactive(
+        self,
+        func: "Callable[[V1CapabilityInactiveEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1CapabilityInactiveEvent` (`v1.capability.inactive`) event notification.
+        """
+        self._register(
+            "v1.capability.inactive",
+            func,
+        )
+        return func
+
+    def on_v1_capability_requirements_changed(
+        self,
+        func: "Callable[[V1CapabilityRequirementsChangedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1CapabilityRequirementsChangedEvent` (`v1.capability.requirements_changed`) event notification.
+        """
+        self._register(
+            "v1.capability.requirements_changed",
+            func,
+        )
+        return func
+
+    def on_v1_capability_unrequested(
+        self,
+        func: "Callable[[V1CapabilityUnrequestedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1CapabilityUnrequestedEvent` (`v1.capability.unrequested`) event notification.
+        """
+        self._register(
+            "v1.capability.unrequested",
             func,
         )
         return func
@@ -2263,6 +2951,19 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         )
         return func
 
+    def on_v1_charge_balance_transaction_created(
+        self,
+        func: "Callable[[V1ChargeBalanceTransactionCreatedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1ChargeBalanceTransactionCreatedEvent` (`v1.charge.balance_transaction_created`) event notification.
+        """
+        self._register(
+            "v1.charge.balance_transaction_created",
+            func,
+        )
+        return func
+
     def on_v1_charge_captured(
         self,
         func: "Callable[[V1ChargeCapturedEventNotification, StripeClient], CallbackReturn]",
@@ -2272,6 +2973,32 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         """
         self._register(
             "v1.charge.captured",
+            func,
+        )
+        return func
+
+    def on_v1_charge_dispute_appeal_needs_response(
+        self,
+        func: "Callable[[V1ChargeDisputeAppealNeedsResponseEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1ChargeDisputeAppealNeedsResponseEvent` (`v1.charge.dispute.appeal_needs_response`) event notification.
+        """
+        self._register(
+            "v1.charge.dispute.appeal_needs_response",
+            func,
+        )
+        return func
+
+    def on_v1_charge_dispute_appeal_under_review(
+        self,
+        func: "Callable[[V1ChargeDisputeAppealUnderReviewEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1ChargeDisputeAppealUnderReviewEvent` (`v1.charge.dispute.appeal_under_review`) event notification.
+        """
+        self._register(
+            "v1.charge.dispute.appeal_under_review",
             func,
         )
         return func
@@ -2302,6 +3029,45 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         )
         return func
 
+    def on_v1_charge_disputed(
+        self,
+        func: "Callable[[V1ChargeDisputedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1ChargeDisputedEvent` (`v1.charge.disputed`) event notification.
+        """
+        self._register(
+            "v1.charge.disputed",
+            func,
+        )
+        return func
+
+    def on_v1_charge_dispute_enhanced_eligibility_changed(
+        self,
+        func: "Callable[[V1ChargeDisputeEnhancedEligibilityChangedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1ChargeDisputeEnhancedEligibilityChangedEvent` (`v1.charge.dispute.enhanced_eligibility_changed`) event notification.
+        """
+        self._register(
+            "v1.charge.dispute.enhanced_eligibility_changed",
+            func,
+        )
+        return func
+
+    def on_v1_charge_dispute_evidence_due_by_changed(
+        self,
+        func: "Callable[[V1ChargeDisputeEvidenceDueByChangedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1ChargeDisputeEvidenceDueByChangedEvent` (`v1.charge.dispute.evidence_due_by_changed`) event notification.
+        """
+        self._register(
+            "v1.charge.dispute.evidence_due_by_changed",
+            func,
+        )
+        return func
+
     def on_v1_charge_dispute_funds_reinstated(
         self,
         func: "Callable[[V1ChargeDisputeFundsReinstatedEventNotification, StripeClient], CallbackReturn]",
@@ -2328,6 +3094,97 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         )
         return func
 
+    def on_v1_charge_dispute_lost(
+        self,
+        func: "Callable[[V1ChargeDisputeLostEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1ChargeDisputeLostEvent` (`v1.charge.dispute.lost`) event notification.
+        """
+        self._register(
+            "v1.charge.dispute.lost",
+            func,
+        )
+        return func
+
+    def on_v1_charge_dispute_needs_response(
+        self,
+        func: "Callable[[V1ChargeDisputeNeedsResponseEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1ChargeDisputeNeedsResponseEvent` (`v1.charge.dispute.needs_response`) event notification.
+        """
+        self._register(
+            "v1.charge.dispute.needs_response",
+            func,
+        )
+        return func
+
+    def on_v1_charge_dispute_prevented(
+        self,
+        func: "Callable[[V1ChargeDisputePreventedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1ChargeDisputePreventedEvent` (`v1.charge.dispute.prevented`) event notification.
+        """
+        self._register(
+            "v1.charge.dispute.prevented",
+            func,
+        )
+        return func
+
+    def on_v1_charge_dispute_smart_disputes_available(
+        self,
+        func: "Callable[[V1ChargeDisputeSmartDisputesAvailableEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1ChargeDisputeSmartDisputesAvailableEvent` (`v1.charge.dispute.smart_disputes_available`) event notification.
+        """
+        self._register(
+            "v1.charge.dispute.smart_disputes_available",
+            func,
+        )
+        return func
+
+    def on_v1_charge_dispute_smart_disputes_requires_evidence(
+        self,
+        func: "Callable[[V1ChargeDisputeSmartDisputesRequiresEvidenceEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1ChargeDisputeSmartDisputesRequiresEvidenceEvent` (`v1.charge.dispute.smart_disputes_requires_evidence`) event notification.
+        """
+        self._register(
+            "v1.charge.dispute.smart_disputes_requires_evidence",
+            func,
+        )
+        return func
+
+    def on_v1_charge_dispute_smart_disputes_unavailable(
+        self,
+        func: "Callable[[V1ChargeDisputeSmartDisputesUnavailableEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1ChargeDisputeSmartDisputesUnavailableEvent` (`v1.charge.dispute.smart_disputes_unavailable`) event notification.
+        """
+        self._register(
+            "v1.charge.dispute.smart_disputes_unavailable",
+            func,
+        )
+        return func
+
+    def on_v1_charge_dispute_under_review(
+        self,
+        func: "Callable[[V1ChargeDisputeUnderReviewEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1ChargeDisputeUnderReviewEvent` (`v1.charge.dispute.under_review`) event notification.
+        """
+        self._register(
+            "v1.charge.dispute.under_review",
+            func,
+        )
+        return func
+
     def on_v1_charge_dispute_updated(
         self,
         func: "Callable[[V1ChargeDisputeUpdatedEventNotification, StripeClient], CallbackReturn]",
@@ -2337,6 +3194,58 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         """
         self._register(
             "v1.charge.dispute.updated",
+            func,
+        )
+        return func
+
+    def on_v1_charge_dispute_warning_closed(
+        self,
+        func: "Callable[[V1ChargeDisputeWarningClosedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1ChargeDisputeWarningClosedEvent` (`v1.charge.dispute.warning_closed`) event notification.
+        """
+        self._register(
+            "v1.charge.dispute.warning_closed",
+            func,
+        )
+        return func
+
+    def on_v1_charge_dispute_warning_needs_response(
+        self,
+        func: "Callable[[V1ChargeDisputeWarningNeedsResponseEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1ChargeDisputeWarningNeedsResponseEvent` (`v1.charge.dispute.warning_needs_response`) event notification.
+        """
+        self._register(
+            "v1.charge.dispute.warning_needs_response",
+            func,
+        )
+        return func
+
+    def on_v1_charge_dispute_warning_under_review(
+        self,
+        func: "Callable[[V1ChargeDisputeWarningUnderReviewEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1ChargeDisputeWarningUnderReviewEvent` (`v1.charge.dispute.warning_under_review`) event notification.
+        """
+        self._register(
+            "v1.charge.dispute.warning_under_review",
+            func,
+        )
+        return func
+
+    def on_v1_charge_dispute_won(
+        self,
+        func: "Callable[[V1ChargeDisputeWonEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1ChargeDisputeWonEvent` (`v1.charge.dispute.won`) event notification.
+        """
+        self._register(
+            "v1.charge.dispute.won",
             func,
         )
         return func
@@ -2367,6 +3276,19 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         )
         return func
 
+    def on_v1_charge_fraud_details_updated(
+        self,
+        func: "Callable[[V1ChargeFraudDetailsUpdatedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1ChargeFraudDetailsUpdatedEvent` (`v1.charge.fraud_details_updated`) event notification.
+        """
+        self._register(
+            "v1.charge.fraud_details_updated",
+            func,
+        )
+        return func
+
     def on_v1_charge_pending(
         self,
         func: "Callable[[V1ChargePendingEventNotification, StripeClient], CallbackReturn]",
@@ -2376,6 +3298,32 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         """
         self._register(
             "v1.charge.pending",
+            func,
+        )
+        return func
+
+    def on_v1_charge_reauthorization_failed(
+        self,
+        func: "Callable[[V1ChargeReauthorizationFailedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1ChargeReauthorizationFailedEvent` (`v1.charge.reauthorization_failed`) event notification.
+        """
+        self._register(
+            "v1.charge.reauthorization_failed",
+            func,
+        )
+        return func
+
+    def on_v1_charge_reauthorization_succeeded(
+        self,
+        func: "Callable[[V1ChargeReauthorizationSucceededEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1ChargeReauthorizationSucceededEvent` (`v1.charge.reauthorization_succeeded`) event notification.
+        """
+        self._register(
+            "v1.charge.reauthorization_succeeded",
             func,
         )
         return func
@@ -2467,6 +3415,19 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         """
         self._register(
             "v1.checkout.session.completed",
+            func,
+        )
+        return func
+
+    def on_v1_checkout_session_created(
+        self,
+        func: "Callable[[V1CheckoutSessionCreatedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1CheckoutSessionCreatedEvent` (`v1.checkout.session.created`) event notification.
+        """
+        self._register(
+            "v1.checkout.session.created",
             func,
         )
         return func
@@ -2653,6 +3614,19 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         )
         return func
 
+    def on_v1_customer_address_changed(
+        self,
+        func: "Callable[[V1CustomerAddressChangedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1CustomerAddressChangedEvent` (`v1.customer.address_changed`) event notification.
+        """
+        self._register(
+            "v1.customer.address_changed",
+            func,
+        )
+        return func
+
     def on_v1_customer_cash_balance_transaction_created(
         self,
         func: "Callable[[V1CustomerCashBalanceTransactionCreatedEventNotification, StripeClient], CallbackReturn]",
@@ -2679,6 +3653,19 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         )
         return func
 
+    def on_v1_customer_default_source_changed(
+        self,
+        func: "Callable[[V1CustomerDefaultSourceChangedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1CustomerDefaultSourceChangedEvent` (`v1.customer.default_source_changed`) event notification.
+        """
+        self._register(
+            "v1.customer.default_source_changed",
+            func,
+        )
+        return func
+
     def on_v1_customer_deleted(
         self,
         func: "Callable[[V1CustomerDeletedEventNotification, StripeClient], CallbackReturn]",
@@ -2692,6 +3679,19 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         )
         return func
 
+    def on_v1_customer_delinquent(
+        self,
+        func: "Callable[[V1CustomerDelinquentEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1CustomerDelinquentEvent` (`v1.customer.delinquent`) event notification.
+        """
+        self._register(
+            "v1.customer.delinquent",
+            func,
+        )
+        return func
+
     def on_v1_customer_discount_source_changed(
         self,
         func: "Callable[[V1CustomerDiscountSourceChangedEventNotification, StripeClient], CallbackReturn]",
@@ -2701,6 +3701,123 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         """
         self._register(
             "v1.customer.discount.source_changed",
+            func,
+        )
+        return func
+
+    def on_v1_customer_invoice_settings_changed(
+        self,
+        func: "Callable[[V1CustomerInvoiceSettingsChangedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1CustomerInvoiceSettingsChangedEvent` (`v1.customer.invoice_settings_changed`) event notification.
+        """
+        self._register(
+            "v1.customer.invoice_settings_changed",
+            func,
+        )
+        return func
+
+    def on_v1_customer_no_longer_delinquent(
+        self,
+        func: "Callable[[V1CustomerNoLongerDelinquentEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1CustomerNoLongerDelinquentEvent` (`v1.customer.no_longer_delinquent`) event notification.
+        """
+        self._register(
+            "v1.customer.no_longer_delinquent",
+            func,
+        )
+        return func
+
+    def on_v1_customer_no_longer_tax_exempt(
+        self,
+        func: "Callable[[V1CustomerNoLongerTaxExemptEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1CustomerNoLongerTaxExemptEvent` (`v1.customer.no_longer_tax_exempt`) event notification.
+        """
+        self._register(
+            "v1.customer.no_longer_tax_exempt",
+            func,
+        )
+        return func
+
+    def on_v1_customer_source_errored(
+        self,
+        func: "Callable[[V1CustomerSourceErroredEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1CustomerSourceErroredEvent` (`v1.customer.source.errored`) event notification.
+        """
+        self._register(
+            "v1.customer.source.errored",
+            func,
+        )
+        return func
+
+    def on_v1_customer_source_expiration_changed(
+        self,
+        func: "Callable[[V1CustomerSourceExpirationChangedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1CustomerSourceExpirationChangedEvent` (`v1.customer.source.expiration_changed`) event notification.
+        """
+        self._register(
+            "v1.customer.source.expiration_changed",
+            func,
+        )
+        return func
+
+    def on_v1_customer_source_tokenized_account_number_deactivated(
+        self,
+        func: "Callable[[V1CustomerSourceTokenizedAccountNumberDeactivatedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1CustomerSourceTokenizedAccountNumberDeactivatedEvent` (`v1.customer.source.tokenized_account_number_deactivated`) event notification.
+        """
+        self._register(
+            "v1.customer.source.tokenized_account_number_deactivated",
+            func,
+        )
+        return func
+
+    def on_v1_customer_source_validated(
+        self,
+        func: "Callable[[V1CustomerSourceValidatedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1CustomerSourceValidatedEvent` (`v1.customer.source.validated`) event notification.
+        """
+        self._register(
+            "v1.customer.source.validated",
+            func,
+        )
+        return func
+
+    def on_v1_customer_source_verification_failed(
+        self,
+        func: "Callable[[V1CustomerSourceVerificationFailedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1CustomerSourceVerificationFailedEvent` (`v1.customer.source.verification_failed`) event notification.
+        """
+        self._register(
+            "v1.customer.source.verification_failed",
+            func,
+        )
+        return func
+
+    def on_v1_customer_source_verified(
+        self,
+        func: "Callable[[V1CustomerSourceVerifiedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1CustomerSourceVerifiedEvent` (`v1.customer.source.verified`) event notification.
+        """
+        self._register(
+            "v1.customer.source.verified",
             func,
         )
         return func
@@ -2926,6 +4043,19 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         )
         return func
 
+    def on_v1_customer_subscription_trial_end_changed(
+        self,
+        func: "Callable[[V1CustomerSubscriptionTrialEndChangedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1CustomerSubscriptionTrialEndChangedEvent` (`v1.customer.subscription.trial_end_changed`) event notification.
+        """
+        self._register(
+            "v1.customer.subscription.trial_end_changed",
+            func,
+        )
+        return func
+
     def on_v1_customer_subscription_trialing(
         self,
         func: "Callable[[V1CustomerSubscriptionTrialingEventNotification, StripeClient], CallbackReturn]",
@@ -2978,6 +4108,32 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         )
         return func
 
+    def on_v1_customer_tax_exempt(
+        self,
+        func: "Callable[[V1CustomerTaxExemptEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1CustomerTaxExemptEvent` (`v1.customer.tax_exempt`) event notification.
+        """
+        self._register(
+            "v1.customer.tax_exempt",
+            func,
+        )
+        return func
+
+    def on_v1_customer_tax_exempt_reverse(
+        self,
+        func: "Callable[[V1CustomerTaxExemptReverseEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1CustomerTaxExemptReverseEvent` (`v1.customer.tax_exempt_reverse`) event notification.
+        """
+        self._register(
+            "v1.customer.tax_exempt_reverse",
+            func,
+        )
+        return func
+
     def on_v1_customer_tax_id_created(
         self,
         func: "Callable[[V1CustomerTaxIdCreatedEventNotification, StripeClient], CallbackReturn]",
@@ -3004,6 +4160,32 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         )
         return func
 
+    def on_v1_customer_tax_id_unavailable(
+        self,
+        func: "Callable[[V1CustomerTaxIdUnavailableEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1CustomerTaxIdUnavailableEvent` (`v1.customer.tax_id.unavailable`) event notification.
+        """
+        self._register(
+            "v1.customer.tax_id.unavailable",
+            func,
+        )
+        return func
+
+    def on_v1_customer_tax_id_unverified(
+        self,
+        func: "Callable[[V1CustomerTaxIdUnverifiedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1CustomerTaxIdUnverifiedEvent` (`v1.customer.tax_id.unverified`) event notification.
+        """
+        self._register(
+            "v1.customer.tax_id.unverified",
+            func,
+        )
+        return func
+
     def on_v1_customer_tax_id_updated(
         self,
         func: "Callable[[V1CustomerTaxIdUpdatedEventNotification, StripeClient], CallbackReturn]",
@@ -3013,6 +4195,19 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         """
         self._register(
             "v1.customer.tax_id.updated",
+            func,
+        )
+        return func
+
+    def on_v1_customer_tax_id_verified(
+        self,
+        func: "Callable[[V1CustomerTaxIdVerifiedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1CustomerTaxIdVerifiedEvent` (`v1.customer.tax_id.verified`) event notification.
+        """
+        self._register(
+            "v1.customer.tax_id.verified",
             func,
         )
         return func
@@ -3849,6 +5044,19 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         )
         return func
 
+    def on_v1_issuing_authorization_closed(
+        self,
+        func: "Callable[[V1IssuingAuthorizationClosedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1IssuingAuthorizationClosedEvent` (`v1.issuing_authorization.closed`) event notification.
+        """
+        self._register(
+            "v1.issuing_authorization.closed",
+            func,
+        )
+        return func
+
     def on_v1_issuing_authorization_created(
         self,
         func: "Callable[[V1IssuingAuthorizationCreatedEventNotification, StripeClient], CallbackReturn]",
@@ -3858,6 +5066,19 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         """
         self._register(
             "v1.issuing_authorization.created",
+            func,
+        )
+        return func
+
+    def on_v1_issuing_authorization_expired(
+        self,
+        func: "Callable[[V1IssuingAuthorizationExpiredEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1IssuingAuthorizationExpiredEvent` (`v1.issuing_authorization.expired`) event notification.
+        """
+        self._register(
+            "v1.issuing_authorization.expired",
             func,
         )
         return func
@@ -3875,6 +5096,19 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         )
         return func
 
+    def on_v1_issuing_authorization_reversed(
+        self,
+        func: "Callable[[V1IssuingAuthorizationReversedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1IssuingAuthorizationReversedEvent` (`v1.issuing_authorization.reversed`) event notification.
+        """
+        self._register(
+            "v1.issuing_authorization.reversed",
+            func,
+        )
+        return func
+
     def on_v1_issuing_authorization_updated(
         self,
         func: "Callable[[V1IssuingAuthorizationUpdatedEventNotification, StripeClient], CallbackReturn]",
@@ -3884,6 +5118,84 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         """
         self._register(
             "v1.issuing_authorization.updated",
+            func,
+        )
+        return func
+
+    def on_v1_issuing_card_activated(
+        self,
+        func: "Callable[[V1IssuingCardActivatedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1IssuingCardActivatedEvent` (`v1.issuing_card.activated`) event notification.
+        """
+        self._register(
+            "v1.issuing_card.activated",
+            func,
+        )
+        return func
+
+    def on_v1_issuing_card_canceled(
+        self,
+        func: "Callable[[V1IssuingCardCanceledEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1IssuingCardCanceledEvent` (`v1.issuing_card.canceled`) event notification.
+        """
+        self._register(
+            "v1.issuing_card.canceled",
+            func,
+        )
+        return func
+
+    def on_v1_issuing_card_card_delivered(
+        self,
+        func: "Callable[[V1IssuingCardCardDeliveredEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1IssuingCardCardDeliveredEvent` (`v1.issuing_card.card_delivered`) event notification.
+        """
+        self._register(
+            "v1.issuing_card.card_delivered",
+            func,
+        )
+        return func
+
+    def on_v1_issuing_card_card_delivery_failed(
+        self,
+        func: "Callable[[V1IssuingCardCardDeliveryFailedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1IssuingCardCardDeliveryFailedEvent` (`v1.issuing_card.card_delivery_failed`) event notification.
+        """
+        self._register(
+            "v1.issuing_card.card_delivery_failed",
+            func,
+        )
+        return func
+
+    def on_v1_issuing_card_card_returned(
+        self,
+        func: "Callable[[V1IssuingCardCardReturnedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1IssuingCardCardReturnedEvent` (`v1.issuing_card.card_returned`) event notification.
+        """
+        self._register(
+            "v1.issuing_card.card_returned",
+            func,
+        )
+        return func
+
+    def on_v1_issuing_card_card_shipped(
+        self,
+        func: "Callable[[V1IssuingCardCardShippedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1IssuingCardCardShippedEvent` (`v1.issuing_card.card_shipped`) event notification.
+        """
+        self._register(
+            "v1.issuing_card.card_shipped",
             func,
         )
         return func
@@ -3901,6 +5213,58 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         )
         return func
 
+    def on_v1_issuing_card_deactivated(
+        self,
+        func: "Callable[[V1IssuingCardDeactivatedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1IssuingCardDeactivatedEvent` (`v1.issuing_card.deactivated`) event notification.
+        """
+        self._register(
+            "v1.issuing_card.deactivated",
+            func,
+        )
+        return func
+
+    def on_v1_issuing_cardholder_activated(
+        self,
+        func: "Callable[[V1IssuingCardholderActivatedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1IssuingCardholderActivatedEvent` (`v1.issuing_cardholder.activated`) event notification.
+        """
+        self._register(
+            "v1.issuing_cardholder.activated",
+            func,
+        )
+        return func
+
+    def on_v1_issuing_cardholder_billing_address_changed(
+        self,
+        func: "Callable[[V1IssuingCardholderBillingAddressChangedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1IssuingCardholderBillingAddressChangedEvent` (`v1.issuing_cardholder.billing_address_changed`) event notification.
+        """
+        self._register(
+            "v1.issuing_cardholder.billing_address_changed",
+            func,
+        )
+        return func
+
+    def on_v1_issuing_cardholder_blocked(
+        self,
+        func: "Callable[[V1IssuingCardholderBlockedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1IssuingCardholderBlockedEvent` (`v1.issuing_cardholder.blocked`) event notification.
+        """
+        self._register(
+            "v1.issuing_cardholder.blocked",
+            func,
+        )
+        return func
+
     def on_v1_issuing_cardholder_created(
         self,
         func: "Callable[[V1IssuingCardholderCreatedEventNotification, StripeClient], CallbackReturn]",
@@ -3914,6 +5278,45 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         )
         return func
 
+    def on_v1_issuing_cardholder_deactivated(
+        self,
+        func: "Callable[[V1IssuingCardholderDeactivatedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1IssuingCardholderDeactivatedEvent` (`v1.issuing_cardholder.deactivated`) event notification.
+        """
+        self._register(
+            "v1.issuing_cardholder.deactivated",
+            func,
+        )
+        return func
+
+    def on_v1_issuing_cardholder_requirements_changed(
+        self,
+        func: "Callable[[V1IssuingCardholderRequirementsChangedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1IssuingCardholderRequirementsChangedEvent` (`v1.issuing_cardholder.requirements_changed`) event notification.
+        """
+        self._register(
+            "v1.issuing_cardholder.requirements_changed",
+            func,
+        )
+        return func
+
+    def on_v1_issuing_cardholder_spending_controls_changed(
+        self,
+        func: "Callable[[V1IssuingCardholderSpendingControlsChangedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1IssuingCardholderSpendingControlsChangedEvent` (`v1.issuing_cardholder.spending_controls_changed`) event notification.
+        """
+        self._register(
+            "v1.issuing_cardholder.spending_controls_changed",
+            func,
+        )
+        return func
+
     def on_v1_issuing_cardholder_updated(
         self,
         func: "Callable[[V1IssuingCardholderUpdatedEventNotification, StripeClient], CallbackReturn]",
@@ -3923,6 +5326,84 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         """
         self._register(
             "v1.issuing_cardholder.updated",
+            func,
+        )
+        return func
+
+    def on_v1_issuing_card_offline_pin_active(
+        self,
+        func: "Callable[[V1IssuingCardOfflinePinActiveEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1IssuingCardOfflinePinActiveEvent` (`v1.issuing_card.offline_pin_active`) event notification.
+        """
+        self._register(
+            "v1.issuing_card.offline_pin_active",
+            func,
+        )
+        return func
+
+    def on_v1_issuing_card_offline_pin_blocked(
+        self,
+        func: "Callable[[V1IssuingCardOfflinePinBlockedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1IssuingCardOfflinePinBlockedEvent` (`v1.issuing_card.offline_pin_blocked`) event notification.
+        """
+        self._register(
+            "v1.issuing_card.offline_pin_blocked",
+            func,
+        )
+        return func
+
+    def on_v1_issuing_card_offline_pin_updating(
+        self,
+        func: "Callable[[V1IssuingCardOfflinePinUpdatingEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1IssuingCardOfflinePinUpdatingEvent` (`v1.issuing_card.offline_pin_updating`) event notification.
+        """
+        self._register(
+            "v1.issuing_card.offline_pin_updating",
+            func,
+        )
+        return func
+
+    def on_v1_issuing_card_online_pin_active(
+        self,
+        func: "Callable[[V1IssuingCardOnlinePinActiveEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1IssuingCardOnlinePinActiveEvent` (`v1.issuing_card.online_pin_active`) event notification.
+        """
+        self._register(
+            "v1.issuing_card.online_pin_active",
+            func,
+        )
+        return func
+
+    def on_v1_issuing_card_online_pin_blocked(
+        self,
+        func: "Callable[[V1IssuingCardOnlinePinBlockedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1IssuingCardOnlinePinBlockedEvent` (`v1.issuing_card.online_pin_blocked`) event notification.
+        """
+        self._register(
+            "v1.issuing_card.online_pin_blocked",
+            func,
+        )
+        return func
+
+    def on_v1_issuing_card_replaced(
+        self,
+        func: "Callable[[V1IssuingCardReplacedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1IssuingCardReplacedEvent` (`v1.issuing_card.replaced`) event notification.
+        """
+        self._register(
+            "v1.issuing_card.replaced",
             func,
         )
         return func
@@ -3966,6 +5447,19 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         )
         return func
 
+    def on_v1_issuing_dispute_expired(
+        self,
+        func: "Callable[[V1IssuingDisputeExpiredEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1IssuingDisputeExpiredEvent` (`v1.issuing_dispute.expired`) event notification.
+        """
+        self._register(
+            "v1.issuing_dispute.expired",
+            func,
+        )
+        return func
+
     def on_v1_issuing_dispute_funds_reinstated(
         self,
         func: "Callable[[V1IssuingDisputeFundsReinstatedEventNotification, StripeClient], CallbackReturn]",
@@ -3988,6 +5482,19 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         """
         self._register(
             "v1.issuing_dispute.funds_rescinded",
+            func,
+        )
+        return func
+
+    def on_v1_issuing_dispute_lost(
+        self,
+        func: "Callable[[V1IssuingDisputeLostEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1IssuingDisputeLostEvent` (`v1.issuing_dispute.lost`) event notification.
+        """
+        self._register(
+            "v1.issuing_dispute.lost",
             func,
         )
         return func
@@ -4018,6 +5525,19 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         )
         return func
 
+    def on_v1_issuing_dispute_won(
+        self,
+        func: "Callable[[V1IssuingDisputeWonEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1IssuingDisputeWonEvent` (`v1.issuing_dispute.won`) event notification.
+        """
+        self._register(
+            "v1.issuing_dispute.won",
+            func,
+        )
+        return func
+
     def on_v1_issuing_personalization_design_activated(
         self,
         func: "Callable[[V1IssuingPersonalizationDesignActivatedEventNotification, StripeClient], CallbackReturn]",
@@ -4027,6 +5547,19 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         """
         self._register(
             "v1.issuing_personalization_design.activated",
+            func,
+        )
+        return func
+
+    def on_v1_issuing_personalization_design_created(
+        self,
+        func: "Callable[[V1IssuingPersonalizationDesignCreatedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1IssuingPersonalizationDesignCreatedEvent` (`v1.issuing_personalization_design.created`) event notification.
+        """
+        self._register(
+            "v1.issuing_personalization_design.created",
             func,
         )
         return func
@@ -4070,6 +5603,19 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         )
         return func
 
+    def on_v1_issuing_token_activated(
+        self,
+        func: "Callable[[V1IssuingTokenActivatedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1IssuingTokenActivatedEvent` (`v1.issuing_token.activated`) event notification.
+        """
+        self._register(
+            "v1.issuing_token.activated",
+            func,
+        )
+        return func
+
     def on_v1_issuing_token_created(
         self,
         func: "Callable[[V1IssuingTokenCreatedEventNotification, StripeClient], CallbackReturn]",
@@ -4079,6 +5625,45 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         """
         self._register(
             "v1.issuing_token.created",
+            func,
+        )
+        return func
+
+    def on_v1_issuing_token_deleted(
+        self,
+        func: "Callable[[V1IssuingTokenDeletedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1IssuingTokenDeletedEvent` (`v1.issuing_token.deleted`) event notification.
+        """
+        self._register(
+            "v1.issuing_token.deleted",
+            func,
+        )
+        return func
+
+    def on_v1_issuing_token_migrated(
+        self,
+        func: "Callable[[V1IssuingTokenMigratedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1IssuingTokenMigratedEvent` (`v1.issuing_token.migrated`) event notification.
+        """
+        self._register(
+            "v1.issuing_token.migrated",
+            func,
+        )
+        return func
+
+    def on_v1_issuing_token_suspended(
+        self,
+        func: "Callable[[V1IssuingTokenSuspendedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1IssuingTokenSuspendedEvent` (`v1.issuing_token.suspended`) event notification.
+        """
+        self._register(
+            "v1.issuing_token.suspended",
             func,
         )
         return func
@@ -4109,6 +5694,19 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         )
         return func
 
+    def on_v1_issuing_transaction_dispute_linked(
+        self,
+        func: "Callable[[V1IssuingTransactionDisputeLinkedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1IssuingTransactionDisputeLinkedEvent` (`v1.issuing_transaction.dispute_linked`) event notification.
+        """
+        self._register(
+            "v1.issuing_transaction.dispute_linked",
+            func,
+        )
+        return func
+
     def on_v1_issuing_transaction_purchase_details_receipt_updated(
         self,
         func: "Callable[[V1IssuingTransactionPurchaseDetailsReceiptUpdatedEventNotification, StripeClient], CallbackReturn]",
@@ -4135,6 +5733,45 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         )
         return func
 
+    def on_v1_mandate_active(
+        self,
+        func: "Callable[[V1MandateActiveEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1MandateActiveEvent` (`v1.mandate.active`) event notification.
+        """
+        self._register(
+            "v1.mandate.active",
+            func,
+        )
+        return func
+
+    def on_v1_mandate_inactive(
+        self,
+        func: "Callable[[V1MandateInactiveEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1MandateInactiveEvent` (`v1.mandate.inactive`) event notification.
+        """
+        self._register(
+            "v1.mandate.inactive",
+            func,
+        )
+        return func
+
+    def on_v1_mandate_pending(
+        self,
+        func: "Callable[[V1MandatePendingEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1MandatePendingEvent` (`v1.mandate.pending`) event notification.
+        """
+        self._register(
+            "v1.mandate.pending",
+            func,
+        )
+        return func
+
     def on_v1_mandate_updated(
         self,
         func: "Callable[[V1MandateUpdatedEventNotification, StripeClient], CallbackReturn]",
@@ -4144,6 +5781,162 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         """
         self._register(
             "v1.mandate.updated",
+            func,
+        )
+        return func
+
+    def on_v1_payment_attempt_record_entry_anomalous_guaranteed(
+        self,
+        func: "Callable[[V1PaymentAttemptRecordEntryAnomalousGuaranteedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1PaymentAttemptRecordEntryAnomalousGuaranteedEvent` (`v1.payment_attempt_record_entry.anomalous_guaranteed`) event notification.
+        """
+        self._register(
+            "v1.payment_attempt_record_entry.anomalous_guaranteed",
+            func,
+        )
+        return func
+
+    def on_v1_payment_attempt_record_entry_authenticated(
+        self,
+        func: "Callable[[V1PaymentAttemptRecordEntryAuthenticatedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1PaymentAttemptRecordEntryAuthenticatedEvent` (`v1.payment_attempt_record_entry.authenticated`) event notification.
+        """
+        self._register(
+            "v1.payment_attempt_record_entry.authenticated",
+            func,
+        )
+        return func
+
+    def on_v1_payment_attempt_record_entry_authorized(
+        self,
+        func: "Callable[[V1PaymentAttemptRecordEntryAuthorizedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1PaymentAttemptRecordEntryAuthorizedEvent` (`v1.payment_attempt_record_entry.authorized`) event notification.
+        """
+        self._register(
+            "v1.payment_attempt_record_entry.authorized",
+            func,
+        )
+        return func
+
+    def on_v1_payment_attempt_record_entry_canceled(
+        self,
+        func: "Callable[[V1PaymentAttemptRecordEntryCanceledEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1PaymentAttemptRecordEntryCanceledEvent` (`v1.payment_attempt_record_entry.canceled`) event notification.
+        """
+        self._register(
+            "v1.payment_attempt_record_entry.canceled",
+            func,
+        )
+        return func
+
+    def on_v1_payment_attempt_record_entry_capture_initiated(
+        self,
+        func: "Callable[[V1PaymentAttemptRecordEntryCaptureInitiatedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1PaymentAttemptRecordEntryCaptureInitiatedEvent` (`v1.payment_attempt_record_entry.capture_initiated`) event notification.
+        """
+        self._register(
+            "v1.payment_attempt_record_entry.capture_initiated",
+            func,
+        )
+        return func
+
+    def on_v1_payment_attempt_record_entry_capture_settled(
+        self,
+        func: "Callable[[V1PaymentAttemptRecordEntryCaptureSettledEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1PaymentAttemptRecordEntryCaptureSettledEvent` (`v1.payment_attempt_record_entry.capture_settled`) event notification.
+        """
+        self._register(
+            "v1.payment_attempt_record_entry.capture_settled",
+            func,
+        )
+        return func
+
+    def on_v1_payment_attempt_record_entry_failed(
+        self,
+        func: "Callable[[V1PaymentAttemptRecordEntryFailedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1PaymentAttemptRecordEntryFailedEvent` (`v1.payment_attempt_record_entry.failed`) event notification.
+        """
+        self._register(
+            "v1.payment_attempt_record_entry.failed",
+            func,
+        )
+        return func
+
+    def on_v1_payment_attempt_record_entry_guaranteed(
+        self,
+        func: "Callable[[V1PaymentAttemptRecordEntryGuaranteedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1PaymentAttemptRecordEntryGuaranteedEvent` (`v1.payment_attempt_record_entry.guaranteed`) event notification.
+        """
+        self._register(
+            "v1.payment_attempt_record_entry.guaranteed",
+            func,
+        )
+        return func
+
+    def on_v1_payment_attempt_record_entry_initiated(
+        self,
+        func: "Callable[[V1PaymentAttemptRecordEntryInitiatedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1PaymentAttemptRecordEntryInitiatedEvent` (`v1.payment_attempt_record_entry.initiated`) event notification.
+        """
+        self._register(
+            "v1.payment_attempt_record_entry.initiated",
+            func,
+        )
+        return func
+
+    def on_v1_payment_attempt_record_entry_refunded(
+        self,
+        func: "Callable[[V1PaymentAttemptRecordEntryRefundedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1PaymentAttemptRecordEntryRefundedEvent` (`v1.payment_attempt_record_entry.refunded`) event notification.
+        """
+        self._register(
+            "v1.payment_attempt_record_entry.refunded",
+            func,
+        )
+        return func
+
+    def on_v1_payment_attempt_record_entry_refund_failed(
+        self,
+        func: "Callable[[V1PaymentAttemptRecordEntryRefundFailedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1PaymentAttemptRecordEntryRefundFailedEvent` (`v1.payment_attempt_record_entry.refund_failed`) event notification.
+        """
+        self._register(
+            "v1.payment_attempt_record_entry.refund_failed",
+            func,
+        )
+        return func
+
+    def on_v1_payment_attempt_record_entry_refund_initiated(
+        self,
+        func: "Callable[[V1PaymentAttemptRecordEntryRefundInitiatedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1PaymentAttemptRecordEntryRefundInitiatedEvent` (`v1.payment_attempt_record_entry.refund_initiated`) event notification.
+        """
+        self._register(
+            "v1.payment_attempt_record_entry.refund_initiated",
             func,
         )
         return func
@@ -4239,6 +6032,32 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         )
         return func
 
+    def on_v1_payment_intent_requires_capture(
+        self,
+        func: "Callable[[V1PaymentIntentRequiresCaptureEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1PaymentIntentRequiresCaptureEvent` (`v1.payment_intent.requires_capture`) event notification.
+        """
+        self._register(
+            "v1.payment_intent.requires_capture",
+            func,
+        )
+        return func
+
+    def on_v1_payment_intent_requires_reauthorization(
+        self,
+        func: "Callable[[V1PaymentIntentRequiresReauthorizationEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1PaymentIntentRequiresReauthorizationEvent` (`v1.payment_intent.requires_reauthorization`) event notification.
+        """
+        self._register(
+            "v1.payment_intent.requires_reauthorization",
+            func,
+        )
+        return func
+
     def on_v1_payment_intent_succeeded(
         self,
         func: "Callable[[V1PaymentIntentSucceededEventNotification, StripeClient], CallbackReturn]",
@@ -4248,6 +6067,19 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         """
         self._register(
             "v1.payment_intent.succeeded",
+            func,
+        )
+        return func
+
+    def on_v1_payment_link_activated(
+        self,
+        func: "Callable[[V1PaymentLinkActivatedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1PaymentLinkActivatedEvent` (`v1.payment_link.activated`) event notification.
+        """
+        self._register(
+            "v1.payment_link.activated",
             func,
         )
         return func
@@ -4265,6 +6097,19 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         )
         return func
 
+    def on_v1_payment_link_deactivated(
+        self,
+        func: "Callable[[V1PaymentLinkDeactivatedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1PaymentLinkDeactivatedEvent` (`v1.payment_link.deactivated`) event notification.
+        """
+        self._register(
+            "v1.payment_link.deactivated",
+            func,
+        )
+        return func
+
     def on_v1_payment_link_updated(
         self,
         func: "Callable[[V1PaymentLinkUpdatedEventNotification, StripeClient], CallbackReturn]",
@@ -4274,6 +6119,19 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         """
         self._register(
             "v1.payment_link.updated",
+            func,
+        )
+        return func
+
+    def on_v1_payment_method_allow_redisplay_changed(
+        self,
+        func: "Callable[[V1PaymentMethodAllowRedisplayChangedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1PaymentMethodAllowRedisplayChangedEvent` (`v1.payment_method.allow_redisplay_changed`) event notification.
+        """
+        self._register(
+            "v1.payment_method.allow_redisplay_changed",
             func,
         )
         return func
@@ -4300,6 +6158,19 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         """
         self._register(
             "v1.payment_method.automatically_updated",
+            func,
+        )
+        return func
+
+    def on_v1_payment_method_created(
+        self,
+        func: "Callable[[V1PaymentMethodCreatedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1PaymentMethodCreatedEvent` (`v1.payment_method.created`) event notification.
+        """
+        self._register(
+            "v1.payment_method.created",
             func,
         )
         return func
@@ -4369,6 +6240,19 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         )
         return func
 
+    def on_v1_payout_in_transit(
+        self,
+        func: "Callable[[V1PayoutInTransitEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1PayoutInTransitEvent` (`v1.payout.in_transit`) event notification.
+        """
+        self._register(
+            "v1.payout.in_transit",
+            func,
+        )
+        return func
+
     def on_v1_payout_paid(
         self,
         func: "Callable[[V1PayoutPaidEventNotification, StripeClient], CallbackReturn]",
@@ -4408,6 +6292,19 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         )
         return func
 
+    def on_v1_person_address_changed(
+        self,
+        func: "Callable[[V1PersonAddressChangedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1PersonAddressChangedEvent` (`v1.person.address_changed`) event notification.
+        """
+        self._register(
+            "v1.person.address_changed",
+            func,
+        )
+        return func
+
     def on_v1_person_created(
         self,
         func: "Callable[[V1PersonCreatedEventNotification, StripeClient], CallbackReturn]",
@@ -4430,6 +6327,45 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         """
         self._register(
             "v1.person.deleted",
+            func,
+        )
+        return func
+
+    def on_v1_person_id_number_changed(
+        self,
+        func: "Callable[[V1PersonIdNumberChangedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1PersonIdNumberChangedEvent` (`v1.person.id_number_changed`) event notification.
+        """
+        self._register(
+            "v1.person.id_number_changed",
+            func,
+        )
+        return func
+
+    def on_v1_person_relationship_changed(
+        self,
+        func: "Callable[[V1PersonRelationshipChangedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1PersonRelationshipChangedEvent` (`v1.person.relationship_changed`) event notification.
+        """
+        self._register(
+            "v1.person.relationship_changed",
+            func,
+        )
+        return func
+
+    def on_v1_person_requirements_changed(
+        self,
+        func: "Callable[[V1PersonRequirementsChangedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1PersonRequirementsChangedEvent` (`v1.person.requirements_changed`) event notification.
+        """
+        self._register(
+            "v1.person.requirements_changed",
             func,
         )
         return func
@@ -4759,6 +6695,19 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         )
         return func
 
+    def on_v1_radar_early_fraud_warning_actionable_changed(
+        self,
+        func: "Callable[[V1RadarEarlyFraudWarningActionableChangedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1RadarEarlyFraudWarningActionableChangedEvent` (`v1.radar.early_fraud_warning.actionable_changed`) event notification.
+        """
+        self._register(
+            "v1.radar.early_fraud_warning.actionable_changed",
+            func,
+        )
+        return func
+
     def on_v1_radar_early_fraud_warning_created(
         self,
         func: "Callable[[V1RadarEarlyFraudWarningCreatedEventNotification, StripeClient], CallbackReturn]",
@@ -4781,6 +6730,19 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         """
         self._register(
             "v1.radar.early_fraud_warning.updated",
+            func,
+        )
+        return func
+
+    def on_v1_refund_canceled(
+        self,
+        func: "Callable[[V1RefundCanceledEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1RefundCanceledEvent` (`v1.refund.canceled`) event notification.
+        """
+        self._register(
+            "v1.refund.canceled",
             func,
         )
         return func
@@ -4811,6 +6773,45 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         )
         return func
 
+    def on_v1_refund_pending(
+        self,
+        func: "Callable[[V1RefundPendingEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1RefundPendingEvent` (`v1.refund.pending`) event notification.
+        """
+        self._register(
+            "v1.refund.pending",
+            func,
+        )
+        return func
+
+    def on_v1_refund_requires_action(
+        self,
+        func: "Callable[[V1RefundRequiresActionEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1RefundRequiresActionEvent` (`v1.refund.requires_action`) event notification.
+        """
+        self._register(
+            "v1.refund.requires_action",
+            func,
+        )
+        return func
+
+    def on_v1_refund_succeeded(
+        self,
+        func: "Callable[[V1RefundSucceededEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1RefundSucceededEvent` (`v1.refund.succeeded`) event notification.
+        """
+        self._register(
+            "v1.refund.succeeded",
+            func,
+        )
+        return func
+
     def on_v1_refund_updated(
         self,
         func: "Callable[[V1RefundUpdatedEventNotification, StripeClient], CallbackReturn]",
@@ -4820,6 +6821,58 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         """
         self._register(
             "v1.refund.updated",
+            func,
+        )
+        return func
+
+    def on_v1_reporting_report_type_data_available(
+        self,
+        func: "Callable[[V1ReportingReportTypeDataAvailableEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1ReportingReportTypeDataAvailableEvent` (`v1.reporting.report_type.data_available`) event notification.
+        """
+        self._register(
+            "v1.reporting.report_type.data_available",
+            func,
+        )
+        return func
+
+    def on_v1_reserve_hold_release_schedule_changed(
+        self,
+        func: "Callable[[V1ReserveHoldReleaseScheduleChangedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1ReserveHoldReleaseScheduleChangedEvent` (`v1.reserve.hold.release_schedule_changed`) event notification.
+        """
+        self._register(
+            "v1.reserve.hold.release_schedule_changed",
+            func,
+        )
+        return func
+
+    def on_v1_reserve_plan_percent_changed(
+        self,
+        func: "Callable[[V1ReservePlanPercentChangedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1ReservePlanPercentChangedEvent` (`v1.reserve.plan.percent_changed`) event notification.
+        """
+        self._register(
+            "v1.reserve.plan.percent_changed",
+            func,
+        )
+        return func
+
+    def on_v1_review_approved(
+        self,
+        func: "Callable[[V1ReviewApprovedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1ReviewApprovedEvent` (`v1.review.approved`) event notification.
+        """
+        self._register(
+            "v1.review.approved",
             func,
         )
         return func
@@ -4876,6 +6929,19 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         )
         return func
 
+    def on_v1_setup_intent_processing(
+        self,
+        func: "Callable[[V1SetupIntentProcessingEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1SetupIntentProcessingEvent` (`v1.setup_intent.processing`) event notification.
+        """
+        self._register(
+            "v1.setup_intent.processing",
+            func,
+        )
+        return func
+
     def on_v1_setup_intent_requires_action(
         self,
         func: "Callable[[V1SetupIntentRequiresActionEventNotification, StripeClient], CallbackReturn]",
@@ -4885,6 +6951,32 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         """
         self._register(
             "v1.setup_intent.requires_action",
+            func,
+        )
+        return func
+
+    def on_v1_setup_intent_requires_confirmation(
+        self,
+        func: "Callable[[V1SetupIntentRequiresConfirmationEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1SetupIntentRequiresConfirmationEvent` (`v1.setup_intent.requires_confirmation`) event notification.
+        """
+        self._register(
+            "v1.setup_intent.requires_confirmation",
+            func,
+        )
+        return func
+
+    def on_v1_setup_intent_requires_payment_method(
+        self,
+        func: "Callable[[V1SetupIntentRequiresPaymentMethodEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1SetupIntentRequiresPaymentMethodEvent` (`v1.setup_intent.requires_payment_method`) event notification.
+        """
+        self._register(
+            "v1.setup_intent.requires_payment_method",
             func,
         )
         return func
@@ -4954,6 +7046,19 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         )
         return func
 
+    def on_v1_source_consumed(
+        self,
+        func: "Callable[[V1SourceConsumedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1SourceConsumedEvent` (`v1.source.consumed`) event notification.
+        """
+        self._register(
+            "v1.source.consumed",
+            func,
+        )
+        return func
+
     def on_v1_source_failed(
         self,
         func: "Callable[[V1SourceFailedEventNotification, StripeClient], CallbackReturn]",
@@ -4967,6 +7072,58 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         )
         return func
 
+    def on_v1_source_mandate_notification_pending(
+        self,
+        func: "Callable[[V1SourceMandateNotificationPendingEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1SourceMandateNotificationPendingEvent` (`v1.source.mandate_notification.pending`) event notification.
+        """
+        self._register(
+            "v1.source.mandate_notification.pending",
+            func,
+        )
+        return func
+
+    def on_v1_source_mandate_notification_submitted(
+        self,
+        func: "Callable[[V1SourceMandateNotificationSubmittedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1SourceMandateNotificationSubmittedEvent` (`v1.source.mandate_notification.submitted`) event notification.
+        """
+        self._register(
+            "v1.source.mandate_notification.submitted",
+            func,
+        )
+        return func
+
+    def on_v1_source_mandate_revoked(
+        self,
+        func: "Callable[[V1SourceMandateRevokedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1SourceMandateRevokedEvent` (`v1.source.mandate_revoked`) event notification.
+        """
+        self._register(
+            "v1.source.mandate_revoked",
+            func,
+        )
+        return func
+
+    def on_v1_source_pending(
+        self,
+        func: "Callable[[V1SourcePendingEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1SourcePendingEvent` (`v1.source.pending`) event notification.
+        """
+        self._register(
+            "v1.source.pending",
+            func,
+        )
+        return func
+
     def on_v1_source_refund_attributes_required(
         self,
         func: "Callable[[V1SourceRefundAttributesRequiredEventNotification, StripeClient], CallbackReturn]",
@@ -4976,6 +7133,45 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         """
         self._register(
             "v1.source.refund_attributes_required",
+            func,
+        )
+        return func
+
+    def on_v1_source_transaction_failed(
+        self,
+        func: "Callable[[V1SourceTransactionFailedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1SourceTransactionFailedEvent` (`v1.source.transaction.failed`) event notification.
+        """
+        self._register(
+            "v1.source.transaction.failed",
+            func,
+        )
+        return func
+
+    def on_v1_source_transaction_pending(
+        self,
+        func: "Callable[[V1SourceTransactionPendingEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1SourceTransactionPendingEvent` (`v1.source.transaction.pending`) event notification.
+        """
+        self._register(
+            "v1.source.transaction.pending",
+            func,
+        )
+        return func
+
+    def on_v1_source_transaction_succeeded(
+        self,
+        func: "Callable[[V1SourceTransactionSucceededEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1SourceTransactionSucceededEvent` (`v1.source.transaction.succeeded`) event notification.
+        """
+        self._register(
+            "v1.source.transaction.succeeded",
             func,
         )
         return func
@@ -5097,6 +7293,19 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         )
         return func
 
+    def on_v1_subscription_schedule_phase_started(
+        self,
+        func: "Callable[[V1SubscriptionSchedulePhaseStartedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1SubscriptionSchedulePhaseStartedEvent` (`v1.subscription_schedule.phase_started`) event notification.
+        """
+        self._register(
+            "v1.subscription_schedule.phase_started",
+            func,
+        )
+        return func
+
     def on_v1_subscription_schedule_phase_trial_end_changed(
         self,
         func: "Callable[[V1SubscriptionSchedulePhaseTrialEndChangedEventNotification, StripeClient], CallbackReturn]",
@@ -5136,6 +7345,19 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         )
         return func
 
+    def on_v1_tax_rate_activated(
+        self,
+        func: "Callable[[V1TaxRateActivatedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1TaxRateActivatedEvent` (`v1.tax_rate.activated`) event notification.
+        """
+        self._register(
+            "v1.tax_rate.activated",
+            func,
+        )
+        return func
+
     def on_v1_tax_rate_created(
         self,
         func: "Callable[[V1TaxRateCreatedEventNotification, StripeClient], CallbackReturn]",
@@ -5149,6 +7371,19 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         )
         return func
 
+    def on_v1_tax_rate_deactivated(
+        self,
+        func: "Callable[[V1TaxRateDeactivatedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1TaxRateDeactivatedEvent` (`v1.tax_rate.deactivated`) event notification.
+        """
+        self._register(
+            "v1.tax_rate.deactivated",
+            func,
+        )
+        return func
+
     def on_v1_tax_rate_updated(
         self,
         func: "Callable[[V1TaxRateUpdatedEventNotification, StripeClient], CallbackReturn]",
@@ -5158,6 +7393,32 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         """
         self._register(
             "v1.tax_rate.updated",
+            func,
+        )
+        return func
+
+    def on_v1_tax_settings_active(
+        self,
+        func: "Callable[[V1TaxSettingsActiveEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1TaxSettingsActiveEvent` (`v1.tax.settings.active`) event notification.
+        """
+        self._register(
+            "v1.tax.settings.active",
+            func,
+        )
+        return func
+
+    def on_v1_tax_settings_pending(
+        self,
+        func: "Callable[[V1TaxSettingsPendingEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1TaxSettingsPendingEvent` (`v1.tax.settings.pending`) event notification.
+        """
+        self._register(
+            "v1.tax.settings.pending",
             func,
         )
         return func
@@ -5379,6 +7640,32 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         """
         self._register(
             "v1.transfer.updated",
+            func,
+        )
+        return func
+
+    def on_v1_treasury_received_debit_failed(
+        self,
+        func: "Callable[[V1TreasuryReceivedDebitFailedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1TreasuryReceivedDebitFailedEvent` (`v1.treasury.received_debit.failed`) event notification.
+        """
+        self._register(
+            "v1.treasury.received_debit.failed",
+            func,
+        )
+        return func
+
+    def on_v1_treasury_received_debit_succeeded(
+        self,
+        func: "Callable[[V1TreasuryReceivedDebitSucceededEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1TreasuryReceivedDebitSucceededEvent` (`v1.treasury.received_debit.succeeded`) event notification.
+        """
+        self._register(
+            "v1.treasury.received_debit.succeeded",
             func,
         )
         return func
@@ -6137,6 +8424,19 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         )
         return func
 
+    def on_v2_core_account_connected(
+        self,
+        func: "Callable[[V2CoreAccountConnectedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V2CoreAccountConnectedEvent` (`v2.core.account.connected`) event notification.
+        """
+        self._register(
+            "v2.core.account.connected",
+            func,
+        )
+        return func
+
     def on_v2_core_account_created(
         self,
         func: "Callable[[V2CoreAccountCreatedEventNotification, StripeClient], CallbackReturn]",
@@ -6146,6 +8446,19 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         """
         self._register(
             "v2.core.account.created",
+            func,
+        )
+        return func
+
+    def on_v2_core_account_disconnected(
+        self,
+        func: "Callable[[V2CoreAccountDisconnectedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V2CoreAccountDisconnectedEvent` (`v2.core.account.disconnected`) event notification.
+        """
+        self._register(
+            "v2.core.account.disconnected",
             func,
         )
         return func
@@ -7099,6 +9412,32 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         )
         return func
 
+    def on_v2_core_health_payment_method_maintenance_window_rescheduled(
+        self,
+        func: "Callable[[V2CoreHealthPaymentMethodMaintenanceWindowRescheduledEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V2CoreHealthPaymentMethodMaintenanceWindowRescheduledEvent` (`v2.core.health.payment_method_maintenance_window.rescheduled`) event notification.
+        """
+        self._register(
+            "v2.core.health.payment_method_maintenance_window.rescheduled",
+            func,
+        )
+        return func
+
+    def on_v2_core_health_payment_method_maintenance_window_scheduled(
+        self,
+        func: "Callable[[V2CoreHealthPaymentMethodMaintenanceWindowScheduledEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V2CoreHealthPaymentMethodMaintenanceWindowScheduledEvent` (`v2.core.health.payment_method_maintenance_window.scheduled`) event notification.
+        """
+        self._register(
+            "v2.core.health.payment_method_maintenance_window.scheduled",
+            func,
+        )
+        return func
+
     def on_v2_core_health_sepa_debit_delayed_firing(
         self,
         func: "Callable[[V2CoreHealthSepaDebitDelayedFiringEventNotification, StripeClient], CallbackReturn]",
@@ -7238,6 +9577,19 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         """
         self._register(
             "v2.core.vault.network_token.suspended",
+            func,
+        )
+        return func
+
+    def on_v2_core_vault_network_token_underlying_card_updated(
+        self,
+        func: "Callable[[V2CoreVaultNetworkTokenUnderlyingCardUpdatedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V2CoreVaultNetworkTokenUnderlyingCardUpdatedEvent` (`v2.core.vault.network_token.underlying_card_updated`) event notification.
+        """
+        self._register(
+            "v2.core.vault.network_token.underlying_card_updated",
             func,
         )
         return func

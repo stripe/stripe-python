@@ -190,6 +190,42 @@ class PaymentRecord(
         _inner_class_types = {"reinstated": Reinstated, "withdrawn": Withdrawn}
         _inner_class_dicts = ["reinstated", "withdrawn"]
 
+    class FailureDetails(StripeObject):
+        code: Optional[str]
+        """
+        For some errors that could be handled programmatically, a short string indicating the [error code](https://docs.stripe.com/error-codes) reported.
+        """
+        decline_code: Optional[str]
+        """
+        The normalized Stripe [decline code](https://docs.stripe.com/declines/codes) for the failure, if available. Adds detail to `code`, which is the main reason for the failure. Mostly present for card declines.
+        """
+        message: Optional[str]
+        """
+        A human-readable message providing more details about the error. For card errors, these messages can be shown to your users.
+        """
+        processor_decline_code: Optional[str]
+        """
+        The raw decline code reported by the processor.
+        """
+        processor_message: Optional[str]
+        """
+        The raw message reported by the processor.
+        """
+        type: Optional[
+            Union[
+                Literal[
+                    "authentication_failed",
+                    "authorization_failed",
+                    "authorization_partially_failed",
+                    "capture_failed",
+                ],
+                str,
+            ]
+        ]
+        """
+        The type of failure that occurred
+        """
+
     class PaymentMethodDetails(StripeObject):
         class AchCreditTransfer(StripeObject):
             account_number: Optional[str]
@@ -762,6 +798,10 @@ class PaymentRecord(
             last4: Optional[str]
             """
             The last four digits of the card.
+            """
+            mcc: Optional[str]
+            """
+            The merchant category code (MCC) for this payment attempt, as a four-digit string. For example, `5812`.
             """
             moto: Optional[bool]
             """
@@ -2624,6 +2664,39 @@ class PaymentRecord(
             The routing number for the bank account.
             """
 
+        class Vipps(StripeObject):
+            class Card(StripeObject):
+                brand: Optional[str]
+                """
+                Brand of the card used in the transaction
+                """
+                country: Optional[str]
+                """
+                Two-letter ISO code representing the country of the card
+                """
+                exp_month: Optional[int]
+                """
+                Two digit number representing the card's expiration month
+                """
+                exp_year: Optional[int]
+                """
+                Two digit number representing the card's expiration year
+                """
+                last4: Optional[str]
+                """
+                The last 4 digits of the card
+                """
+
+            card: Optional[Card]
+            """
+            Internal card details
+            """
+            reference: Optional[str]
+            """
+            The order reference that will be displayed to customers in the Vipps application
+            """
+            _inner_class_types = {"card": Card}
+
         class Wechat(StripeObject):
             pass
 
@@ -2749,6 +2822,7 @@ class PaymentRecord(
         """
         upi: Optional[Upi]
         us_bank_account: Optional[UsBankAccount]
+        vipps: Optional[Vipps]
         wechat: Optional[Wechat]
         wechat_pay: Optional[WechatPay]
         zip: Optional[Zip]
@@ -2833,6 +2907,7 @@ class PaymentRecord(
             "twint": Twint,
             "upi": Upi,
             "us_bank_account": UsBankAccount,
+            "vipps": Vipps,
             "wechat": Wechat,
             "wechat_pay": WechatPay,
             "zip": Zip,
@@ -3004,6 +3079,10 @@ class PaymentRecord(
     dispute_details: Optional[DisputeDetails]
     """
     Summary information about disputes associated with this Payment Record.
+    """
+    failure_details: Optional[FailureDetails]
+    """
+    Information about why the latest payment attempt failed.
     """
     id: str
     """
@@ -4082,6 +4161,7 @@ class PaymentRecord(
         "amount_requested": AmountRequested,
         "customer_details": CustomerDetails,
         "dispute_details": DisputeDetails,
+        "failure_details": FailureDetails,
         "payment_method_details": PaymentMethodDetails,
         "processor_details": ProcessorDetails,
         "shipping_details": ShippingDetails,

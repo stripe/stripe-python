@@ -113,6 +113,28 @@ class SetupAttempt(ListableAPIResource["SetupAttempt"]):
                 If a CVC was provided, results of the check, one of `pass`, `fail`, `unavailable`, or `unchecked`.
                 """
 
+            class NetworkToken(StripeObject):
+                exp_month: Optional[int]
+                """
+                Two-digit number representing the network token's expiration month.
+                """
+                exp_year: Optional[int]
+                """
+                Four-digit number representing the network token's expiration year.
+                """
+                fingerprint: Optional[str]
+                """
+                Uniquely identifies this particular network token number.
+                """
+                last4: Optional[str]
+                """
+                The last four digits of the network token.
+                """
+                used: bool
+                """
+                Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
+                """
+
             class ThreeDSecure(StripeObject):
                 authentication_flow: Optional[
                     Union[Literal["challenge", "frictionless"], str]
@@ -250,6 +272,10 @@ class SetupAttempt(ListableAPIResource["SetupAttempt"]):
             """
             Identifies which network this charge was processed on. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `interac`, `jcb`, `link`, `mastercard`, `unionpay`, `visa`, or `unknown`.
             """
+            network_token: Optional[NetworkToken]
+            """
+            If this card has network token credentials, this contains the details of the network token credentials.
+            """
             three_d_secure: Optional[ThreeDSecure]
             """
             Populated if this authorization used 3D Secure authentication.
@@ -260,6 +286,7 @@ class SetupAttempt(ListableAPIResource["SetupAttempt"]):
             """
             _inner_class_types = {
                 "checks": Checks,
+                "network_token": NetworkToken,
                 "three_d_secure": ThreeDSecure,
                 "wallet": Wallet,
             }
@@ -495,6 +522,9 @@ class SetupAttempt(ListableAPIResource["SetupAttempt"]):
         class StripeBalance(StripeObject):
             pass
 
+        class Swish(StripeObject):
+            pass
+
         class TossPay(StripeObject):
             buyer_id: Optional[str]
             """
@@ -508,6 +538,9 @@ class SetupAttempt(ListableAPIResource["SetupAttempt"]):
             pass
 
         class UsBankAccount(StripeObject):
+            pass
+
+        class Vipps(StripeObject):
             pass
 
         acss_debit: Optional[AcssDebit]
@@ -544,6 +577,7 @@ class SetupAttempt(ListableAPIResource["SetupAttempt"]):
         sepa_debit: Optional[SepaDebit]
         sofort: Optional[Sofort]
         stripe_balance: Optional[StripeBalance]
+        swish: Optional[Swish]
         toss_pay: Optional[TossPay]
         twint: Optional[Twint]
         type: str
@@ -552,6 +586,7 @@ class SetupAttempt(ListableAPIResource["SetupAttempt"]):
         """
         upi: Optional[Upi]
         us_bank_account: Optional[UsBankAccount]
+        vipps: Optional[Vipps]
         _inner_class_types = {
             "acss_debit": AcssDebit,
             "aeon_pay": AeonPay,
@@ -587,10 +622,12 @@ class SetupAttempt(ListableAPIResource["SetupAttempt"]):
             "sepa_debit": SepaDebit,
             "sofort": Sofort,
             "stripe_balance": StripeBalance,
+            "swish": Swish,
             "toss_pay": TossPay,
             "twint": Twint,
             "upi": Upi,
             "us_bank_account": UsBankAccount,
+            "vipps": Vipps,
         }
 
     class SetupError(StripeObject):

@@ -15,7 +15,7 @@ class InvoiceRenderingTemplateModifyParams(RequestOptions):
         "Literal['']|InvoiceRenderingTemplateModifyParamsLineItemPolicy"
     ]
     """
-    Controls how individual line items are displayed on the invoice, visible to customers.
+    Deprecated: use rendering_settings.line_items.hidden_if_zero. Controls how individual line items are displayed on the invoice, visible to customers.
     """
     metadata: NotRequired[
         "Literal['']|Dict[str, str]|UntypedStripeObject[str]"
@@ -37,7 +37,7 @@ class InvoiceRenderingTemplateModifyParams(RequestOptions):
         "Literal['']|List[InvoiceRenderingTemplateModifyParamsSummaryItemPolicy]"
     ]
     """
-    Controls the grouping of line items into summary items which are displayed on the invoice, visible to customers. The policies are applied in order - only ungrouped line items from the previous policy are considered by the following policies.
+    Deprecated: use rendering_settings.line_items.summary_items. Controls the grouping of line items into summary items which are displayed on the invoice, visible to customers. The policies are applied in order - only ungrouped line items from the previous policy are considered by the following policies.
     """
 
 
@@ -54,6 +54,12 @@ class InvoiceRenderingTemplateModifyParamsRenderingSettings(TypedDict):
     ]
     """
     Rendering settings for the invoice PDF.
+    """
+    line_items: NotRequired[
+        "Literal['']|InvoiceRenderingTemplateModifyParamsRenderingSettingsLineItems"
+    ]
+    """
+    Rendering settings for invoice line items.
     """
 
 
@@ -110,6 +116,82 @@ class InvoiceRenderingTemplateModifyParamsRenderingSettingsInvoicePdfBlockCustom
     cel_expression: str
     """
     A CEL expression that returns text using the invoice context.
+    """
+
+
+class InvoiceRenderingTemplateModifyParamsRenderingSettingsLineItems(
+    TypedDict
+):
+    columns: NotRequired[
+        "Literal['']|List[InvoiceRenderingTemplateModifyParamsRenderingSettingsLineItemsColumn]"
+    ]
+    """
+    The complete ordered column list, up to ten columns including description, quantity, unit_price, tax, and amount exactly once each. Match existing columns by key; omitted custom columns are removed. Omit to preserve settings, or pass an empty string to restore the default table. Empty lists are rejected.
+    """
+    hidden_if_zero: NotRequired[str]
+    """
+    A boolean CEL expression. Hide a line when its amount is zero and the expression is true. Maximum 1,024 characters. Omit to preserve; send an empty string to clear.
+    """
+    summary_items: NotRequired[
+        "Literal['']|List[InvoiceRenderingTemplateModifyParamsRenderingSettingsLineItemsSummaryItem]"
+    ]
+    """
+    Summary policies applied in order to ungrouped lines. At most ten entries. Omit to preserve; send an empty string to remove all policies.
+    """
+
+
+class InvoiceRenderingTemplateModifyParamsRenderingSettingsLineItemsColumn(
+    TypedDict,
+):
+    custom_plain_text_cel: NotRequired[
+        "InvoiceRenderingTemplateModifyParamsRenderingSettingsLineItemsColumnCustomPlainTextCel"
+    ]
+    """
+    Configuration for a custom column. Rejected for standard columns.
+    """
+    key: NotRequired[str]
+    """
+    A unique key within this template's columns. Generated when omitted. Maximum 100 ASCII letters, digits, underscores, or hyphens.
+    """
+    label: NotRequired["Literal['']|str"]
+    """
+    The column heading. Standard columns use the localized default heading when empty. Omission preserves an existing column's label. Custom columns require a nonempty label.
+    """
+    type: NotRequired[
+        "Literal['amount', 'custom_plain_text_cel', 'description', 'quantity', 'tax', 'unit_price']|str"
+    ]
+    """
+    The column type. Required for a new key; immutable for an existing key. Omit to retain the existing type.
+    """
+    visibility: NotRequired["Literal['auto', 'hidden', 'visible']|str"]
+    """
+    Tax defaults to auto, following invoice tax-display rules, and can be overridden with visible or hidden. Other columns default to visible and support visible or hidden. Omission preserves an existing column's visibility.
+    """
+
+
+class InvoiceRenderingTemplateModifyParamsRenderingSettingsLineItemsColumnCustomPlainTextCel(
+    TypedDict,
+):
+    cel_expression: NotRequired[str]
+    """
+    A CEL expression that takes an invoice line item and returns a string. Maximum 1,024 characters. Required for a new custom column; omission preserves an existing column's expression.
+    """
+
+
+class InvoiceRenderingTemplateModifyParamsRenderingSettingsLineItemsSummaryItem(
+    TypedDict,
+):
+    display_items: NotRequired["Literal['']|Literal['all', 'none']|str"]
+    """
+    Display underlying lines with all, or only the summary with none. Defaults to all. Send an empty string to clear.
+    """
+    filter: NotRequired[str]
+    """
+    A boolean CEL expression selecting eligible lines. Send an empty string to clear. Maximum 1,024 characters.
+    """
+    group_by: NotRequired[str]
+    """
+    A string CEL expression defining group titles. Send an empty string to clear. Maximum 1,024 characters.
     """
 
 

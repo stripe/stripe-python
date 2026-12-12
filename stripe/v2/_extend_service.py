@@ -5,6 +5,7 @@ from importlib import import_module
 from typing_extensions import TYPE_CHECKING
 
 if TYPE_CHECKING:
+    from stripe.v2.extend._extension_service import ExtensionService
     from stripe.v2.extend._object_definition_service import (
         ObjectDefinitionService,
     )
@@ -12,6 +13,7 @@ if TYPE_CHECKING:
     from stripe.v2.extend._workflow_service import WorkflowService
 
 _subservices = {
+    "extensions": ["stripe.v2.extend._extension_service", "ExtensionService"],
     "object_definitions": [
         "stripe.v2.extend._object_definition_service",
         "ObjectDefinitionService",
@@ -25,6 +27,7 @@ _subservices = {
 
 
 class ExtendService(StripeService):
+    extensions: "ExtensionService"
     object_definitions: "ObjectDefinitionService"
     workflows: "WorkflowService"
     workflow_runs: "WorkflowRunService"

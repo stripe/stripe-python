@@ -318,7 +318,7 @@ class InvoiceItem(
 
     amount: int
     """
-    Amount (in the `currency` specified) of the invoice item. This should always be equal to `unit_amount * quantity`.
+    Amount (in the `currency` specified) of the invoice item.
     """
     currency: str
     """

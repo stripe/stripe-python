@@ -1,11 +1,29 @@
 # -*- coding: utf-8 -*-
 # File generated from our OpenAPI spec
 from stripe._request_options import RequestOptions
-from typing import List
-from typing_extensions import Literal, NotRequired
+from typing import List, Union
+from typing_extensions import Literal, NotRequired, TypedDict
 
 
 class ReaderListParams(RequestOptions):
+    deployment_details: NotRequired["ReaderListParamsDeploymentDetails"]
+    """
+    Filters readers by deployment details
+    """
+    device_deploy_group: NotRequired[str]
+    """
+    Filters readers by device deploy group
+    """
+    device_health: NotRequired[
+        "Literal['needs_attention', 'no_issues_detected', 'unavailable']|str"
+    ]
+    """
+    Filters readers by device health
+    """
+    device_health_details: NotRequired["ReaderListParamsDeviceHealthDetails"]
+    """
+    Filters readers by a device health condition type
+    """
     device_type: NotRequired[
         "Literal['bbpos_chipper2x', 'bbpos_wisepad3', 'bbpos_wisepos_e', 'mobile_phone_reader', 'simulated_stripe_s700', 'simulated_stripe_s710', 'simulated_stripe_t600', 'simulated_verifone_m425', 'simulated_verifone_p630', 'simulated_verifone_ux700', 'simulated_verifone_v660p', 'simulated_wisepos_e', 'stripe_m2', 'stripe_s700', 'stripe_s700_devkit', 'stripe_s710', 'stripe_s710_devkit', 'stripe_t600', 'stripe_t600_devkit', 'verifone_P400', 'verifone_m425', 'verifone_p630', 'verifone_ux700', 'verifone_ux700_devkit', 'verifone_v660p', 'verifone_v660p_devkit']|str"
     ]
@@ -39,4 +57,32 @@ class ReaderListParams(RequestOptions):
     status: NotRequired["Literal['offline', 'online']|str"]
     """
     A status filter to filter readers to only offline or online readers
+    """
+
+
+class ReaderListParamsDeploymentDetails(TypedDict):
+    completion_statuses: List[
+        Union[
+            Literal[
+                "deferred_battery_insufficient",
+                "deferred_user",
+                "failed_download",
+                "failed_install",
+                "failed_unknown",
+                "pending",
+                "served",
+                "success",
+            ],
+            str,
+        ]
+    ]
+    """
+    Filters readers by deployment completion status
+    """
+
+
+class ReaderListParamsDeviceHealthDetails(TypedDict):
+    type: NotRequired["Literal['unrecoverable_tamper']|str"]
+    """
+    Filters readers by a device health condition type.
     """

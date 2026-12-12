@@ -487,6 +487,39 @@ class SetupIntent(
             The URL you must redirect your customer to in order to authenticate.
             """
 
+        class SwishAwaitAuthorization(StripeObject):
+            pass
+
+        class SwishHandleRedirectOrDisplayQrCode(StripeObject):
+            class QrCode(StripeObject):
+                data: str
+                """
+                The raw data string used to generate QR code, it should be used together with QR code library.
+                """
+                expires_at: int
+                """
+                The timestamp at which the QR code expires.
+                """
+                image_url_png: str
+                """
+                The image_url_png string used to render QR code
+                """
+                image_url_svg: str
+                """
+                The image_url_svg string used to render QR code
+                """
+
+            hosted_instructions_url: str
+            """
+            The URL to the hosted Swish instructions page, which allows customers to view the QR code.
+            """
+            mobile_auth_url: str
+            """
+            The url for mobile redirect based auth (for internal use only and not typically available in standard API requests).
+            """
+            qr_code: QrCode
+            _inner_class_types = {"qr_code": QrCode}
+
         class UpiHandleRedirectOrDisplayQrCode(StripeObject):
             class QrCode(StripeObject):
                 expires_at: int
@@ -537,6 +570,10 @@ class SetupIntent(
         ]
         pix_display_qr_code: Optional[PixDisplayQrCode]
         redirect_to_url: Optional[RedirectToUrl]
+        swish_await_authorization: Optional[SwishAwaitAuthorization]
+        swish_handle_redirect_or_display_qr_code: Optional[
+            SwishHandleRedirectOrDisplayQrCode
+        ]
         type: str
         """
         Type of the next action to perform. Refer to the other child attributes under `next_action` for available values. Examples include: `redirect_to_url`, `use_stripe_sdk`, `alipay_handle_redirect`, `oxxo_display_details`, or `verify_with_microdeposits`.
@@ -555,6 +592,8 @@ class SetupIntent(
             "cashapp_handle_redirect_or_display_qr_code": CashappHandleRedirectOrDisplayQrCode,
             "pix_display_qr_code": PixDisplayQrCode,
             "redirect_to_url": RedirectToUrl,
+            "swish_await_authorization": SwishAwaitAuthorization,
+            "swish_handle_redirect_or_display_qr_code": SwishHandleRedirectOrDisplayQrCode,
             "upi_handle_redirect_or_display_qr_code": UpiHandleRedirectOrDisplayQrCode,
             "verify_with_microdeposits": VerifyWithMicrodeposits,
             "wechat_pay_handle_app_redirect": WechatPayHandleAppRedirect,
@@ -1015,6 +1054,24 @@ class SetupIntent(
                 "mandate_options": MandateOptions,
             }
 
+        class Vipps(StripeObject):
+            class MandateOptions(StripeObject):
+                currency: Optional[str]
+                """
+                Three-letter ISO currency code for the agreement, in lowercase.
+                """
+                management_url: Optional[str]
+                """
+                HTTPS URL where the customer can manage the agreement. Required for Norwegian merchants.
+                """
+                product_name: Optional[str]
+                """
+                Product name displayed when the customer approves the agreement.
+                """
+
+            mandate_options: Optional[MandateOptions]
+            _inner_class_types = {"mandate_options": MandateOptions}
+
         acss_debit: Optional[AcssDebit]
         amazon_pay: Optional[AmazonPay]
         bacs_debit: Optional[BacsDebit]
@@ -1031,6 +1088,7 @@ class SetupIntent(
         stripe_balance: Optional[StripeBalance]
         upi: Optional[Upi]
         us_bank_account: Optional[UsBankAccount]
+        vipps: Optional[Vipps]
         _inner_class_types = {
             "acss_debit": AcssDebit,
             "amazon_pay": AmazonPay,
@@ -1048,17 +1106,8 @@ class SetupIntent(
             "stripe_balance": StripeBalance,
             "upi": Upi,
             "us_bank_account": UsBankAccount,
+            "vipps": Vipps,
         }
-
-    class RadarOptions(StripeObject):
-        is_free_trial_transaction: Optional[bool]
-        """
-        The value you provided for whether this transaction starts a free trial. This field is omitted if you haven't explicitly set it.
-        """
-        session: Optional[str]
-        """
-        A [Radar Session](https://docs.stripe.com/radar/radar-session) is a snapshot of the browser metadata and device details that help Radar make more accurate predictions on your payments.
-        """
 
     class Redaction(StripeObject):
         status: Union[Literal["processing", "redacted", "validated"], str]
@@ -1403,10 +1452,6 @@ class SetupIntent(
     payment_method_types: List[str]
     """
     The list of payment method types (e.g. card) that this SetupIntent is allowed to set up. A list of valid payment method types can be found [here](https://docs.stripe.com/api/payment_methods/object#payment_method_object-type).
-    """
-    radar_options: Optional[RadarOptions]
-    """
-    Options to configure Radar.
     """
     redaction: Optional[Redaction]
     """
@@ -2047,7 +2092,6 @@ class SetupIntent(
         "next_action": NextAction,
         "payment_method_configuration_details": PaymentMethodConfigurationDetails,
         "payment_method_options": PaymentMethodOptions,
-        "radar_options": RadarOptions,
         "redaction": Redaction,
         "setup_details": SetupDetails,
     }

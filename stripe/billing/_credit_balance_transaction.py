@@ -84,7 +84,7 @@ class CreditBalanceTransaction(
                 """
                 value: int
                 """
-                A positive integer representing the amount.
+                A non-negative integer representing the amount.
                 """
 
             custom_pricing_unit: Optional[CustomPricingUnit]
@@ -186,7 +186,7 @@ class CreditBalanceTransaction(
                 """
                 value: int
                 """
-                A positive integer representing the amount.
+                A non-negative integer representing the amount.
                 """
 
             custom_pricing_unit: Optional[CustomPricingUnit]

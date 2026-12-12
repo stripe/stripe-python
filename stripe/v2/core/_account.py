@@ -1452,7 +1452,7 @@ class Account(StripeObject):
 
                     custom_fields: List[CustomField]
                     """
-                    The list of up to 4 default custom fields to be displayed on invoices for this customer. When updating, pass an empty string to remove previously-defined fields.
+                    The list of up to 4 default custom fields to be displayed on invoices for this customer. When updating, pass an empty array to remove previously-defined fields.
                     """
                     footer: Optional[str]
                     """
@@ -4143,6 +4143,85 @@ class Account(StripeObject):
                     }
 
                 class MobilepayPayments(StripeObject):
+                    class Protections(StripeObject):
+                        class PspMigration(StripeObject):
+                            expires_at: Optional[int]
+                            """
+                            The time until which the protection will expire, as a Unix timestamp.
+                            """
+                            requested_at: int
+                            """
+                            The time at which the protection was requested, as a Unix timestamp.
+                            """
+                            status: Literal[
+                                "active", "disrupted", "expired", "inactive"
+                            ]
+                            """
+                            The current status of the protection.
+                            """
+                            _field_encodings = {
+                                "expires_at": "int64_string",
+                                "requested_at": "int64_string",
+                            }
+
+                        psp_migration: PspMigration
+                        """
+                        Protection details for PSP migration.
+                        """
+                        _inner_class_types = {"psp_migration": PspMigration}
+
+                    class StatusDetail(StripeObject):
+                        code: Literal[
+                            "determining_status",
+                            "rejected_fraud",
+                            "rejected_incomplete_verification",
+                            "rejected_listed",
+                            "rejected_other",
+                            "rejected_platform_fraud",
+                            "rejected_platform_other",
+                            "rejected_platform_terms_of_service",
+                            "rejected_terms_of_service",
+                            "requirements_past_due",
+                            "requirements_pending_verification",
+                            "restricted_other",
+                            "unsupported_business",
+                            "unsupported_country",
+                            "unsupported_entity_type",
+                        ]
+                        """
+                        Machine-readable code explaining the reason for the Capability to be in its current status.
+                        """
+                        resolution: Literal[
+                            "contact_stripe", "no_resolution", "provide_info"
+                        ]
+                        """
+                        Machine-readable code explaining how to make the Capability active.
+                        """
+
+                    protections: Protections
+                    """
+                    Protections applied to this capability, keyed by protection type (e.g. "psp_migration").
+                    """
+                    status: Literal[
+                        "active",
+                        "pending",
+                        "rejected",
+                        "restricted",
+                        "unsupported",
+                    ]
+                    """
+                    The status of the Capability.
+                    """
+                    status_details: List[StatusDetail]
+                    """
+                    Additional details about the capability's status. This value is empty when `status` is `active`.
+                    """
+                    _inner_class_types = {
+                        "protections": Protections,
+                        "status_details": StatusDetail,
+                    }
+
+                class MomoPayments(StripeObject):
                     class Protections(StripeObject):
                         class PspMigration(StripeObject):
                             expires_at: Optional[int]
@@ -6966,6 +7045,10 @@ class Account(StripeObject):
                 """
                 Allow the merchant to process MobilePay payments.
                 """
+                momo_payments: Optional[MomoPayments]
+                """
+                Allow the merchant to process Momo payments.
+                """
                 multibanco_payments: Optional[MultibancoPayments]
                 """
                 Allow the merchant to process Multibanco payments.
@@ -7134,6 +7217,7 @@ class Account(StripeObject):
                     "link_payments": LinkPayments,
                     "mb_way_payments": MbWayPayments,
                     "mobilepay_payments": MobilepayPayments,
+                    "momo_payments": MomoPayments,
                     "multibanco_payments": MultibancoPayments,
                     "mx_bank_transfer_payments": MxBankTransferPayments,
                     "naver_pay_payments": NaverPayPayments,
@@ -18467,6 +18551,10 @@ class Account(StripeObject):
             """
 
         class Responsibilities(StripeObject):
+            application_controller: Optional[Literal["other", "self"]]
+            """
+            The application that controls this account, relative to the caller. Null when no application controls the account.
+            """
             fees_collector: Optional[
                 Literal[
                     "application",
@@ -18731,7 +18819,7 @@ class Account(StripeObject):
                         """
                         resource: Optional[str]
                         """
-                        If `resource` is the type, the resource token.
+                        If the type is an API resource, such as `person` or `payment_method`, the ID of that resource.
                         """
                         type: Union[
                             Literal["inquiry", "payment_method", "person"], str
@@ -18776,7 +18864,7 @@ class Account(StripeObject):
                     """
                     resource: Optional[str]
                     """
-                    If `resource` is the type, the resource token.
+                    If the type is an API resource, such as `person` or `payment_method`, the ID of that resource.
                     """
                     type: Union[
                         Literal["inquiry", "payment_method", "person"], str
@@ -19033,7 +19121,7 @@ class Account(StripeObject):
                             "holds_currencies.usd",
                             "ideal_payments",
                             "inbound_fundings.paper_checks",
-                            "inbound_transfers.financial_accounts",
+                            "inbound_transfers.bank_accounts",
                             "jcb_payments",
                             "jp_bank_transfer_payments",
                             "kakao_pay_payments",
@@ -19043,6 +19131,7 @@ class Account(StripeObject):
                             "link_payments",
                             "mb_way_payments",
                             "mobilepay_payments",
+                            "momo_payments",
                             "multibanco_payments",
                             "mx_bank_transfer_payments",
                             "naver_pay_payments",
@@ -19140,7 +19229,7 @@ class Account(StripeObject):
                 """
                 resource: Optional[str]
                 """
-                If `resource` is the type, the resource token.
+                If the type is an API resource, such as `person` or `payment_method`, the ID of that resource.
                 """
                 type: Union[
                     Literal["inquiry", "payment_method", "person"], str
@@ -19205,7 +19294,7 @@ class Account(StripeObject):
 
             minimum_deadline: Optional[MinimumDeadline]
             """
-            The soonest date and time a requirement on the Account will become `past due`. Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: `2022-09-18T13:22:18.123Z`.
+            The soonest deadline across the Account's requirements: `status` is the strictest current status of all requirements, and `time` is the soonest time a requirement can impact the Account.
             """
             _inner_class_types = {"minimum_deadline": MinimumDeadline}
 
@@ -19264,15 +19353,15 @@ class Account(StripeObject):
             class PersonsProvided(StripeObject):
                 directors: Optional[bool]
                 """
-                Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
+                Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
                 """
                 executives: Optional[bool]
                 """
-                Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
+                Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
                 """
                 owners: Optional[bool]
                 """
-                Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
+                Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
                 """
                 ownership_exemption_reason: Optional[
                     Literal[
@@ -21498,6 +21587,7 @@ class Account(StripeObject):
                         "pt_nif",
                         "py_ruc",
                         "ro_cnp",
+                        "rs_jmbg",
                         "sa_tin",
                         "se_pin",
                         "sg_fin",
@@ -21957,7 +22047,7 @@ class Account(StripeObject):
                         """
                         resource: Optional[str]
                         """
-                        If `resource` is the type, the resource token.
+                        If the type is an API resource, such as `person` or `payment_method`, the ID of that resource.
                         """
                         type: Union[
                             Literal["inquiry", "payment_method", "person"], str
@@ -22002,7 +22092,7 @@ class Account(StripeObject):
                     """
                     resource: Optional[str]
                     """
-                    If `resource` is the type, the resource token.
+                    If the type is an API resource, such as `person` or `payment_method`, the ID of that resource.
                     """
                     type: Union[
                         Literal["inquiry", "payment_method", "person"], str
@@ -22259,7 +22349,7 @@ class Account(StripeObject):
                             "holds_currencies.usd",
                             "ideal_payments",
                             "inbound_fundings.paper_checks",
-                            "inbound_transfers.financial_accounts",
+                            "inbound_transfers.bank_accounts",
                             "jcb_payments",
                             "jp_bank_transfer_payments",
                             "kakao_pay_payments",
@@ -22269,6 +22359,7 @@ class Account(StripeObject):
                             "link_payments",
                             "mb_way_payments",
                             "mobilepay_payments",
+                            "momo_payments",
                             "multibanco_payments",
                             "mx_bank_transfer_payments",
                             "naver_pay_payments",
@@ -22366,7 +22457,7 @@ class Account(StripeObject):
                 """
                 resource: Optional[str]
                 """
-                If `resource` is the type, the resource token.
+                If the type is an API resource, such as `person` or `payment_method`, the ID of that resource.
                 """
                 type: Union[
                     Literal["inquiry", "payment_method", "person"], str
@@ -22431,7 +22522,7 @@ class Account(StripeObject):
 
             minimum_deadline: Optional[MinimumDeadline]
             """
-            The soonest date and time a requirement on the Account will become `past due`. Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: `2022-09-18T13:22:18.123Z`.
+            The soonest deadline across the Account's requirements: `status` is the strictest current status of all requirements, and `time` is the soonest time a requirement can impact the Account.
             """
             _inner_class_types = {"minimum_deadline": MinimumDeadline}
 

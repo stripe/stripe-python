@@ -223,7 +223,7 @@ class OutboundPaymentQuote(StripeObject):
 
         credited: Amount
         """
-        The monetary amount being credited to the destination.
+        The monetary amount being credited to the payout method.
         """
         payout_method: str
         """

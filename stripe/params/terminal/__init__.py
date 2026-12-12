@@ -218,6 +218,8 @@ if TYPE_CHECKING:
     )
     from stripe.params.terminal._reader_list_params import (
         ReaderListParams as ReaderListParams,
+        ReaderListParamsDeploymentDetails as ReaderListParamsDeploymentDetails,
+        ReaderListParamsDeviceHealthDetails as ReaderListParamsDeviceHealthDetails,
     )
     from stripe.params.terminal._reader_modify_params import (
         ReaderModifyParams as ReaderModifyParams,
@@ -923,6 +925,14 @@ _import_map = {
         False,
     ),
     "ReaderListParams": ("stripe.params.terminal._reader_list_params", False),
+    "ReaderListParamsDeploymentDetails": (
+        "stripe.params.terminal._reader_list_params",
+        False,
+    ),
+    "ReaderListParamsDeviceHealthDetails": (
+        "stripe.params.terminal._reader_list_params",
+        False,
+    ),
     "ReaderModifyParams": (
         "stripe.params.terminal._reader_modify_params",
         False,

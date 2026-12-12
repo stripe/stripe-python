@@ -1527,7 +1527,7 @@ class PaymentIntentUpdateParamsPaymentDetailsCarRentalDatumDriverDateOfBirth(
     """
     year: int
     """
-    Year of birth (must be greater than 1900).
+    Year of birth (1900 or later).
     """
 
 
@@ -5152,6 +5152,12 @@ class PaymentIntentUpdateParamsPaymentMethodOptionsCard(TypedDict):
     """
     Selected network to process this PaymentIntent on. Depends on the available networks of the card attached to the PaymentIntent. Can be only set confirm-time.
     """
+    network_token: NotRequired[
+        "PaymentIntentUpdateParamsPaymentMethodOptionsCardNetworkToken"
+    ]
+    """
+    Network Token specific transaction options.
+    """
     payment_details: NotRequired[
         "PaymentIntentUpdateParamsPaymentMethodOptionsCardPaymentDetails"
     ]
@@ -5342,6 +5348,31 @@ class PaymentIntentUpdateParamsPaymentMethodOptionsCardMandateOptions(
     supported_types: NotRequired[List[Literal["india"]]]
     """
     Specifies the type of mandates supported. Possible values are `india`.
+    """
+
+
+class PaymentIntentUpdateParamsPaymentMethodOptionsCardNetworkToken(TypedDict):
+    cryptogram: str
+    """
+    The cryptogram, also known as the "token authentication verification value" (TAVV).
+    This value is base64-encoded and is retrieved from your Token Service
+    Provider.
+    """
+    dynamic_cvc: NotRequired[str]
+    """
+    The dynamic CVC (dCVC) for an externally provisioned American Express or
+    Discover network token. This is a 3 to 6 digit one-time value retrieved from
+    your Token Service Provider, and is the credential those networks use in
+    place of a cryptogram. It is not the card's CVC.
+    """
+    electronic_commerce_indicator: NotRequired[
+        "Literal['02', '05', '06', '07', '20']|str"
+    ]
+    """
+    The Electronic Commerce Indicator (ECI) is returned by your Token Service
+    Provider along with a cryptogram for some networks. Please note that if
+    used alongside 3-D Secure, this ECI should still be the ECI returned by
+    your Token Service Provider.
     """
 
 
@@ -8290,6 +8321,12 @@ class PaymentIntentUpdateParamsPaymentMethodOptionsVipps(TypedDict):
 
     If `capture_method` is already set on the PaymentIntent, providing an empty value for this parameter unsets the stored value for this payment method type.
     """
+    mandate_options: NotRequired[
+        "PaymentIntentUpdateParamsPaymentMethodOptionsVippsMandateOptions"
+    ]
+    """
+    Details of the Vipps agreement to create.
+    """
     payment_details: NotRequired[
         "PaymentIntentUpdateParamsPaymentMethodOptionsVippsPaymentDetails"
     ]
@@ -8300,7 +8337,7 @@ class PaymentIntentUpdateParamsPaymentMethodOptionsVipps(TypedDict):
     """
     Request ability to make [multiple captures](https://docs.stripe.com/payments/multicapture) for this PaymentIntent.
     """
-    setup_future_usage: NotRequired[Literal["none"]]
+    setup_future_usage: NotRequired["Literal['none', 'off_session']|str"]
     """
     Indicates that you intend to make future payments with this PaymentIntent's payment method.
 
@@ -8311,6 +8348,19 @@ class PaymentIntentUpdateParamsPaymentMethodOptionsVipps(TypedDict):
     When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
 
     If you've already set `setup_future_usage` and you're performing a request using a publishable key, you can only update the value from `on_session` to `off_session`.
+    """
+
+
+class PaymentIntentUpdateParamsPaymentMethodOptionsVippsMandateOptions(
+    TypedDict,
+):
+    management_url: NotRequired[str]
+    """
+    HTTPS URL where the customer can manage the agreement. Required for Norwegian merchants.
+    """
+    product_name: NotRequired[str]
+    """
+    Product name displayed when the customer approves the agreement.
     """
 
 

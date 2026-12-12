@@ -48,7 +48,7 @@ class OutboundPaymentCreateParams(_OutboundPaymentCreateParamsBase):
     """
     statement_descriptor: NotRequired[str]
     """
-    The description that appears on the receiving end for an OutboundPayment (for example, on a bank statement). Must be between 3 and 22 characters long for most destinations (500 for FinancialAccount destinations), and not contain profanity.
+    The description that appears on the receiving end for an OutboundPayment (for example, on a bank statement). Must be between 3 and 22 characters long for most payout methods (500 for FinancialAccount payout methods), and not contain profanity.
     """
     to: "OutboundPaymentCreateParamsTo"
     """
@@ -117,11 +117,11 @@ class OutboundPaymentCreateParamsTo(TypedDict):
     currency: NotRequired[str]
     """
     Describes the currency to send to the recipient.
-    If included, this currency must match a currency supported by the destination.
+    If included, this currency must match a currency supported by the payout method.
     Can be omitted in the following cases:
-    - destination only supports one currency
-    - destination supports multiple currencies and one matches `from.currency`
-    - destination supports multiple currencies and one matches `amount.currency`
+    - payout method only supports one currency
+    - payout method supports multiple currencies and one matches `from.currency`
+    - payout method supports multiple currencies and one matches `amount.currency`
     When both `from.currency` and `amount.currency` are supported, Stripe selects `from.currency` to minimize currency conversion.
     """
     payout_method: NotRequired[str]

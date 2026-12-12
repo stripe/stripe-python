@@ -254,6 +254,49 @@ class Card(
             """
             _inner_class_types = {"location": Location}
 
+        class TrackingEvent(StripeObject):
+            class Location(StripeObject):
+                city: Optional[str]
+                """
+                City of the carrier facility, when the carrier reports one.
+                """
+                country: str
+                """
+                Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
+                """
+                postal_code: Optional[str]
+                """
+                ZIP or postal code of the carrier facility. For `delivery_inferred`, the destination postal code.
+                """
+                state: Optional[str]
+                """
+                State, county, province, or region of the carrier facility, when the carrier reports one.
+                """
+
+            event_type: Union[
+                Literal[
+                    "arrived_at_facility",
+                    "delivery_inferred",
+                    "departed_facility",
+                    "out_for_delivery",
+                    "processing",
+                    "received",
+                ],
+                str,
+            ]
+            """
+            What the carrier reported.
+            """
+            location: Optional[Location]
+            """
+            Where the carrier reports the event occurred, when known.
+            """
+            occurred_at: int
+            """
+            Time at which the carrier reports the event occurred.
+            """
+            _inner_class_types = {"location": Location}
+
         address: Address
         address_validation: Optional[AddressValidation]
         """
@@ -305,7 +348,7 @@ class Card(
         """
         require_signature: Optional[bool]
         """
-        Whether a signature is required for card delivery. This feature is only supported for US users. Standard shipping service does not support signature on delivery. The default value for standard shipping service is false and for express and priority services is true.
+        Whether a signature is required for card delivery. This feature is only supported for US users. Standard shipping service does not support signature on delivery. Defaults to `false` for `standard`, `express`, and `priority` shipping; set it to `true` to require a signature for `express` or `priority` shipments.
         """
         service: Union[Literal["express", "priority", "standard"], str]
         """
@@ -332,6 +375,10 @@ class Card(
         """
         The delivery status of the card.
         """
+        tracking_events: Optional[List[TrackingEvent]]
+        """
+        Up to 50 of the most recent tracking events the carrier reported for the current shipment, newest first. Null when there are none. Only returned when expanded.
+        """
         tracking_number: Optional[str]
         """
         A tracking number for a card shipment.
@@ -349,6 +396,7 @@ class Card(
             "address_validation": AddressValidation,
             "customs": Customs,
             "latest_tracking_event": LatestTrackingEvent,
+            "tracking_events": TrackingEvent,
         }
 
     class SpendingControls(StripeObject):

@@ -14,6 +14,9 @@ if TYPE_CHECKING:
     from stripe.terminal._connection_token_service import (
         ConnectionTokenService as ConnectionTokenService,
     )
+    from stripe.terminal._device_asset_version import (
+        DeviceAssetVersion as DeviceAssetVersion,
+    )
     from stripe.terminal._location import Location as Location
     from stripe.terminal._location_service import (
         LocationService as LocationService,
@@ -42,6 +45,7 @@ _import_map = {
         "stripe.terminal._connection_token_service",
         False,
     ),
+    "DeviceAssetVersion": ("stripe.terminal._device_asset_version", False),
     "Location": ("stripe.terminal._location", False),
     "LocationService": ("stripe.terminal._location_service", False),
     "OnboardingLink": ("stripe.terminal._onboarding_link", False),

@@ -23,18 +23,6 @@ class PaymentEvaluation(CreateableAPIResource["PaymentEvaluation"]):
         "radar.payment_evaluation"
     )
 
-    class AdditionalDetails(StripeObject):
-        class NameVerification(StripeObject):
-            outcome: Literal[
-                "fail", "not_provided", "partial_match", "pass", "unavailable"
-            ]
-            """
-            The name verification result.
-            """
-
-        name_verification: Optional[NameVerification]
-        _inner_class_types = {"name_verification": NameVerification}
-
     class ClientDeviceMetadataDetails(StripeObject):
         class Data(StripeObject):
             ip: str
@@ -500,6 +488,34 @@ class PaymentEvaluation(CreateableAPIResource["PaymentEvaluation"]):
                 Last four digits of the card number.
                 """
 
+            class Cashapp(StripeObject):
+                buyer_id: str
+                """
+                A unique and immutable identifier assigned by Cash App to every buyer.
+                """
+                cashtag: Optional[str]
+                """
+                A public identifier for buyers using Cash App.
+                """
+
+            class Paypal(StripeObject):
+                country: Optional[str]
+                """
+                Two-letter ISO code representing the buyer's country.
+                """
+                payer_email: str
+                """
+                PayPal account owner's email.
+                """
+                payer_id: str
+                """
+                PayPal account PayerID. This identifier uniquely identifies the PayPal customer.
+                """
+                payer_name: Optional[str]
+                """
+                PayPal account owner's full name.
+                """
+
             billing_details: Optional[BillingDetails]
             """
             Billing information associated with the payment evaluation.
@@ -508,13 +524,27 @@ class PaymentEvaluation(CreateableAPIResource["PaymentEvaluation"]):
             """
             Card details associated with the payment evaluation.
             """
+            cashapp: Optional[Cashapp]
+            """
+            Cash App Pay details associated with the payment evaluation.
+            """
             payment_method: ExpandableField["PaymentMethod"]
             """
             The payment method used in this payment evaluation.
             """
+            paypal: Optional[Paypal]
+            """
+            PayPal details associated with the payment evaluation.
+            """
+            type: Optional[Union[Literal["card", "cashapp", "paypal"], str]]
+            """
+            Type of the inline payment method details.
+            """
             _inner_class_types = {
                 "billing_details": BillingDetails,
                 "card": Card,
+                "cashapp": Cashapp,
+                "paypal": Paypal,
             }
 
         class ShippingDetails(StripeObject):
@@ -593,14 +623,37 @@ class PaymentEvaluation(CreateableAPIResource["PaymentEvaluation"]):
         }
 
     class Rules(StripeObject):
+        class Dependencies(StripeObject):
+            card: Optional[
+                List[Union[Literal["checks", "three_d_secure"], str]]
+            ]
+            """
+            Card data to report on the Payment Record.
+            """
+
+        dependencies: Optional[Dependencies]
+        """
+        Data to report on the Payment Record before the rules in `pending` can be evaluated. Not present when there is nothing to report.
+        """
         matched: Optional[List[ExpandableField["Rule"]]]
         """
         List of Radar rule tokens that matched during evaluation. Expandable to full rule objects.
+        """
+        pending: Optional[List[ExpandableField["Rule"]]]
+        """
+        List of Radar rule tokens that can't be evaluated until the data in `dependencies` is reported. Expandable to full rule objects.
         """
         selected: Optional[ExpandableField["Rule"]]
         """
         The Radar rule token selected as the decisive rule for this evaluation. Expandable to the full rule object.
         """
+        status: Optional[
+            Union[Literal["complete", "requires_dependencies"], str]
+        ]
+        """
+        Whether rule evaluation is final. If `requires_dependencies`, report the data listed in `dependencies` on the Payment Record, then evaluate the Payment Record again.
+        """
+        _inner_class_types = {"dependencies": Dependencies}
 
     class Signals(StripeObject):
         class BankInitiatedReturn(StripeObject):
@@ -780,7 +833,6 @@ class PaymentEvaluation(CreateableAPIResource["PaymentEvaluation"]):
             "fraudulent_payment": FraudulentPayment,
         }
 
-    additional_details: Optional[AdditionalDetails]
     client_device_metadata_details: Optional[ClientDeviceMetadataDetails]
     """
     Client device metadata attached to this payment evaluation.
@@ -894,7 +946,6 @@ class PaymentEvaluation(CreateableAPIResource["PaymentEvaluation"]):
         )
 
     _inner_class_types = {
-        "additional_details": AdditionalDetails,
         "client_device_metadata_details": ClientDeviceMetadataDetails,
         "customer_details": CustomerDetails,
         "events": Event,

@@ -20,6 +20,7 @@ if TYPE_CHECKING:
     from stripe._line_item import LineItem
     from stripe._payment_intent import PaymentIntent
     from stripe._payment_link import PaymentLink
+    from stripe._payment_method import PaymentMethod
     from stripe._payment_record import PaymentRecord
     from stripe._price import Price
     from stripe._promotion_code import PromotionCode
@@ -536,6 +537,10 @@ class Session(
         individual_name: Optional[str]
         """
         Customer's individual name for this Checkout Session
+        """
+        payment_method: Optional[ExpandableField["PaymentMethod"]]
+        """
+        The PaymentMethod used to complete this Checkout Session. This can be a newly collected or saved PaymentMethod. This field is null until the Session is complete.
         """
         phone: Optional[str]
         """
@@ -4095,7 +4100,8 @@ class Session(
     """
     Describes the type of transaction being performed by Checkout in order to customize
     relevant text on the page, such as the submit button. `submit_type` can only be
-    specified on Checkout Sessions in `payment` mode. If blank or `auto`, `pay` is used.
+    specified on Checkout Sessions in `payment` or `subscription` mode. If blank or `auto`,
+    `pay` is used for `payment` mode sessions and `subscribe` for `subscription` mode sessions.
     """
     subscription: Optional[ExpandableField["SubscriptionResource"]]
     """

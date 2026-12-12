@@ -25,6 +25,9 @@ if TYPE_CHECKING:
     from stripe.params.v2.payments._off_session_payment_retrieve_params import (
         OffSessionPaymentRetrieveParams,
     )
+    from stripe.params.v2.payments._off_session_payment_update_params import (
+        OffSessionPaymentUpdateParams,
+    )
     from stripe.v2._list_object import ListObject
     from stripe.v2.payments._off_session_payment import OffSessionPayment
 
@@ -152,6 +155,52 @@ class OffSessionPaymentService(StripeService):
             ),
         )
 
+    def update(
+        self,
+        id: str,
+        /,
+        params: Optional["OffSessionPaymentUpdateParams"] = None,
+        options: Optional["RequestOptions"] = None,
+    ) -> "OffSessionPayment":
+        """
+        Updates the metadata and description of an OffSessionPayment in any status.
+        """
+        return cast(
+            "OffSessionPayment",
+            self._request(
+                "post",
+                "/v2/payments/off_session_payments/{id}".format(
+                    id=sanitize_id(id),
+                ),
+                base_address="api",
+                params=params,
+                options=options,
+            ),
+        )
+
+    async def update_async(
+        self,
+        id: str,
+        /,
+        params: Optional["OffSessionPaymentUpdateParams"] = None,
+        options: Optional["RequestOptions"] = None,
+    ) -> "OffSessionPayment":
+        """
+        Updates the metadata and description of an OffSessionPayment in any status.
+        """
+        return cast(
+            "OffSessionPayment",
+            await self._request_async(
+                "post",
+                "/v2/payments/off_session_payments/{id}".format(
+                    id=sanitize_id(id),
+                ),
+                base_address="api",
+                params=params,
+                options=options,
+            ),
+        )
+
     def cancel(
         self,
         id: str,
@@ -160,7 +209,7 @@ class OffSessionPaymentService(StripeService):
         options: Optional["RequestOptions"] = None,
     ) -> "OffSessionPayment":
         """
-        Cancel an OffSessionPayment that has previously been created.
+        Cancels an OffSessionPayment in `pending_initial_attempt`, `pending_retry`, or `paused` status.
         """
         return cast(
             "OffSessionPayment",
@@ -183,7 +232,7 @@ class OffSessionPaymentService(StripeService):
         options: Optional["RequestOptions"] = None,
     ) -> "OffSessionPayment":
         """
-        Cancel an OffSessionPayment that has previously been created.
+        Cancels an OffSessionPayment in `pending_initial_attempt`, `pending_retry`, or `paused` status.
         """
         return cast(
             "OffSessionPayment",

@@ -559,6 +559,45 @@ class PaymentMethod(
                 "payment_method_details": PaymentMethodDetails,
             }
 
+        class NetworkToken(StripeObject):
+            exp_month: Optional[int]
+            """
+            Two-digit number representing the network token's expiration month.
+            """
+            exp_year: Optional[int]
+            """
+            Four-digit number representing the network token's expiration year.
+            """
+            fingerprint: Optional[str]
+            """
+            Uniquely identifies this particular network token number.
+            """
+            last4: Optional[str]
+            """
+            The last four digits of the network token.
+            """
+            source: Optional[
+                Union[Literal["stripe_managed", "user_provided"], str]
+            ]
+            """
+            The source integration type of the network token.
+            """
+            status: Optional[
+                Union[
+                    Literal[
+                        "active",
+                        "failed",
+                        "inactive",
+                        "provisioning",
+                        "revoked",
+                    ],
+                    str,
+                ]
+            ]
+            """
+            The status of the network token.
+            """
+
         class Networks(StripeObject):
             available: List[str]
             """
@@ -830,6 +869,10 @@ class PaymentMethod(
         """
         The last four digits of the card.
         """
+        network_token: Optional[NetworkToken]
+        """
+        If this card has a network token credential, this contains the details of the network token credential.
+        """
         networks: Optional[Networks]
         """
         Contains information about card networks that can be used to process the payment.
@@ -852,6 +895,7 @@ class PaymentMethod(
             "benefits": Benefits,
             "checks": Checks,
             "generated_from": GeneratedFrom,
+            "network_token": NetworkToken,
             "networks": Networks,
             "three_d_secure_usage": ThreeDSecureUsage,
             "wallet": Wallet,
