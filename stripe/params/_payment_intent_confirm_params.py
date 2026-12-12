@@ -145,7 +145,7 @@ class PaymentIntentConfirmParams(RequestOptions):
     Set to `true` to fail the payment attempt if the PaymentIntent transitions into `requires_action`. This parameter is intended for simpler integrations that do not handle customer actions, like [saving cards without authentication](https://docs.stripe.com/payments/save-card-without-authentication).
     """
     excluded_payment_method_types: NotRequired[
-        "Literal['']|List[Union[Literal['acss_debit', 'affirm', 'afterpay_clearpay', 'alipay', 'alma', 'amazon_pay', 'au_becs_debit', 'bacs_debit', 'bancontact', 'billie', 'bizum', 'blik', 'boleto', 'card', 'cashapp', 'crypto', 'customer_balance', 'eps', 'fpx', 'giropay', 'grabpay', 'ideal', 'kakao_pay', 'klarna', 'konbini', 'kr_card', 'mb_way', 'mobilepay', 'multibanco', 'naver_pay', 'nz_bank_account', 'oxxo', 'p24', 'pay_by_bank', 'payco', 'paynow', 'paypal', 'paypay', 'payto', 'pix', 'promptpay', 'revolut_pay', 'samsung_pay', 'satispay', 'scalapay', 'sepa_debit', 'sequra', 'sofort', 'sunbit', 'swish', 'twint', 'upi', 'us_bank_account', 'wechat_pay', 'zip'], str]]"
+        "Literal['']|List[Union[Literal['acss_debit', 'affirm', 'afterpay_clearpay', 'alipay', 'alma', 'amazon_pay', 'au_becs_debit', 'bacs_debit', 'bancontact', 'billie', 'bizum', 'blik', 'boleto', 'card', 'cashapp', 'crypto', 'customer_balance', 'eps', 'fpx', 'giropay', 'grabpay', 'ideal', 'kakao_pay', 'klarna', 'konbini', 'kr_card', 'mb_way', 'mobilepay', 'multibanco', 'naver_pay', 'nz_bank_account', 'oxxo', 'p24', 'pay_by_bank', 'payco', 'paynow', 'paypal', 'paypay', 'payto', 'pix', 'promptpay', 'revolut_pay', 'samsung_pay', 'satispay', 'scalapay', 'sepa_debit', 'sequra', 'sofort', 'sunbit', 'swish', 'twint', 'upi', 'us_bank_account', 'vipps', 'wechat_pay', 'wero', 'zip'], str]]"
     ]
     """
     The list of payment method types to exclude from use with this payment.
@@ -652,7 +652,7 @@ class PaymentIntentConfirmParamsPaymentDetailsCarRentalDatumDriverDateOfBirth(
     """
     year: int
     """
-    Year of birth (must be greater than 1900).
+    Year of birth (1900 or later).
     """
 
 
@@ -1565,7 +1565,9 @@ class PaymentIntentConfirmParamsPaymentMethodData(TypedDict):
             "twint",
             "upi",
             "us_bank_account",
+            "vipps",
             "wechat_pay",
+            "wero",
             "zip",
         ],
         str,
@@ -1583,11 +1585,19 @@ class PaymentIntentConfirmParamsPaymentMethodData(TypedDict):
     """
     If this is an `us_bank_account` PaymentMethod, this hash contains details about the US bank account payment method.
     """
+    vipps: NotRequired["PaymentIntentConfirmParamsPaymentMethodDataVipps"]
+    """
+    If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
+    """
     wechat_pay: NotRequired[
         "PaymentIntentConfirmParamsPaymentMethodDataWechatPay"
     ]
     """
     If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
+    """
+    wero: NotRequired["PaymentIntentConfirmParamsPaymentMethodDataWero"]
+    """
+    If this is a Wero PaymentMethod, this hash contains details about the Wero payment method.
     """
     zip: NotRequired["PaymentIntentConfirmParamsPaymentMethodDataZip"]
     """
@@ -2050,9 +2060,21 @@ class PaymentIntentConfirmParamsPaymentMethodDataUsBankAccount(TypedDict):
     """
     Routing number of the bank account.
     """
+    token: NotRequired[str]
+    """
+    The ID of a bank account [Token](https://docs.stripe.com/api/tokens/object) to use as a payment method.
+    """
+
+
+class PaymentIntentConfirmParamsPaymentMethodDataVipps(TypedDict):
+    pass
 
 
 class PaymentIntentConfirmParamsPaymentMethodDataWechatPay(TypedDict):
+    pass
+
+
+class PaymentIntentConfirmParamsPaymentMethodDataWero(TypedDict):
     pass
 
 
@@ -2397,11 +2419,23 @@ class PaymentIntentConfirmParamsPaymentMethodOptions(TypedDict):
     """
     If this is a `us_bank_account` PaymentMethod, this sub-hash contains details about the US bank account payment method options.
     """
+    vipps: NotRequired[
+        "Literal['']|PaymentIntentConfirmParamsPaymentMethodOptionsVipps"
+    ]
+    """
+    If this is a `Vipps` PaymentMethod, this sub-hash contains details about the Vipps payment method options.
+    """
     wechat_pay: NotRequired[
         "Literal['']|PaymentIntentConfirmParamsPaymentMethodOptionsWechatPay"
     ]
     """
     If this is a `wechat_pay` PaymentMethod, this sub-hash contains details about the WeChat Pay payment method options.
+    """
+    wero: NotRequired[
+        "Literal['']|PaymentIntentConfirmParamsPaymentMethodOptionsWero"
+    ]
+    """
+    If this is a `wero` PaymentMethod, this sub-hash contains details about the Wero payment method options.
     """
     zip: NotRequired[
         "Literal['']|PaymentIntentConfirmParamsPaymentMethodOptionsZip"
@@ -4242,6 +4276,29 @@ class PaymentIntentConfirmParamsPaymentMethodOptionsUsBankAccountNetworks(
     """
 
 
+class PaymentIntentConfirmParamsPaymentMethodOptionsVipps(TypedDict):
+    capture_method: NotRequired["Literal['']|Literal['manual']"]
+    """
+    Controls when the funds are captured from the customer's account.
+
+    If provided, this parameter overrides the behavior of the top-level [capture_method](https://docs.stripe.com/api/payment_intents/update#update_payment_intent-capture_method) for this payment method type when finalizing the payment with this payment method type.
+
+    If `capture_method` is already set on the PaymentIntent, providing an empty value for this parameter unsets the stored value for this payment method type.
+    """
+    setup_future_usage: NotRequired[Literal["none"]]
+    """
+    Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+    If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](https://docs.stripe.com/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](https://docs.stripe.com/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+
+    If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+
+    When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
+
+    If you've already set `setup_future_usage` and you're performing a request using a publishable key, you can only update the value from `on_session` to `off_session`.
+    """
+
+
 class PaymentIntentConfirmParamsPaymentMethodOptionsWechatPay(TypedDict):
     app_id: NotRequired[str]
     """
@@ -4251,6 +4308,21 @@ class PaymentIntentConfirmParamsPaymentMethodOptionsWechatPay(TypedDict):
     """
     The client type that the end customer will pay from
     """
+    setup_future_usage: NotRequired["Literal['none']|str"]
+    """
+    Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+    If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](https://docs.stripe.com/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](https://docs.stripe.com/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+
+    If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+
+    When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
+
+    If you've already set `setup_future_usage` and you're performing a request using a publishable key, you can only update the value from `on_session` to `off_session`.
+    """
+
+
+class PaymentIntentConfirmParamsPaymentMethodOptionsWero(TypedDict):
     setup_future_usage: NotRequired["Literal['none']|str"]
     """
     Indicates that you intend to make future payments with this PaymentIntent's payment method.
@@ -4281,6 +4353,10 @@ class PaymentIntentConfirmParamsPaymentMethodOptionsZip(TypedDict):
 
 
 class PaymentIntentConfirmParamsRadarOptions(TypedDict):
+    is_free_trial: NotRequired[bool]
+    """
+    Whether this transaction starts a free trial. Set to `true` for a free trial or `false` otherwise. If omitted, retains the previously set value. If never set, Stripe uses Billing or metadata to determine trial status.
+    """
     referrer: NotRequired["Literal['']|str"]
     """
     The referrer URL of the current checkout session. You can use this to supply session-level referrer data when a Radar Session isn't available or doesn't contain a referrer.

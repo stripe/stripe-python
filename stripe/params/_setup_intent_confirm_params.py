@@ -148,6 +148,10 @@ class SetupIntentConfirmParams(RequestOptions):
     """
     Payment method-specific configuration for this SetupIntent.
     """
+    radar_options: NotRequired["SetupIntentConfirmParamsRadarOptions"]
+    """
+    Options to configure Radar.
+    """
     return_url: NotRequired[str]
     """
     The URL to redirect your customer back to after they authenticate on the payment method's app or site.
@@ -525,7 +529,9 @@ class SetupIntentConfirmParamsPaymentMethodData(TypedDict):
             "twint",
             "upi",
             "us_bank_account",
+            "vipps",
             "wechat_pay",
+            "wero",
             "zip",
         ],
         str,
@@ -543,11 +549,19 @@ class SetupIntentConfirmParamsPaymentMethodData(TypedDict):
     """
     If this is an `us_bank_account` PaymentMethod, this hash contains details about the US bank account payment method.
     """
+    vipps: NotRequired["SetupIntentConfirmParamsPaymentMethodDataVipps"]
+    """
+    If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
+    """
     wechat_pay: NotRequired[
         "SetupIntentConfirmParamsPaymentMethodDataWechatPay"
     ]
     """
     If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
+    """
+    wero: NotRequired["SetupIntentConfirmParamsPaymentMethodDataWero"]
+    """
+    If this is a Wero PaymentMethod, this hash contains details about the Wero payment method.
     """
     zip: NotRequired["SetupIntentConfirmParamsPaymentMethodDataZip"]
     """
@@ -1010,9 +1024,21 @@ class SetupIntentConfirmParamsPaymentMethodDataUsBankAccount(TypedDict):
     """
     Routing number of the bank account.
     """
+    token: NotRequired[str]
+    """
+    The ID of a bank account [Token](https://docs.stripe.com/api/tokens/object) to use as a payment method.
+    """
+
+
+class SetupIntentConfirmParamsPaymentMethodDataVipps(TypedDict):
+    pass
 
 
 class SetupIntentConfirmParamsPaymentMethodDataWechatPay(TypedDict):
+    pass
+
+
+class SetupIntentConfirmParamsPaymentMethodDataWero(TypedDict):
     pass
 
 
@@ -1695,4 +1721,11 @@ class SetupIntentConfirmParamsPaymentMethodOptionsUsBankAccountNetworks(
     ]
     """
     Triggers validations to run across the selected networks
+    """
+
+
+class SetupIntentConfirmParamsRadarOptions(TypedDict):
+    is_free_trial: NotRequired[bool]
+    """
+    Whether this transaction starts a free trial. Set to `true` for a free trial or `false` otherwise. If omitted, retains the previously set value. If never set, Stripe uses Billing or metadata to determine trial status.
     """

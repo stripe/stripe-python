@@ -124,6 +124,7 @@ class SetupIntent(
                     "bank_account_unusable",
                     "bank_account_unverified",
                     "bank_account_verification_failed",
+                    "billing_cycle_anchor_invalid_timestamp",
                     "billing_invalid_mandate",
                     "bitcoin_upgrade_required",
                     "capability_not_active",
@@ -1193,7 +1194,9 @@ class SetupIntent(
                     "twint",
                     "upi",
                     "us_bank_account",
+                    "vipps",
                     "wechat_pay",
+                    "wero",
                     "zip",
                 ],
                 str,
@@ -1223,7 +1226,7 @@ class SetupIntent(
     """
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     managed_payments: Optional[ManagedPayments]
     mandate: Optional[ExpandableField["Mandate"]]

@@ -14,6 +14,26 @@ if TYPE_CHECKING:
     from stripe.terminal._connection_token_service import (
         ConnectionTokenService as ConnectionTokenService,
     )
+    from stripe.terminal._deploy_plan import DeployPlan as DeployPlan
+    from stripe.terminal._deploy_plan_service import (
+        DeployPlanService as DeployPlanService,
+    )
+    from stripe.terminal._device_asset import DeviceAsset as DeviceAsset
+    from stripe.terminal._device_asset_service import (
+        DeviceAssetService as DeviceAssetService,
+    )
+    from stripe.terminal._device_asset_version import (
+        DeviceAssetVersion as DeviceAssetVersion,
+    )
+    from stripe.terminal._device_asset_version_service import (
+        DeviceAssetVersionService as DeviceAssetVersionService,
+    )
+    from stripe.terminal._device_deploy_group import (
+        DeviceDeployGroup as DeviceDeployGroup,
+    )
+    from stripe.terminal._device_deploy_group_service import (
+        DeviceDeployGroupService as DeviceDeployGroupService,
+    )
     from stripe.terminal._location import Location as Location
     from stripe.terminal._location_service import (
         LocationService as LocationService,
@@ -34,6 +54,20 @@ _import_map = {
     "ConnectionToken": ("stripe.terminal._connection_token", False),
     "ConnectionTokenService": (
         "stripe.terminal._connection_token_service",
+        False,
+    ),
+    "DeployPlan": ("stripe.terminal._deploy_plan", False),
+    "DeployPlanService": ("stripe.terminal._deploy_plan_service", False),
+    "DeviceAsset": ("stripe.terminal._device_asset", False),
+    "DeviceAssetService": ("stripe.terminal._device_asset_service", False),
+    "DeviceAssetVersion": ("stripe.terminal._device_asset_version", False),
+    "DeviceAssetVersionService": (
+        "stripe.terminal._device_asset_version_service",
+        False,
+    ),
+    "DeviceDeployGroup": ("stripe.terminal._device_deploy_group", False),
+    "DeviceDeployGroupService": (
+        "stripe.terminal._device_deploy_group_service",
         False,
     ),
     "Location": ("stripe.terminal._location", False),

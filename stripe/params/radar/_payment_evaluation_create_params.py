@@ -2,7 +2,7 @@
 # File generated from our OpenAPI spec
 from stripe._request_options import RequestOptions
 from stripe._stripe_object import UntypedStripeObject
-from typing import Dict, List
+from typing import Dict, List, Union
 from typing_extensions import Literal, NotRequired, TypedDict
 
 
@@ -28,6 +28,23 @@ class PaymentEvaluationCreateParams(RequestOptions):
     payment_details: "PaymentEvaluationCreateParamsPaymentDetails"
     """
     Details about the payment.
+    """
+    requested_signals: NotRequired[
+        List[
+            Union[
+                Literal[
+                    "bot",
+                    "card_testing",
+                    "early_fraud_warning",
+                    "fraudulent_dispute",
+                    "fraudulent_payment",
+                ],
+                str,
+            ]
+        ]
+    ]
+    """
+    The signals to return in the Payment Evaluation response. Must include `fraudulent_payment`. If omitted for a tokenized card payment, the default signals are `fraudulent_payment`, `fraudulent_dispute`, and `early_fraud_warning`.
     """
 
 

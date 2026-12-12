@@ -43617,7 +43617,6 @@ class TestGeneratedExamples(object):
         client.v2.commerce.product_catalog.imports.create(
             {
                 "feed_type": "pricing",
-                "metadata": {"key": "metadata"},
                 "mode": "upsert",
             }
         )
@@ -43626,7 +43625,7 @@ class TestGeneratedExamples(object):
             path="/v2/commerce/product_catalog/imports",
             query_string="",
             api_base="https://api.stripe.com",
-            post_data='{"feed_type":"pricing","metadata":{"key":"metadata"},"mode":"upsert"}',
+            post_data='{"feed_type":"pricing","mode":"upsert"}',
             is_json=True,
         )
 
@@ -43750,6 +43749,53 @@ class TestGeneratedExamples(object):
         http_client_mock.assert_requested(
             "post",
             path="/v2/core/accounts/id_123/close",
+            query_string="",
+            api_base="https://api.stripe.com",
+            post_data="{}",
+            is_json=True,
+        )
+
+    def test_v2_core_account_post_4_service(
+        self, http_client_mock: HTTPClientMock
+    ) -> None:
+        http_client_mock.stub_request(
+            "post",
+            "/v2/core/accounts/id_123/reject",
+        )
+        client = StripeClient(
+            "sk_test_123",
+            http_client=http_client_mock.get_mock_http_client(),
+        )
+
+        client.v2.core.accounts.reject(
+            "id_123",
+            {"reason": "fraud_no_intent_to_fulfill"},
+        )
+        http_client_mock.assert_requested(
+            "post",
+            path="/v2/core/accounts/id_123/reject",
+            query_string="",
+            api_base="https://api.stripe.com",
+            post_data='{"reason":"fraud_no_intent_to_fulfill"}',
+            is_json=True,
+        )
+
+    def test_v2_core_account_post_5_service(
+        self, http_client_mock: HTTPClientMock
+    ) -> None:
+        http_client_mock.stub_request(
+            "post",
+            "/v2/core/accounts/id_123/unreject",
+        )
+        client = StripeClient(
+            "sk_test_123",
+            http_client=http_client_mock.get_mock_http_client(),
+        )
+
+        client.v2.core.accounts.unreject("id_123")
+        http_client_mock.assert_requested(
+            "post",
+            path="/v2/core/accounts/id_123/unreject",
             query_string="",
             api_base="https://api.stripe.com",
             post_data="{}",
@@ -44872,7 +44918,7 @@ class TestGeneratedExamples(object):
                                     "transaction_purpose": "payroll",
                                 },
                             },
-                            "preferred_networks": ["rtp"],
+                            "preferred_networks": ["swift"],
                         },
                     },
                     "recipient": "recipient",
@@ -44884,7 +44930,7 @@ class TestGeneratedExamples(object):
             path="/v2/money_management/outbound_payments",
             query_string="",
             api_base="https://api.stripe.com",
-            post_data='{"amount":{"currency":"USD","value":96},"from":{"currency":"usd","financial_account":"financial_account"},"to":{"currency":"usd","payout_method":"payout_method","payout_method_options":{"bank_account":{"preferred_network_options":{"ach":{"submission":"next_day","transaction_purpose":"payroll"}},"preferred_networks":["rtp"]}},"recipient":"recipient"}}',
+            post_data='{"amount":{"currency":"USD","value":96},"from":{"currency":"usd","financial_account":"financial_account"},"to":{"currency":"usd","payout_method":"payout_method","payout_method_options":{"bank_account":{"preferred_network_options":{"ach":{"submission":"next_day","transaction_purpose":"payroll"}},"preferred_networks":["swift"]}},"recipient":"recipient"}}',
             is_json=True,
         )
 
@@ -45086,7 +45132,7 @@ class TestGeneratedExamples(object):
                                     "transaction_purpose": "payroll",
                                 },
                             },
-                            "preferred_networks": ["rtp"],
+                            "preferred_networks": ["swift"],
                         },
                     },
                     "recipient": "recipient",
@@ -45098,7 +45144,7 @@ class TestGeneratedExamples(object):
             path="/v2/money_management/payout_intents",
             query_string="",
             api_base="https://api.stripe.com",
-            post_data='{"amount":{"currency":"USD","value":96},"from":{"currency":"usd","financial_account":"financial_account"},"to":{"currency":"usd","payout_method":"payout_method","payout_method_options":{"bank_account":{"preferred_network_options":{"ach":{"submission":"next_day","transaction_purpose":"payroll"}},"preferred_networks":["rtp"]}},"recipient":"recipient"}}',
+            post_data='{"amount":{"currency":"USD","value":96},"from":{"currency":"usd","financial_account":"financial_account"},"to":{"currency":"usd","payout_method":"payout_method","payout_method_options":{"bank_account":{"preferred_network_options":{"ach":{"submission":"next_day","transaction_purpose":"payroll"}},"preferred_networks":["swift"]}},"recipient":"recipient"}}',
             is_json=True,
         )
 
@@ -45599,6 +45645,186 @@ class TestGeneratedExamples(object):
             api_base="https://api.stripe.com",
         )
 
+    def test_v2_signals_account_activity_post_service(
+        self, http_client_mock: HTTPClientMock
+    ) -> None:
+        http_client_mock.stub_request(
+            "post",
+            "/v2/signals/account_activities",
+        )
+        client = StripeClient(
+            "sk_test_123",
+            http_client=http_client_mock.get_mock_http_client(),
+        )
+
+        client.v2.signals.account_activities.create(
+            {
+                "type": "registration_attempt",
+            }
+        )
+        http_client_mock.assert_requested(
+            "post",
+            path="/v2/signals/account_activities",
+            query_string="",
+            api_base="https://api.stripe.com",
+            post_data='{"type":"registration_attempt"}',
+            is_json=True,
+        )
+
+    def test_v2_signals_account_activity_delete_service(
+        self, http_client_mock: HTTPClientMock
+    ) -> None:
+        http_client_mock.stub_request(
+            "delete",
+            "/v2/signals/account_activities/id_123",
+        )
+        client = StripeClient(
+            "sk_test_123",
+            http_client=http_client_mock.get_mock_http_client(),
+        )
+
+        client.v2.signals.account_activities.delete("id_123")
+        http_client_mock.assert_requested(
+            "delete",
+            path="/v2/signals/account_activities/id_123",
+            query_string="",
+            api_base="https://api.stripe.com",
+        )
+
+    def test_v2_signals_account_activity_get_service(
+        self, http_client_mock: HTTPClientMock
+    ) -> None:
+        http_client_mock.stub_request(
+            "get",
+            "/v2/signals/account_activities/id_123",
+        )
+        client = StripeClient(
+            "sk_test_123",
+            http_client=http_client_mock.get_mock_http_client(),
+        )
+
+        client.v2.signals.account_activities.retrieve("id_123")
+        http_client_mock.assert_requested(
+            "get",
+            path="/v2/signals/account_activities/id_123",
+            query_string="",
+            api_base="https://api.stripe.com",
+        )
+
+    def test_v2_signals_account_evaluation_post_service(
+        self, http_client_mock: HTTPClientMock
+    ) -> None:
+        http_client_mock.stub_request(
+            "post",
+            "/v2/signals/account_evaluations",
+        )
+        client = StripeClient(
+            "sk_test_123",
+            http_client=http_client_mock.get_mock_http_client(),
+        )
+
+        client.v2.signals.account_evaluations.create(
+            {
+                "account_details": {
+                    "account": "account",
+                    "customer": "customer",
+                    "data": {
+                        "contact_email": "contact_email",
+                        "defaults": {
+                            "profile": {
+                                "business_url": "business_url",
+                                "doing_business_as": "doing_business_as",
+                                "product_description": "product_description",
+                            },
+                        },
+                        "identity": {
+                            "business_details": {
+                                "registered_name": "registered_name",
+                            },
+                        },
+                    },
+                },
+                "requested_signals": ["user_multi_accounting"],
+            }
+        )
+        http_client_mock.assert_requested(
+            "post",
+            path="/v2/signals/account_evaluations",
+            query_string="",
+            api_base="https://api.stripe.com",
+            post_data='{"account_details":{"account":"account","customer":"customer","data":{"contact_email":"contact_email","defaults":{"profile":{"business_url":"business_url","doing_business_as":"doing_business_as","product_description":"product_description"}},"identity":{"business_details":{"registered_name":"registered_name"}}}},"requested_signals":["user_multi_accounting"]}',
+            is_json=True,
+        )
+
+    def test_v2_signals_account_evaluation_get_service(
+        self, http_client_mock: HTTPClientMock
+    ) -> None:
+        http_client_mock.stub_request(
+            "get",
+            "/v2/signals/account_evaluations/id_123",
+        )
+        client = StripeClient(
+            "sk_test_123",
+            http_client=http_client_mock.get_mock_http_client(),
+        )
+
+        client.v2.signals.account_evaluations.retrieve("id_123")
+        http_client_mock.assert_requested(
+            "get",
+            path="/v2/signals/account_evaluations/id_123",
+            query_string="",
+            api_base="https://api.stripe.com",
+        )
+
+    def test_v2_signals_account_signal_get_service(
+        self, http_client_mock: HTTPClientMock
+    ) -> None:
+        http_client_mock.stub_request(
+            "get",
+            "/v2/signals/account_signals",
+            "account_details[account]=account&account_details[customer]=customer&type[0]=user_account_sharing",
+        )
+        client = StripeClient(
+            "sk_test_123",
+            http_client=http_client_mock.get_mock_http_client(),
+        )
+
+        client.v2.signals.account_signals.list(
+            {
+                "account_details": {
+                    "account": "account",
+                    "customer": "customer",
+                },
+                "type": ["user_account_sharing"],
+            }
+        )
+        http_client_mock.assert_requested(
+            "get",
+            path="/v2/signals/account_signals",
+            query_string="account_details[account]=account&account_details[customer]=customer&type[0]=user_account_sharing",
+            api_base="https://api.stripe.com",
+        )
+
+    def test_v2_signals_account_signal_get_2_service(
+        self, http_client_mock: HTTPClientMock
+    ) -> None:
+        http_client_mock.stub_request(
+            "get",
+            "/v2/signals/account_signals/id_123",
+        )
+        client = StripeClient(
+            "sk_test_123",
+            http_client=http_client_mock.get_mock_http_client(),
+        )
+
+        client.v2.signals.account_signals.retrieve("id_123")
+        http_client_mock.assert_requested(
+            "get",
+            path="/v2/signals/account_signals/id_123",
+            query_string="",
+            api_base="https://api.stripe.com",
+        )
+
     def test_v2_test_helpers_money_management_post_service(
         self, http_client_mock: HTTPClientMock
     ) -> None:
@@ -45855,6 +46081,33 @@ class TestGeneratedExamples(object):
         http_client_mock.assert_requested(
             "post",
             path="/v2/money_management/payout_intents/id_123/confirm",
+            query_string="",
+            api_base="https://api.stripe.com",
+            post_data="{}",
+            is_json=True,
+        )
+
+    def test_inactive_api_operation_confirmation_required_error_service(
+        self, http_client_mock: HTTPClientMock
+    ) -> None:
+        http_client_mock.stub_request(
+            "post",
+            "/v2/core/accounts",
+            rbody='{"error":{"type":"inactive_api_operation_confirmation_required","code":"inactive_api_operation_confirmation_required"}}',
+            rcode=400,
+        )
+        client = StripeClient(
+            "sk_test_123",
+            http_client=http_client_mock.get_mock_http_client(),
+        )
+
+        try:
+            client.v2.core.accounts.create()
+        except _error.InactiveApiOperationConfirmationRequiredError:
+            pass
+        http_client_mock.assert_requested(
+            "post",
+            path="/v2/core/accounts",
             query_string="",
             api_base="https://api.stripe.com",
             post_data="{}",

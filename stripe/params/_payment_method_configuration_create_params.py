@@ -278,9 +278,17 @@ class PaymentMethodConfigurationCreateParams(RequestOptions):
     """
     Stripe users in the United States can accept ACH direct debit payments from customers with a US bank account using the Automated Clearing House (ACH) payments system operated by Nacha. Check this [page](https://docs.stripe.com/payments/ach-direct-debit) for more details.
     """
+    vipps: NotRequired["PaymentMethodConfigurationCreateParamsVipps"]
+    """
+    Vipps is a [single-use](https://docs.stripe.com/payments/payment-methods#usage) card wallet payment method used in Norway. It allows customers to [authenticate and approve](https://docs.stripe.com/payments/payment-methods#customer-actions) payments using the Vipps app. Check this [page](https://docs.stripe.com/payments/vipps) for more details.
+    """
     wechat_pay: NotRequired["PaymentMethodConfigurationCreateParamsWechatPay"]
     """
     WeChat, owned by Tencent, is China's leading mobile app with over 1 billion monthly active users. Chinese consumers can use WeChat Pay to pay for goods and services inside of businesses' apps and websites. WeChat Pay users buy most frequently in gaming, e-commerce, travel, online education, and food/nutrition. Check this [page](https://docs.stripe.com/payments/wechat-pay) for more details.
+    """
+    wero: NotRequired["PaymentMethodConfigurationCreateParamsWero"]
+    """
+    Wero is a pan-European payment method that enables secure and instant money transfers between bank accounts. Learn more about the [Wero](https://docs.stripe.com/payments/wero) payment method.
     """
     zip: NotRequired["PaymentMethodConfigurationCreateParamsZip"]
     """
@@ -1306,6 +1314,22 @@ class PaymentMethodConfigurationCreateParamsUsBankAccountDisplayPreference(
     """
 
 
+class PaymentMethodConfigurationCreateParamsVipps(TypedDict):
+    display_preference: NotRequired[
+        "PaymentMethodConfigurationCreateParamsVippsDisplayPreference"
+    ]
+    """
+    Whether or not the payment method should be displayed.
+    """
+
+
+class PaymentMethodConfigurationCreateParamsVippsDisplayPreference(TypedDict):
+    preference: NotRequired["Literal['none', 'off', 'on']|str"]
+    """
+    The account's preference for whether or not to display this payment method.
+    """
+
+
 class PaymentMethodConfigurationCreateParamsWechatPay(TypedDict):
     display_preference: NotRequired[
         "PaymentMethodConfigurationCreateParamsWechatPayDisplayPreference"
@@ -1318,6 +1342,22 @@ class PaymentMethodConfigurationCreateParamsWechatPay(TypedDict):
 class PaymentMethodConfigurationCreateParamsWechatPayDisplayPreference(
     TypedDict,
 ):
+    preference: NotRequired["Literal['none', 'off', 'on']|str"]
+    """
+    The account's preference for whether or not to display this payment method.
+    """
+
+
+class PaymentMethodConfigurationCreateParamsWero(TypedDict):
+    display_preference: NotRequired[
+        "PaymentMethodConfigurationCreateParamsWeroDisplayPreference"
+    ]
+    """
+    Whether or not the payment method should be displayed.
+    """
+
+
+class PaymentMethodConfigurationCreateParamsWeroDisplayPreference(TypedDict):
     preference: NotRequired["Literal['none', 'off', 'on']|str"]
     """
     The account's preference for whether or not to display this payment method.

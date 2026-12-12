@@ -280,6 +280,16 @@ OBJECT_CLASSES: Dict[str, Tuple[str, str]] = {
         "stripe.terminal._connection_token",
         "ConnectionToken",
     ),
+    "terminal.deploy_plan": ("stripe.terminal._deploy_plan", "DeployPlan"),
+    "terminal.device_asset": ("stripe.terminal._device_asset", "DeviceAsset"),
+    "terminal.device_asset_version": (
+        "stripe.terminal._device_asset_version",
+        "DeviceAssetVersion",
+    ),
+    "terminal.device_deploy_group": (
+        "stripe.terminal._device_deploy_group",
+        "DeviceDeployGroup",
+    ),
     "terminal.location": ("stripe.terminal._location", "Location"),
     "terminal.onboarding_link": (
         "stripe.terminal._onboarding_link",
@@ -446,6 +456,18 @@ V2_OBJECT_CLASSES: Dict[str, Tuple[str, str]] = {
     "v2.money_management.transaction_entry": (
         "stripe.v2.money_management._transaction_entry",
         "TransactionEntry",
+    ),
+    "v2.signals.account_activity": (
+        "stripe.v2.signals._account_activity",
+        "AccountActivity",
+    ),
+    "v2.signals.account_evaluation": (
+        "stripe.v2.signals._account_evaluation",
+        "AccountEvaluation",
+    ),
+    "v2.signals.account_signal": (
+        "stripe.v2.signals._account_signal",
+        "AccountSignal",
     ),
     # V2 Object classes: The end of the section generated from our OpenAPI spec
 }

@@ -166,7 +166,7 @@ class UsBankAccountService(StripeService):
         options: Optional["RequestOptions"] = None,
     ) -> "UsBankAccount":
         """
-        Update a USBankAccount object. This is limited to supplying a previously empty routing_number field.
+        Update a USBankAccount object. This is limited to supplying a previously empty `routing_number` or `fedwire_routing_number` field.
         """
         return cast(
             "UsBankAccount",
@@ -189,7 +189,7 @@ class UsBankAccountService(StripeService):
         options: Optional["RequestOptions"] = None,
     ) -> "UsBankAccount":
         """
-        Update a USBankAccount object. This is limited to supplying a previously empty routing_number field.
+        Update a USBankAccount object. This is limited to supplying a previously empty `routing_number` or `fedwire_routing_number` field.
         """
         return cast(
             "UsBankAccount",

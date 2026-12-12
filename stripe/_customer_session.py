@@ -113,7 +113,7 @@ class CustomerSession(CreateableAPIResource["CustomerSession"]):
                     Union[Literal["always", "limited", "unspecified"], str]
                 ]
                 """
-                Allows overriding the value of allow_override when saving a new payment method when payment_method_save is set to disabled. Use values: "always", "limited", or "unspecified".
+                Allows overriding the value of [`allow_redisplay`](https://docs.stripe.com/api/payment_methods/object#payment_method_object-allow_redisplay) when saving a new payment method when payment_method_save is set to disabled. Use values: "always", "limited", or "unspecified".
 
                 If not specified, defaults to `nil` (no override value).
                 """
@@ -253,7 +253,7 @@ class CustomerSession(CreateableAPIResource["CustomerSession"]):
     """
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     object: Literal["customer_session"]
     """

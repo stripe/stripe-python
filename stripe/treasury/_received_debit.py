@@ -78,7 +78,7 @@ class ReceivedDebit(ListableAPIResource["ReceivedDebit"]):
             """
             network: Literal["stripe"]
             """
-            The rails the ReceivedCredit was sent over. A FinancialAccount can only send funds over `stripe`.
+            The rails used to move the funds. A FinancialAccount can only move funds over `stripe`.
             """
 
         class UsBankAccount(StripeObject):
@@ -140,7 +140,7 @@ class ReceivedDebit(ListableAPIResource["ReceivedDebit"]):
         """
         issuing_transaction: Optional[str]
         """
-        Set if the ReceivedDebit is also viewable as an [Issuing Dispute](https://docs.stripe.com/api#issuing_disputes) object.
+        Set if the ReceivedDebit is also viewable as an [Issuing Transaction](https://docs.stripe.com/api#issuing_transactions) object.
         """
         payout: Optional[str]
         """
@@ -219,7 +219,7 @@ class ReceivedDebit(ListableAPIResource["ReceivedDebit"]):
     linked_flows: LinkedFlows
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     network: Union[Literal["ach", "card", "stripe"], str]
     """

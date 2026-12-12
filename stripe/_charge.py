@@ -2585,6 +2585,39 @@ class Charge(
             Routing number of the bank account.
             """
 
+        class Vipps(StripeObject):
+            class Card(StripeObject):
+                brand: Optional[str]
+                """
+                Brand of the card used in the transaction
+                """
+                country: Optional[str]
+                """
+                Two-letter ISO code representing the country of the card
+                """
+                exp_month: Optional[int]
+                """
+                Two digit number representing the card's expiration month
+                """
+                exp_year: Optional[int]
+                """
+                Two digit number representing the card's expiration year
+                """
+                last4: Optional[str]
+                """
+                The last 4 digits of the card
+                """
+
+            card: Optional[Card]
+            """
+            Internal card details
+            """
+            reference: Optional[str]
+            """
+            The order reference that will be displayed to customers in the Vipps application
+            """
+            _inner_class_types = {"card": Card}
+
         class Wechat(StripeObject):
             pass
 
@@ -2605,6 +2638,9 @@ class Charge(
             """
             Transaction ID of this particular WeChat Pay transaction.
             """
+
+        class Wero(StripeObject):
+            pass
 
         class Zip(StripeObject):
             pass
@@ -2675,8 +2711,10 @@ class Charge(
         """
         upi: Optional[Upi]
         us_bank_account: Optional[UsBankAccount]
+        vipps: Optional[Vipps]
         wechat: Optional[Wechat]
         wechat_pay: Optional[WechatPay]
+        wero: Optional[Wero]
         zip: Optional[Zip]
         _inner_class_types = {
             "ach_credit_transfer": AchCreditTransfer,
@@ -2739,8 +2777,10 @@ class Charge(
             "twint": Twint,
             "upi": Upi,
             "us_bank_account": UsBankAccount,
+            "vipps": Vipps,
             "wechat": Wechat,
             "wechat_pay": WechatPay,
+            "wero": Wero,
             "zip": Zip,
         }
 
@@ -2902,7 +2942,7 @@ class Charge(
     level3: Optional[Level3]
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     metadata: UntypedStripeObject[str]
     """

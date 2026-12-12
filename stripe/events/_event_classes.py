@@ -13,14 +13,44 @@ if TYPE_CHECKING:
     from stripe.events._v1_account_application_deauthorized_event import (
         V1AccountApplicationDeauthorizedEventNotification,
     )
+    from stripe.events._v1_account_business_type_changed_event import (
+        V1AccountBusinessTypeChangedEventNotification,
+    )
+    from stripe.events._v1_account_details_submitted_event import (
+        V1AccountDetailsSubmittedEventNotification,
+    )
     from stripe.events._v1_account_external_account_created_event import (
         V1AccountExternalAccountCreatedEventNotification,
+    )
+    from stripe.events._v1_account_external_account_default_for_currency_changed_event import (
+        V1AccountExternalAccountDefaultForCurrencyChangedEventNotification,
     )
     from stripe.events._v1_account_external_account_deleted_event import (
         V1AccountExternalAccountDeletedEventNotification,
     )
+    from stripe.events._v1_account_external_account_errored_event import (
+        V1AccountExternalAccountErroredEventNotification,
+    )
+    from stripe.events._v1_account_external_account_payout_method_added_event import (
+        V1AccountExternalAccountPayoutMethodAddedEventNotification,
+    )
+    from stripe.events._v1_account_external_account_payout_method_removed_event import (
+        V1AccountExternalAccountPayoutMethodRemovedEventNotification,
+    )
+    from stripe.events._v1_account_external_account_tokenized_account_number_deactivated_event import (
+        V1AccountExternalAccountTokenizedAccountNumberDeactivatedEventNotification,
+    )
     from stripe.events._v1_account_external_account_updated_event import (
         V1AccountExternalAccountUpdatedEventNotification,
+    )
+    from stripe.events._v1_account_external_account_verification_failed_event import (
+        V1AccountExternalAccountVerificationFailedEventNotification,
+    )
+    from stripe.events._v1_account_requirements_changed_event import (
+        V1AccountRequirementsChangedEventNotification,
+    )
+    from stripe.events._v1_account_tos_acceptance_changed_event import (
+        V1AccountTosAcceptanceChangedEventNotification,
     )
     from stripe.events._v1_account_updated_event import (
         V1AccountUpdatedEventNotification,
@@ -33,6 +63,15 @@ if TYPE_CHECKING:
     )
     from stripe.events._v1_application_fee_refund_updated_event import (
         V1ApplicationFeeRefundUpdatedEventNotification,
+    )
+    from stripe.events._v1_apps_install_created_event import (
+        V1AppsInstallCreatedEventNotification,
+    )
+    from stripe.events._v1_apps_install_deleted_event import (
+        V1AppsInstallDeletedEventNotification,
+    )
+    from stripe.events._v1_apps_install_updated_event import (
+        V1AppsInstallUpdatedEventNotification,
     )
     from stripe.events._v1_balance_available_event import (
         V1BalanceAvailableEventNotification,
@@ -49,8 +88,14 @@ if TYPE_CHECKING:
     from stripe.events._v1_billing_credit_grant_created_event import (
         V1BillingCreditGrantCreatedEventNotification,
     )
+    from stripe.events._v1_billing_credit_grant_expires_at_changed_event import (
+        V1BillingCreditGrantExpiresAtChangedEventNotification,
+    )
     from stripe.events._v1_billing_credit_grant_updated_event import (
         V1BillingCreditGrantUpdatedEventNotification,
+    )
+    from stripe.events._v1_billing_credit_grant_voided_event import (
+        V1BillingCreditGrantVoidedEventNotification,
     )
     from stripe.events._v1_billing_meter_created_event import (
         V1BillingMeterCreatedEventNotification,
@@ -73,11 +118,32 @@ if TYPE_CHECKING:
     from stripe.events._v1_billing_portal_configuration_created_event import (
         V1BillingPortalConfigurationCreatedEventNotification,
     )
+    from stripe.events._v1_billing_portal_configuration_deactivated_event import (
+        V1BillingPortalConfigurationDeactivatedEventNotification,
+    )
+    from stripe.events._v1_billing_portal_configuration_features_changed_event import (
+        V1BillingPortalConfigurationFeaturesChangedEventNotification,
+    )
+    from stripe.events._v1_billing_portal_configuration_reactivated_event import (
+        V1BillingPortalConfigurationReactivatedEventNotification,
+    )
     from stripe.events._v1_billing_portal_configuration_updated_event import (
         V1BillingPortalConfigurationUpdatedEventNotification,
     )
     from stripe.events._v1_billing_portal_session_created_event import (
         V1BillingPortalSessionCreatedEventNotification,
+    )
+    from stripe.events._v1_capability_active_event import (
+        V1CapabilityActiveEventNotification,
+    )
+    from stripe.events._v1_capability_inactive_event import (
+        V1CapabilityInactiveEventNotification,
+    )
+    from stripe.events._v1_capability_requirements_changed_event import (
+        V1CapabilityRequirementsChangedEventNotification,
+    )
+    from stripe.events._v1_capability_unrequested_event import (
+        V1CapabilityUnrequestedEventNotification,
     )
     from stripe.events._v1_capability_updated_event import (
         V1CapabilityUpdatedEventNotification,
@@ -85,8 +151,17 @@ if TYPE_CHECKING:
     from stripe.events._v1_cash_balance_funds_available_event import (
         V1CashBalanceFundsAvailableEventNotification,
     )
+    from stripe.events._v1_charge_balance_transaction_created_event import (
+        V1ChargeBalanceTransactionCreatedEventNotification,
+    )
     from stripe.events._v1_charge_captured_event import (
         V1ChargeCapturedEventNotification,
+    )
+    from stripe.events._v1_charge_dispute_appeal_needs_response_event import (
+        V1ChargeDisputeAppealNeedsResponseEventNotification,
+    )
+    from stripe.events._v1_charge_dispute_appeal_under_review_event import (
+        V1ChargeDisputeAppealUnderReviewEventNotification,
     )
     from stripe.events._v1_charge_dispute_closed_event import (
         V1ChargeDisputeClosedEventNotification,
@@ -94,14 +169,56 @@ if TYPE_CHECKING:
     from stripe.events._v1_charge_dispute_created_event import (
         V1ChargeDisputeCreatedEventNotification,
     )
+    from stripe.events._v1_charge_disputed_event import (
+        V1ChargeDisputedEventNotification,
+    )
+    from stripe.events._v1_charge_dispute_enhanced_eligibility_changed_event import (
+        V1ChargeDisputeEnhancedEligibilityChangedEventNotification,
+    )
+    from stripe.events._v1_charge_dispute_evidence_due_by_changed_event import (
+        V1ChargeDisputeEvidenceDueByChangedEventNotification,
+    )
     from stripe.events._v1_charge_dispute_funds_reinstated_event import (
         V1ChargeDisputeFundsReinstatedEventNotification,
     )
     from stripe.events._v1_charge_dispute_funds_withdrawn_event import (
         V1ChargeDisputeFundsWithdrawnEventNotification,
     )
+    from stripe.events._v1_charge_dispute_lost_event import (
+        V1ChargeDisputeLostEventNotification,
+    )
+    from stripe.events._v1_charge_dispute_needs_response_event import (
+        V1ChargeDisputeNeedsResponseEventNotification,
+    )
+    from stripe.events._v1_charge_dispute_prevented_event import (
+        V1ChargeDisputePreventedEventNotification,
+    )
+    from stripe.events._v1_charge_dispute_smart_disputes_available_event import (
+        V1ChargeDisputeSmartDisputesAvailableEventNotification,
+    )
+    from stripe.events._v1_charge_dispute_smart_disputes_requires_evidence_event import (
+        V1ChargeDisputeSmartDisputesRequiresEvidenceEventNotification,
+    )
+    from stripe.events._v1_charge_dispute_smart_disputes_unavailable_event import (
+        V1ChargeDisputeSmartDisputesUnavailableEventNotification,
+    )
+    from stripe.events._v1_charge_dispute_under_review_event import (
+        V1ChargeDisputeUnderReviewEventNotification,
+    )
     from stripe.events._v1_charge_dispute_updated_event import (
         V1ChargeDisputeUpdatedEventNotification,
+    )
+    from stripe.events._v1_charge_dispute_warning_closed_event import (
+        V1ChargeDisputeWarningClosedEventNotification,
+    )
+    from stripe.events._v1_charge_dispute_warning_needs_response_event import (
+        V1ChargeDisputeWarningNeedsResponseEventNotification,
+    )
+    from stripe.events._v1_charge_dispute_warning_under_review_event import (
+        V1ChargeDisputeWarningUnderReviewEventNotification,
+    )
+    from stripe.events._v1_charge_dispute_won_event import (
+        V1ChargeDisputeWonEventNotification,
     )
     from stripe.events._v1_charge_expired_event import (
         V1ChargeExpiredEventNotification,
@@ -109,8 +226,17 @@ if TYPE_CHECKING:
     from stripe.events._v1_charge_failed_event import (
         V1ChargeFailedEventNotification,
     )
+    from stripe.events._v1_charge_fraud_details_updated_event import (
+        V1ChargeFraudDetailsUpdatedEventNotification,
+    )
     from stripe.events._v1_charge_pending_event import (
         V1ChargePendingEventNotification,
+    )
+    from stripe.events._v1_charge_reauthorization_failed_event import (
+        V1ChargeReauthorizationFailedEventNotification,
+    )
+    from stripe.events._v1_charge_reauthorization_succeeded_event import (
+        V1ChargeReauthorizationSucceededEventNotification,
     )
     from stripe.events._v1_charge_refunded_event import (
         V1ChargeRefundedEventNotification,
@@ -132,6 +258,9 @@ if TYPE_CHECKING:
     )
     from stripe.events._v1_checkout_session_completed_event import (
         V1CheckoutSessionCompletedEventNotification,
+    )
+    from stripe.events._v1_checkout_session_created_event import (
+        V1CheckoutSessionCreatedEventNotification,
     )
     from stripe.events._v1_checkout_session_expired_event import (
         V1CheckoutSessionExpiredEventNotification,
@@ -175,14 +304,23 @@ if TYPE_CHECKING:
     from stripe.events._v1_credit_note_voided_event import (
         V1CreditNoteVoidedEventNotification,
     )
+    from stripe.events._v1_customer_address_changed_event import (
+        V1CustomerAddressChangedEventNotification,
+    )
     from stripe.events._v1_customer_cash_balance_transaction_created_event import (
         V1CustomerCashBalanceTransactionCreatedEventNotification,
     )
     from stripe.events._v1_customer_created_event import (
         V1CustomerCreatedEventNotification,
     )
+    from stripe.events._v1_customer_default_source_changed_event import (
+        V1CustomerDefaultSourceChangedEventNotification,
+    )
     from stripe.events._v1_customer_deleted_event import (
         V1CustomerDeletedEventNotification,
+    )
+    from stripe.events._v1_customer_delinquent_event import (
+        V1CustomerDelinquentEventNotification,
     )
     from stripe.events._v1_customer_discount_created_event import (
         V1CustomerDiscountCreatedEventNotification,
@@ -195,6 +333,33 @@ if TYPE_CHECKING:
     )
     from stripe.events._v1_customer_discount_updated_event import (
         V1CustomerDiscountUpdatedEventNotification,
+    )
+    from stripe.events._v1_customer_invoice_settings_changed_event import (
+        V1CustomerInvoiceSettingsChangedEventNotification,
+    )
+    from stripe.events._v1_customer_no_longer_delinquent_event import (
+        V1CustomerNoLongerDelinquentEventNotification,
+    )
+    from stripe.events._v1_customer_no_longer_tax_exempt_event import (
+        V1CustomerNoLongerTaxExemptEventNotification,
+    )
+    from stripe.events._v1_customer_source_errored_event import (
+        V1CustomerSourceErroredEventNotification,
+    )
+    from stripe.events._v1_customer_source_expiration_changed_event import (
+        V1CustomerSourceExpirationChangedEventNotification,
+    )
+    from stripe.events._v1_customer_source_tokenized_account_number_deactivated_event import (
+        V1CustomerSourceTokenizedAccountNumberDeactivatedEventNotification,
+    )
+    from stripe.events._v1_customer_source_validated_event import (
+        V1CustomerSourceValidatedEventNotification,
+    )
+    from stripe.events._v1_customer_source_verification_failed_event import (
+        V1CustomerSourceVerificationFailedEventNotification,
+    )
+    from stripe.events._v1_customer_source_verified_event import (
+        V1CustomerSourceVerifiedEventNotification,
     )
     from stripe.events._v1_customer_subscription_active_event import (
         V1CustomerSubscriptionActiveEventNotification,
@@ -247,6 +412,9 @@ if TYPE_CHECKING:
     from stripe.events._v1_customer_subscription_resumed_event import (
         V1CustomerSubscriptionResumedEventNotification,
     )
+    from stripe.events._v1_customer_subscription_trial_end_changed_event import (
+        V1CustomerSubscriptionTrialEndChangedEventNotification,
+    )
     from stripe.events._v1_customer_subscription_trialing_event import (
         V1CustomerSubscriptionTrialingEventNotification,
     )
@@ -259,14 +427,29 @@ if TYPE_CHECKING:
     from stripe.events._v1_customer_subscription_updated_event import (
         V1CustomerSubscriptionUpdatedEventNotification,
     )
+    from stripe.events._v1_customer_tax_exempt_event import (
+        V1CustomerTaxExemptEventNotification,
+    )
+    from stripe.events._v1_customer_tax_exempt_reverse_event import (
+        V1CustomerTaxExemptReverseEventNotification,
+    )
     from stripe.events._v1_customer_tax_id_created_event import (
         V1CustomerTaxIdCreatedEventNotification,
     )
     from stripe.events._v1_customer_tax_id_deleted_event import (
         V1CustomerTaxIdDeletedEventNotification,
     )
+    from stripe.events._v1_customer_tax_id_unavailable_event import (
+        V1CustomerTaxIdUnavailableEventNotification,
+    )
+    from stripe.events._v1_customer_tax_id_unverified_event import (
+        V1CustomerTaxIdUnverifiedEventNotification,
+    )
     from stripe.events._v1_customer_tax_id_updated_event import (
         V1CustomerTaxIdUpdatedEventNotification,
+    )
+    from stripe.events._v1_customer_tax_id_verified_event import (
+        V1CustomerTaxIdVerifiedEventNotification,
     )
     from stripe.events._v1_customer_updated_event import (
         V1CustomerUpdatedEventNotification,
@@ -460,23 +643,86 @@ if TYPE_CHECKING:
     from stripe.events._v1_invoice_will_be_due_event import (
         V1InvoiceWillBeDueEventNotification,
     )
+    from stripe.events._v1_issuing_authorization_closed_event import (
+        V1IssuingAuthorizationClosedEventNotification,
+    )
     from stripe.events._v1_issuing_authorization_created_event import (
         V1IssuingAuthorizationCreatedEventNotification,
     )
-    from stripe.events._v1_issuing_authorization_request_event import (
-        V1IssuingAuthorizationRequestEventNotification,
+    from stripe.events._v1_issuing_authorization_expired_event import (
+        V1IssuingAuthorizationExpiredEventNotification,
+    )
+    from stripe.events._v1_issuing_authorization_reversed_event import (
+        V1IssuingAuthorizationReversedEventNotification,
     )
     from stripe.events._v1_issuing_authorization_updated_event import (
         V1IssuingAuthorizationUpdatedEventNotification,
     )
+    from stripe.events._v1_issuing_card_activated_event import (
+        V1IssuingCardActivatedEventNotification,
+    )
+    from stripe.events._v1_issuing_card_canceled_event import (
+        V1IssuingCardCanceledEventNotification,
+    )
+    from stripe.events._v1_issuing_card_card_delivered_event import (
+        V1IssuingCardCardDeliveredEventNotification,
+    )
+    from stripe.events._v1_issuing_card_card_delivery_failed_event import (
+        V1IssuingCardCardDeliveryFailedEventNotification,
+    )
+    from stripe.events._v1_issuing_card_card_returned_event import (
+        V1IssuingCardCardReturnedEventNotification,
+    )
+    from stripe.events._v1_issuing_card_card_shipped_event import (
+        V1IssuingCardCardShippedEventNotification,
+    )
     from stripe.events._v1_issuing_card_created_event import (
         V1IssuingCardCreatedEventNotification,
+    )
+    from stripe.events._v1_issuing_card_deactivated_event import (
+        V1IssuingCardDeactivatedEventNotification,
+    )
+    from stripe.events._v1_issuing_cardholder_activated_event import (
+        V1IssuingCardholderActivatedEventNotification,
+    )
+    from stripe.events._v1_issuing_cardholder_billing_address_changed_event import (
+        V1IssuingCardholderBillingAddressChangedEventNotification,
+    )
+    from stripe.events._v1_issuing_cardholder_blocked_event import (
+        V1IssuingCardholderBlockedEventNotification,
     )
     from stripe.events._v1_issuing_cardholder_created_event import (
         V1IssuingCardholderCreatedEventNotification,
     )
+    from stripe.events._v1_issuing_cardholder_deactivated_event import (
+        V1IssuingCardholderDeactivatedEventNotification,
+    )
+    from stripe.events._v1_issuing_cardholder_requirements_changed_event import (
+        V1IssuingCardholderRequirementsChangedEventNotification,
+    )
+    from stripe.events._v1_issuing_cardholder_spending_controls_changed_event import (
+        V1IssuingCardholderSpendingControlsChangedEventNotification,
+    )
     from stripe.events._v1_issuing_cardholder_updated_event import (
         V1IssuingCardholderUpdatedEventNotification,
+    )
+    from stripe.events._v1_issuing_card_offline_pin_active_event import (
+        V1IssuingCardOfflinePinActiveEventNotification,
+    )
+    from stripe.events._v1_issuing_card_offline_pin_blocked_event import (
+        V1IssuingCardOfflinePinBlockedEventNotification,
+    )
+    from stripe.events._v1_issuing_card_offline_pin_updating_event import (
+        V1IssuingCardOfflinePinUpdatingEventNotification,
+    )
+    from stripe.events._v1_issuing_card_online_pin_active_event import (
+        V1IssuingCardOnlinePinActiveEventNotification,
+    )
+    from stripe.events._v1_issuing_card_online_pin_blocked_event import (
+        V1IssuingCardOnlinePinBlockedEventNotification,
+    )
+    from stripe.events._v1_issuing_card_replaced_event import (
+        V1IssuingCardReplacedEventNotification,
     )
     from stripe.events._v1_issuing_card_updated_event import (
         V1IssuingCardUpdatedEventNotification,
@@ -487,11 +733,17 @@ if TYPE_CHECKING:
     from stripe.events._v1_issuing_dispute_created_event import (
         V1IssuingDisputeCreatedEventNotification,
     )
+    from stripe.events._v1_issuing_dispute_expired_event import (
+        V1IssuingDisputeExpiredEventNotification,
+    )
     from stripe.events._v1_issuing_dispute_funds_reinstated_event import (
         V1IssuingDisputeFundsReinstatedEventNotification,
     )
     from stripe.events._v1_issuing_dispute_funds_rescinded_event import (
         V1IssuingDisputeFundsRescindedEventNotification,
+    )
+    from stripe.events._v1_issuing_dispute_lost_event import (
+        V1IssuingDisputeLostEventNotification,
     )
     from stripe.events._v1_issuing_dispute_submitted_event import (
         V1IssuingDisputeSubmittedEventNotification,
@@ -499,8 +751,14 @@ if TYPE_CHECKING:
     from stripe.events._v1_issuing_dispute_updated_event import (
         V1IssuingDisputeUpdatedEventNotification,
     )
+    from stripe.events._v1_issuing_dispute_won_event import (
+        V1IssuingDisputeWonEventNotification,
+    )
     from stripe.events._v1_issuing_personalization_design_activated_event import (
         V1IssuingPersonalizationDesignActivatedEventNotification,
+    )
+    from stripe.events._v1_issuing_personalization_design_created_event import (
+        V1IssuingPersonalizationDesignCreatedEventNotification,
     )
     from stripe.events._v1_issuing_personalization_design_deactivated_event import (
         V1IssuingPersonalizationDesignDeactivatedEventNotification,
@@ -511,8 +769,20 @@ if TYPE_CHECKING:
     from stripe.events._v1_issuing_personalization_design_updated_event import (
         V1IssuingPersonalizationDesignUpdatedEventNotification,
     )
+    from stripe.events._v1_issuing_token_activated_event import (
+        V1IssuingTokenActivatedEventNotification,
+    )
     from stripe.events._v1_issuing_token_created_event import (
         V1IssuingTokenCreatedEventNotification,
+    )
+    from stripe.events._v1_issuing_token_deleted_event import (
+        V1IssuingTokenDeletedEventNotification,
+    )
+    from stripe.events._v1_issuing_token_migrated_event import (
+        V1IssuingTokenMigratedEventNotification,
+    )
+    from stripe.events._v1_issuing_token_suspended_event import (
+        V1IssuingTokenSuspendedEventNotification,
     )
     from stripe.events._v1_issuing_token_updated_event import (
         V1IssuingTokenUpdatedEventNotification,
@@ -520,14 +790,62 @@ if TYPE_CHECKING:
     from stripe.events._v1_issuing_transaction_created_event import (
         V1IssuingTransactionCreatedEventNotification,
     )
+    from stripe.events._v1_issuing_transaction_dispute_linked_event import (
+        V1IssuingTransactionDisputeLinkedEventNotification,
+    )
     from stripe.events._v1_issuing_transaction_purchase_details_receipt_updated_event import (
         V1IssuingTransactionPurchaseDetailsReceiptUpdatedEventNotification,
     )
     from stripe.events._v1_issuing_transaction_updated_event import (
         V1IssuingTransactionUpdatedEventNotification,
     )
+    from stripe.events._v1_mandate_active_event import (
+        V1MandateActiveEventNotification,
+    )
+    from stripe.events._v1_mandate_inactive_event import (
+        V1MandateInactiveEventNotification,
+    )
+    from stripe.events._v1_mandate_pending_event import (
+        V1MandatePendingEventNotification,
+    )
     from stripe.events._v1_mandate_updated_event import (
         V1MandateUpdatedEventNotification,
+    )
+    from stripe.events._v1_payment_attempt_record_entry_anomalous_guaranteed_event import (
+        V1PaymentAttemptRecordEntryAnomalousGuaranteedEventNotification,
+    )
+    from stripe.events._v1_payment_attempt_record_entry_authenticated_event import (
+        V1PaymentAttemptRecordEntryAuthenticatedEventNotification,
+    )
+    from stripe.events._v1_payment_attempt_record_entry_authorized_event import (
+        V1PaymentAttemptRecordEntryAuthorizedEventNotification,
+    )
+    from stripe.events._v1_payment_attempt_record_entry_canceled_event import (
+        V1PaymentAttemptRecordEntryCanceledEventNotification,
+    )
+    from stripe.events._v1_payment_attempt_record_entry_capture_initiated_event import (
+        V1PaymentAttemptRecordEntryCaptureInitiatedEventNotification,
+    )
+    from stripe.events._v1_payment_attempt_record_entry_capture_settled_event import (
+        V1PaymentAttemptRecordEntryCaptureSettledEventNotification,
+    )
+    from stripe.events._v1_payment_attempt_record_entry_failed_event import (
+        V1PaymentAttemptRecordEntryFailedEventNotification,
+    )
+    from stripe.events._v1_payment_attempt_record_entry_guaranteed_event import (
+        V1PaymentAttemptRecordEntryGuaranteedEventNotification,
+    )
+    from stripe.events._v1_payment_attempt_record_entry_initiated_event import (
+        V1PaymentAttemptRecordEntryInitiatedEventNotification,
+    )
+    from stripe.events._v1_payment_attempt_record_entry_refunded_event import (
+        V1PaymentAttemptRecordEntryRefundedEventNotification,
+    )
+    from stripe.events._v1_payment_attempt_record_entry_refund_failed_event import (
+        V1PaymentAttemptRecordEntryRefundFailedEventNotification,
+    )
+    from stripe.events._v1_payment_attempt_record_entry_refund_initiated_event import (
+        V1PaymentAttemptRecordEntryRefundInitiatedEventNotification,
     )
     from stripe.events._v1_payment_intent_amount_capturable_updated_event import (
         V1PaymentIntentAmountCapturableUpdatedEventNotification,
@@ -550,20 +868,38 @@ if TYPE_CHECKING:
     from stripe.events._v1_payment_intent_requires_action_event import (
         V1PaymentIntentRequiresActionEventNotification,
     )
+    from stripe.events._v1_payment_intent_requires_capture_event import (
+        V1PaymentIntentRequiresCaptureEventNotification,
+    )
+    from stripe.events._v1_payment_intent_requires_reauthorization_event import (
+        V1PaymentIntentRequiresReauthorizationEventNotification,
+    )
     from stripe.events._v1_payment_intent_succeeded_event import (
         V1PaymentIntentSucceededEventNotification,
+    )
+    from stripe.events._v1_payment_link_activated_event import (
+        V1PaymentLinkActivatedEventNotification,
     )
     from stripe.events._v1_payment_link_created_event import (
         V1PaymentLinkCreatedEventNotification,
     )
+    from stripe.events._v1_payment_link_deactivated_event import (
+        V1PaymentLinkDeactivatedEventNotification,
+    )
     from stripe.events._v1_payment_link_updated_event import (
         V1PaymentLinkUpdatedEventNotification,
+    )
+    from stripe.events._v1_payment_method_allow_redisplay_changed_event import (
+        V1PaymentMethodAllowRedisplayChangedEventNotification,
     )
     from stripe.events._v1_payment_method_attached_event import (
         V1PaymentMethodAttachedEventNotification,
     )
     from stripe.events._v1_payment_method_automatically_updated_event import (
         V1PaymentMethodAutomaticallyUpdatedEventNotification,
+    )
+    from stripe.events._v1_payment_method_created_event import (
+        V1PaymentMethodCreatedEventNotification,
     )
     from stripe.events._v1_payment_method_detached_event import (
         V1PaymentMethodDetachedEventNotification,
@@ -580,6 +916,9 @@ if TYPE_CHECKING:
     from stripe.events._v1_payout_failed_event import (
         V1PayoutFailedEventNotification,
     )
+    from stripe.events._v1_payout_in_transit_event import (
+        V1PayoutInTransitEventNotification,
+    )
     from stripe.events._v1_payout_paid_event import (
         V1PayoutPaidEventNotification,
     )
@@ -589,11 +928,23 @@ if TYPE_CHECKING:
     from stripe.events._v1_payout_updated_event import (
         V1PayoutUpdatedEventNotification,
     )
+    from stripe.events._v1_person_address_changed_event import (
+        V1PersonAddressChangedEventNotification,
+    )
     from stripe.events._v1_person_created_event import (
         V1PersonCreatedEventNotification,
     )
     from stripe.events._v1_person_deleted_event import (
         V1PersonDeletedEventNotification,
+    )
+    from stripe.events._v1_person_id_number_changed_event import (
+        V1PersonIdNumberChangedEventNotification,
+    )
+    from stripe.events._v1_person_relationship_changed_event import (
+        V1PersonRelationshipChangedEventNotification,
+    )
+    from stripe.events._v1_person_requirements_changed_event import (
+        V1PersonRequirementsChangedEventNotification,
     )
     from stripe.events._v1_person_updated_event import (
         V1PersonUpdatedEventNotification,
@@ -670,11 +1021,17 @@ if TYPE_CHECKING:
     from stripe.events._v1_quote_finalized_event import (
         V1QuoteFinalizedEventNotification,
     )
+    from stripe.events._v1_radar_early_fraud_warning_actionable_changed_event import (
+        V1RadarEarlyFraudWarningActionableChangedEventNotification,
+    )
     from stripe.events._v1_radar_early_fraud_warning_created_event import (
         V1RadarEarlyFraudWarningCreatedEventNotification,
     )
     from stripe.events._v1_radar_early_fraud_warning_updated_event import (
         V1RadarEarlyFraudWarningUpdatedEventNotification,
+    )
+    from stripe.events._v1_refund_canceled_event import (
+        V1RefundCanceledEventNotification,
     )
     from stripe.events._v1_refund_created_event import (
         V1RefundCreatedEventNotification,
@@ -682,8 +1039,29 @@ if TYPE_CHECKING:
     from stripe.events._v1_refund_failed_event import (
         V1RefundFailedEventNotification,
     )
+    from stripe.events._v1_refund_pending_event import (
+        V1RefundPendingEventNotification,
+    )
+    from stripe.events._v1_refund_requires_action_event import (
+        V1RefundRequiresActionEventNotification,
+    )
+    from stripe.events._v1_refund_succeeded_event import (
+        V1RefundSucceededEventNotification,
+    )
     from stripe.events._v1_refund_updated_event import (
         V1RefundUpdatedEventNotification,
+    )
+    from stripe.events._v1_reporting_report_type_data_available_event import (
+        V1ReportingReportTypeDataAvailableEventNotification,
+    )
+    from stripe.events._v1_reserve_hold_release_schedule_changed_event import (
+        V1ReserveHoldReleaseScheduleChangedEventNotification,
+    )
+    from stripe.events._v1_reserve_plan_percent_changed_event import (
+        V1ReservePlanPercentChangedEventNotification,
+    )
+    from stripe.events._v1_review_approved_event import (
+        V1ReviewApprovedEventNotification,
     )
     from stripe.events._v1_review_closed_event import (
         V1ReviewClosedEventNotification,
@@ -697,8 +1075,17 @@ if TYPE_CHECKING:
     from stripe.events._v1_setup_intent_created_event import (
         V1SetupIntentCreatedEventNotification,
     )
+    from stripe.events._v1_setup_intent_processing_event import (
+        V1SetupIntentProcessingEventNotification,
+    )
     from stripe.events._v1_setup_intent_requires_action_event import (
         V1SetupIntentRequiresActionEventNotification,
+    )
+    from stripe.events._v1_setup_intent_requires_confirmation_event import (
+        V1SetupIntentRequiresConfirmationEventNotification,
+    )
+    from stripe.events._v1_setup_intent_requires_payment_method_event import (
+        V1SetupIntentRequiresPaymentMethodEventNotification,
     )
     from stripe.events._v1_setup_intent_setup_failed_event import (
         V1SetupIntentSetupFailedEventNotification,
@@ -715,11 +1102,35 @@ if TYPE_CHECKING:
     from stripe.events._v1_source_chargeable_event import (
         V1SourceChargeableEventNotification,
     )
+    from stripe.events._v1_source_consumed_event import (
+        V1SourceConsumedEventNotification,
+    )
     from stripe.events._v1_source_failed_event import (
         V1SourceFailedEventNotification,
     )
+    from stripe.events._v1_source_mandate_notification_pending_event import (
+        V1SourceMandateNotificationPendingEventNotification,
+    )
+    from stripe.events._v1_source_mandate_notification_submitted_event import (
+        V1SourceMandateNotificationSubmittedEventNotification,
+    )
+    from stripe.events._v1_source_mandate_revoked_event import (
+        V1SourceMandateRevokedEventNotification,
+    )
+    from stripe.events._v1_source_pending_event import (
+        V1SourcePendingEventNotification,
+    )
     from stripe.events._v1_source_refund_attributes_required_event import (
         V1SourceRefundAttributesRequiredEventNotification,
+    )
+    from stripe.events._v1_source_transaction_failed_event import (
+        V1SourceTransactionFailedEventNotification,
+    )
+    from stripe.events._v1_source_transaction_pending_event import (
+        V1SourceTransactionPendingEventNotification,
+    )
+    from stripe.events._v1_source_transaction_succeeded_event import (
+        V1SourceTransactionSucceededEventNotification,
     )
     from stripe.events._v1_subscription_schedule_aborted_event import (
         V1SubscriptionScheduleAbortedEventNotification,
@@ -748,6 +1159,9 @@ if TYPE_CHECKING:
     from stripe.events._v1_subscription_schedule_phase_removed_event import (
         V1SubscriptionSchedulePhaseRemovedEventNotification,
     )
+    from stripe.events._v1_subscription_schedule_phase_started_event import (
+        V1SubscriptionSchedulePhaseStartedEventNotification,
+    )
     from stripe.events._v1_subscription_schedule_phase_trial_end_changed_event import (
         V1SubscriptionSchedulePhaseTrialEndChangedEventNotification,
     )
@@ -757,11 +1171,23 @@ if TYPE_CHECKING:
     from stripe.events._v1_subscription_schedule_updated_event import (
         V1SubscriptionScheduleUpdatedEventNotification,
     )
+    from stripe.events._v1_tax_rate_activated_event import (
+        V1TaxRateActivatedEventNotification,
+    )
     from stripe.events._v1_tax_rate_created_event import (
         V1TaxRateCreatedEventNotification,
     )
+    from stripe.events._v1_tax_rate_deactivated_event import (
+        V1TaxRateDeactivatedEventNotification,
+    )
     from stripe.events._v1_tax_rate_updated_event import (
         V1TaxRateUpdatedEventNotification,
+    )
+    from stripe.events._v1_tax_settings_active_event import (
+        V1TaxSettingsActiveEventNotification,
+    )
+    from stripe.events._v1_tax_settings_pending_event import (
+        V1TaxSettingsPendingEventNotification,
     )
     from stripe.events._v1_tax_settings_updated_event import (
         V1TaxSettingsUpdatedEventNotification,
@@ -814,6 +1240,12 @@ if TYPE_CHECKING:
     from stripe.events._v1_transfer_updated_event import (
         V1TransferUpdatedEventNotification,
     )
+    from stripe.events._v1_treasury_received_debit_failed_event import (
+        V1TreasuryReceivedDebitFailedEventNotification,
+    )
+    from stripe.events._v1_treasury_received_debit_succeeded_event import (
+        V1TreasuryReceivedDebitSucceededEventNotification,
+    )
     from stripe.events._v2_commerce_product_catalog_imports_failed_event import (
         V2CommerceProductCatalogImportsFailedEventNotification,
     )
@@ -829,8 +1261,14 @@ if TYPE_CHECKING:
     from stripe.events._v2_core_account_closed_event import (
         V2CoreAccountClosedEventNotification,
     )
+    from stripe.events._v2_core_account_connected_event import (
+        V2CoreAccountConnectedEventNotification,
+    )
     from stripe.events._v2_core_account_created_event import (
         V2CoreAccountCreatedEventNotification,
+    )
+    from stripe.events._v2_core_account_disconnected_event import (
+        V2CoreAccountDisconnectedEventNotification,
     )
     from stripe.events._v2_core_account_including_configuration_customer_capability_status_updated_event import (
         V2CoreAccountIncludingConfigurationCustomerCapabilityStatusUpdatedEventNotification,
@@ -1000,6 +1438,15 @@ if TYPE_CHECKING:
     from stripe.events._v2_money_management_transaction_updated_event import (
         V2MoneyManagementTransactionUpdatedEventNotification,
     )
+    from stripe.events._v2_signals_account_evaluation_complete_event import (
+        V2SignalsAccountEvaluationCompleteEventNotification,
+    )
+    from stripe.events._v2_signals_account_signal_fraudulent_merchant_ready_event import (
+        V2SignalsAccountSignalFraudulentMerchantReadyEventNotification,
+    )
+    from stripe.events._v2_signals_account_signal_fraudulent_website_ready_event import (
+        V2SignalsAccountSignalFraudulentWebsiteReadyEventNotification,
+    )
 
 
 _V2_EVENT_CLASS_LOOKUP = {
@@ -1011,17 +1458,57 @@ _V2_EVENT_CLASS_LOOKUP = {
         "stripe.events._v1_account_application_deauthorized_event",
         "V1AccountApplicationDeauthorizedEvent",
     ),
+    "v1.account.business_type_changed": (
+        "stripe.events._v1_account_business_type_changed_event",
+        "V1AccountBusinessTypeChangedEvent",
+    ),
+    "v1.account.details_submitted": (
+        "stripe.events._v1_account_details_submitted_event",
+        "V1AccountDetailsSubmittedEvent",
+    ),
     "v1.account.external_account.created": (
         "stripe.events._v1_account_external_account_created_event",
         "V1AccountExternalAccountCreatedEvent",
+    ),
+    "v1.account.external_account.default_for_currency_changed": (
+        "stripe.events._v1_account_external_account_default_for_currency_changed_event",
+        "V1AccountExternalAccountDefaultForCurrencyChangedEvent",
     ),
     "v1.account.external_account.deleted": (
         "stripe.events._v1_account_external_account_deleted_event",
         "V1AccountExternalAccountDeletedEvent",
     ),
+    "v1.account.external_account.errored": (
+        "stripe.events._v1_account_external_account_errored_event",
+        "V1AccountExternalAccountErroredEvent",
+    ),
+    "v1.account.external_account.payout_method_added": (
+        "stripe.events._v1_account_external_account_payout_method_added_event",
+        "V1AccountExternalAccountPayoutMethodAddedEvent",
+    ),
+    "v1.account.external_account.payout_method_removed": (
+        "stripe.events._v1_account_external_account_payout_method_removed_event",
+        "V1AccountExternalAccountPayoutMethodRemovedEvent",
+    ),
+    "v1.account.external_account.tokenized_account_number_deactivated": (
+        "stripe.events._v1_account_external_account_tokenized_account_number_deactivated_event",
+        "V1AccountExternalAccountTokenizedAccountNumberDeactivatedEvent",
+    ),
     "v1.account.external_account.updated": (
         "stripe.events._v1_account_external_account_updated_event",
         "V1AccountExternalAccountUpdatedEvent",
+    ),
+    "v1.account.external_account.verification_failed": (
+        "stripe.events._v1_account_external_account_verification_failed_event",
+        "V1AccountExternalAccountVerificationFailedEvent",
+    ),
+    "v1.account.requirements_changed": (
+        "stripe.events._v1_account_requirements_changed_event",
+        "V1AccountRequirementsChangedEvent",
+    ),
+    "v1.account.tos_acceptance_changed": (
+        "stripe.events._v1_account_tos_acceptance_changed_event",
+        "V1AccountTosAcceptanceChangedEvent",
     ),
     "v1.account.updated": (
         "stripe.events._v1_account_updated_event",
@@ -1038,6 +1525,18 @@ _V2_EVENT_CLASS_LOOKUP = {
     "v1.application_fee.refund.updated": (
         "stripe.events._v1_application_fee_refund_updated_event",
         "V1ApplicationFeeRefundUpdatedEvent",
+    ),
+    "v1.apps.install.created": (
+        "stripe.events._v1_apps_install_created_event",
+        "V1AppsInstallCreatedEvent",
+    ),
+    "v1.apps.install.deleted": (
+        "stripe.events._v1_apps_install_deleted_event",
+        "V1AppsInstallDeletedEvent",
+    ),
+    "v1.apps.install.updated": (
+        "stripe.events._v1_apps_install_updated_event",
+        "V1AppsInstallUpdatedEvent",
     ),
     "v1.balance.available": (
         "stripe.events._v1_balance_available_event",
@@ -1059,9 +1558,17 @@ _V2_EVENT_CLASS_LOOKUP = {
         "stripe.events._v1_billing_credit_grant_created_event",
         "V1BillingCreditGrantCreatedEvent",
     ),
+    "v1.billing.credit_grant.expires_at_changed": (
+        "stripe.events._v1_billing_credit_grant_expires_at_changed_event",
+        "V1BillingCreditGrantExpiresAtChangedEvent",
+    ),
     "v1.billing.credit_grant.updated": (
         "stripe.events._v1_billing_credit_grant_updated_event",
         "V1BillingCreditGrantUpdatedEvent",
+    ),
+    "v1.billing.credit_grant.voided": (
+        "stripe.events._v1_billing_credit_grant_voided_event",
+        "V1BillingCreditGrantVoidedEvent",
     ),
     "v1.billing.meter.created": (
         "stripe.events._v1_billing_meter_created_event",
@@ -1091,6 +1598,18 @@ _V2_EVENT_CLASS_LOOKUP = {
         "stripe.events._v1_billing_portal_configuration_created_event",
         "V1BillingPortalConfigurationCreatedEvent",
     ),
+    "v1.billing_portal.configuration.deactivated": (
+        "stripe.events._v1_billing_portal_configuration_deactivated_event",
+        "V1BillingPortalConfigurationDeactivatedEvent",
+    ),
+    "v1.billing_portal.configuration.features_changed": (
+        "stripe.events._v1_billing_portal_configuration_features_changed_event",
+        "V1BillingPortalConfigurationFeaturesChangedEvent",
+    ),
+    "v1.billing_portal.configuration.reactivated": (
+        "stripe.events._v1_billing_portal_configuration_reactivated_event",
+        "V1BillingPortalConfigurationReactivatedEvent",
+    ),
     "v1.billing_portal.configuration.updated": (
         "stripe.events._v1_billing_portal_configuration_updated_event",
         "V1BillingPortalConfigurationUpdatedEvent",
@@ -1098,6 +1617,22 @@ _V2_EVENT_CLASS_LOOKUP = {
     "v1.billing_portal.session.created": (
         "stripe.events._v1_billing_portal_session_created_event",
         "V1BillingPortalSessionCreatedEvent",
+    ),
+    "v1.capability.active": (
+        "stripe.events._v1_capability_active_event",
+        "V1CapabilityActiveEvent",
+    ),
+    "v1.capability.inactive": (
+        "stripe.events._v1_capability_inactive_event",
+        "V1CapabilityInactiveEvent",
+    ),
+    "v1.capability.requirements_changed": (
+        "stripe.events._v1_capability_requirements_changed_event",
+        "V1CapabilityRequirementsChangedEvent",
+    ),
+    "v1.capability.unrequested": (
+        "stripe.events._v1_capability_unrequested_event",
+        "V1CapabilityUnrequestedEvent",
     ),
     "v1.capability.updated": (
         "stripe.events._v1_capability_updated_event",
@@ -1107,9 +1642,21 @@ _V2_EVENT_CLASS_LOOKUP = {
         "stripe.events._v1_cash_balance_funds_available_event",
         "V1CashBalanceFundsAvailableEvent",
     ),
+    "v1.charge.balance_transaction_created": (
+        "stripe.events._v1_charge_balance_transaction_created_event",
+        "V1ChargeBalanceTransactionCreatedEvent",
+    ),
     "v1.charge.captured": (
         "stripe.events._v1_charge_captured_event",
         "V1ChargeCapturedEvent",
+    ),
+    "v1.charge.dispute.appeal_needs_response": (
+        "stripe.events._v1_charge_dispute_appeal_needs_response_event",
+        "V1ChargeDisputeAppealNeedsResponseEvent",
+    ),
+    "v1.charge.dispute.appeal_under_review": (
+        "stripe.events._v1_charge_dispute_appeal_under_review_event",
+        "V1ChargeDisputeAppealUnderReviewEvent",
     ),
     "v1.charge.dispute.closed": (
         "stripe.events._v1_charge_dispute_closed_event",
@@ -1119,6 +1666,18 @@ _V2_EVENT_CLASS_LOOKUP = {
         "stripe.events._v1_charge_dispute_created_event",
         "V1ChargeDisputeCreatedEvent",
     ),
+    "v1.charge.disputed": (
+        "stripe.events._v1_charge_disputed_event",
+        "V1ChargeDisputedEvent",
+    ),
+    "v1.charge.dispute.enhanced_eligibility_changed": (
+        "stripe.events._v1_charge_dispute_enhanced_eligibility_changed_event",
+        "V1ChargeDisputeEnhancedEligibilityChangedEvent",
+    ),
+    "v1.charge.dispute.evidence_due_by_changed": (
+        "stripe.events._v1_charge_dispute_evidence_due_by_changed_event",
+        "V1ChargeDisputeEvidenceDueByChangedEvent",
+    ),
     "v1.charge.dispute.funds_reinstated": (
         "stripe.events._v1_charge_dispute_funds_reinstated_event",
         "V1ChargeDisputeFundsReinstatedEvent",
@@ -1127,9 +1686,53 @@ _V2_EVENT_CLASS_LOOKUP = {
         "stripe.events._v1_charge_dispute_funds_withdrawn_event",
         "V1ChargeDisputeFundsWithdrawnEvent",
     ),
+    "v1.charge.dispute.lost": (
+        "stripe.events._v1_charge_dispute_lost_event",
+        "V1ChargeDisputeLostEvent",
+    ),
+    "v1.charge.dispute.needs_response": (
+        "stripe.events._v1_charge_dispute_needs_response_event",
+        "V1ChargeDisputeNeedsResponseEvent",
+    ),
+    "v1.charge.dispute.prevented": (
+        "stripe.events._v1_charge_dispute_prevented_event",
+        "V1ChargeDisputePreventedEvent",
+    ),
+    "v1.charge.dispute.smart_disputes_available": (
+        "stripe.events._v1_charge_dispute_smart_disputes_available_event",
+        "V1ChargeDisputeSmartDisputesAvailableEvent",
+    ),
+    "v1.charge.dispute.smart_disputes_requires_evidence": (
+        "stripe.events._v1_charge_dispute_smart_disputes_requires_evidence_event",
+        "V1ChargeDisputeSmartDisputesRequiresEvidenceEvent",
+    ),
+    "v1.charge.dispute.smart_disputes_unavailable": (
+        "stripe.events._v1_charge_dispute_smart_disputes_unavailable_event",
+        "V1ChargeDisputeSmartDisputesUnavailableEvent",
+    ),
+    "v1.charge.dispute.under_review": (
+        "stripe.events._v1_charge_dispute_under_review_event",
+        "V1ChargeDisputeUnderReviewEvent",
+    ),
     "v1.charge.dispute.updated": (
         "stripe.events._v1_charge_dispute_updated_event",
         "V1ChargeDisputeUpdatedEvent",
+    ),
+    "v1.charge.dispute.warning_closed": (
+        "stripe.events._v1_charge_dispute_warning_closed_event",
+        "V1ChargeDisputeWarningClosedEvent",
+    ),
+    "v1.charge.dispute.warning_needs_response": (
+        "stripe.events._v1_charge_dispute_warning_needs_response_event",
+        "V1ChargeDisputeWarningNeedsResponseEvent",
+    ),
+    "v1.charge.dispute.warning_under_review": (
+        "stripe.events._v1_charge_dispute_warning_under_review_event",
+        "V1ChargeDisputeWarningUnderReviewEvent",
+    ),
+    "v1.charge.dispute.won": (
+        "stripe.events._v1_charge_dispute_won_event",
+        "V1ChargeDisputeWonEvent",
     ),
     "v1.charge.expired": (
         "stripe.events._v1_charge_expired_event",
@@ -1139,9 +1742,21 @@ _V2_EVENT_CLASS_LOOKUP = {
         "stripe.events._v1_charge_failed_event",
         "V1ChargeFailedEvent",
     ),
+    "v1.charge.fraud_details_updated": (
+        "stripe.events._v1_charge_fraud_details_updated_event",
+        "V1ChargeFraudDetailsUpdatedEvent",
+    ),
     "v1.charge.pending": (
         "stripe.events._v1_charge_pending_event",
         "V1ChargePendingEvent",
+    ),
+    "v1.charge.reauthorization_failed": (
+        "stripe.events._v1_charge_reauthorization_failed_event",
+        "V1ChargeReauthorizationFailedEvent",
+    ),
+    "v1.charge.reauthorization_succeeded": (
+        "stripe.events._v1_charge_reauthorization_succeeded_event",
+        "V1ChargeReauthorizationSucceededEvent",
     ),
     "v1.charge.refunded": (
         "stripe.events._v1_charge_refunded_event",
@@ -1170,6 +1785,10 @@ _V2_EVENT_CLASS_LOOKUP = {
     "v1.checkout.session.completed": (
         "stripe.events._v1_checkout_session_completed_event",
         "V1CheckoutSessionCompletedEvent",
+    ),
+    "v1.checkout.session.created": (
+        "stripe.events._v1_checkout_session_created_event",
+        "V1CheckoutSessionCreatedEvent",
     ),
     "v1.checkout.session.expired": (
         "stripe.events._v1_checkout_session_expired_event",
@@ -1227,6 +1846,10 @@ _V2_EVENT_CLASS_LOOKUP = {
         "stripe.events._v1_credit_note_voided_event",
         "V1CreditNoteVoidedEvent",
     ),
+    "v1.customer.address_changed": (
+        "stripe.events._v1_customer_address_changed_event",
+        "V1CustomerAddressChangedEvent",
+    ),
     "v1.customer_cash_balance_transaction.created": (
         "stripe.events._v1_customer_cash_balance_transaction_created_event",
         "V1CustomerCashBalanceTransactionCreatedEvent",
@@ -1235,9 +1858,17 @@ _V2_EVENT_CLASS_LOOKUP = {
         "stripe.events._v1_customer_created_event",
         "V1CustomerCreatedEvent",
     ),
+    "v1.customer.default_source_changed": (
+        "stripe.events._v1_customer_default_source_changed_event",
+        "V1CustomerDefaultSourceChangedEvent",
+    ),
     "v1.customer.deleted": (
         "stripe.events._v1_customer_deleted_event",
         "V1CustomerDeletedEvent",
+    ),
+    "v1.customer.delinquent": (
+        "stripe.events._v1_customer_delinquent_event",
+        "V1CustomerDelinquentEvent",
     ),
     "v1.customer.discount.created": (
         "stripe.events._v1_customer_discount_created_event",
@@ -1254,6 +1885,42 @@ _V2_EVENT_CLASS_LOOKUP = {
     "v1.customer.discount.updated": (
         "stripe.events._v1_customer_discount_updated_event",
         "V1CustomerDiscountUpdatedEvent",
+    ),
+    "v1.customer.invoice_settings_changed": (
+        "stripe.events._v1_customer_invoice_settings_changed_event",
+        "V1CustomerInvoiceSettingsChangedEvent",
+    ),
+    "v1.customer.no_longer_delinquent": (
+        "stripe.events._v1_customer_no_longer_delinquent_event",
+        "V1CustomerNoLongerDelinquentEvent",
+    ),
+    "v1.customer.no_longer_tax_exempt": (
+        "stripe.events._v1_customer_no_longer_tax_exempt_event",
+        "V1CustomerNoLongerTaxExemptEvent",
+    ),
+    "v1.customer.source.errored": (
+        "stripe.events._v1_customer_source_errored_event",
+        "V1CustomerSourceErroredEvent",
+    ),
+    "v1.customer.source.expiration_changed": (
+        "stripe.events._v1_customer_source_expiration_changed_event",
+        "V1CustomerSourceExpirationChangedEvent",
+    ),
+    "v1.customer.source.tokenized_account_number_deactivated": (
+        "stripe.events._v1_customer_source_tokenized_account_number_deactivated_event",
+        "V1CustomerSourceTokenizedAccountNumberDeactivatedEvent",
+    ),
+    "v1.customer.source.validated": (
+        "stripe.events._v1_customer_source_validated_event",
+        "V1CustomerSourceValidatedEvent",
+    ),
+    "v1.customer.source.verification_failed": (
+        "stripe.events._v1_customer_source_verification_failed_event",
+        "V1CustomerSourceVerificationFailedEvent",
+    ),
+    "v1.customer.source.verified": (
+        "stripe.events._v1_customer_source_verified_event",
+        "V1CustomerSourceVerifiedEvent",
     ),
     "v1.customer.subscription.active": (
         "stripe.events._v1_customer_subscription_active_event",
@@ -1323,6 +1990,10 @@ _V2_EVENT_CLASS_LOOKUP = {
         "stripe.events._v1_customer_subscription_resumed_event",
         "V1CustomerSubscriptionResumedEvent",
     ),
+    "v1.customer.subscription.trial_end_changed": (
+        "stripe.events._v1_customer_subscription_trial_end_changed_event",
+        "V1CustomerSubscriptionTrialEndChangedEvent",
+    ),
     "v1.customer.subscription.trialing": (
         "stripe.events._v1_customer_subscription_trialing_event",
         "V1CustomerSubscriptionTrialingEvent",
@@ -1339,6 +2010,14 @@ _V2_EVENT_CLASS_LOOKUP = {
         "stripe.events._v1_customer_subscription_updated_event",
         "V1CustomerSubscriptionUpdatedEvent",
     ),
+    "v1.customer.tax_exempt": (
+        "stripe.events._v1_customer_tax_exempt_event",
+        "V1CustomerTaxExemptEvent",
+    ),
+    "v1.customer.tax_exempt_reverse": (
+        "stripe.events._v1_customer_tax_exempt_reverse_event",
+        "V1CustomerTaxExemptReverseEvent",
+    ),
     "v1.customer.tax_id.created": (
         "stripe.events._v1_customer_tax_id_created_event",
         "V1CustomerTaxIdCreatedEvent",
@@ -1347,9 +2026,21 @@ _V2_EVENT_CLASS_LOOKUP = {
         "stripe.events._v1_customer_tax_id_deleted_event",
         "V1CustomerTaxIdDeletedEvent",
     ),
+    "v1.customer.tax_id.unavailable": (
+        "stripe.events._v1_customer_tax_id_unavailable_event",
+        "V1CustomerTaxIdUnavailableEvent",
+    ),
+    "v1.customer.tax_id.unverified": (
+        "stripe.events._v1_customer_tax_id_unverified_event",
+        "V1CustomerTaxIdUnverifiedEvent",
+    ),
     "v1.customer.tax_id.updated": (
         "stripe.events._v1_customer_tax_id_updated_event",
         "V1CustomerTaxIdUpdatedEvent",
+    ),
+    "v1.customer.tax_id.verified": (
+        "stripe.events._v1_customer_tax_id_verified_event",
+        "V1CustomerTaxIdVerifiedEvent",
     ),
     "v1.customer.updated": (
         "stripe.events._v1_customer_updated_event",
@@ -1607,29 +2298,113 @@ _V2_EVENT_CLASS_LOOKUP = {
         "stripe.events._v1_invoice_will_be_due_event",
         "V1InvoiceWillBeDueEvent",
     ),
+    "v1.issuing_authorization.closed": (
+        "stripe.events._v1_issuing_authorization_closed_event",
+        "V1IssuingAuthorizationClosedEvent",
+    ),
     "v1.issuing_authorization.created": (
         "stripe.events._v1_issuing_authorization_created_event",
         "V1IssuingAuthorizationCreatedEvent",
     ),
-    "v1.issuing_authorization.request": (
-        "stripe.events._v1_issuing_authorization_request_event",
-        "V1IssuingAuthorizationRequestEvent",
+    "v1.issuing_authorization.expired": (
+        "stripe.events._v1_issuing_authorization_expired_event",
+        "V1IssuingAuthorizationExpiredEvent",
+    ),
+    "v1.issuing_authorization.reversed": (
+        "stripe.events._v1_issuing_authorization_reversed_event",
+        "V1IssuingAuthorizationReversedEvent",
     ),
     "v1.issuing_authorization.updated": (
         "stripe.events._v1_issuing_authorization_updated_event",
         "V1IssuingAuthorizationUpdatedEvent",
     ),
+    "v1.issuing_card.activated": (
+        "stripe.events._v1_issuing_card_activated_event",
+        "V1IssuingCardActivatedEvent",
+    ),
+    "v1.issuing_card.canceled": (
+        "stripe.events._v1_issuing_card_canceled_event",
+        "V1IssuingCardCanceledEvent",
+    ),
+    "v1.issuing_card.card_delivered": (
+        "stripe.events._v1_issuing_card_card_delivered_event",
+        "V1IssuingCardCardDeliveredEvent",
+    ),
+    "v1.issuing_card.card_delivery_failed": (
+        "stripe.events._v1_issuing_card_card_delivery_failed_event",
+        "V1IssuingCardCardDeliveryFailedEvent",
+    ),
+    "v1.issuing_card.card_returned": (
+        "stripe.events._v1_issuing_card_card_returned_event",
+        "V1IssuingCardCardReturnedEvent",
+    ),
+    "v1.issuing_card.card_shipped": (
+        "stripe.events._v1_issuing_card_card_shipped_event",
+        "V1IssuingCardCardShippedEvent",
+    ),
     "v1.issuing_card.created": (
         "stripe.events._v1_issuing_card_created_event",
         "V1IssuingCardCreatedEvent",
+    ),
+    "v1.issuing_card.deactivated": (
+        "stripe.events._v1_issuing_card_deactivated_event",
+        "V1IssuingCardDeactivatedEvent",
+    ),
+    "v1.issuing_cardholder.activated": (
+        "stripe.events._v1_issuing_cardholder_activated_event",
+        "V1IssuingCardholderActivatedEvent",
+    ),
+    "v1.issuing_cardholder.billing_address_changed": (
+        "stripe.events._v1_issuing_cardholder_billing_address_changed_event",
+        "V1IssuingCardholderBillingAddressChangedEvent",
+    ),
+    "v1.issuing_cardholder.blocked": (
+        "stripe.events._v1_issuing_cardholder_blocked_event",
+        "V1IssuingCardholderBlockedEvent",
     ),
     "v1.issuing_cardholder.created": (
         "stripe.events._v1_issuing_cardholder_created_event",
         "V1IssuingCardholderCreatedEvent",
     ),
+    "v1.issuing_cardholder.deactivated": (
+        "stripe.events._v1_issuing_cardholder_deactivated_event",
+        "V1IssuingCardholderDeactivatedEvent",
+    ),
+    "v1.issuing_cardholder.requirements_changed": (
+        "stripe.events._v1_issuing_cardholder_requirements_changed_event",
+        "V1IssuingCardholderRequirementsChangedEvent",
+    ),
+    "v1.issuing_cardholder.spending_controls_changed": (
+        "stripe.events._v1_issuing_cardholder_spending_controls_changed_event",
+        "V1IssuingCardholderSpendingControlsChangedEvent",
+    ),
     "v1.issuing_cardholder.updated": (
         "stripe.events._v1_issuing_cardholder_updated_event",
         "V1IssuingCardholderUpdatedEvent",
+    ),
+    "v1.issuing_card.offline_pin_active": (
+        "stripe.events._v1_issuing_card_offline_pin_active_event",
+        "V1IssuingCardOfflinePinActiveEvent",
+    ),
+    "v1.issuing_card.offline_pin_blocked": (
+        "stripe.events._v1_issuing_card_offline_pin_blocked_event",
+        "V1IssuingCardOfflinePinBlockedEvent",
+    ),
+    "v1.issuing_card.offline_pin_updating": (
+        "stripe.events._v1_issuing_card_offline_pin_updating_event",
+        "V1IssuingCardOfflinePinUpdatingEvent",
+    ),
+    "v1.issuing_card.online_pin_active": (
+        "stripe.events._v1_issuing_card_online_pin_active_event",
+        "V1IssuingCardOnlinePinActiveEvent",
+    ),
+    "v1.issuing_card.online_pin_blocked": (
+        "stripe.events._v1_issuing_card_online_pin_blocked_event",
+        "V1IssuingCardOnlinePinBlockedEvent",
+    ),
+    "v1.issuing_card.replaced": (
+        "stripe.events._v1_issuing_card_replaced_event",
+        "V1IssuingCardReplacedEvent",
     ),
     "v1.issuing_card.updated": (
         "stripe.events._v1_issuing_card_updated_event",
@@ -1643,6 +2418,10 @@ _V2_EVENT_CLASS_LOOKUP = {
         "stripe.events._v1_issuing_dispute_created_event",
         "V1IssuingDisputeCreatedEvent",
     ),
+    "v1.issuing_dispute.expired": (
+        "stripe.events._v1_issuing_dispute_expired_event",
+        "V1IssuingDisputeExpiredEvent",
+    ),
     "v1.issuing_dispute.funds_reinstated": (
         "stripe.events._v1_issuing_dispute_funds_reinstated_event",
         "V1IssuingDisputeFundsReinstatedEvent",
@@ -1650,6 +2429,10 @@ _V2_EVENT_CLASS_LOOKUP = {
     "v1.issuing_dispute.funds_rescinded": (
         "stripe.events._v1_issuing_dispute_funds_rescinded_event",
         "V1IssuingDisputeFundsRescindedEvent",
+    ),
+    "v1.issuing_dispute.lost": (
+        "stripe.events._v1_issuing_dispute_lost_event",
+        "V1IssuingDisputeLostEvent",
     ),
     "v1.issuing_dispute.submitted": (
         "stripe.events._v1_issuing_dispute_submitted_event",
@@ -1659,9 +2442,17 @@ _V2_EVENT_CLASS_LOOKUP = {
         "stripe.events._v1_issuing_dispute_updated_event",
         "V1IssuingDisputeUpdatedEvent",
     ),
+    "v1.issuing_dispute.won": (
+        "stripe.events._v1_issuing_dispute_won_event",
+        "V1IssuingDisputeWonEvent",
+    ),
     "v1.issuing_personalization_design.activated": (
         "stripe.events._v1_issuing_personalization_design_activated_event",
         "V1IssuingPersonalizationDesignActivatedEvent",
+    ),
+    "v1.issuing_personalization_design.created": (
+        "stripe.events._v1_issuing_personalization_design_created_event",
+        "V1IssuingPersonalizationDesignCreatedEvent",
     ),
     "v1.issuing_personalization_design.deactivated": (
         "stripe.events._v1_issuing_personalization_design_deactivated_event",
@@ -1675,9 +2466,25 @@ _V2_EVENT_CLASS_LOOKUP = {
         "stripe.events._v1_issuing_personalization_design_updated_event",
         "V1IssuingPersonalizationDesignUpdatedEvent",
     ),
+    "v1.issuing_token.activated": (
+        "stripe.events._v1_issuing_token_activated_event",
+        "V1IssuingTokenActivatedEvent",
+    ),
     "v1.issuing_token.created": (
         "stripe.events._v1_issuing_token_created_event",
         "V1IssuingTokenCreatedEvent",
+    ),
+    "v1.issuing_token.deleted": (
+        "stripe.events._v1_issuing_token_deleted_event",
+        "V1IssuingTokenDeletedEvent",
+    ),
+    "v1.issuing_token.migrated": (
+        "stripe.events._v1_issuing_token_migrated_event",
+        "V1IssuingTokenMigratedEvent",
+    ),
+    "v1.issuing_token.suspended": (
+        "stripe.events._v1_issuing_token_suspended_event",
+        "V1IssuingTokenSuspendedEvent",
     ),
     "v1.issuing_token.updated": (
         "stripe.events._v1_issuing_token_updated_event",
@@ -1687,6 +2494,10 @@ _V2_EVENT_CLASS_LOOKUP = {
         "stripe.events._v1_issuing_transaction_created_event",
         "V1IssuingTransactionCreatedEvent",
     ),
+    "v1.issuing_transaction.dispute_linked": (
+        "stripe.events._v1_issuing_transaction_dispute_linked_event",
+        "V1IssuingTransactionDisputeLinkedEvent",
+    ),
     "v1.issuing_transaction.purchase_details_receipt_updated": (
         "stripe.events._v1_issuing_transaction_purchase_details_receipt_updated_event",
         "V1IssuingTransactionPurchaseDetailsReceiptUpdatedEvent",
@@ -1695,9 +2506,69 @@ _V2_EVENT_CLASS_LOOKUP = {
         "stripe.events._v1_issuing_transaction_updated_event",
         "V1IssuingTransactionUpdatedEvent",
     ),
+    "v1.mandate.active": (
+        "stripe.events._v1_mandate_active_event",
+        "V1MandateActiveEvent",
+    ),
+    "v1.mandate.inactive": (
+        "stripe.events._v1_mandate_inactive_event",
+        "V1MandateInactiveEvent",
+    ),
+    "v1.mandate.pending": (
+        "stripe.events._v1_mandate_pending_event",
+        "V1MandatePendingEvent",
+    ),
     "v1.mandate.updated": (
         "stripe.events._v1_mandate_updated_event",
         "V1MandateUpdatedEvent",
+    ),
+    "v1.payment_attempt_record_entry.anomalous_guaranteed": (
+        "stripe.events._v1_payment_attempt_record_entry_anomalous_guaranteed_event",
+        "V1PaymentAttemptRecordEntryAnomalousGuaranteedEvent",
+    ),
+    "v1.payment_attempt_record_entry.authenticated": (
+        "stripe.events._v1_payment_attempt_record_entry_authenticated_event",
+        "V1PaymentAttemptRecordEntryAuthenticatedEvent",
+    ),
+    "v1.payment_attempt_record_entry.authorized": (
+        "stripe.events._v1_payment_attempt_record_entry_authorized_event",
+        "V1PaymentAttemptRecordEntryAuthorizedEvent",
+    ),
+    "v1.payment_attempt_record_entry.canceled": (
+        "stripe.events._v1_payment_attempt_record_entry_canceled_event",
+        "V1PaymentAttemptRecordEntryCanceledEvent",
+    ),
+    "v1.payment_attempt_record_entry.capture_initiated": (
+        "stripe.events._v1_payment_attempt_record_entry_capture_initiated_event",
+        "V1PaymentAttemptRecordEntryCaptureInitiatedEvent",
+    ),
+    "v1.payment_attempt_record_entry.capture_settled": (
+        "stripe.events._v1_payment_attempt_record_entry_capture_settled_event",
+        "V1PaymentAttemptRecordEntryCaptureSettledEvent",
+    ),
+    "v1.payment_attempt_record_entry.failed": (
+        "stripe.events._v1_payment_attempt_record_entry_failed_event",
+        "V1PaymentAttemptRecordEntryFailedEvent",
+    ),
+    "v1.payment_attempt_record_entry.guaranteed": (
+        "stripe.events._v1_payment_attempt_record_entry_guaranteed_event",
+        "V1PaymentAttemptRecordEntryGuaranteedEvent",
+    ),
+    "v1.payment_attempt_record_entry.initiated": (
+        "stripe.events._v1_payment_attempt_record_entry_initiated_event",
+        "V1PaymentAttemptRecordEntryInitiatedEvent",
+    ),
+    "v1.payment_attempt_record_entry.refunded": (
+        "stripe.events._v1_payment_attempt_record_entry_refunded_event",
+        "V1PaymentAttemptRecordEntryRefundedEvent",
+    ),
+    "v1.payment_attempt_record_entry.refund_failed": (
+        "stripe.events._v1_payment_attempt_record_entry_refund_failed_event",
+        "V1PaymentAttemptRecordEntryRefundFailedEvent",
+    ),
+    "v1.payment_attempt_record_entry.refund_initiated": (
+        "stripe.events._v1_payment_attempt_record_entry_refund_initiated_event",
+        "V1PaymentAttemptRecordEntryRefundInitiatedEvent",
     ),
     "v1.payment_intent.amount_capturable_updated": (
         "stripe.events._v1_payment_intent_amount_capturable_updated_event",
@@ -1727,17 +2598,37 @@ _V2_EVENT_CLASS_LOOKUP = {
         "stripe.events._v1_payment_intent_requires_action_event",
         "V1PaymentIntentRequiresActionEvent",
     ),
+    "v1.payment_intent.requires_capture": (
+        "stripe.events._v1_payment_intent_requires_capture_event",
+        "V1PaymentIntentRequiresCaptureEvent",
+    ),
+    "v1.payment_intent.requires_reauthorization": (
+        "stripe.events._v1_payment_intent_requires_reauthorization_event",
+        "V1PaymentIntentRequiresReauthorizationEvent",
+    ),
     "v1.payment_intent.succeeded": (
         "stripe.events._v1_payment_intent_succeeded_event",
         "V1PaymentIntentSucceededEvent",
+    ),
+    "v1.payment_link.activated": (
+        "stripe.events._v1_payment_link_activated_event",
+        "V1PaymentLinkActivatedEvent",
     ),
     "v1.payment_link.created": (
         "stripe.events._v1_payment_link_created_event",
         "V1PaymentLinkCreatedEvent",
     ),
+    "v1.payment_link.deactivated": (
+        "stripe.events._v1_payment_link_deactivated_event",
+        "V1PaymentLinkDeactivatedEvent",
+    ),
     "v1.payment_link.updated": (
         "stripe.events._v1_payment_link_updated_event",
         "V1PaymentLinkUpdatedEvent",
+    ),
+    "v1.payment_method.allow_redisplay_changed": (
+        "stripe.events._v1_payment_method_allow_redisplay_changed_event",
+        "V1PaymentMethodAllowRedisplayChangedEvent",
     ),
     "v1.payment_method.attached": (
         "stripe.events._v1_payment_method_attached_event",
@@ -1746,6 +2637,10 @@ _V2_EVENT_CLASS_LOOKUP = {
     "v1.payment_method.automatically_updated": (
         "stripe.events._v1_payment_method_automatically_updated_event",
         "V1PaymentMethodAutomaticallyUpdatedEvent",
+    ),
+    "v1.payment_method.created": (
+        "stripe.events._v1_payment_method_created_event",
+        "V1PaymentMethodCreatedEvent",
     ),
     "v1.payment_method.detached": (
         "stripe.events._v1_payment_method_detached_event",
@@ -1767,6 +2662,10 @@ _V2_EVENT_CLASS_LOOKUP = {
         "stripe.events._v1_payout_failed_event",
         "V1PayoutFailedEvent",
     ),
+    "v1.payout.in_transit": (
+        "stripe.events._v1_payout_in_transit_event",
+        "V1PayoutInTransitEvent",
+    ),
     "v1.payout.paid": (
         "stripe.events._v1_payout_paid_event",
         "V1PayoutPaidEvent",
@@ -1779,6 +2678,10 @@ _V2_EVENT_CLASS_LOOKUP = {
         "stripe.events._v1_payout_updated_event",
         "V1PayoutUpdatedEvent",
     ),
+    "v1.person.address_changed": (
+        "stripe.events._v1_person_address_changed_event",
+        "V1PersonAddressChangedEvent",
+    ),
     "v1.person.created": (
         "stripe.events._v1_person_created_event",
         "V1PersonCreatedEvent",
@@ -1786,6 +2689,18 @@ _V2_EVENT_CLASS_LOOKUP = {
     "v1.person.deleted": (
         "stripe.events._v1_person_deleted_event",
         "V1PersonDeletedEvent",
+    ),
+    "v1.person.id_number_changed": (
+        "stripe.events._v1_person_id_number_changed_event",
+        "V1PersonIdNumberChangedEvent",
+    ),
+    "v1.person.relationship_changed": (
+        "stripe.events._v1_person_relationship_changed_event",
+        "V1PersonRelationshipChangedEvent",
+    ),
+    "v1.person.requirements_changed": (
+        "stripe.events._v1_person_requirements_changed_event",
+        "V1PersonRequirementsChangedEvent",
     ),
     "v1.person.updated": (
         "stripe.events._v1_person_updated_event",
@@ -1887,6 +2802,10 @@ _V2_EVENT_CLASS_LOOKUP = {
         "stripe.events._v1_quote_finalized_event",
         "V1QuoteFinalizedEvent",
     ),
+    "v1.radar.early_fraud_warning.actionable_changed": (
+        "stripe.events._v1_radar_early_fraud_warning_actionable_changed_event",
+        "V1RadarEarlyFraudWarningActionableChangedEvent",
+    ),
     "v1.radar.early_fraud_warning.created": (
         "stripe.events._v1_radar_early_fraud_warning_created_event",
         "V1RadarEarlyFraudWarningCreatedEvent",
@@ -1894,6 +2813,10 @@ _V2_EVENT_CLASS_LOOKUP = {
     "v1.radar.early_fraud_warning.updated": (
         "stripe.events._v1_radar_early_fraud_warning_updated_event",
         "V1RadarEarlyFraudWarningUpdatedEvent",
+    ),
+    "v1.refund.canceled": (
+        "stripe.events._v1_refund_canceled_event",
+        "V1RefundCanceledEvent",
     ),
     "v1.refund.created": (
         "stripe.events._v1_refund_created_event",
@@ -1903,9 +2826,37 @@ _V2_EVENT_CLASS_LOOKUP = {
         "stripe.events._v1_refund_failed_event",
         "V1RefundFailedEvent",
     ),
+    "v1.refund.pending": (
+        "stripe.events._v1_refund_pending_event",
+        "V1RefundPendingEvent",
+    ),
+    "v1.refund.requires_action": (
+        "stripe.events._v1_refund_requires_action_event",
+        "V1RefundRequiresActionEvent",
+    ),
+    "v1.refund.succeeded": (
+        "stripe.events._v1_refund_succeeded_event",
+        "V1RefundSucceededEvent",
+    ),
     "v1.refund.updated": (
         "stripe.events._v1_refund_updated_event",
         "V1RefundUpdatedEvent",
+    ),
+    "v1.reporting.report_type.data_available": (
+        "stripe.events._v1_reporting_report_type_data_available_event",
+        "V1ReportingReportTypeDataAvailableEvent",
+    ),
+    "v1.reserve.hold.release_schedule_changed": (
+        "stripe.events._v1_reserve_hold_release_schedule_changed_event",
+        "V1ReserveHoldReleaseScheduleChangedEvent",
+    ),
+    "v1.reserve.plan.percent_changed": (
+        "stripe.events._v1_reserve_plan_percent_changed_event",
+        "V1ReservePlanPercentChangedEvent",
+    ),
+    "v1.review.approved": (
+        "stripe.events._v1_review_approved_event",
+        "V1ReviewApprovedEvent",
     ),
     "v1.review.closed": (
         "stripe.events._v1_review_closed_event",
@@ -1923,9 +2874,21 @@ _V2_EVENT_CLASS_LOOKUP = {
         "stripe.events._v1_setup_intent_created_event",
         "V1SetupIntentCreatedEvent",
     ),
+    "v1.setup_intent.processing": (
+        "stripe.events._v1_setup_intent_processing_event",
+        "V1SetupIntentProcessingEvent",
+    ),
     "v1.setup_intent.requires_action": (
         "stripe.events._v1_setup_intent_requires_action_event",
         "V1SetupIntentRequiresActionEvent",
+    ),
+    "v1.setup_intent.requires_confirmation": (
+        "stripe.events._v1_setup_intent_requires_confirmation_event",
+        "V1SetupIntentRequiresConfirmationEvent",
+    ),
+    "v1.setup_intent.requires_payment_method": (
+        "stripe.events._v1_setup_intent_requires_payment_method_event",
+        "V1SetupIntentRequiresPaymentMethodEvent",
     ),
     "v1.setup_intent.setup_failed": (
         "stripe.events._v1_setup_intent_setup_failed_event",
@@ -1947,13 +2910,45 @@ _V2_EVENT_CLASS_LOOKUP = {
         "stripe.events._v1_source_chargeable_event",
         "V1SourceChargeableEvent",
     ),
+    "v1.source.consumed": (
+        "stripe.events._v1_source_consumed_event",
+        "V1SourceConsumedEvent",
+    ),
     "v1.source.failed": (
         "stripe.events._v1_source_failed_event",
         "V1SourceFailedEvent",
     ),
+    "v1.source.mandate_notification.pending": (
+        "stripe.events._v1_source_mandate_notification_pending_event",
+        "V1SourceMandateNotificationPendingEvent",
+    ),
+    "v1.source.mandate_notification.submitted": (
+        "stripe.events._v1_source_mandate_notification_submitted_event",
+        "V1SourceMandateNotificationSubmittedEvent",
+    ),
+    "v1.source.mandate_revoked": (
+        "stripe.events._v1_source_mandate_revoked_event",
+        "V1SourceMandateRevokedEvent",
+    ),
+    "v1.source.pending": (
+        "stripe.events._v1_source_pending_event",
+        "V1SourcePendingEvent",
+    ),
     "v1.source.refund_attributes_required": (
         "stripe.events._v1_source_refund_attributes_required_event",
         "V1SourceRefundAttributesRequiredEvent",
+    ),
+    "v1.source.transaction.failed": (
+        "stripe.events._v1_source_transaction_failed_event",
+        "V1SourceTransactionFailedEvent",
+    ),
+    "v1.source.transaction.pending": (
+        "stripe.events._v1_source_transaction_pending_event",
+        "V1SourceTransactionPendingEvent",
+    ),
+    "v1.source.transaction.succeeded": (
+        "stripe.events._v1_source_transaction_succeeded_event",
+        "V1SourceTransactionSucceededEvent",
     ),
     "v1.subscription_schedule.aborted": (
         "stripe.events._v1_subscription_schedule_aborted_event",
@@ -1991,6 +2986,10 @@ _V2_EVENT_CLASS_LOOKUP = {
         "stripe.events._v1_subscription_schedule_phase_removed_event",
         "V1SubscriptionSchedulePhaseRemovedEvent",
     ),
+    "v1.subscription_schedule.phase_started": (
+        "stripe.events._v1_subscription_schedule_phase_started_event",
+        "V1SubscriptionSchedulePhaseStartedEvent",
+    ),
     "v1.subscription_schedule.phase_trial_end_changed": (
         "stripe.events._v1_subscription_schedule_phase_trial_end_changed_event",
         "V1SubscriptionSchedulePhaseTrialEndChangedEvent",
@@ -2003,13 +3002,29 @@ _V2_EVENT_CLASS_LOOKUP = {
         "stripe.events._v1_subscription_schedule_updated_event",
         "V1SubscriptionScheduleUpdatedEvent",
     ),
+    "v1.tax_rate.activated": (
+        "stripe.events._v1_tax_rate_activated_event",
+        "V1TaxRateActivatedEvent",
+    ),
     "v1.tax_rate.created": (
         "stripe.events._v1_tax_rate_created_event",
         "V1TaxRateCreatedEvent",
     ),
+    "v1.tax_rate.deactivated": (
+        "stripe.events._v1_tax_rate_deactivated_event",
+        "V1TaxRateDeactivatedEvent",
+    ),
     "v1.tax_rate.updated": (
         "stripe.events._v1_tax_rate_updated_event",
         "V1TaxRateUpdatedEvent",
+    ),
+    "v1.tax.settings.active": (
+        "stripe.events._v1_tax_settings_active_event",
+        "V1TaxSettingsActiveEvent",
+    ),
+    "v1.tax.settings.pending": (
+        "stripe.events._v1_tax_settings_pending_event",
+        "V1TaxSettingsPendingEvent",
     ),
     "v1.tax.settings.updated": (
         "stripe.events._v1_tax_settings_updated_event",
@@ -2079,6 +3094,14 @@ _V2_EVENT_CLASS_LOOKUP = {
         "stripe.events._v1_transfer_updated_event",
         "V1TransferUpdatedEvent",
     ),
+    "v1.treasury.received_debit.failed": (
+        "stripe.events._v1_treasury_received_debit_failed_event",
+        "V1TreasuryReceivedDebitFailedEvent",
+    ),
+    "v1.treasury.received_debit.succeeded": (
+        "stripe.events._v1_treasury_received_debit_succeeded_event",
+        "V1TreasuryReceivedDebitSucceededEvent",
+    ),
     "v2.commerce.product_catalog.imports.failed": (
         "stripe.events._v2_commerce_product_catalog_imports_failed_event",
         "V2CommerceProductCatalogImportsFailedEvent",
@@ -2099,9 +3122,17 @@ _V2_EVENT_CLASS_LOOKUP = {
         "stripe.events._v2_core_account_closed_event",
         "V2CoreAccountClosedEvent",
     ),
+    "v2.core.account.connected": (
+        "stripe.events._v2_core_account_connected_event",
+        "V2CoreAccountConnectedEvent",
+    ),
     "v2.core.account.created": (
         "stripe.events._v2_core_account_created_event",
         "V2CoreAccountCreatedEvent",
+    ),
+    "v2.core.account.disconnected": (
+        "stripe.events._v2_core_account_disconnected_event",
+        "V2CoreAccountDisconnectedEvent",
     ),
     "v2.core.account[configuration.customer].capability_status_updated": (
         "stripe.events._v2_core_account_including_configuration_customer_capability_status_updated_event",
@@ -2327,6 +3358,18 @@ _V2_EVENT_CLASS_LOOKUP = {
         "stripe.events._v2_money_management_transaction_updated_event",
         "V2MoneyManagementTransactionUpdatedEvent",
     ),
+    "v2.signals.account_evaluation.complete": (
+        "stripe.events._v2_signals_account_evaluation_complete_event",
+        "V2SignalsAccountEvaluationCompleteEvent",
+    ),
+    "v2.signals.account_signal.fraudulent_merchant_ready": (
+        "stripe.events._v2_signals_account_signal_fraudulent_merchant_ready_event",
+        "V2SignalsAccountSignalFraudulentMerchantReadyEvent",
+    ),
+    "v2.signals.account_signal.fraudulent_website_ready": (
+        "stripe.events._v2_signals_account_signal_fraudulent_website_ready_event",
+        "V2SignalsAccountSignalFraudulentWebsiteReadyEvent",
+    ),
 }
 
 
@@ -2350,17 +3393,57 @@ _V2_EVENT_NOTIFICATION_CLASS_LOOKUP = {
         "stripe.events._v1_account_application_deauthorized_event",
         "V1AccountApplicationDeauthorizedEventNotification",
     ),
+    "v1.account.business_type_changed": (
+        "stripe.events._v1_account_business_type_changed_event",
+        "V1AccountBusinessTypeChangedEventNotification",
+    ),
+    "v1.account.details_submitted": (
+        "stripe.events._v1_account_details_submitted_event",
+        "V1AccountDetailsSubmittedEventNotification",
+    ),
     "v1.account.external_account.created": (
         "stripe.events._v1_account_external_account_created_event",
         "V1AccountExternalAccountCreatedEventNotification",
+    ),
+    "v1.account.external_account.default_for_currency_changed": (
+        "stripe.events._v1_account_external_account_default_for_currency_changed_event",
+        "V1AccountExternalAccountDefaultForCurrencyChangedEventNotification",
     ),
     "v1.account.external_account.deleted": (
         "stripe.events._v1_account_external_account_deleted_event",
         "V1AccountExternalAccountDeletedEventNotification",
     ),
+    "v1.account.external_account.errored": (
+        "stripe.events._v1_account_external_account_errored_event",
+        "V1AccountExternalAccountErroredEventNotification",
+    ),
+    "v1.account.external_account.payout_method_added": (
+        "stripe.events._v1_account_external_account_payout_method_added_event",
+        "V1AccountExternalAccountPayoutMethodAddedEventNotification",
+    ),
+    "v1.account.external_account.payout_method_removed": (
+        "stripe.events._v1_account_external_account_payout_method_removed_event",
+        "V1AccountExternalAccountPayoutMethodRemovedEventNotification",
+    ),
+    "v1.account.external_account.tokenized_account_number_deactivated": (
+        "stripe.events._v1_account_external_account_tokenized_account_number_deactivated_event",
+        "V1AccountExternalAccountTokenizedAccountNumberDeactivatedEventNotification",
+    ),
     "v1.account.external_account.updated": (
         "stripe.events._v1_account_external_account_updated_event",
         "V1AccountExternalAccountUpdatedEventNotification",
+    ),
+    "v1.account.external_account.verification_failed": (
+        "stripe.events._v1_account_external_account_verification_failed_event",
+        "V1AccountExternalAccountVerificationFailedEventNotification",
+    ),
+    "v1.account.requirements_changed": (
+        "stripe.events._v1_account_requirements_changed_event",
+        "V1AccountRequirementsChangedEventNotification",
+    ),
+    "v1.account.tos_acceptance_changed": (
+        "stripe.events._v1_account_tos_acceptance_changed_event",
+        "V1AccountTosAcceptanceChangedEventNotification",
     ),
     "v1.account.updated": (
         "stripe.events._v1_account_updated_event",
@@ -2377,6 +3460,18 @@ _V2_EVENT_NOTIFICATION_CLASS_LOOKUP = {
     "v1.application_fee.refund.updated": (
         "stripe.events._v1_application_fee_refund_updated_event",
         "V1ApplicationFeeRefundUpdatedEventNotification",
+    ),
+    "v1.apps.install.created": (
+        "stripe.events._v1_apps_install_created_event",
+        "V1AppsInstallCreatedEventNotification",
+    ),
+    "v1.apps.install.deleted": (
+        "stripe.events._v1_apps_install_deleted_event",
+        "V1AppsInstallDeletedEventNotification",
+    ),
+    "v1.apps.install.updated": (
+        "stripe.events._v1_apps_install_updated_event",
+        "V1AppsInstallUpdatedEventNotification",
     ),
     "v1.balance.available": (
         "stripe.events._v1_balance_available_event",
@@ -2398,9 +3493,17 @@ _V2_EVENT_NOTIFICATION_CLASS_LOOKUP = {
         "stripe.events._v1_billing_credit_grant_created_event",
         "V1BillingCreditGrantCreatedEventNotification",
     ),
+    "v1.billing.credit_grant.expires_at_changed": (
+        "stripe.events._v1_billing_credit_grant_expires_at_changed_event",
+        "V1BillingCreditGrantExpiresAtChangedEventNotification",
+    ),
     "v1.billing.credit_grant.updated": (
         "stripe.events._v1_billing_credit_grant_updated_event",
         "V1BillingCreditGrantUpdatedEventNotification",
+    ),
+    "v1.billing.credit_grant.voided": (
+        "stripe.events._v1_billing_credit_grant_voided_event",
+        "V1BillingCreditGrantVoidedEventNotification",
     ),
     "v1.billing.meter.created": (
         "stripe.events._v1_billing_meter_created_event",
@@ -2430,6 +3533,18 @@ _V2_EVENT_NOTIFICATION_CLASS_LOOKUP = {
         "stripe.events._v1_billing_portal_configuration_created_event",
         "V1BillingPortalConfigurationCreatedEventNotification",
     ),
+    "v1.billing_portal.configuration.deactivated": (
+        "stripe.events._v1_billing_portal_configuration_deactivated_event",
+        "V1BillingPortalConfigurationDeactivatedEventNotification",
+    ),
+    "v1.billing_portal.configuration.features_changed": (
+        "stripe.events._v1_billing_portal_configuration_features_changed_event",
+        "V1BillingPortalConfigurationFeaturesChangedEventNotification",
+    ),
+    "v1.billing_portal.configuration.reactivated": (
+        "stripe.events._v1_billing_portal_configuration_reactivated_event",
+        "V1BillingPortalConfigurationReactivatedEventNotification",
+    ),
     "v1.billing_portal.configuration.updated": (
         "stripe.events._v1_billing_portal_configuration_updated_event",
         "V1BillingPortalConfigurationUpdatedEventNotification",
@@ -2437,6 +3552,22 @@ _V2_EVENT_NOTIFICATION_CLASS_LOOKUP = {
     "v1.billing_portal.session.created": (
         "stripe.events._v1_billing_portal_session_created_event",
         "V1BillingPortalSessionCreatedEventNotification",
+    ),
+    "v1.capability.active": (
+        "stripe.events._v1_capability_active_event",
+        "V1CapabilityActiveEventNotification",
+    ),
+    "v1.capability.inactive": (
+        "stripe.events._v1_capability_inactive_event",
+        "V1CapabilityInactiveEventNotification",
+    ),
+    "v1.capability.requirements_changed": (
+        "stripe.events._v1_capability_requirements_changed_event",
+        "V1CapabilityRequirementsChangedEventNotification",
+    ),
+    "v1.capability.unrequested": (
+        "stripe.events._v1_capability_unrequested_event",
+        "V1CapabilityUnrequestedEventNotification",
     ),
     "v1.capability.updated": (
         "stripe.events._v1_capability_updated_event",
@@ -2446,9 +3577,21 @@ _V2_EVENT_NOTIFICATION_CLASS_LOOKUP = {
         "stripe.events._v1_cash_balance_funds_available_event",
         "V1CashBalanceFundsAvailableEventNotification",
     ),
+    "v1.charge.balance_transaction_created": (
+        "stripe.events._v1_charge_balance_transaction_created_event",
+        "V1ChargeBalanceTransactionCreatedEventNotification",
+    ),
     "v1.charge.captured": (
         "stripe.events._v1_charge_captured_event",
         "V1ChargeCapturedEventNotification",
+    ),
+    "v1.charge.dispute.appeal_needs_response": (
+        "stripe.events._v1_charge_dispute_appeal_needs_response_event",
+        "V1ChargeDisputeAppealNeedsResponseEventNotification",
+    ),
+    "v1.charge.dispute.appeal_under_review": (
+        "stripe.events._v1_charge_dispute_appeal_under_review_event",
+        "V1ChargeDisputeAppealUnderReviewEventNotification",
     ),
     "v1.charge.dispute.closed": (
         "stripe.events._v1_charge_dispute_closed_event",
@@ -2458,6 +3601,18 @@ _V2_EVENT_NOTIFICATION_CLASS_LOOKUP = {
         "stripe.events._v1_charge_dispute_created_event",
         "V1ChargeDisputeCreatedEventNotification",
     ),
+    "v1.charge.disputed": (
+        "stripe.events._v1_charge_disputed_event",
+        "V1ChargeDisputedEventNotification",
+    ),
+    "v1.charge.dispute.enhanced_eligibility_changed": (
+        "stripe.events._v1_charge_dispute_enhanced_eligibility_changed_event",
+        "V1ChargeDisputeEnhancedEligibilityChangedEventNotification",
+    ),
+    "v1.charge.dispute.evidence_due_by_changed": (
+        "stripe.events._v1_charge_dispute_evidence_due_by_changed_event",
+        "V1ChargeDisputeEvidenceDueByChangedEventNotification",
+    ),
     "v1.charge.dispute.funds_reinstated": (
         "stripe.events._v1_charge_dispute_funds_reinstated_event",
         "V1ChargeDisputeFundsReinstatedEventNotification",
@@ -2466,9 +3621,53 @@ _V2_EVENT_NOTIFICATION_CLASS_LOOKUP = {
         "stripe.events._v1_charge_dispute_funds_withdrawn_event",
         "V1ChargeDisputeFundsWithdrawnEventNotification",
     ),
+    "v1.charge.dispute.lost": (
+        "stripe.events._v1_charge_dispute_lost_event",
+        "V1ChargeDisputeLostEventNotification",
+    ),
+    "v1.charge.dispute.needs_response": (
+        "stripe.events._v1_charge_dispute_needs_response_event",
+        "V1ChargeDisputeNeedsResponseEventNotification",
+    ),
+    "v1.charge.dispute.prevented": (
+        "stripe.events._v1_charge_dispute_prevented_event",
+        "V1ChargeDisputePreventedEventNotification",
+    ),
+    "v1.charge.dispute.smart_disputes_available": (
+        "stripe.events._v1_charge_dispute_smart_disputes_available_event",
+        "V1ChargeDisputeSmartDisputesAvailableEventNotification",
+    ),
+    "v1.charge.dispute.smart_disputes_requires_evidence": (
+        "stripe.events._v1_charge_dispute_smart_disputes_requires_evidence_event",
+        "V1ChargeDisputeSmartDisputesRequiresEvidenceEventNotification",
+    ),
+    "v1.charge.dispute.smart_disputes_unavailable": (
+        "stripe.events._v1_charge_dispute_smart_disputes_unavailable_event",
+        "V1ChargeDisputeSmartDisputesUnavailableEventNotification",
+    ),
+    "v1.charge.dispute.under_review": (
+        "stripe.events._v1_charge_dispute_under_review_event",
+        "V1ChargeDisputeUnderReviewEventNotification",
+    ),
     "v1.charge.dispute.updated": (
         "stripe.events._v1_charge_dispute_updated_event",
         "V1ChargeDisputeUpdatedEventNotification",
+    ),
+    "v1.charge.dispute.warning_closed": (
+        "stripe.events._v1_charge_dispute_warning_closed_event",
+        "V1ChargeDisputeWarningClosedEventNotification",
+    ),
+    "v1.charge.dispute.warning_needs_response": (
+        "stripe.events._v1_charge_dispute_warning_needs_response_event",
+        "V1ChargeDisputeWarningNeedsResponseEventNotification",
+    ),
+    "v1.charge.dispute.warning_under_review": (
+        "stripe.events._v1_charge_dispute_warning_under_review_event",
+        "V1ChargeDisputeWarningUnderReviewEventNotification",
+    ),
+    "v1.charge.dispute.won": (
+        "stripe.events._v1_charge_dispute_won_event",
+        "V1ChargeDisputeWonEventNotification",
     ),
     "v1.charge.expired": (
         "stripe.events._v1_charge_expired_event",
@@ -2478,9 +3677,21 @@ _V2_EVENT_NOTIFICATION_CLASS_LOOKUP = {
         "stripe.events._v1_charge_failed_event",
         "V1ChargeFailedEventNotification",
     ),
+    "v1.charge.fraud_details_updated": (
+        "stripe.events._v1_charge_fraud_details_updated_event",
+        "V1ChargeFraudDetailsUpdatedEventNotification",
+    ),
     "v1.charge.pending": (
         "stripe.events._v1_charge_pending_event",
         "V1ChargePendingEventNotification",
+    ),
+    "v1.charge.reauthorization_failed": (
+        "stripe.events._v1_charge_reauthorization_failed_event",
+        "V1ChargeReauthorizationFailedEventNotification",
+    ),
+    "v1.charge.reauthorization_succeeded": (
+        "stripe.events._v1_charge_reauthorization_succeeded_event",
+        "V1ChargeReauthorizationSucceededEventNotification",
     ),
     "v1.charge.refunded": (
         "stripe.events._v1_charge_refunded_event",
@@ -2509,6 +3720,10 @@ _V2_EVENT_NOTIFICATION_CLASS_LOOKUP = {
     "v1.checkout.session.completed": (
         "stripe.events._v1_checkout_session_completed_event",
         "V1CheckoutSessionCompletedEventNotification",
+    ),
+    "v1.checkout.session.created": (
+        "stripe.events._v1_checkout_session_created_event",
+        "V1CheckoutSessionCreatedEventNotification",
     ),
     "v1.checkout.session.expired": (
         "stripe.events._v1_checkout_session_expired_event",
@@ -2566,6 +3781,10 @@ _V2_EVENT_NOTIFICATION_CLASS_LOOKUP = {
         "stripe.events._v1_credit_note_voided_event",
         "V1CreditNoteVoidedEventNotification",
     ),
+    "v1.customer.address_changed": (
+        "stripe.events._v1_customer_address_changed_event",
+        "V1CustomerAddressChangedEventNotification",
+    ),
     "v1.customer_cash_balance_transaction.created": (
         "stripe.events._v1_customer_cash_balance_transaction_created_event",
         "V1CustomerCashBalanceTransactionCreatedEventNotification",
@@ -2574,9 +3793,17 @@ _V2_EVENT_NOTIFICATION_CLASS_LOOKUP = {
         "stripe.events._v1_customer_created_event",
         "V1CustomerCreatedEventNotification",
     ),
+    "v1.customer.default_source_changed": (
+        "stripe.events._v1_customer_default_source_changed_event",
+        "V1CustomerDefaultSourceChangedEventNotification",
+    ),
     "v1.customer.deleted": (
         "stripe.events._v1_customer_deleted_event",
         "V1CustomerDeletedEventNotification",
+    ),
+    "v1.customer.delinquent": (
+        "stripe.events._v1_customer_delinquent_event",
+        "V1CustomerDelinquentEventNotification",
     ),
     "v1.customer.discount.created": (
         "stripe.events._v1_customer_discount_created_event",
@@ -2593,6 +3820,42 @@ _V2_EVENT_NOTIFICATION_CLASS_LOOKUP = {
     "v1.customer.discount.updated": (
         "stripe.events._v1_customer_discount_updated_event",
         "V1CustomerDiscountUpdatedEventNotification",
+    ),
+    "v1.customer.invoice_settings_changed": (
+        "stripe.events._v1_customer_invoice_settings_changed_event",
+        "V1CustomerInvoiceSettingsChangedEventNotification",
+    ),
+    "v1.customer.no_longer_delinquent": (
+        "stripe.events._v1_customer_no_longer_delinquent_event",
+        "V1CustomerNoLongerDelinquentEventNotification",
+    ),
+    "v1.customer.no_longer_tax_exempt": (
+        "stripe.events._v1_customer_no_longer_tax_exempt_event",
+        "V1CustomerNoLongerTaxExemptEventNotification",
+    ),
+    "v1.customer.source.errored": (
+        "stripe.events._v1_customer_source_errored_event",
+        "V1CustomerSourceErroredEventNotification",
+    ),
+    "v1.customer.source.expiration_changed": (
+        "stripe.events._v1_customer_source_expiration_changed_event",
+        "V1CustomerSourceExpirationChangedEventNotification",
+    ),
+    "v1.customer.source.tokenized_account_number_deactivated": (
+        "stripe.events._v1_customer_source_tokenized_account_number_deactivated_event",
+        "V1CustomerSourceTokenizedAccountNumberDeactivatedEventNotification",
+    ),
+    "v1.customer.source.validated": (
+        "stripe.events._v1_customer_source_validated_event",
+        "V1CustomerSourceValidatedEventNotification",
+    ),
+    "v1.customer.source.verification_failed": (
+        "stripe.events._v1_customer_source_verification_failed_event",
+        "V1CustomerSourceVerificationFailedEventNotification",
+    ),
+    "v1.customer.source.verified": (
+        "stripe.events._v1_customer_source_verified_event",
+        "V1CustomerSourceVerifiedEventNotification",
     ),
     "v1.customer.subscription.active": (
         "stripe.events._v1_customer_subscription_active_event",
@@ -2662,6 +3925,10 @@ _V2_EVENT_NOTIFICATION_CLASS_LOOKUP = {
         "stripe.events._v1_customer_subscription_resumed_event",
         "V1CustomerSubscriptionResumedEventNotification",
     ),
+    "v1.customer.subscription.trial_end_changed": (
+        "stripe.events._v1_customer_subscription_trial_end_changed_event",
+        "V1CustomerSubscriptionTrialEndChangedEventNotification",
+    ),
     "v1.customer.subscription.trialing": (
         "stripe.events._v1_customer_subscription_trialing_event",
         "V1CustomerSubscriptionTrialingEventNotification",
@@ -2678,6 +3945,14 @@ _V2_EVENT_NOTIFICATION_CLASS_LOOKUP = {
         "stripe.events._v1_customer_subscription_updated_event",
         "V1CustomerSubscriptionUpdatedEventNotification",
     ),
+    "v1.customer.tax_exempt": (
+        "stripe.events._v1_customer_tax_exempt_event",
+        "V1CustomerTaxExemptEventNotification",
+    ),
+    "v1.customer.tax_exempt_reverse": (
+        "stripe.events._v1_customer_tax_exempt_reverse_event",
+        "V1CustomerTaxExemptReverseEventNotification",
+    ),
     "v1.customer.tax_id.created": (
         "stripe.events._v1_customer_tax_id_created_event",
         "V1CustomerTaxIdCreatedEventNotification",
@@ -2686,9 +3961,21 @@ _V2_EVENT_NOTIFICATION_CLASS_LOOKUP = {
         "stripe.events._v1_customer_tax_id_deleted_event",
         "V1CustomerTaxIdDeletedEventNotification",
     ),
+    "v1.customer.tax_id.unavailable": (
+        "stripe.events._v1_customer_tax_id_unavailable_event",
+        "V1CustomerTaxIdUnavailableEventNotification",
+    ),
+    "v1.customer.tax_id.unverified": (
+        "stripe.events._v1_customer_tax_id_unverified_event",
+        "V1CustomerTaxIdUnverifiedEventNotification",
+    ),
     "v1.customer.tax_id.updated": (
         "stripe.events._v1_customer_tax_id_updated_event",
         "V1CustomerTaxIdUpdatedEventNotification",
+    ),
+    "v1.customer.tax_id.verified": (
+        "stripe.events._v1_customer_tax_id_verified_event",
+        "V1CustomerTaxIdVerifiedEventNotification",
     ),
     "v1.customer.updated": (
         "stripe.events._v1_customer_updated_event",
@@ -2946,29 +4233,113 @@ _V2_EVENT_NOTIFICATION_CLASS_LOOKUP = {
         "stripe.events._v1_invoice_will_be_due_event",
         "V1InvoiceWillBeDueEventNotification",
     ),
+    "v1.issuing_authorization.closed": (
+        "stripe.events._v1_issuing_authorization_closed_event",
+        "V1IssuingAuthorizationClosedEventNotification",
+    ),
     "v1.issuing_authorization.created": (
         "stripe.events._v1_issuing_authorization_created_event",
         "V1IssuingAuthorizationCreatedEventNotification",
     ),
-    "v1.issuing_authorization.request": (
-        "stripe.events._v1_issuing_authorization_request_event",
-        "V1IssuingAuthorizationRequestEventNotification",
+    "v1.issuing_authorization.expired": (
+        "stripe.events._v1_issuing_authorization_expired_event",
+        "V1IssuingAuthorizationExpiredEventNotification",
+    ),
+    "v1.issuing_authorization.reversed": (
+        "stripe.events._v1_issuing_authorization_reversed_event",
+        "V1IssuingAuthorizationReversedEventNotification",
     ),
     "v1.issuing_authorization.updated": (
         "stripe.events._v1_issuing_authorization_updated_event",
         "V1IssuingAuthorizationUpdatedEventNotification",
     ),
+    "v1.issuing_card.activated": (
+        "stripe.events._v1_issuing_card_activated_event",
+        "V1IssuingCardActivatedEventNotification",
+    ),
+    "v1.issuing_card.canceled": (
+        "stripe.events._v1_issuing_card_canceled_event",
+        "V1IssuingCardCanceledEventNotification",
+    ),
+    "v1.issuing_card.card_delivered": (
+        "stripe.events._v1_issuing_card_card_delivered_event",
+        "V1IssuingCardCardDeliveredEventNotification",
+    ),
+    "v1.issuing_card.card_delivery_failed": (
+        "stripe.events._v1_issuing_card_card_delivery_failed_event",
+        "V1IssuingCardCardDeliveryFailedEventNotification",
+    ),
+    "v1.issuing_card.card_returned": (
+        "stripe.events._v1_issuing_card_card_returned_event",
+        "V1IssuingCardCardReturnedEventNotification",
+    ),
+    "v1.issuing_card.card_shipped": (
+        "stripe.events._v1_issuing_card_card_shipped_event",
+        "V1IssuingCardCardShippedEventNotification",
+    ),
     "v1.issuing_card.created": (
         "stripe.events._v1_issuing_card_created_event",
         "V1IssuingCardCreatedEventNotification",
+    ),
+    "v1.issuing_card.deactivated": (
+        "stripe.events._v1_issuing_card_deactivated_event",
+        "V1IssuingCardDeactivatedEventNotification",
+    ),
+    "v1.issuing_cardholder.activated": (
+        "stripe.events._v1_issuing_cardholder_activated_event",
+        "V1IssuingCardholderActivatedEventNotification",
+    ),
+    "v1.issuing_cardholder.billing_address_changed": (
+        "stripe.events._v1_issuing_cardholder_billing_address_changed_event",
+        "V1IssuingCardholderBillingAddressChangedEventNotification",
+    ),
+    "v1.issuing_cardholder.blocked": (
+        "stripe.events._v1_issuing_cardholder_blocked_event",
+        "V1IssuingCardholderBlockedEventNotification",
     ),
     "v1.issuing_cardholder.created": (
         "stripe.events._v1_issuing_cardholder_created_event",
         "V1IssuingCardholderCreatedEventNotification",
     ),
+    "v1.issuing_cardholder.deactivated": (
+        "stripe.events._v1_issuing_cardholder_deactivated_event",
+        "V1IssuingCardholderDeactivatedEventNotification",
+    ),
+    "v1.issuing_cardholder.requirements_changed": (
+        "stripe.events._v1_issuing_cardholder_requirements_changed_event",
+        "V1IssuingCardholderRequirementsChangedEventNotification",
+    ),
+    "v1.issuing_cardholder.spending_controls_changed": (
+        "stripe.events._v1_issuing_cardholder_spending_controls_changed_event",
+        "V1IssuingCardholderSpendingControlsChangedEventNotification",
+    ),
     "v1.issuing_cardholder.updated": (
         "stripe.events._v1_issuing_cardholder_updated_event",
         "V1IssuingCardholderUpdatedEventNotification",
+    ),
+    "v1.issuing_card.offline_pin_active": (
+        "stripe.events._v1_issuing_card_offline_pin_active_event",
+        "V1IssuingCardOfflinePinActiveEventNotification",
+    ),
+    "v1.issuing_card.offline_pin_blocked": (
+        "stripe.events._v1_issuing_card_offline_pin_blocked_event",
+        "V1IssuingCardOfflinePinBlockedEventNotification",
+    ),
+    "v1.issuing_card.offline_pin_updating": (
+        "stripe.events._v1_issuing_card_offline_pin_updating_event",
+        "V1IssuingCardOfflinePinUpdatingEventNotification",
+    ),
+    "v1.issuing_card.online_pin_active": (
+        "stripe.events._v1_issuing_card_online_pin_active_event",
+        "V1IssuingCardOnlinePinActiveEventNotification",
+    ),
+    "v1.issuing_card.online_pin_blocked": (
+        "stripe.events._v1_issuing_card_online_pin_blocked_event",
+        "V1IssuingCardOnlinePinBlockedEventNotification",
+    ),
+    "v1.issuing_card.replaced": (
+        "stripe.events._v1_issuing_card_replaced_event",
+        "V1IssuingCardReplacedEventNotification",
     ),
     "v1.issuing_card.updated": (
         "stripe.events._v1_issuing_card_updated_event",
@@ -2982,6 +4353,10 @@ _V2_EVENT_NOTIFICATION_CLASS_LOOKUP = {
         "stripe.events._v1_issuing_dispute_created_event",
         "V1IssuingDisputeCreatedEventNotification",
     ),
+    "v1.issuing_dispute.expired": (
+        "stripe.events._v1_issuing_dispute_expired_event",
+        "V1IssuingDisputeExpiredEventNotification",
+    ),
     "v1.issuing_dispute.funds_reinstated": (
         "stripe.events._v1_issuing_dispute_funds_reinstated_event",
         "V1IssuingDisputeFundsReinstatedEventNotification",
@@ -2989,6 +4364,10 @@ _V2_EVENT_NOTIFICATION_CLASS_LOOKUP = {
     "v1.issuing_dispute.funds_rescinded": (
         "stripe.events._v1_issuing_dispute_funds_rescinded_event",
         "V1IssuingDisputeFundsRescindedEventNotification",
+    ),
+    "v1.issuing_dispute.lost": (
+        "stripe.events._v1_issuing_dispute_lost_event",
+        "V1IssuingDisputeLostEventNotification",
     ),
     "v1.issuing_dispute.submitted": (
         "stripe.events._v1_issuing_dispute_submitted_event",
@@ -2998,9 +4377,17 @@ _V2_EVENT_NOTIFICATION_CLASS_LOOKUP = {
         "stripe.events._v1_issuing_dispute_updated_event",
         "V1IssuingDisputeUpdatedEventNotification",
     ),
+    "v1.issuing_dispute.won": (
+        "stripe.events._v1_issuing_dispute_won_event",
+        "V1IssuingDisputeWonEventNotification",
+    ),
     "v1.issuing_personalization_design.activated": (
         "stripe.events._v1_issuing_personalization_design_activated_event",
         "V1IssuingPersonalizationDesignActivatedEventNotification",
+    ),
+    "v1.issuing_personalization_design.created": (
+        "stripe.events._v1_issuing_personalization_design_created_event",
+        "V1IssuingPersonalizationDesignCreatedEventNotification",
     ),
     "v1.issuing_personalization_design.deactivated": (
         "stripe.events._v1_issuing_personalization_design_deactivated_event",
@@ -3014,9 +4401,25 @@ _V2_EVENT_NOTIFICATION_CLASS_LOOKUP = {
         "stripe.events._v1_issuing_personalization_design_updated_event",
         "V1IssuingPersonalizationDesignUpdatedEventNotification",
     ),
+    "v1.issuing_token.activated": (
+        "stripe.events._v1_issuing_token_activated_event",
+        "V1IssuingTokenActivatedEventNotification",
+    ),
     "v1.issuing_token.created": (
         "stripe.events._v1_issuing_token_created_event",
         "V1IssuingTokenCreatedEventNotification",
+    ),
+    "v1.issuing_token.deleted": (
+        "stripe.events._v1_issuing_token_deleted_event",
+        "V1IssuingTokenDeletedEventNotification",
+    ),
+    "v1.issuing_token.migrated": (
+        "stripe.events._v1_issuing_token_migrated_event",
+        "V1IssuingTokenMigratedEventNotification",
+    ),
+    "v1.issuing_token.suspended": (
+        "stripe.events._v1_issuing_token_suspended_event",
+        "V1IssuingTokenSuspendedEventNotification",
     ),
     "v1.issuing_token.updated": (
         "stripe.events._v1_issuing_token_updated_event",
@@ -3026,6 +4429,10 @@ _V2_EVENT_NOTIFICATION_CLASS_LOOKUP = {
         "stripe.events._v1_issuing_transaction_created_event",
         "V1IssuingTransactionCreatedEventNotification",
     ),
+    "v1.issuing_transaction.dispute_linked": (
+        "stripe.events._v1_issuing_transaction_dispute_linked_event",
+        "V1IssuingTransactionDisputeLinkedEventNotification",
+    ),
     "v1.issuing_transaction.purchase_details_receipt_updated": (
         "stripe.events._v1_issuing_transaction_purchase_details_receipt_updated_event",
         "V1IssuingTransactionPurchaseDetailsReceiptUpdatedEventNotification",
@@ -3034,9 +4441,69 @@ _V2_EVENT_NOTIFICATION_CLASS_LOOKUP = {
         "stripe.events._v1_issuing_transaction_updated_event",
         "V1IssuingTransactionUpdatedEventNotification",
     ),
+    "v1.mandate.active": (
+        "stripe.events._v1_mandate_active_event",
+        "V1MandateActiveEventNotification",
+    ),
+    "v1.mandate.inactive": (
+        "stripe.events._v1_mandate_inactive_event",
+        "V1MandateInactiveEventNotification",
+    ),
+    "v1.mandate.pending": (
+        "stripe.events._v1_mandate_pending_event",
+        "V1MandatePendingEventNotification",
+    ),
     "v1.mandate.updated": (
         "stripe.events._v1_mandate_updated_event",
         "V1MandateUpdatedEventNotification",
+    ),
+    "v1.payment_attempt_record_entry.anomalous_guaranteed": (
+        "stripe.events._v1_payment_attempt_record_entry_anomalous_guaranteed_event",
+        "V1PaymentAttemptRecordEntryAnomalousGuaranteedEventNotification",
+    ),
+    "v1.payment_attempt_record_entry.authenticated": (
+        "stripe.events._v1_payment_attempt_record_entry_authenticated_event",
+        "V1PaymentAttemptRecordEntryAuthenticatedEventNotification",
+    ),
+    "v1.payment_attempt_record_entry.authorized": (
+        "stripe.events._v1_payment_attempt_record_entry_authorized_event",
+        "V1PaymentAttemptRecordEntryAuthorizedEventNotification",
+    ),
+    "v1.payment_attempt_record_entry.canceled": (
+        "stripe.events._v1_payment_attempt_record_entry_canceled_event",
+        "V1PaymentAttemptRecordEntryCanceledEventNotification",
+    ),
+    "v1.payment_attempt_record_entry.capture_initiated": (
+        "stripe.events._v1_payment_attempt_record_entry_capture_initiated_event",
+        "V1PaymentAttemptRecordEntryCaptureInitiatedEventNotification",
+    ),
+    "v1.payment_attempt_record_entry.capture_settled": (
+        "stripe.events._v1_payment_attempt_record_entry_capture_settled_event",
+        "V1PaymentAttemptRecordEntryCaptureSettledEventNotification",
+    ),
+    "v1.payment_attempt_record_entry.failed": (
+        "stripe.events._v1_payment_attempt_record_entry_failed_event",
+        "V1PaymentAttemptRecordEntryFailedEventNotification",
+    ),
+    "v1.payment_attempt_record_entry.guaranteed": (
+        "stripe.events._v1_payment_attempt_record_entry_guaranteed_event",
+        "V1PaymentAttemptRecordEntryGuaranteedEventNotification",
+    ),
+    "v1.payment_attempt_record_entry.initiated": (
+        "stripe.events._v1_payment_attempt_record_entry_initiated_event",
+        "V1PaymentAttemptRecordEntryInitiatedEventNotification",
+    ),
+    "v1.payment_attempt_record_entry.refunded": (
+        "stripe.events._v1_payment_attempt_record_entry_refunded_event",
+        "V1PaymentAttemptRecordEntryRefundedEventNotification",
+    ),
+    "v1.payment_attempt_record_entry.refund_failed": (
+        "stripe.events._v1_payment_attempt_record_entry_refund_failed_event",
+        "V1PaymentAttemptRecordEntryRefundFailedEventNotification",
+    ),
+    "v1.payment_attempt_record_entry.refund_initiated": (
+        "stripe.events._v1_payment_attempt_record_entry_refund_initiated_event",
+        "V1PaymentAttemptRecordEntryRefundInitiatedEventNotification",
     ),
     "v1.payment_intent.amount_capturable_updated": (
         "stripe.events._v1_payment_intent_amount_capturable_updated_event",
@@ -3066,17 +4533,37 @@ _V2_EVENT_NOTIFICATION_CLASS_LOOKUP = {
         "stripe.events._v1_payment_intent_requires_action_event",
         "V1PaymentIntentRequiresActionEventNotification",
     ),
+    "v1.payment_intent.requires_capture": (
+        "stripe.events._v1_payment_intent_requires_capture_event",
+        "V1PaymentIntentRequiresCaptureEventNotification",
+    ),
+    "v1.payment_intent.requires_reauthorization": (
+        "stripe.events._v1_payment_intent_requires_reauthorization_event",
+        "V1PaymentIntentRequiresReauthorizationEventNotification",
+    ),
     "v1.payment_intent.succeeded": (
         "stripe.events._v1_payment_intent_succeeded_event",
         "V1PaymentIntentSucceededEventNotification",
+    ),
+    "v1.payment_link.activated": (
+        "stripe.events._v1_payment_link_activated_event",
+        "V1PaymentLinkActivatedEventNotification",
     ),
     "v1.payment_link.created": (
         "stripe.events._v1_payment_link_created_event",
         "V1PaymentLinkCreatedEventNotification",
     ),
+    "v1.payment_link.deactivated": (
+        "stripe.events._v1_payment_link_deactivated_event",
+        "V1PaymentLinkDeactivatedEventNotification",
+    ),
     "v1.payment_link.updated": (
         "stripe.events._v1_payment_link_updated_event",
         "V1PaymentLinkUpdatedEventNotification",
+    ),
+    "v1.payment_method.allow_redisplay_changed": (
+        "stripe.events._v1_payment_method_allow_redisplay_changed_event",
+        "V1PaymentMethodAllowRedisplayChangedEventNotification",
     ),
     "v1.payment_method.attached": (
         "stripe.events._v1_payment_method_attached_event",
@@ -3085,6 +4572,10 @@ _V2_EVENT_NOTIFICATION_CLASS_LOOKUP = {
     "v1.payment_method.automatically_updated": (
         "stripe.events._v1_payment_method_automatically_updated_event",
         "V1PaymentMethodAutomaticallyUpdatedEventNotification",
+    ),
+    "v1.payment_method.created": (
+        "stripe.events._v1_payment_method_created_event",
+        "V1PaymentMethodCreatedEventNotification",
     ),
     "v1.payment_method.detached": (
         "stripe.events._v1_payment_method_detached_event",
@@ -3106,6 +4597,10 @@ _V2_EVENT_NOTIFICATION_CLASS_LOOKUP = {
         "stripe.events._v1_payout_failed_event",
         "V1PayoutFailedEventNotification",
     ),
+    "v1.payout.in_transit": (
+        "stripe.events._v1_payout_in_transit_event",
+        "V1PayoutInTransitEventNotification",
+    ),
     "v1.payout.paid": (
         "stripe.events._v1_payout_paid_event",
         "V1PayoutPaidEventNotification",
@@ -3118,6 +4613,10 @@ _V2_EVENT_NOTIFICATION_CLASS_LOOKUP = {
         "stripe.events._v1_payout_updated_event",
         "V1PayoutUpdatedEventNotification",
     ),
+    "v1.person.address_changed": (
+        "stripe.events._v1_person_address_changed_event",
+        "V1PersonAddressChangedEventNotification",
+    ),
     "v1.person.created": (
         "stripe.events._v1_person_created_event",
         "V1PersonCreatedEventNotification",
@@ -3125,6 +4624,18 @@ _V2_EVENT_NOTIFICATION_CLASS_LOOKUP = {
     "v1.person.deleted": (
         "stripe.events._v1_person_deleted_event",
         "V1PersonDeletedEventNotification",
+    ),
+    "v1.person.id_number_changed": (
+        "stripe.events._v1_person_id_number_changed_event",
+        "V1PersonIdNumberChangedEventNotification",
+    ),
+    "v1.person.relationship_changed": (
+        "stripe.events._v1_person_relationship_changed_event",
+        "V1PersonRelationshipChangedEventNotification",
+    ),
+    "v1.person.requirements_changed": (
+        "stripe.events._v1_person_requirements_changed_event",
+        "V1PersonRequirementsChangedEventNotification",
     ),
     "v1.person.updated": (
         "stripe.events._v1_person_updated_event",
@@ -3226,6 +4737,10 @@ _V2_EVENT_NOTIFICATION_CLASS_LOOKUP = {
         "stripe.events._v1_quote_finalized_event",
         "V1QuoteFinalizedEventNotification",
     ),
+    "v1.radar.early_fraud_warning.actionable_changed": (
+        "stripe.events._v1_radar_early_fraud_warning_actionable_changed_event",
+        "V1RadarEarlyFraudWarningActionableChangedEventNotification",
+    ),
     "v1.radar.early_fraud_warning.created": (
         "stripe.events._v1_radar_early_fraud_warning_created_event",
         "V1RadarEarlyFraudWarningCreatedEventNotification",
@@ -3233,6 +4748,10 @@ _V2_EVENT_NOTIFICATION_CLASS_LOOKUP = {
     "v1.radar.early_fraud_warning.updated": (
         "stripe.events._v1_radar_early_fraud_warning_updated_event",
         "V1RadarEarlyFraudWarningUpdatedEventNotification",
+    ),
+    "v1.refund.canceled": (
+        "stripe.events._v1_refund_canceled_event",
+        "V1RefundCanceledEventNotification",
     ),
     "v1.refund.created": (
         "stripe.events._v1_refund_created_event",
@@ -3242,9 +4761,37 @@ _V2_EVENT_NOTIFICATION_CLASS_LOOKUP = {
         "stripe.events._v1_refund_failed_event",
         "V1RefundFailedEventNotification",
     ),
+    "v1.refund.pending": (
+        "stripe.events._v1_refund_pending_event",
+        "V1RefundPendingEventNotification",
+    ),
+    "v1.refund.requires_action": (
+        "stripe.events._v1_refund_requires_action_event",
+        "V1RefundRequiresActionEventNotification",
+    ),
+    "v1.refund.succeeded": (
+        "stripe.events._v1_refund_succeeded_event",
+        "V1RefundSucceededEventNotification",
+    ),
     "v1.refund.updated": (
         "stripe.events._v1_refund_updated_event",
         "V1RefundUpdatedEventNotification",
+    ),
+    "v1.reporting.report_type.data_available": (
+        "stripe.events._v1_reporting_report_type_data_available_event",
+        "V1ReportingReportTypeDataAvailableEventNotification",
+    ),
+    "v1.reserve.hold.release_schedule_changed": (
+        "stripe.events._v1_reserve_hold_release_schedule_changed_event",
+        "V1ReserveHoldReleaseScheduleChangedEventNotification",
+    ),
+    "v1.reserve.plan.percent_changed": (
+        "stripe.events._v1_reserve_plan_percent_changed_event",
+        "V1ReservePlanPercentChangedEventNotification",
+    ),
+    "v1.review.approved": (
+        "stripe.events._v1_review_approved_event",
+        "V1ReviewApprovedEventNotification",
     ),
     "v1.review.closed": (
         "stripe.events._v1_review_closed_event",
@@ -3262,9 +4809,21 @@ _V2_EVENT_NOTIFICATION_CLASS_LOOKUP = {
         "stripe.events._v1_setup_intent_created_event",
         "V1SetupIntentCreatedEventNotification",
     ),
+    "v1.setup_intent.processing": (
+        "stripe.events._v1_setup_intent_processing_event",
+        "V1SetupIntentProcessingEventNotification",
+    ),
     "v1.setup_intent.requires_action": (
         "stripe.events._v1_setup_intent_requires_action_event",
         "V1SetupIntentRequiresActionEventNotification",
+    ),
+    "v1.setup_intent.requires_confirmation": (
+        "stripe.events._v1_setup_intent_requires_confirmation_event",
+        "V1SetupIntentRequiresConfirmationEventNotification",
+    ),
+    "v1.setup_intent.requires_payment_method": (
+        "stripe.events._v1_setup_intent_requires_payment_method_event",
+        "V1SetupIntentRequiresPaymentMethodEventNotification",
     ),
     "v1.setup_intent.setup_failed": (
         "stripe.events._v1_setup_intent_setup_failed_event",
@@ -3286,13 +4845,45 @@ _V2_EVENT_NOTIFICATION_CLASS_LOOKUP = {
         "stripe.events._v1_source_chargeable_event",
         "V1SourceChargeableEventNotification",
     ),
+    "v1.source.consumed": (
+        "stripe.events._v1_source_consumed_event",
+        "V1SourceConsumedEventNotification",
+    ),
     "v1.source.failed": (
         "stripe.events._v1_source_failed_event",
         "V1SourceFailedEventNotification",
     ),
+    "v1.source.mandate_notification.pending": (
+        "stripe.events._v1_source_mandate_notification_pending_event",
+        "V1SourceMandateNotificationPendingEventNotification",
+    ),
+    "v1.source.mandate_notification.submitted": (
+        "stripe.events._v1_source_mandate_notification_submitted_event",
+        "V1SourceMandateNotificationSubmittedEventNotification",
+    ),
+    "v1.source.mandate_revoked": (
+        "stripe.events._v1_source_mandate_revoked_event",
+        "V1SourceMandateRevokedEventNotification",
+    ),
+    "v1.source.pending": (
+        "stripe.events._v1_source_pending_event",
+        "V1SourcePendingEventNotification",
+    ),
     "v1.source.refund_attributes_required": (
         "stripe.events._v1_source_refund_attributes_required_event",
         "V1SourceRefundAttributesRequiredEventNotification",
+    ),
+    "v1.source.transaction.failed": (
+        "stripe.events._v1_source_transaction_failed_event",
+        "V1SourceTransactionFailedEventNotification",
+    ),
+    "v1.source.transaction.pending": (
+        "stripe.events._v1_source_transaction_pending_event",
+        "V1SourceTransactionPendingEventNotification",
+    ),
+    "v1.source.transaction.succeeded": (
+        "stripe.events._v1_source_transaction_succeeded_event",
+        "V1SourceTransactionSucceededEventNotification",
     ),
     "v1.subscription_schedule.aborted": (
         "stripe.events._v1_subscription_schedule_aborted_event",
@@ -3330,6 +4921,10 @@ _V2_EVENT_NOTIFICATION_CLASS_LOOKUP = {
         "stripe.events._v1_subscription_schedule_phase_removed_event",
         "V1SubscriptionSchedulePhaseRemovedEventNotification",
     ),
+    "v1.subscription_schedule.phase_started": (
+        "stripe.events._v1_subscription_schedule_phase_started_event",
+        "V1SubscriptionSchedulePhaseStartedEventNotification",
+    ),
     "v1.subscription_schedule.phase_trial_end_changed": (
         "stripe.events._v1_subscription_schedule_phase_trial_end_changed_event",
         "V1SubscriptionSchedulePhaseTrialEndChangedEventNotification",
@@ -3342,13 +4937,29 @@ _V2_EVENT_NOTIFICATION_CLASS_LOOKUP = {
         "stripe.events._v1_subscription_schedule_updated_event",
         "V1SubscriptionScheduleUpdatedEventNotification",
     ),
+    "v1.tax_rate.activated": (
+        "stripe.events._v1_tax_rate_activated_event",
+        "V1TaxRateActivatedEventNotification",
+    ),
     "v1.tax_rate.created": (
         "stripe.events._v1_tax_rate_created_event",
         "V1TaxRateCreatedEventNotification",
     ),
+    "v1.tax_rate.deactivated": (
+        "stripe.events._v1_tax_rate_deactivated_event",
+        "V1TaxRateDeactivatedEventNotification",
+    ),
     "v1.tax_rate.updated": (
         "stripe.events._v1_tax_rate_updated_event",
         "V1TaxRateUpdatedEventNotification",
+    ),
+    "v1.tax.settings.active": (
+        "stripe.events._v1_tax_settings_active_event",
+        "V1TaxSettingsActiveEventNotification",
+    ),
+    "v1.tax.settings.pending": (
+        "stripe.events._v1_tax_settings_pending_event",
+        "V1TaxSettingsPendingEventNotification",
     ),
     "v1.tax.settings.updated": (
         "stripe.events._v1_tax_settings_updated_event",
@@ -3418,6 +5029,14 @@ _V2_EVENT_NOTIFICATION_CLASS_LOOKUP = {
         "stripe.events._v1_transfer_updated_event",
         "V1TransferUpdatedEventNotification",
     ),
+    "v1.treasury.received_debit.failed": (
+        "stripe.events._v1_treasury_received_debit_failed_event",
+        "V1TreasuryReceivedDebitFailedEventNotification",
+    ),
+    "v1.treasury.received_debit.succeeded": (
+        "stripe.events._v1_treasury_received_debit_succeeded_event",
+        "V1TreasuryReceivedDebitSucceededEventNotification",
+    ),
     "v2.commerce.product_catalog.imports.failed": (
         "stripe.events._v2_commerce_product_catalog_imports_failed_event",
         "V2CommerceProductCatalogImportsFailedEventNotification",
@@ -3438,9 +5057,17 @@ _V2_EVENT_NOTIFICATION_CLASS_LOOKUP = {
         "stripe.events._v2_core_account_closed_event",
         "V2CoreAccountClosedEventNotification",
     ),
+    "v2.core.account.connected": (
+        "stripe.events._v2_core_account_connected_event",
+        "V2CoreAccountConnectedEventNotification",
+    ),
     "v2.core.account.created": (
         "stripe.events._v2_core_account_created_event",
         "V2CoreAccountCreatedEventNotification",
+    ),
+    "v2.core.account.disconnected": (
+        "stripe.events._v2_core_account_disconnected_event",
+        "V2CoreAccountDisconnectedEventNotification",
     ),
     "v2.core.account[configuration.customer].capability_status_updated": (
         "stripe.events._v2_core_account_including_configuration_customer_capability_status_updated_event",
@@ -3666,6 +5293,18 @@ _V2_EVENT_NOTIFICATION_CLASS_LOOKUP = {
         "stripe.events._v2_money_management_transaction_updated_event",
         "V2MoneyManagementTransactionUpdatedEventNotification",
     ),
+    "v2.signals.account_evaluation.complete": (
+        "stripe.events._v2_signals_account_evaluation_complete_event",
+        "V2SignalsAccountEvaluationCompleteEventNotification",
+    ),
+    "v2.signals.account_signal.fraudulent_merchant_ready": (
+        "stripe.events._v2_signals_account_signal_fraudulent_merchant_ready_event",
+        "V2SignalsAccountSignalFraudulentMerchantReadyEventNotification",
+    ),
+    "v2.signals.account_signal.fraudulent_website_ready": (
+        "stripe.events._v2_signals_account_signal_fraudulent_website_ready_event",
+        "V2SignalsAccountSignalFraudulentWebsiteReadyEventNotification",
+    ),
 }
 
 
@@ -3683,19 +5322,34 @@ def get_v2_event_notification_class(type_: str):
 ALL_EVENT_NOTIFICATIONS = Union[
     "V1AccountApplicationAuthorizedEventNotification",
     "V1AccountApplicationDeauthorizedEventNotification",
+    "V1AccountBusinessTypeChangedEventNotification",
+    "V1AccountDetailsSubmittedEventNotification",
     "V1AccountExternalAccountCreatedEventNotification",
+    "V1AccountExternalAccountDefaultForCurrencyChangedEventNotification",
     "V1AccountExternalAccountDeletedEventNotification",
+    "V1AccountExternalAccountErroredEventNotification",
+    "V1AccountExternalAccountPayoutMethodAddedEventNotification",
+    "V1AccountExternalAccountPayoutMethodRemovedEventNotification",
+    "V1AccountExternalAccountTokenizedAccountNumberDeactivatedEventNotification",
     "V1AccountExternalAccountUpdatedEventNotification",
+    "V1AccountExternalAccountVerificationFailedEventNotification",
+    "V1AccountRequirementsChangedEventNotification",
+    "V1AccountTosAcceptanceChangedEventNotification",
     "V1AccountUpdatedEventNotification",
     "V1ApplicationFeeCreatedEventNotification",
     "V1ApplicationFeeRefundedEventNotification",
     "V1ApplicationFeeRefundUpdatedEventNotification",
+    "V1AppsInstallCreatedEventNotification",
+    "V1AppsInstallDeletedEventNotification",
+    "V1AppsInstallUpdatedEventNotification",
     "V1BalanceAvailableEventNotification",
     "V1BalanceSettingsUpdatedEventNotification",
     "V1BillingAlertTriggeredEventNotification",
     "V1BillingCreditBalanceTransactionCreatedEventNotification",
     "V1BillingCreditGrantCreatedEventNotification",
+    "V1BillingCreditGrantExpiresAtChangedEventNotification",
     "V1BillingCreditGrantUpdatedEventNotification",
+    "V1BillingCreditGrantVoidedEventNotification",
     "V1BillingMeterCreatedEventNotification",
     "V1BillingMeterDeactivatedEventNotification",
     "V1BillingMeterErrorReportTriggeredEventNotification",
@@ -3703,19 +5357,46 @@ ALL_EVENT_NOTIFICATIONS = Union[
     "V1BillingMeterReactivatedEventNotification",
     "V1BillingMeterUpdatedEventNotification",
     "V1BillingPortalConfigurationCreatedEventNotification",
+    "V1BillingPortalConfigurationDeactivatedEventNotification",
+    "V1BillingPortalConfigurationFeaturesChangedEventNotification",
+    "V1BillingPortalConfigurationReactivatedEventNotification",
     "V1BillingPortalConfigurationUpdatedEventNotification",
     "V1BillingPortalSessionCreatedEventNotification",
+    "V1CapabilityActiveEventNotification",
+    "V1CapabilityInactiveEventNotification",
+    "V1CapabilityRequirementsChangedEventNotification",
+    "V1CapabilityUnrequestedEventNotification",
     "V1CapabilityUpdatedEventNotification",
     "V1CashBalanceFundsAvailableEventNotification",
+    "V1ChargeBalanceTransactionCreatedEventNotification",
     "V1ChargeCapturedEventNotification",
+    "V1ChargeDisputeAppealNeedsResponseEventNotification",
+    "V1ChargeDisputeAppealUnderReviewEventNotification",
     "V1ChargeDisputeClosedEventNotification",
     "V1ChargeDisputeCreatedEventNotification",
+    "V1ChargeDisputedEventNotification",
+    "V1ChargeDisputeEnhancedEligibilityChangedEventNotification",
+    "V1ChargeDisputeEvidenceDueByChangedEventNotification",
     "V1ChargeDisputeFundsReinstatedEventNotification",
     "V1ChargeDisputeFundsWithdrawnEventNotification",
+    "V1ChargeDisputeLostEventNotification",
+    "V1ChargeDisputeNeedsResponseEventNotification",
+    "V1ChargeDisputePreventedEventNotification",
+    "V1ChargeDisputeSmartDisputesAvailableEventNotification",
+    "V1ChargeDisputeSmartDisputesRequiresEvidenceEventNotification",
+    "V1ChargeDisputeSmartDisputesUnavailableEventNotification",
+    "V1ChargeDisputeUnderReviewEventNotification",
     "V1ChargeDisputeUpdatedEventNotification",
+    "V1ChargeDisputeWarningClosedEventNotification",
+    "V1ChargeDisputeWarningNeedsResponseEventNotification",
+    "V1ChargeDisputeWarningUnderReviewEventNotification",
+    "V1ChargeDisputeWonEventNotification",
     "V1ChargeExpiredEventNotification",
     "V1ChargeFailedEventNotification",
+    "V1ChargeFraudDetailsUpdatedEventNotification",
     "V1ChargePendingEventNotification",
+    "V1ChargeReauthorizationFailedEventNotification",
+    "V1ChargeReauthorizationSucceededEventNotification",
     "V1ChargeRefundedEventNotification",
     "V1ChargeRefundUpdatedEventNotification",
     "V1ChargeSucceededEventNotification",
@@ -3723,6 +5404,7 @@ ALL_EVENT_NOTIFICATIONS = Union[
     "V1CheckoutSessionAsyncPaymentFailedEventNotification",
     "V1CheckoutSessionAsyncPaymentSucceededEventNotification",
     "V1CheckoutSessionCompletedEventNotification",
+    "V1CheckoutSessionCreatedEventNotification",
     "V1CheckoutSessionExpiredEventNotification",
     "V1ClimateOrderCanceledEventNotification",
     "V1ClimateOrderCreatedEventNotification",
@@ -3737,13 +5419,25 @@ ALL_EVENT_NOTIFICATIONS = Union[
     "V1CreditNoteCreatedEventNotification",
     "V1CreditNoteUpdatedEventNotification",
     "V1CreditNoteVoidedEventNotification",
+    "V1CustomerAddressChangedEventNotification",
     "V1CustomerCashBalanceTransactionCreatedEventNotification",
     "V1CustomerCreatedEventNotification",
+    "V1CustomerDefaultSourceChangedEventNotification",
     "V1CustomerDeletedEventNotification",
+    "V1CustomerDelinquentEventNotification",
     "V1CustomerDiscountCreatedEventNotification",
     "V1CustomerDiscountDeletedEventNotification",
     "V1CustomerDiscountSourceChangedEventNotification",
     "V1CustomerDiscountUpdatedEventNotification",
+    "V1CustomerInvoiceSettingsChangedEventNotification",
+    "V1CustomerNoLongerDelinquentEventNotification",
+    "V1CustomerNoLongerTaxExemptEventNotification",
+    "V1CustomerSourceErroredEventNotification",
+    "V1CustomerSourceExpirationChangedEventNotification",
+    "V1CustomerSourceTokenizedAccountNumberDeactivatedEventNotification",
+    "V1CustomerSourceValidatedEventNotification",
+    "V1CustomerSourceVerificationFailedEventNotification",
+    "V1CustomerSourceVerifiedEventNotification",
     "V1CustomerSubscriptionActiveEventNotification",
     "V1CustomerSubscriptionCancelAtChangedEventNotification",
     "V1CustomerSubscriptionCreatedEventNotification",
@@ -3761,13 +5455,19 @@ ALL_EVENT_NOTIFICATIONS = Union[
     "V1CustomerSubscriptionPendingUpdateAppliedEventNotification",
     "V1CustomerSubscriptionPendingUpdateExpiredEventNotification",
     "V1CustomerSubscriptionResumedEventNotification",
+    "V1CustomerSubscriptionTrialEndChangedEventNotification",
     "V1CustomerSubscriptionTrialingEventNotification",
     "V1CustomerSubscriptionTrialWillEndEventNotification",
     "V1CustomerSubscriptionUnpaidEventNotification",
     "V1CustomerSubscriptionUpdatedEventNotification",
+    "V1CustomerTaxExemptEventNotification",
+    "V1CustomerTaxExemptReverseEventNotification",
     "V1CustomerTaxIdCreatedEventNotification",
     "V1CustomerTaxIdDeletedEventNotification",
+    "V1CustomerTaxIdUnavailableEventNotification",
+    "V1CustomerTaxIdUnverifiedEventNotification",
     "V1CustomerTaxIdUpdatedEventNotification",
+    "V1CustomerTaxIdVerifiedEventNotification",
     "V1CustomerUpdatedEventNotification",
     "V1EntitlementsActiveEntitlementSummaryEntitlementAddedEventNotification",
     "V1EntitlementsActiveEntitlementSummaryEntitlementRemovedEventNotification",
@@ -3832,29 +5532,74 @@ ALL_EVENT_NOTIFICATIONS = Union[
     "V1InvoiceUpdatedEventNotification",
     "V1InvoiceVoidedEventNotification",
     "V1InvoiceWillBeDueEventNotification",
+    "V1IssuingAuthorizationClosedEventNotification",
     "V1IssuingAuthorizationCreatedEventNotification",
-    "V1IssuingAuthorizationRequestEventNotification",
+    "V1IssuingAuthorizationExpiredEventNotification",
+    "V1IssuingAuthorizationReversedEventNotification",
     "V1IssuingAuthorizationUpdatedEventNotification",
+    "V1IssuingCardActivatedEventNotification",
+    "V1IssuingCardCanceledEventNotification",
+    "V1IssuingCardCardDeliveredEventNotification",
+    "V1IssuingCardCardDeliveryFailedEventNotification",
+    "V1IssuingCardCardReturnedEventNotification",
+    "V1IssuingCardCardShippedEventNotification",
     "V1IssuingCardCreatedEventNotification",
+    "V1IssuingCardDeactivatedEventNotification",
+    "V1IssuingCardholderActivatedEventNotification",
+    "V1IssuingCardholderBillingAddressChangedEventNotification",
+    "V1IssuingCardholderBlockedEventNotification",
     "V1IssuingCardholderCreatedEventNotification",
+    "V1IssuingCardholderDeactivatedEventNotification",
+    "V1IssuingCardholderRequirementsChangedEventNotification",
+    "V1IssuingCardholderSpendingControlsChangedEventNotification",
     "V1IssuingCardholderUpdatedEventNotification",
+    "V1IssuingCardOfflinePinActiveEventNotification",
+    "V1IssuingCardOfflinePinBlockedEventNotification",
+    "V1IssuingCardOfflinePinUpdatingEventNotification",
+    "V1IssuingCardOnlinePinActiveEventNotification",
+    "V1IssuingCardOnlinePinBlockedEventNotification",
+    "V1IssuingCardReplacedEventNotification",
     "V1IssuingCardUpdatedEventNotification",
     "V1IssuingDisputeClosedEventNotification",
     "V1IssuingDisputeCreatedEventNotification",
+    "V1IssuingDisputeExpiredEventNotification",
     "V1IssuingDisputeFundsReinstatedEventNotification",
     "V1IssuingDisputeFundsRescindedEventNotification",
+    "V1IssuingDisputeLostEventNotification",
     "V1IssuingDisputeSubmittedEventNotification",
     "V1IssuingDisputeUpdatedEventNotification",
+    "V1IssuingDisputeWonEventNotification",
     "V1IssuingPersonalizationDesignActivatedEventNotification",
+    "V1IssuingPersonalizationDesignCreatedEventNotification",
     "V1IssuingPersonalizationDesignDeactivatedEventNotification",
     "V1IssuingPersonalizationDesignRejectedEventNotification",
     "V1IssuingPersonalizationDesignUpdatedEventNotification",
+    "V1IssuingTokenActivatedEventNotification",
     "V1IssuingTokenCreatedEventNotification",
+    "V1IssuingTokenDeletedEventNotification",
+    "V1IssuingTokenMigratedEventNotification",
+    "V1IssuingTokenSuspendedEventNotification",
     "V1IssuingTokenUpdatedEventNotification",
     "V1IssuingTransactionCreatedEventNotification",
+    "V1IssuingTransactionDisputeLinkedEventNotification",
     "V1IssuingTransactionPurchaseDetailsReceiptUpdatedEventNotification",
     "V1IssuingTransactionUpdatedEventNotification",
+    "V1MandateActiveEventNotification",
+    "V1MandateInactiveEventNotification",
+    "V1MandatePendingEventNotification",
     "V1MandateUpdatedEventNotification",
+    "V1PaymentAttemptRecordEntryAnomalousGuaranteedEventNotification",
+    "V1PaymentAttemptRecordEntryAuthenticatedEventNotification",
+    "V1PaymentAttemptRecordEntryAuthorizedEventNotification",
+    "V1PaymentAttemptRecordEntryCanceledEventNotification",
+    "V1PaymentAttemptRecordEntryCaptureInitiatedEventNotification",
+    "V1PaymentAttemptRecordEntryCaptureSettledEventNotification",
+    "V1PaymentAttemptRecordEntryFailedEventNotification",
+    "V1PaymentAttemptRecordEntryGuaranteedEventNotification",
+    "V1PaymentAttemptRecordEntryInitiatedEventNotification",
+    "V1PaymentAttemptRecordEntryRefundedEventNotification",
+    "V1PaymentAttemptRecordEntryRefundFailedEventNotification",
+    "V1PaymentAttemptRecordEntryRefundInitiatedEventNotification",
     "V1PaymentIntentAmountCapturableUpdatedEventNotification",
     "V1PaymentIntentCanceledEventNotification",
     "V1PaymentIntentCreatedEventNotification",
@@ -3862,21 +5607,32 @@ ALL_EVENT_NOTIFICATIONS = Union[
     "V1PaymentIntentPaymentFailedEventNotification",
     "V1PaymentIntentProcessingEventNotification",
     "V1PaymentIntentRequiresActionEventNotification",
+    "V1PaymentIntentRequiresCaptureEventNotification",
+    "V1PaymentIntentRequiresReauthorizationEventNotification",
     "V1PaymentIntentSucceededEventNotification",
+    "V1PaymentLinkActivatedEventNotification",
     "V1PaymentLinkCreatedEventNotification",
+    "V1PaymentLinkDeactivatedEventNotification",
     "V1PaymentLinkUpdatedEventNotification",
+    "V1PaymentMethodAllowRedisplayChangedEventNotification",
     "V1PaymentMethodAttachedEventNotification",
     "V1PaymentMethodAutomaticallyUpdatedEventNotification",
+    "V1PaymentMethodCreatedEventNotification",
     "V1PaymentMethodDetachedEventNotification",
     "V1PaymentMethodUpdatedEventNotification",
     "V1PayoutCanceledEventNotification",
     "V1PayoutCreatedEventNotification",
     "V1PayoutFailedEventNotification",
+    "V1PayoutInTransitEventNotification",
     "V1PayoutPaidEventNotification",
     "V1PayoutReconciliationCompletedEventNotification",
     "V1PayoutUpdatedEventNotification",
+    "V1PersonAddressChangedEventNotification",
     "V1PersonCreatedEventNotification",
     "V1PersonDeletedEventNotification",
+    "V1PersonIdNumberChangedEventNotification",
+    "V1PersonRelationshipChangedEventNotification",
+    "V1PersonRequirementsChangedEventNotification",
     "V1PersonUpdatedEventNotification",
     "V1PlanCreatedEventNotification",
     "V1PlanDeletedEventNotification",
@@ -3902,23 +5658,43 @@ ALL_EVENT_NOTIFICATIONS = Union[
     "V1QuoteCanceledEventNotification",
     "V1QuoteCreatedEventNotification",
     "V1QuoteFinalizedEventNotification",
+    "V1RadarEarlyFraudWarningActionableChangedEventNotification",
     "V1RadarEarlyFraudWarningCreatedEventNotification",
     "V1RadarEarlyFraudWarningUpdatedEventNotification",
+    "V1RefundCanceledEventNotification",
     "V1RefundCreatedEventNotification",
     "V1RefundFailedEventNotification",
+    "V1RefundPendingEventNotification",
+    "V1RefundRequiresActionEventNotification",
+    "V1RefundSucceededEventNotification",
     "V1RefundUpdatedEventNotification",
+    "V1ReportingReportTypeDataAvailableEventNotification",
+    "V1ReserveHoldReleaseScheduleChangedEventNotification",
+    "V1ReservePlanPercentChangedEventNotification",
+    "V1ReviewApprovedEventNotification",
     "V1ReviewClosedEventNotification",
     "V1ReviewOpenedEventNotification",
     "V1SetupIntentCanceledEventNotification",
     "V1SetupIntentCreatedEventNotification",
+    "V1SetupIntentProcessingEventNotification",
     "V1SetupIntentRequiresActionEventNotification",
+    "V1SetupIntentRequiresConfirmationEventNotification",
+    "V1SetupIntentRequiresPaymentMethodEventNotification",
     "V1SetupIntentSetupFailedEventNotification",
     "V1SetupIntentSucceededEventNotification",
     "V1SigmaScheduledQueryRunCreatedEventNotification",
     "V1SourceCanceledEventNotification",
     "V1SourceChargeableEventNotification",
+    "V1SourceConsumedEventNotification",
     "V1SourceFailedEventNotification",
+    "V1SourceMandateNotificationPendingEventNotification",
+    "V1SourceMandateNotificationSubmittedEventNotification",
+    "V1SourceMandateRevokedEventNotification",
+    "V1SourcePendingEventNotification",
     "V1SourceRefundAttributesRequiredEventNotification",
+    "V1SourceTransactionFailedEventNotification",
+    "V1SourceTransactionPendingEventNotification",
+    "V1SourceTransactionSucceededEventNotification",
     "V1SubscriptionScheduleAbortedEventNotification",
     "V1SubscriptionScheduleCanceledEventNotification",
     "V1SubscriptionScheduleCompletedEventNotification",
@@ -3928,11 +5704,16 @@ ALL_EVENT_NOTIFICATIONS = Union[
     "V1SubscriptionSchedulePhaseDefaultTaxRatesChangedEventNotification",
     "V1SubscriptionSchedulePhaseEndDateChangedEventNotification",
     "V1SubscriptionSchedulePhaseRemovedEventNotification",
+    "V1SubscriptionSchedulePhaseStartedEventNotification",
     "V1SubscriptionSchedulePhaseTrialEndChangedEventNotification",
     "V1SubscriptionScheduleReleasedEventNotification",
     "V1SubscriptionScheduleUpdatedEventNotification",
+    "V1TaxRateActivatedEventNotification",
     "V1TaxRateCreatedEventNotification",
+    "V1TaxRateDeactivatedEventNotification",
     "V1TaxRateUpdatedEventNotification",
+    "V1TaxSettingsActiveEventNotification",
+    "V1TaxSettingsPendingEventNotification",
     "V1TaxSettingsUpdatedEventNotification",
     "V1TerminalReaderActionFailedEventNotification",
     "V1TerminalReaderActionSucceededEventNotification",
@@ -3950,12 +5731,16 @@ ALL_EVENT_NOTIFICATIONS = Union[
     "V1TransferCreatedEventNotification",
     "V1TransferReversedEventNotification",
     "V1TransferUpdatedEventNotification",
+    "V1TreasuryReceivedDebitFailedEventNotification",
+    "V1TreasuryReceivedDebitSucceededEventNotification",
     "V2CommerceProductCatalogImportsFailedEventNotification",
     "V2CommerceProductCatalogImportsProcessingEventNotification",
     "V2CommerceProductCatalogImportsSucceededEventNotification",
     "V2CommerceProductCatalogImportsSucceededWithErrorsEventNotification",
     "V2CoreAccountClosedEventNotification",
+    "V2CoreAccountConnectedEventNotification",
     "V2CoreAccountCreatedEventNotification",
+    "V2CoreAccountDisconnectedEventNotification",
     "V2CoreAccountIncludingConfigurationCustomerCapabilityStatusUpdatedEventNotification",
     "V2CoreAccountIncludingConfigurationCustomerUpdatedEventNotification",
     "V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventNotification",
@@ -4012,4 +5797,7 @@ ALL_EVENT_NOTIFICATIONS = Union[
     "V2MoneyManagementRecipientVerificationUpdatedEventNotification",
     "V2MoneyManagementTransactionCreatedEventNotification",
     "V2MoneyManagementTransactionUpdatedEventNotification",
+    "V2SignalsAccountEvaluationCompleteEventNotification",
+    "V2SignalsAccountSignalFraudulentMerchantReadyEventNotification",
+    "V2SignalsAccountSignalFraudulentWebsiteReadyEventNotification",
 ]

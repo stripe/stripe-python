@@ -78,7 +78,9 @@ class SessionCreateParams(RequestOptions):
                     "twint",
                     "upi",
                     "us_bank_account",
+                    "vipps",
                     "wechat_pay",
+                    "wero",
                     "zip",
                 ],
                 str,
@@ -233,7 +235,9 @@ class SessionCreateParams(RequestOptions):
                     "twint",
                     "upi",
                     "us_bank_account",
+                    "vipps",
                     "wechat_pay",
+                    "wero",
                     "zip",
                 ],
                 str,
@@ -268,7 +272,7 @@ class SessionCreateParams(RequestOptions):
     For `subscription` mode, there is a maximum of 20 line items with recurring Prices and 20 line items with one-time Prices. Line items with one-time Prices will be on the initial invoice only.
     """
     locale: NotRequired[
-        "Literal['auto', 'bg', 'cs', 'da', 'de', 'el', 'en', 'en-GB', 'es', 'es-419', 'et', 'fi', 'fil', 'fr', 'fr-CA', 'hi-IN', 'hr', 'hu', 'id', 'it', 'ja', 'ko', 'lt', 'lv', 'ms', 'mt', 'nb', 'nl', 'pl', 'pt', 'pt-BR', 'ro', 'ru', 'sk', 'sl', 'sv', 'th', 'tr', 'vi', 'zh', 'zh-HK', 'zh-TW']|str"
+        "Literal['ar', 'auto', 'bg', 'cs', 'da', 'de', 'el', 'en', 'en-GB', 'es', 'es-419', 'et', 'fi', 'fil', 'fr', 'fr-CA', 'he', 'hi-IN', 'hr', 'hu', 'id', 'it', 'ja', 'ko', 'lt', 'lv', 'ms', 'mt', 'nb', 'nl', 'pl', 'pt', 'pt-BR', 'ro', 'ru', 'sk', 'sl', 'sv', 'th', 'tr', 'vi', 'zh', 'zh-HK', 'zh-TW']|str"
     ]
     """
     The IETF language tag of the locale Checkout is displayed in. If blank or `auto`, the browser's locale is used.
@@ -392,7 +396,8 @@ class SessionCreateParams(RequestOptions):
     Describes the type of transaction being performed by Checkout in order
     to customize relevant text on the page, such as the submit button.
      `submit_type` can only be specified on Checkout Sessions in
-    `payment` or `subscription` mode. If blank or `auto`, `pay` is used.
+    `payment` or `subscription` mode. If blank or `auto`, `pay` is used for
+    `payment` mode sessions and `subscribe` for `subscription` mode sessions.
     You can't set this parameter if `ui_mode` is `elements`.
     """
     subscription_data: NotRequired["SessionCreateParamsSubscriptionData"]
@@ -948,7 +953,7 @@ class SessionCreateParamsLineItemPriceDataProductData(TypedDict):
 class SessionCreateParamsLineItemPriceDataProductDataTaxDetails(TypedDict):
     performance_location: NotRequired[str]
     """
-    A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+    A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-codes), this is required, optional, or not supported.
     """
     tax_code: NotRequired["Literal['']|str"]
     """
@@ -1625,6 +1630,15 @@ class SessionCreateParamsPaymentMethodOptionsBlik(TypedDict):
     setup_future_usage: NotRequired[
         "Literal['']|Literal['none', 'off_session']|str"
     ]
+    """
+    Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+    If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](https://docs.stripe.com/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](https://docs.stripe.com/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+
+    If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+
+    When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
+    """
 
 
 class SessionCreateParamsPaymentMethodOptionsBlikMandateOptions(TypedDict):
@@ -3011,7 +3025,7 @@ class SessionCreateParamsShippingOptionShippingRateDataFixedAmountCurrencyOption
 class SessionCreateParamsSubscriptionData(TypedDict):
     application_fee_percent: NotRequired[float]
     """
-    A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. To use an application fee percent, the request must be made on behalf of another account, using the `Stripe-Account` header or an OAuth key. For more information, see the application fees [documentation](https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions).
+    A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. To use an application fee percent, the checkout session must be made on behalf of another account, using the `Stripe-Account` header or an OAuth key, or have `subscription_data.transfer_data.destination` set. For more information, see the application fees [documentation](https://docs.stripe.com/connect/subscriptions#collect-fees).
     """
     billing_cycle_anchor: NotRequired[int]
     """

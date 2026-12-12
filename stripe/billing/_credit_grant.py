@@ -39,7 +39,7 @@ class CreditGrant(
     UpdateableAPIResource["CreditGrant"],
 ):
     """
-    A credit grant is an API resource that documents the allocation of some billing credits to a customer.
+    A credit grant is an API resource that documents the allocation of billing credits to a customer you invoice for a metered subscription.
 
     Related guide: [Billing credits](https://docs.stripe.com/billing/subscriptions/usage-based/billing-credits)
     """
@@ -56,7 +56,7 @@ class CreditGrant(
             """
             value: int
             """
-            A positive integer representing the amount.
+            A non-negative integer representing the amount.
             """
 
         monetary: Optional[Monetary]
@@ -122,7 +122,7 @@ class CreditGrant(
     """
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     metadata: UntypedStripeObject[str]
     """

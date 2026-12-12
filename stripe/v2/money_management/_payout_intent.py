@@ -34,7 +34,14 @@ class PayoutIntent(StripeObject):
 
             network: Union[
                 Literal[
-                    "ach", "fedwire", "fps", "local", "rtp", "sepa", "swift"
+                    "ach",
+                    "fedwire",
+                    "fps",
+                    "local",
+                    "rtp",
+                    "sepa",
+                    "sepa_instant",
+                    "swift",
                 ],
                 str,
             ]
@@ -174,11 +181,16 @@ class PayoutIntent(StripeObject):
             """
 
         class HandleFailure(StripeObject):
+            failure_message: Optional[str]
+            """
+            A human-readable message with more detail about the failure, such as the limit that was exceeded and how to resolve it.
+            """
             failure_reason: Union[
                 Literal[
                     "account_not_configured_as_recipient",
                     "fx_rate_drift_exceeded_after_review",
                     "insufficient_funds",
+                    "network_not_supported_for_payout_method",
                     "payout_method_account_type_incorrect",
                     "payout_method_amount_limit_exceeded",
                     "payout_method_canceled_by_customer",
@@ -198,6 +210,7 @@ class PayoutIntent(StripeObject):
                     "recalled",
                     "recipient_capability_not_active",
                     "review_rejected",
+                    "transaction_limit_exceeded",
                     "unknown_failure",
                 ],
                 str,
@@ -325,7 +338,13 @@ class PayoutIntent(StripeObject):
                     List[
                         Union[
                             Literal[
-                                "ach", "fedwire", "fps", "rtp", "sepa", "swift"
+                                "ach",
+                                "fedwire",
+                                "fps",
+                                "rtp",
+                                "sepa",
+                                "sepa_instant",
+                                "swift",
                             ],
                             str,
                         ]

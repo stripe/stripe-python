@@ -2120,7 +2120,7 @@ class AccountUpdateParamsSettingsPayouts(TypedDict):
     """
     schedule: NotRequired["AccountUpdateParamsSettingsPayoutsSchedule"]
     """
-    Details on when funds from charges are available, and when they are paid out to an external account. For details, see our [Setting Bank and Debit Card Payouts](https://docs.stripe.com/connect/bank-transfers#payout-information) documentation.
+    Details on when funds from charges are available, and when they are paid out to an external account. For details, see [Manage payout schedule](https://docs.stripe.com/connect/manage-payout-schedule).
     """
     statement_descriptor: NotRequired[str]
     """
@@ -2141,7 +2141,7 @@ class AccountUpdateParamsSettingsPayoutsSchedule(TypedDict):
     """
     monthly_anchor: NotRequired[int]
     """
-    The day of the month when available funds are paid out, specified as a number between 1--31. Payouts nominally scheduled between the 29th and 31st of the month are instead sent on the last day of a shorter month. Required and applicable only if `interval` is `monthly`.
+    The day of the month when available funds are paid out, specified as a number between 1--31. Payouts nominally scheduled between the 29th and 31st of the month are instead sent on the last day of a shorter month. Required and applicable only if `interval` is `monthly` and `monthly_payout_days` is not set.
     """
     monthly_payout_days: NotRequired[List[int]]
     """
@@ -2151,7 +2151,7 @@ class AccountUpdateParamsSettingsPayoutsSchedule(TypedDict):
         "Literal['friday', 'monday', 'saturday', 'sunday', 'thursday', 'tuesday', 'wednesday']|str"
     ]
     """
-    The day of the week when available funds are paid out, specified as `monday`, `tuesday`, etc. Required and applicable only if `interval` is `weekly`.
+    The day of the week when available funds are paid out, specified as `monday`, `tuesday`, etc. Required and applicable only if `interval` is `weekly` and `weekly_payout_days` is not set.
     """
     weekly_payout_days: NotRequired[
         List[
@@ -2164,7 +2164,7 @@ class AccountUpdateParamsSettingsPayoutsSchedule(TypedDict):
         ]
     ]
     """
-    The days of the week when available funds are paid out, specified as an array, e.g., [`monday`, `tuesday`]. Required and applicable only if `interval` is `weekly`.
+    The days of the week when available funds are paid out, specified as an array, e.g., [`monday`, `tuesday`]. Required and applicable only if `interval` is `weekly` and `weekly_anchor` is not set.
     """
 
 
