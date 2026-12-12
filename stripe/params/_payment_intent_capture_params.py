@@ -727,7 +727,7 @@ class PaymentIntentCaptureParamsPaymentDetailsCarRentalDatumDriverDateOfBirth(
     """
     year: int
     """
-    Year of birth (must be greater than 1900).
+    Year of birth (1900 or later).
     """
 
 

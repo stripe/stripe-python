@@ -2804,11 +2804,12 @@ class Session(
     """
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     locale: Optional[
         Union[
             Literal[
+                "ar",
                 "auto",
                 "bg",
                 "cs",
@@ -2824,6 +2825,7 @@ class Session(
                 "fil",
                 "fr",
                 "fr-CA",
+                "he",
                 "hi-IN",
                 "hr",
                 "hu",
@@ -2975,7 +2977,8 @@ class Session(
     """
     Describes the type of transaction being performed by Checkout in order to customize
     relevant text on the page, such as the submit button. `submit_type` can only be
-    specified on Checkout Sessions in `payment` mode. If blank or `auto`, `pay` is used.
+    specified on Checkout Sessions in `payment` or `subscription` mode. If blank or `auto`,
+    `pay` is used for `payment` mode sessions and `subscribe` for `subscription` mode sessions.
     """
     subscription: Optional[ExpandableField["Subscription"]]
     """
@@ -3320,7 +3323,7 @@ class Session(
         """
         Updates a Checkout Session object.
 
-        Related guide: [Dynamically update a Checkout Session](https://docs.stripe.com/payments/advanced/dynamic-updates)
+        Related guide: [Dynamically update a Checkout Session](https://docs.stripe.com/payments/checkout/dynamic-updates)
         """
         url = "%s/%s" % (cls.class_url(), sanitize_id(id))
         return cast(
@@ -3339,7 +3342,7 @@ class Session(
         """
         Updates a Checkout Session object.
 
-        Related guide: [Dynamically update a Checkout Session](https://docs.stripe.com/payments/advanced/dynamic-updates)
+        Related guide: [Dynamically update a Checkout Session](https://docs.stripe.com/payments/checkout/dynamic-updates)
         """
         url = "%s/%s" % (cls.class_url(), sanitize_id(id))
         return cast(

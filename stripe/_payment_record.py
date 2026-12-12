@@ -138,6 +138,34 @@ class PaymentRecord(ListableAPIResource["PaymentRecord"]):
         The customer's phone number.
         """
 
+    class FailureDetails(StripeObject):
+        code: Optional[str]
+        """
+        For some errors that could be handled programmatically, a short string indicating the [error code](https://docs.stripe.com/error-codes) reported.
+        """
+        decline_code: Optional[str]
+        """
+        The normalized Stripe [decline code](https://docs.stripe.com/declines/codes) for the failure, if available. Adds detail to `code`, which is the main reason for the failure. Mostly present for card declines.
+        """
+        message: Optional[str]
+        """
+        A human-readable message providing more details about the error. For card errors, these messages can be shown to your users.
+        """
+        type: Optional[
+            Union[
+                Literal[
+                    "authentication_failed",
+                    "authorization_failed",
+                    "authorization_partially_failed",
+                    "capture_failed",
+                ],
+                str,
+            ]
+        ]
+        """
+        The type of failure that occurred
+        """
+
     class PaymentMethodDetails(StripeObject):
         class AchCreditTransfer(StripeObject):
             account_number: Optional[str]
@@ -605,7 +633,10 @@ class PaymentRecord(ListableAPIResource["PaymentRecord"]):
                     pass
 
                 class Link(StripeObject):
-                    pass
+                    funding_source_group: Optional[str]
+                    """
+                    The [funding source group code](https://docs.stripe.com/payments/link/link-payment-methods) applied to this Link payment at confirmation time.
+                    """
 
                 apple_pay: Optional[ApplePay]
                 dynamic_last4: Optional[str]
@@ -1498,6 +1529,251 @@ class PaymentRecord(ListableAPIResource["PaymentRecord"]):
             """
 
         class Link(StripeObject):
+            class FundingSource(StripeObject):
+                class Card(StripeObject):
+                    class Checks(StripeObject):
+                        address_line1_check: Optional[
+                            Union[
+                                Literal[
+                                    "fail", "pass", "unavailable", "unchecked"
+                                ],
+                                str,
+                            ]
+                        ]
+                        """
+                        If you provide a value for `address.line1`, the check result is one of `pass`, `fail`, `unavailable`, or `unchecked`.
+                        """
+                        address_postal_code_check: Optional[
+                            Union[
+                                Literal[
+                                    "fail", "pass", "unavailable", "unchecked"
+                                ],
+                                str,
+                            ]
+                        ]
+                        """
+                        If you provide an address postal code, the check result is one of `pass`, `fail`, `unavailable`, or `unchecked`.
+                        """
+                        cvc_check: Optional[
+                            Union[
+                                Literal[
+                                    "fail", "pass", "unavailable", "unchecked"
+                                ],
+                                str,
+                            ]
+                        ]
+                        """
+                        If you provide a CVC, the check results is one of `pass`, `fail`, `unavailable`, or `unchecked`.
+                        """
+
+                    class NetworkToken(StripeObject):
+                        used: bool
+                        """
+                        Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
+                        """
+
+                    class ThreeDSecure(StripeObject):
+                        authentication_flow: Optional[
+                            Union[Literal["challenge", "frictionless"], str]
+                        ]
+                        """
+                        For authenticated transactions: Indicates how the issuing bank authenticated the customer.
+                        """
+                        electronic_commerce_indicator: Optional[
+                            Union[
+                                Literal[
+                                    "01", "02", "03", "04", "05", "06", "07"
+                                ],
+                                str,
+                            ]
+                        ]
+                        """
+                        The Electronic Commerce Indicator (ECI). A protocol-level field indicating what degree of authentication was performed.
+                        """
+                        exemption_indicator: Optional[
+                            Union[Literal["low_risk", "none"], str]
+                        ]
+                        """
+                        The exemption requested via 3DS and accepted by the issuer at authentication time.
+                        """
+                        exemption_indicator_applied: Optional[bool]
+                        """
+                        Whether Stripe requested the value of `exemption_indicator` in the transaction. This will depend on the outcome of Stripe's internal risk assessment.
+                        """
+                        result: Optional[
+                            Union[
+                                Literal[
+                                    "attempt_acknowledged",
+                                    "authenticated",
+                                    "data_share_only",
+                                    "exempted",
+                                    "failed",
+                                    "not_supported",
+                                    "processing_error",
+                                ],
+                                str,
+                            ]
+                        ]
+                        """
+                        Indicates the outcome of 3D Secure authentication.
+                        """
+                        result_reason: Optional[
+                            Union[
+                                Literal[
+                                    "abandoned",
+                                    "bypassed",
+                                    "canceled",
+                                    "card_not_enrolled",
+                                    "network_not_supported",
+                                    "protocol_error",
+                                    "rejected",
+                                ],
+                                str,
+                            ]
+                        ]
+                        """
+                        Additional information about why 3D Secure succeeded or failed, based on the `result`.
+                        """
+                        version: Optional[
+                            Union[
+                                Literal[
+                                    "1.0.2", "2.1.0", "2.2.0", "2.3.0", "2.3.1"
+                                ],
+                                str,
+                            ]
+                        ]
+                        """
+                        The version of 3D Secure that was used.
+                        """
+
+                    authorization_code: Optional[str]
+                    """
+                    The authorization code of the payment.
+                    """
+                    brand: Optional[
+                        Union[
+                            Literal[
+                                "amex",
+                                "cartes_bancaires",
+                                "diners",
+                                "discover",
+                                "eftpos_au",
+                                "interac",
+                                "jcb",
+                                "link",
+                                "mastercard",
+                                "unionpay",
+                                "unknown",
+                                "visa",
+                            ],
+                            str,
+                        ]
+                    ]
+                    """
+                    Card brand. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `jcb`, `link`, `mastercard`, `unionpay`, `visa` or `unknown`.
+                    """
+                    checks: Optional[Checks]
+                    """
+                    Check results by Card networks on Card address and CVC at time of payment.
+                    """
+                    country: Optional[str]
+                    """
+                    Two-letter ISO code representing the country of the card. You could use this attribute to get a sense of the international breakdown of cards you've collected.
+                    """
+                    description: Optional[str]
+                    """
+                    A high-level description of the type of cards issued in this range.
+                    """
+                    exp_month: Optional[int]
+                    """
+                    Two-digit number representing the card's expiration month.
+                    """
+                    exp_year: Optional[int]
+                    """
+                    Four-digit number representing the card's expiration year.
+                    """
+                    fingerprint: Optional[str]
+                    """
+                    Uniquely identifies this particular card number. You can use this attribute to check whether two customers who've signed up with you are using the same card number, for example. For payment methods that tokenize card information (Apple Pay, Google Pay), the tokenized number might be provided instead of the underlying card number.
+
+                    *As of May 1, 2021, card fingerprint in India for Connect changed to allow two fingerprints for the same card---one for India and one for the rest of the world.*
+                    """
+                    funding: Optional[
+                        Union[
+                            Literal["credit", "debit", "prepaid", "unknown"],
+                            str,
+                        ]
+                    ]
+                    """
+                    Card funding type. Can be `credit`, `debit`, `prepaid`, or `unknown`.
+                    """
+                    iin: Optional[str]
+                    """
+                    Issuer identification number of the card.
+                    """
+                    issuer: Optional[str]
+                    """
+                    The name of the card's issuing bank.
+                    """
+                    last4: Optional[str]
+                    """
+                    The last four digits of the card.
+                    """
+                    network: Optional[
+                        Union[
+                            Literal[
+                                "amex",
+                                "cartes_bancaires",
+                                "diners",
+                                "discover",
+                                "eftpos_au",
+                                "interac",
+                                "jcb",
+                                "link",
+                                "mastercard",
+                                "unionpay",
+                                "unknown",
+                                "visa",
+                            ],
+                            str,
+                        ]
+                    ]
+                    """
+                    Identifies which network this charge was processed on. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `interac`, `jcb`, `link`, `mastercard`, `unionpay`, `visa`, or `unknown`.
+                    """
+                    network_advice_code: Optional[str]
+                    """
+                    Advice code from the card network for the failed payment.
+                    """
+                    network_decline_code: Optional[str]
+                    """
+                    Decline code from the card network for the failed payment.
+                    """
+                    network_token: Optional[NetworkToken]
+                    """
+                    If this card has network token credentials, this contains the details of the network token credentials.
+                    """
+                    network_transaction_id: Optional[str]
+                    """
+                    This is used by the financial networks to identify a transaction. Visa calls this the Transaction ID, Mastercard calls this the Trace ID, and American Express calls this the Acquirer Reference Data. This value will be present if it is returned by the financial network in the authorization response, and null otherwise.
+                    """
+                    three_d_secure: Optional[ThreeDSecure]
+                    """
+                    Populated if this transaction used 3D Secure authentication.
+                    """
+                    _inner_class_types = {
+                        "checks": Checks,
+                        "network_token": NetworkToken,
+                        "three_d_secure": ThreeDSecure,
+                    }
+
+                card: Optional[Card]
+                type: Optional[Union[Literal["card"], str]]
+                """
+                The type of the underlying funding source.
+                """
+                _inner_class_types = {"card": Card}
+
             country: Optional[str]
             """
             Two-letter ISO code representing the funding source country beneath the Link payment. You could use this attribute to get a sense of international fees.
@@ -1506,6 +1782,11 @@ class PaymentRecord(ListableAPIResource["PaymentRecord"]):
             """
             The [funding source group code](https://docs.stripe.com/payments/link/link-payment-methods) applied to this Link payment at confirmation time.
             """
+            funding_sources: Optional[List[FundingSource]]
+            """
+            The underlying funding sources used to fund the Link payment.
+            """
+            _inner_class_types = {"funding_sources": FundingSource}
 
         class MbWay(StripeObject):
             pass
@@ -2095,6 +2376,39 @@ class PaymentRecord(ListableAPIResource["PaymentRecord"]):
             The routing number for the bank account.
             """
 
+        class Vipps(StripeObject):
+            class Card(StripeObject):
+                brand: Optional[str]
+                """
+                Brand of the card used in the transaction
+                """
+                country: Optional[str]
+                """
+                Two-letter ISO code representing the country of the card
+                """
+                exp_month: Optional[int]
+                """
+                Two digit number representing the card's expiration month
+                """
+                exp_year: Optional[int]
+                """
+                Two digit number representing the card's expiration year
+                """
+                last4: Optional[str]
+                """
+                The last 4 digits of the card
+                """
+
+            card: Optional[Card]
+            """
+            Internal card details
+            """
+            reference: Optional[str]
+            """
+            The order reference that will be displayed to customers in the Vipps application
+            """
+            _inner_class_types = {"card": Card}
+
         class Wechat(StripeObject):
             pass
 
@@ -2212,6 +2526,7 @@ class PaymentRecord(ListableAPIResource["PaymentRecord"]):
         """
         upi: Optional[Upi]
         us_bank_account: Optional[UsBankAccount]
+        vipps: Optional[Vipps]
         wechat: Optional[Wechat]
         wechat_pay: Optional[WechatPay]
         wero: Optional[Wero]
@@ -2286,6 +2601,7 @@ class PaymentRecord(ListableAPIResource["PaymentRecord"]):
             "twint": Twint,
             "upi": Upi,
             "us_bank_account": UsBankAccount,
+            "vipps": Vipps,
             "wechat": Wechat,
             "wechat_pay": WechatPay,
             "wero": Wero,
@@ -2299,17 +2615,31 @@ class PaymentRecord(ListableAPIResource["PaymentRecord"]):
             An opaque string for manual reconciliation of this payment, for example a check number or a payment processor ID.
             """
 
+        class Stripe(StripeObject):
+            derived_balance_transactions: Optional[List[str]]
+            """
+            Stripe balance transactions associated with this attempt, in no guaranteed order. References can appear at submission or after success. On a PaymentRecord, these references follow the latest attempt.
+            """
+            derived_transfers: Optional[List[str]]
+            """
+            Stripe transfers associated with this attempt, in no guaranteed order. On a PaymentRecord, these references follow the latest attempt.
+            """
+
         custom: Optional[Custom]
         """
         Custom processors represent payment processors not modeled directly in
         the Stripe API. This resource consists of details about the custom processor
         used for this payment attempt.
         """
-        type: Literal["custom"]
+        stripe: Optional[Stripe]
+        """
+        Represents the Stripe processor. This resource consists of details specific to Stripe.
+        """
+        type: Union[Literal["custom", "stripe"], str]
         """
         The processor used for this payment attempt.
         """
-        _inner_class_types = {"custom": Custom}
+        _inner_class_types = {"custom": Custom, "stripe": Stripe}
 
     class ShippingDetails(StripeObject):
         class Address(StripeObject):
@@ -2402,6 +2732,10 @@ class PaymentRecord(ListableAPIResource["PaymentRecord"]):
     """
     An arbitrary string attached to the object. Often useful for displaying to users.
     """
+    failure_details: Optional[FailureDetails]
+    """
+    Information about why the latest payment attempt failed.
+    """
     id: str
     """
     Unique identifier for the object.
@@ -2412,7 +2746,7 @@ class PaymentRecord(ListableAPIResource["PaymentRecord"]):
     """
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     metadata: UntypedStripeObject[str]
     """
@@ -3320,6 +3654,7 @@ class PaymentRecord(ListableAPIResource["PaymentRecord"]):
         "amount_refunded": AmountRefunded,
         "amount_requested": AmountRequested,
         "customer_details": CustomerDetails,
+        "failure_details": FailureDetails,
         "payment_method_details": PaymentMethodDetails,
         "processor_details": ProcessorDetails,
         "shipping_details": ShippingDetails,

@@ -29,7 +29,10 @@ class Workflow(StripeObject):
 
         event_trigger: Optional[EventTrigger]
         """
-        The Workflow can be launched when Stripe emits a certain event.
+        The Workflow can be launched when Stripe emits a certain event. The trigger payload is a
+        snapshot of the event's object when the Workflow fired. To use the object's current state,
+        such as after a wait step, or an object referenced only by ID, add an api step that
+        retrieves it (for example, `stripe.v1.customers.retrieve`) and read that step's output.
         """
         manual: Optional[Manual]
         """

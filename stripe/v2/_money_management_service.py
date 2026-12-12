@@ -8,6 +8,9 @@ if TYPE_CHECKING:
     from stripe.v2.money_management._adjustment_service import (
         AdjustmentService,
     )
+    from stripe.v2.money_management._currency_conversion_service import (
+        CurrencyConversionService,
+    )
     from stripe.v2.money_management._financial_account_service import (
         FinancialAccountService,
     )
@@ -47,6 +50,9 @@ if TYPE_CHECKING:
     from stripe.v2.money_management._recipient_verification_service import (
         RecipientVerificationService,
     )
+    from stripe.v2.money_management._spending_mandate_service import (
+        SpendingMandateService,
+    )
     from stripe.v2.money_management._test_helpers_service import (
         TestHelpersService,
     )
@@ -61,6 +67,10 @@ _subservices = {
     "adjustments": [
         "stripe.v2.money_management._adjustment_service",
         "AdjustmentService",
+    ],
+    "currency_conversions": [
+        "stripe.v2.money_management._currency_conversion_service",
+        "CurrencyConversionService",
     ],
     "financial_accounts": [
         "stripe.v2.money_management._financial_account_service",
@@ -114,6 +124,10 @@ _subservices = {
         "stripe.v2.money_management._recipient_verification_service",
         "RecipientVerificationService",
     ],
+    "spending_mandates": [
+        "stripe.v2.money_management._spending_mandate_service",
+        "SpendingMandateService",
+    ],
     "test_helpers": [
         "stripe.v2.money_management._test_helpers_service",
         "TestHelpersService",
@@ -131,6 +145,7 @@ _subservices = {
 
 class MoneyManagementService(StripeService):
     adjustments: "AdjustmentService"
+    currency_conversions: "CurrencyConversionService"
     financial_accounts: "FinancialAccountService"
     financial_addresses: "FinancialAddressService"
     inbound_transfers: "InboundTransferService"
@@ -144,6 +159,7 @@ class MoneyManagementService(StripeService):
     received_credits: "ReceivedCreditService"
     received_debits: "ReceivedDebitService"
     recipient_verifications: "RecipientVerificationService"
+    spending_mandates: "SpendingMandateService"
     test_helpers: "TestHelpersService"
     transactions: "TransactionService"
     transaction_entries: "TransactionEntryService"

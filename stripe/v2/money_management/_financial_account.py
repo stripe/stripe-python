@@ -29,6 +29,36 @@ class FinancialAccount(StripeObject):
         Balance of funds being used for pending outbound money movements.
         """
 
+    class FlowSettings(StripeObject):
+        class ReceivedDebits(StripeObject):
+            class Ach(StripeObject):
+                enabled: bool
+                """
+                Whether ACH received debits are enabled. Defaults to true.
+                """
+                mandate_behavior: Literal["optional", "required"]
+                """
+                Whether ACH debits need a matching active SpendingMandate.
+                If `required`, every non-micro deposit ACH debit without an active SpendingMandate is rejected.
+                If `optional`, ACH debits are allowed with or without one. Defaults to `optional`.
+                """
+                transaction_limit: Optional[Amount]
+                """
+                Account-level per-debit limit. Set to null to clear the limit.
+                """
+
+            ach: Optional[Ach]
+            """
+            Settings for ACH received debits.
+            """
+            _inner_class_types = {"ach": Ach}
+
+        received_debits: Optional[ReceivedDebits]
+        """
+        Settings for received debit flows.
+        """
+        _inner_class_types = {"received_debits": ReceivedDebits}
+
     class Other(StripeObject):
         type: str
         """
@@ -111,6 +141,10 @@ class FinancialAccount(StripeObject):
     """
     A descriptive name for the FinancialAccount, up to 50 characters long. This name appears in the Stripe Dashboard and embedded components.
     """
+    flow_settings: Optional[FlowSettings]
+    """
+    Settings that control behavior for money movement flows.
+    """
     id: str
     """
     Unique identifier for the object.
@@ -152,6 +186,7 @@ class FinancialAccount(StripeObject):
     """
     _inner_class_types = {
         "balance": Balance,
+        "flow_settings": FlowSettings,
         "other": Other,
         "status_details": StatusDetails,
         "storage": Storage,

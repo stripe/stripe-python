@@ -42,6 +42,7 @@ class OutboundTransfer(StripeObject):
                     "payout_method_declined",
                     "payout_method_does_not_exist",
                     "payout_method_expired",
+                    "payout_method_invalid_account_number",
                     "payout_method_unsupported",
                     "payout_method_usage_frequency_limit_exceeded",
                     "review_rejected",
@@ -62,6 +63,7 @@ class OutboundTransfer(StripeObject):
         class Returned(StripeObject):
             reason: Union[
                 Literal[
+                    "payout_method_account_type_incorrect",
                     "payout_method_canceled_by_customer",
                     "payout_method_closed",
                     "payout_method_currency_unsupported",
@@ -139,7 +141,15 @@ class OutboundTransfer(StripeObject):
                 """
                 preferred_networks: List[
                     Union[
-                        Literal["ach", "fedwire", "fps", "sepa", "swift"], str
+                        Literal[
+                            "ach",
+                            "fedwire",
+                            "fps",
+                            "sepa",
+                            "sepa_instant",
+                            "swift",
+                        ],
+                        str,
                     ]
                 ]
                 """
@@ -157,7 +167,7 @@ class OutboundTransfer(StripeObject):
 
         credited: Amount
         """
-        The monetary amount being credited to the destination.
+        The monetary amount being credited to the payout method.
         """
         payout_method: str
         """
@@ -227,10 +237,6 @@ class OutboundTransfer(StripeObject):
     object: Literal["v2.money_management.outbound_transfer"]
     """
     String representing the object's type. Objects of the same type share the same value of the object field.
-    """
-    receipt_url: Optional[str]
-    """
-    A link to the Stripe-hosted receipt for this OutboundTransfer. The receipt link remains active for 60 days from the OutboundTransfer creation date. After this period, the link will expire and the receipt url value will be null.
     """
     statement_descriptor: str
     """

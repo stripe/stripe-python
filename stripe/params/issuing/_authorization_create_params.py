@@ -49,7 +49,7 @@ class AuthorizationCreateParams(RequestOptions):
     """
     is_amount_controllable: NotRequired[bool]
     """
-    If set `true`, you may provide [amount](https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount) to control how much to hold for the authorization.
+    If set `true`, you may provide [amount](https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount) to approve a lower amount than requested. You can't approve more than the requested amount, except for [fuel dispenser status checks](https://docs.stripe.com/issuing/purchases/authorizations#fuel-dispenser-authorizations).
     """
     merchant_amount: NotRequired[int]
     """
@@ -61,7 +61,7 @@ class AuthorizationCreateParams(RequestOptions):
     """
     merchant_data: NotRequired["AuthorizationCreateParamsMerchantData"]
     """
-    Details about the seller (grocery store, e-commerce website, etc.) where the card authorization happened.
+    Details about the seller (grocery store, e-commerce website, etc.) where the card authorization happened. Provide `merchant_data.state` and `merchant_data.postal_code` only if `merchant_data.country` is `US` or `CA`, or they will be ignored.
     """
     network_data: NotRequired["AuthorizationCreateParamsNetworkData"]
     """

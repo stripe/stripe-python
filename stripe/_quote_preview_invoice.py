@@ -448,6 +448,7 @@ class QuotePreviewInvoice(StripeObject):
                     "bank_account_unusable",
                     "bank_account_unverified",
                     "bank_account_verification_failed",
+                    "billing_cycle_anchor_invalid_timestamp",
                     "billing_invalid_mandate",
                     "bitcoin_upgrade_required",
                     "capability_not_active",
@@ -738,6 +739,18 @@ class QuotePreviewInvoice(StripeObject):
         """
 
     class Parent(StripeObject):
+        class ContractDetails(StripeObject):
+            billing_reason: Union[
+                Literal["activate", "cancel", "cycle", "update"], str
+            ]
+            """
+            The reason the contract generated this invoice.
+            """
+            contract: str
+            """
+            The contract that generated this invoice
+            """
+
         class QuoteDetails(StripeObject):
             quote: str
             """
@@ -779,6 +792,10 @@ class QuotePreviewInvoice(StripeObject):
             """
             _inner_class_types = {"pause_collection": PauseCollection}
 
+        contract_details: Optional[ContractDetails]
+        """
+        Details about the contract that generated this invoice
+        """
         quote_details: Optional[QuoteDetails]
         """
         Details about the quote that generated this invoice
@@ -787,11 +804,17 @@ class QuotePreviewInvoice(StripeObject):
         """
         Details about the subscription that generated this invoice
         """
-        type: Union[Literal["quote_details", "subscription_details"], str]
+        type: Union[
+            Literal[
+                "contract_details", "quote_details", "subscription_details"
+            ],
+            str,
+        ]
         """
         The type of parent that generated this invoice
         """
         _inner_class_types = {
+            "contract_details": ContractDetails,
             "quote_details": QuoteDetails,
             "subscription_details": SubscriptionDetails,
         }
@@ -1733,7 +1756,7 @@ class QuotePreviewInvoice(StripeObject):
     """
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     metadata: Optional[UntypedStripeObject[str]]
     """

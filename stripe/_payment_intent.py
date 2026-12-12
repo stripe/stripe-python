@@ -274,6 +274,7 @@ class PaymentIntent(
                     "bank_account_unusable",
                     "bank_account_unverified",
                     "bank_account_verification_failed",
+                    "billing_cycle_anchor_invalid_timestamp",
                     "billing_invalid_mandate",
                     "bitcoin_upgrade_required",
                     "capability_not_active",
@@ -1362,23 +1363,23 @@ class PaymentIntent(
             """
 
         class PixDisplayQrCode(StripeObject):
-            data: Optional[str]
+            data: str
             """
             The raw data string used to generate QR code, it should be used together with QR code library.
             """
-            expires_at: Optional[int]
+            expires_at: int
             """
             The date (unix timestamp) when the PIX expires.
             """
-            hosted_instructions_url: Optional[str]
+            hosted_instructions_url: str
             """
             The URL to the hosted pix instructions page, which allows customers to view the pix QR code.
             """
-            image_url_png: Optional[str]
+            image_url_png: str
             """
             The image_url_png string used to render png QR code
             """
-            image_url_svg: Optional[str]
+            image_url_svg: str
             """
             The image_url_svg string used to render svg QR code
             """
@@ -2855,6 +2856,150 @@ class PaymentIntent(
                 "total": Total,
             }
 
+        class MoneyServices(StripeObject):
+            class AccountFunding(StripeObject):
+                class SenderDetails(StripeObject):
+                    class Address(StripeObject):
+                        city: Optional[str]
+                        """
+                        City, district, suburb, town, or village.
+                        """
+                        country: Optional[str]
+                        """
+                        Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
+                        """
+                        line1: Optional[str]
+                        """
+                        Address line 1 (e.g., street, PO Box, or company name).
+                        """
+                        line2: Optional[str]
+                        """
+                        Address line 2 (e.g., apartment, suite, unit, or building).
+                        """
+                        postal_code: Optional[str]
+                        """
+                        ZIP or postal code.
+                        """
+                        state: Optional[str]
+                        """
+                        State, county, province, or region.
+                        """
+
+                    class DateOfBirth(StripeObject):
+                        day: int
+                        """
+                        Day of birth, between 1 and 31.
+                        """
+                        month: int
+                        """
+                        Month of birth, between 1 and 12.
+                        """
+                        year: int
+                        """
+                        Four-digit year of birth.
+                        """
+
+                    address: Optional[Address]
+                    date_of_birth: Optional[DateOfBirth]
+                    email: Optional[str]
+                    """
+                    Email address.
+                    """
+                    given_name: Optional[str]
+                    """
+                    Given name (first name).
+                    """
+                    phone: Optional[str]
+                    """
+                    Phone number.
+                    """
+                    surname: Optional[str]
+                    """
+                    Surname (last name).
+                    """
+                    _inner_class_types = {
+                        "address": Address,
+                        "date_of_birth": DateOfBirth,
+                    }
+
+                sender_details: Optional[SenderDetails]
+                _inner_class_types = {"sender_details": SenderDetails}
+
+            class BeneficiaryDetails(StripeObject):
+                class Address(StripeObject):
+                    city: Optional[str]
+                    """
+                    City, district, suburb, town, or village.
+                    """
+                    country: Optional[str]
+                    """
+                    Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
+                    """
+                    line1: Optional[str]
+                    """
+                    Address line 1 (e.g., street, PO Box, or company name).
+                    """
+                    line2: Optional[str]
+                    """
+                    Address line 2 (e.g., apartment, suite, unit, or building).
+                    """
+                    postal_code: Optional[str]
+                    """
+                    ZIP or postal code.
+                    """
+                    state: Optional[str]
+                    """
+                    State, county, province, or region.
+                    """
+
+                class DateOfBirth(StripeObject):
+                    day: int
+                    """
+                    Day of birth, between 1 and 31.
+                    """
+                    month: int
+                    """
+                    Month of birth, between 1 and 12.
+                    """
+                    year: int
+                    """
+                    Four-digit year of birth.
+                    """
+
+                address: Optional[Address]
+                date_of_birth: Optional[DateOfBirth]
+                email: Optional[str]
+                """
+                Email address.
+                """
+                given_name: Optional[str]
+                """
+                Given name (first name).
+                """
+                phone: Optional[str]
+                """
+                Phone number.
+                """
+                surname: Optional[str]
+                """
+                Surname (last name).
+                """
+                _inner_class_types = {
+                    "address": Address,
+                    "date_of_birth": DateOfBirth,
+                }
+
+            account_funding: Optional[AccountFunding]
+            beneficiary_details: Optional[BeneficiaryDetails]
+            transaction_type: Optional[Union[Literal["account_funding"], str]]
+            """
+            The type of money services transaction.
+            """
+            _inner_class_types = {
+                "account_funding": AccountFunding,
+                "beneficiary_details": BeneficiaryDetails,
+            }
+
         class Subscription(StripeObject):
             class Affiliate(StripeObject):
                 name: Optional[str]
@@ -2908,6 +3053,7 @@ class PaymentIntent(
         event_details: Optional[EventDetails]
         flight_data: Optional[List[FlightDatum]]
         lodging_data: Optional[List[LodgingDatum]]
+        money_services: Optional[MoneyServices]
         order_reference: Optional[str]
         """
         A unique value assigned by the business to identify the transaction. Required for L2 and L3 rates.
@@ -2921,6 +3067,7 @@ class PaymentIntent(
             "event_details": EventDetails,
             "flight_data": FlightDatum,
             "lodging_data": LodgingDatum,
+            "money_services": MoneyServices,
             "subscription": Subscription,
         }
 
@@ -3342,6 +3489,30 @@ class PaymentIntent(
                 Specifies the type of mandates supported. Possible values are `india`.
                 """
 
+            class PaymentDetails(StripeObject):
+                class MoneyServices(StripeObject):
+                    class AccountFunding(StripeObject):
+                        digital_asset_category: Optional[
+                            Union[
+                                Literal[
+                                    "blockchain_native",
+                                    "nft",
+                                    "other_non_fiat",
+                                    "stablecoin",
+                                ],
+                                str,
+                            ]
+                        ]
+                        """
+                        The category of digital asset being acquired through this account funding transaction.
+                        """
+
+                    account_funding: Optional[AccountFunding]
+                    _inner_class_types = {"account_funding": AccountFunding}
+
+                money_services: Optional[MoneyServices]
+                _inner_class_types = {"money_services": MoneyServices}
+
             class StatementDetails(StripeObject):
                 class Address(StripeObject):
                     city: Optional[str]
@@ -3411,8 +3582,9 @@ class PaymentIntent(
                 ]
             ]
             """
-            Selected network to process this payment intent on. Depends on the available networks of the card attached to the payment intent. Can be only set confirm-time.
+            Requested network to process this payment intent on. Depends on the available networks of the card attached to the payment intent. Can only be set at confirm-time. Adhered on a best-effort basis and doesn't guarantee that the payment will process on the requested network.
             """
+            payment_details: Optional[PaymentDetails]
             request_decremental_authorization: Optional[
                 Union[Literal["if_available", "never"], str]
             ]
@@ -3495,10 +3667,35 @@ class PaymentIntent(
             _inner_class_types = {
                 "installments": Installments,
                 "mandate_options": MandateOptions,
+                "payment_details": PaymentDetails,
                 "statement_details": StatementDetails,
             }
 
         class CardPresent(StripeObject):
+            class PaymentDetails(StripeObject):
+                class MoneyServices(StripeObject):
+                    class AccountFunding(StripeObject):
+                        digital_asset_category: Optional[
+                            Union[
+                                Literal[
+                                    "blockchain_native",
+                                    "nft",
+                                    "other_non_fiat",
+                                    "stablecoin",
+                                ],
+                                str,
+                            ]
+                        ]
+                        """
+                        The category of digital asset being acquired through this account funding transaction.
+                        """
+
+                    account_funding: Optional[AccountFunding]
+                    _inner_class_types = {"account_funding": AccountFunding}
+
+                money_services: Optional[MoneyServices]
+                _inner_class_types = {"money_services": MoneyServices}
+
             class Routing(StripeObject):
                 requested_priority: Optional[
                     Union[Literal["domestic", "international"], str]
@@ -3511,6 +3708,7 @@ class PaymentIntent(
             """
             Controls when the funds will be captured from the customer's account.
             """
+            payment_details: Optional[PaymentDetails]
             request_extended_authorization: Optional[bool]
             """
             Request ability to capture this payment beyond the standard [authorization validity window](https://docs.stripe.com/terminal/features/extended-authorizations#authorization-validity)
@@ -3520,7 +3718,10 @@ class PaymentIntent(
             Request ability to [increment](https://docs.stripe.com/terminal/features/incremental-authorizations) this PaymentIntent if the combination of MCC and card brand is eligible. Check [incremental_authorization_supported](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-incremental_authorization_supported) in the [Confirm](https://docs.stripe.com/api/payment_intents/confirm) response to verify support.
             """
             routing: Optional[Routing]
-            _inner_class_types = {"routing": Routing}
+            _inner_class_types = {
+                "payment_details": PaymentDetails,
+                "routing": Routing,
+            }
 
         class Cashapp(StripeObject):
             capture_method: Optional[Literal["manual"]]
@@ -4536,6 +4737,22 @@ class PaymentIntent(
                 "mandate_options": MandateOptions,
             }
 
+        class Vipps(StripeObject):
+            capture_method: Optional[Literal["manual"]]
+            """
+            Controls when the funds will be captured from the customer's account.
+            """
+            setup_future_usage: Optional[Literal["none"]]
+            """
+            Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+            If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](https://docs.stripe.com/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](https://docs.stripe.com/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+
+            If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+
+            When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
+            """
+
         class WechatPay(StripeObject):
             app_id: Optional[str]
             """
@@ -4642,6 +4859,7 @@ class PaymentIntent(
         twint: Optional[Twint]
         upi: Optional[Upi]
         us_bank_account: Optional[UsBankAccount]
+        vipps: Optional[Vipps]
         wechat_pay: Optional[WechatPay]
         wero: Optional[Wero]
         zip: Optional[Zip]
@@ -4708,6 +4926,7 @@ class PaymentIntent(
             "twint": Twint,
             "upi": Upi,
             "us_bank_account": UsBankAccount,
+            "vipps": Vipps,
             "wechat_pay": WechatPay,
             "wero": Wero,
             "zip": Zip,
@@ -5099,6 +5318,7 @@ class PaymentIntent(
                     "twint",
                     "upi",
                     "us_bank_account",
+                    "vipps",
                     "wechat_pay",
                     "wero",
                     "zip",
@@ -5129,7 +5349,7 @@ class PaymentIntent(
     """
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     managed_payments: Optional[ManagedPayments]
     """

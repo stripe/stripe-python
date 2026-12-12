@@ -8,6 +8,7 @@ if TYPE_CHECKING:
         ConfigurationCreateParams as ConfigurationCreateParams,
         ConfigurationCreateParamsBusinessProfile as ConfigurationCreateParamsBusinessProfile,
         ConfigurationCreateParamsFeatures as ConfigurationCreateParamsFeatures,
+        ConfigurationCreateParamsFeaturesBrowserBinding as ConfigurationCreateParamsFeaturesBrowserBinding,
         ConfigurationCreateParamsFeaturesCustomerUpdate as ConfigurationCreateParamsFeaturesCustomerUpdate,
         ConfigurationCreateParamsFeaturesInvoiceHistory as ConfigurationCreateParamsFeaturesInvoiceHistory,
         ConfigurationCreateParamsFeaturesPaymentMethodUpdate as ConfigurationCreateParamsFeaturesPaymentMethodUpdate,
@@ -30,6 +31,7 @@ if TYPE_CHECKING:
         ConfigurationModifyParams as ConfigurationModifyParams,
         ConfigurationModifyParamsBusinessProfile as ConfigurationModifyParamsBusinessProfile,
         ConfigurationModifyParamsFeatures as ConfigurationModifyParamsFeatures,
+        ConfigurationModifyParamsFeaturesBrowserBinding as ConfigurationModifyParamsFeaturesBrowserBinding,
         ConfigurationModifyParamsFeaturesCustomerUpdate as ConfigurationModifyParamsFeaturesCustomerUpdate,
         ConfigurationModifyParamsFeaturesInvoiceHistory as ConfigurationModifyParamsFeaturesInvoiceHistory,
         ConfigurationModifyParamsFeaturesPaymentMethodUpdate as ConfigurationModifyParamsFeaturesPaymentMethodUpdate,
@@ -52,6 +54,7 @@ if TYPE_CHECKING:
         ConfigurationUpdateParams as ConfigurationUpdateParams,
         ConfigurationUpdateParamsBusinessProfile as ConfigurationUpdateParamsBusinessProfile,
         ConfigurationUpdateParamsFeatures as ConfigurationUpdateParamsFeatures,
+        ConfigurationUpdateParamsFeaturesBrowserBinding as ConfigurationUpdateParamsFeaturesBrowserBinding,
         ConfigurationUpdateParamsFeaturesCustomerUpdate as ConfigurationUpdateParamsFeaturesCustomerUpdate,
         ConfigurationUpdateParamsFeaturesInvoiceHistory as ConfigurationUpdateParamsFeaturesInvoiceHistory,
         ConfigurationUpdateParamsFeaturesPaymentMethodUpdate as ConfigurationUpdateParamsFeaturesPaymentMethodUpdate,
@@ -96,6 +99,10 @@ _import_map = {
         False,
     ),
     "ConfigurationCreateParamsFeatures": (
+        "stripe.params.billing_portal._configuration_create_params",
+        False,
+    ),
+    "ConfigurationCreateParamsFeaturesBrowserBinding": (
         "stripe.params.billing_portal._configuration_create_params",
         False,
     ),
@@ -171,6 +178,10 @@ _import_map = {
         "stripe.params.billing_portal._configuration_modify_params",
         False,
     ),
+    "ConfigurationModifyParamsFeaturesBrowserBinding": (
+        "stripe.params.billing_portal._configuration_modify_params",
+        False,
+    ),
     "ConfigurationModifyParamsFeaturesCustomerUpdate": (
         "stripe.params.billing_portal._configuration_modify_params",
         False,
@@ -240,6 +251,10 @@ _import_map = {
         False,
     ),
     "ConfigurationUpdateParamsFeatures": (
+        "stripe.params.billing_portal._configuration_update_params",
+        False,
+    ),
+    "ConfigurationUpdateParamsFeaturesBrowserBinding": (
         "stripe.params.billing_portal._configuration_update_params",
         False,
     ),

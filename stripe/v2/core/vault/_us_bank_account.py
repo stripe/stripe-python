@@ -32,7 +32,7 @@ class UsBankAccount(StripeObject):
             """
             microdeposit_type: Literal["amounts", "descriptor_code"]
             """
-            Microdeposit type can be amounts or descriptor_type.
+            Microdeposit type can be `amounts` or `descriptor_code`.
             """
             sent: str
             """

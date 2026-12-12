@@ -9,6 +9,12 @@ if TYPE_CHECKING:
     from stripe.v2.money_management._adjustment_service import (
         AdjustmentService as AdjustmentService,
     )
+    from stripe.v2.money_management._currency_conversion import (
+        CurrencyConversion as CurrencyConversion,
+    )
+    from stripe.v2.money_management._currency_conversion_service import (
+        CurrencyConversionService as CurrencyConversionService,
+    )
     from stripe.v2.money_management._financial_account import (
         FinancialAccount as FinancialAccount,
     )
@@ -20,6 +26,9 @@ if TYPE_CHECKING:
     )
     from stripe.v2.money_management._financial_address_credit_simulation import (
         FinancialAddressCreditSimulation as FinancialAddressCreditSimulation,
+    )
+    from stripe.v2.money_management._financial_address_debit_simulation import (
+        FinancialAddressDebitSimulation as FinancialAddressDebitSimulation,
     )
     from stripe.v2.money_management._financial_address_generated_microdeposits import (
         FinancialAddressGeneratedMicrodeposits as FinancialAddressGeneratedMicrodeposits,
@@ -93,6 +102,12 @@ if TYPE_CHECKING:
     from stripe.v2.money_management._recipient_verification_service import (
         RecipientVerificationService as RecipientVerificationService,
     )
+    from stripe.v2.money_management._spending_mandate import (
+        SpendingMandate as SpendingMandate,
+    )
+    from stripe.v2.money_management._spending_mandate_service import (
+        SpendingMandateService as SpendingMandateService,
+    )
     from stripe.v2.money_management._test_helpers_service import (
         TestHelpersService as TestHelpersService,
     )
@@ -117,6 +132,14 @@ _import_map = {
         "stripe.v2.money_management._adjustment_service",
         False,
     ),
+    "CurrencyConversion": (
+        "stripe.v2.money_management._currency_conversion",
+        False,
+    ),
+    "CurrencyConversionService": (
+        "stripe.v2.money_management._currency_conversion_service",
+        False,
+    ),
     "FinancialAccount": (
         "stripe.v2.money_management._financial_account",
         False,
@@ -131,6 +154,10 @@ _import_map = {
     ),
     "FinancialAddressCreditSimulation": (
         "stripe.v2.money_management._financial_address_credit_simulation",
+        False,
+    ),
+    "FinancialAddressDebitSimulation": (
+        "stripe.v2.money_management._financial_address_debit_simulation",
         False,
     ),
     "FinancialAddressGeneratedMicrodeposits": (
@@ -209,6 +236,11 @@ _import_map = {
     ),
     "RecipientVerificationService": (
         "stripe.v2.money_management._recipient_verification_service",
+        False,
+    ),
+    "SpendingMandate": ("stripe.v2.money_management._spending_mandate", False),
+    "SpendingMandateService": (
+        "stripe.v2.money_management._spending_mandate_service",
         False,
     ),
     "TestHelpersService": (

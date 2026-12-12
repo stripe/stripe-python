@@ -453,6 +453,7 @@ class _APIRequestor(object):
             return error.CannotProceedError(
                 **error_args,
                 reason=error_data.get("reason"),
+                test_clock=error_data.get("test_clock"),
             )
         elif type == "capability_not_enabled":
             return error.CapabilityNotEnabledError(**error_args)
@@ -462,8 +463,14 @@ class _APIRequestor(object):
             return error.FeatureNotEnabledError(**error_args)
         elif type == "financial_account_not_open":
             return error.FinancialAccountNotOpenError(**error_args)
+        elif type == "fx_quote_expired":
+            return error.FxQuoteExpiredError(**error_args)
         elif type == "fx_quote_needs_refresh":
             return error.FxQuoteNeedsRefreshError(**error_args)
+        elif type == "inactive_api_operation_confirmation_required":
+            return error.InactiveApiOperationConfirmationRequiredError(
+                **error_args
+            )
         elif type == "insufficient_funds":
             return error.InsufficientFundsError(**error_args)
         elif type == "invalid_payment_method":

@@ -6,10 +6,6 @@ from typing_extensions import Literal, NotRequired, TypedDict
 
 
 class QueryRunCreateParams(TypedDict):
-    dataset: Union[Literal["analytical"], str]
-    """
-    The dataset to query.
-    """
     format: Union[Literal["csv"], str]
     """
     The file format for the result.

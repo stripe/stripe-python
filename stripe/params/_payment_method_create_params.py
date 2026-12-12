@@ -278,7 +278,7 @@ class PaymentMethodCreateParams(RequestOptions):
     If this is a TWINT PaymentMethod, this hash contains details about the TWINT payment method.
     """
     type: NotRequired[
-        "Literal['acss_debit', 'affirm', 'afterpay_clearpay', 'alipay', 'alma', 'amazon_pay', 'au_becs_debit', 'bacs_debit', 'bancontact', 'billie', 'bizum', 'blik', 'boleto', 'card', 'cashapp', 'crypto', 'custom', 'customer_balance', 'eps', 'fpx', 'giropay', 'gopay', 'grabpay', 'id_bank_transfer', 'ideal', 'kakao_pay', 'klarna', 'konbini', 'kr_card', 'link', 'mb_way', 'mobilepay', 'multibanco', 'naver_pay', 'nz_bank_account', 'oxxo', 'p24', 'pay_by_bank', 'payco', 'paynow', 'paypal', 'paypay', 'payto', 'pix', 'promptpay', 'qris', 'rechnung', 'revolut_pay', 'samsung_pay', 'satispay', 'scalapay', 'sepa_debit', 'sequra', 'shopeepay', 'sofort', 'stripe_balance', 'sunbit', 'swish', 'twint', 'upi', 'us_bank_account', 'wechat_pay', 'wero', 'zip']|str"
+        "Literal['acss_debit', 'affirm', 'afterpay_clearpay', 'alipay', 'alma', 'amazon_pay', 'au_becs_debit', 'bacs_debit', 'bancontact', 'billie', 'bizum', 'blik', 'boleto', 'card', 'cashapp', 'crypto', 'custom', 'customer_balance', 'eps', 'fpx', 'giropay', 'gopay', 'grabpay', 'id_bank_transfer', 'ideal', 'kakao_pay', 'klarna', 'konbini', 'kr_card', 'link', 'mb_way', 'mobilepay', 'multibanco', 'naver_pay', 'nz_bank_account', 'oxxo', 'p24', 'pay_by_bank', 'payco', 'paynow', 'paypal', 'paypay', 'payto', 'pix', 'promptpay', 'qris', 'rechnung', 'revolut_pay', 'samsung_pay', 'satispay', 'scalapay', 'sepa_debit', 'sequra', 'shopeepay', 'sofort', 'stripe_balance', 'sunbit', 'swish', 'twint', 'upi', 'us_bank_account', 'vipps', 'wechat_pay', 'wero', 'zip']|str"
     ]
     """
     The type of the PaymentMethod. An additional hash is included on the PaymentMethod with a name matching this value. It contains additional information specific to the PaymentMethod type.
@@ -290,6 +290,10 @@ class PaymentMethodCreateParams(RequestOptions):
     us_bank_account: NotRequired["PaymentMethodCreateParamsUsBankAccount"]
     """
     If this is an `us_bank_account` PaymentMethod, this hash contains details about the US bank account payment method.
+    """
+    vipps: NotRequired["PaymentMethodCreateParamsVipps"]
+    """
+    If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
     """
     wechat_pay: NotRequired["PaymentMethodCreateParamsWechatPay"]
     """
@@ -450,6 +454,14 @@ class PaymentMethodCreateParamsCard(TypedDict):
     """
     Four-digit number representing the card's expiration year.
     """
+    last4: NotRequired[str]
+    """
+    The last 4 digits of the underlying card. Required if `number` is not provided, since Stripe can't derive the last 4 digits from a network token alone.
+    """
+    network_token: NotRequired["PaymentMethodCreateParamsCardNetworkToken"]
+    """
+    Contains the network token credentials for this card. If provided without `number`, this card is network token-only. If provided alongside `number`, Stripe can use the underlying card number, including as a fallback.
+    """
     networks: NotRequired["PaymentMethodCreateParamsCardNetworks"]
     """
     Contains information about card networks used to process the payment.
@@ -461,6 +473,25 @@ class PaymentMethodCreateParamsCard(TypedDict):
     token: NotRequired[str]
     """
     For backwards compatibility, you can alternatively provide a Stripe token (e.g., for Apple Pay, Amex Express Checkout, or legacy Checkout) into the card hash with format card: {token: "tok_visa"}.
+    """
+
+
+class PaymentMethodCreateParamsCardNetworkToken(TypedDict):
+    exp_month: NotRequired[int]
+    """
+    Two-digit number representing the card's expiration month.
+    """
+    exp_year: NotRequired[int]
+    """
+    Four-digit number representing the card's expiration year.
+    """
+    number: NotRequired[str]
+    """
+    The card number, as a string without any separators.
+    """
+    payment_account_reference: NotRequired[str]
+    """
+    Payment Account Reference
     """
 
 
@@ -855,6 +886,10 @@ class PaymentMethodCreateParamsUsBankAccount(TypedDict):
     """
     Routing number of the bank account.
     """
+    token: NotRequired[str]
+    """
+    The ID of a bank account [Token](https://docs.stripe.com/api/tokens/object) to use as a payment method.
+    """
 
 
 class PaymentMethodCreateParamsUsBankAccountExternalToken(TypedDict):
@@ -866,6 +901,10 @@ class PaymentMethodCreateParamsUsBankAccountExternalToken(TypedDict):
     """
     The type of external token.
     """
+
+
+class PaymentMethodCreateParamsVipps(TypedDict):
+    pass
 
 
 class PaymentMethodCreateParamsWechatPay(TypedDict):

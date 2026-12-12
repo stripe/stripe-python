@@ -6,6 +6,10 @@ from typing_extensions import Literal
 
 
 class PaymentIntentAmountDetailsLineItem(StripeObject):
+    """
+    A line item of a given PaymentIntent.
+    """
+
     OBJECT_NAME: ClassVar[
         Literal["payment_intent_amount_details_line_item"]
     ] = "payment_intent_amount_details_line_item"

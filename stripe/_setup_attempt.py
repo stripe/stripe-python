@@ -106,6 +106,28 @@ class SetupAttempt(ListableAPIResource["SetupAttempt"]):
                 If a CVC was provided, results of the check, one of `pass`, `fail`, `unavailable`, or `unchecked`.
                 """
 
+            class NetworkToken(StripeObject):
+                exp_month: Optional[int]
+                """
+                Two-digit number representing the network token's expiration month.
+                """
+                exp_year: Optional[int]
+                """
+                Four-digit number representing the network token's expiration year.
+                """
+                fingerprint: Optional[str]
+                """
+                Uniquely identifies this particular network token number.
+                """
+                last4: Optional[str]
+                """
+                The last four digits of the network token.
+                """
+                used: bool
+                """
+                Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
+                """
+
             class ThreeDSecure(StripeObject):
                 authentication_flow: Optional[
                     Union[Literal["challenge", "frictionless"], str]
@@ -243,6 +265,10 @@ class SetupAttempt(ListableAPIResource["SetupAttempt"]):
             """
             Identifies which network this charge was processed on. Can be `amex`, `cartes_bancaires`, `diners`, `discover`, `eftpos_au`, `interac`, `jcb`, `link`, `mastercard`, `unionpay`, `visa`, or `unknown`.
             """
+            network_token: Optional[NetworkToken]
+            """
+            If this card has network token credentials, this contains the details of the network token credentials.
+            """
             three_d_secure: Optional[ThreeDSecure]
             """
             Populated if this authorization used 3D Secure authentication.
@@ -253,6 +279,7 @@ class SetupAttempt(ListableAPIResource["SetupAttempt"]):
             """
             _inner_class_types = {
                 "checks": Checks,
+                "network_token": NetworkToken,
                 "three_d_secure": ThreeDSecure,
                 "wallet": Wallet,
             }
@@ -580,6 +607,7 @@ class SetupAttempt(ListableAPIResource["SetupAttempt"]):
                     "bank_account_unusable",
                     "bank_account_unverified",
                     "bank_account_verification_failed",
+                    "billing_cycle_anchor_invalid_timestamp",
                     "billing_invalid_mandate",
                     "bitcoin_upgrade_required",
                     "capability_not_active",
@@ -903,7 +931,7 @@ class SetupAttempt(ListableAPIResource["SetupAttempt"]):
     """
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     object: Literal["setup_attempt"]
     """

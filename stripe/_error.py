@@ -236,6 +236,7 @@ class CannotProceedError(StripeError):
         headers=None,
         code=None,
         reason=None,
+        test_clock=None,
     ):
         super().__init__(
             message,
@@ -246,6 +247,7 @@ class CannotProceedError(StripeError):
             code,
         )
         self.reason = reason
+        self.test_clock = test_clock
 
 
 class CapabilityNotEnabledError(StripeError):
@@ -264,7 +266,15 @@ class FinancialAccountNotOpenError(StripeError):
     pass
 
 
+class FxQuoteExpiredError(StripeError):
+    pass
+
+
 class FxQuoteNeedsRefreshError(StripeError):
+    pass
+
+
+class InactiveApiOperationConfirmationRequiredError(StripeError):
     pass
 
 

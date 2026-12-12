@@ -7,8 +7,8 @@ from typing_extensions import Literal
 
 class QueryRun(StripeObject):
     """
-    The `QueryRun` resource represents an execution of ad-hoc SQL against a dataset. Once
-    created, Stripe processes the query. When the query has finished running, the object
+    The `QueryRun` resource represents an execution of ad-hoc SQL. Once created, Stripe
+    processes the query. When the query has finished running, the object
     provides a reference to the results. A `QueryRun` and its results are retained for 90 days
     after the run completes. After that, Stripe deletes them and retrieving the `QueryRun`
     returns a `404` error.
@@ -197,13 +197,23 @@ class QueryRun(StripeObject):
         """
         _inner_class_types = {"query_errors": QueryError}
 
+    class StatusTransitions(StripeObject):
+        canceled_at: Optional[str]
+        """
+        Time at which the run was canceled.
+        """
+        failed_at: Optional[str]
+        """
+        Time at which the run failed.
+        """
+        succeeded_at: Optional[str]
+        """
+        Time at which the run succeeded.
+        """
+
     created: str
     """
     Time at which the `QueryRun` was created.
-    """
-    dataset: Union[Literal["analytical"], str]
-    """
-    The dataset that was queried.
     """
     format: Union[Literal["csv"], str]
     """
@@ -245,9 +255,14 @@ class QueryRun(StripeObject):
     """
     Additional details about the current state of the `QueryRun`.
     """
+    status_transitions: StatusTransitions
+    """
+    Timestamps of when the `QueryRun` entered each terminal status.
+    """
     _inner_class_types = {
         "query": Query,
         "result": Result,
         "result_options": ResultOptions,
         "status_details": StatusDetails,
+        "status_transitions": StatusTransitions,
     }

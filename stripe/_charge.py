@@ -492,6 +492,12 @@ class Charge(
             """
 
         class Card(StripeObject):
+            class AccountFunding(StripeObject):
+                status: Union[Literal["disabled", "enabled"], str]
+                """
+                Indicates whether or not this charge is a funding transaction.
+                """
+
             class Checks(StripeObject):
                 address_line1_check: Optional[str]
                 """
@@ -555,6 +561,22 @@ class Charge(
                 """
 
             class NetworkToken(StripeObject):
+                exp_month: Optional[int]
+                """
+                Two-digit number representing the network token's expiration month.
+                """
+                exp_year: Optional[int]
+                """
+                Four-digit number representing the network token's expiration year.
+                """
+                fingerprint: Optional[str]
+                """
+                Uniquely identifies this particular network token number.
+                """
+                last4: Optional[str]
+                """
+                The last four digits of the network token.
+                """
                 used: bool
                 """
                 Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
@@ -688,6 +710,22 @@ class Charge(
                                 """
 
                             class NetworkToken(StripeObject):
+                                exp_month: Optional[int]
+                                """
+                                Two-digit number representing the network token's expiration month.
+                                """
+                                exp_year: Optional[int]
+                                """
+                                Four-digit number representing the network token's expiration year.
+                                """
+                                fingerprint: Optional[str]
+                                """
+                                Uniquely identifies this particular network token number.
+                                """
+                                last4: Optional[str]
+                                """
+                                The last four digits of the network token.
+                                """
                                 used: bool
                                 """
                                 Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
@@ -1075,6 +1113,7 @@ class Charge(
                     "visa_checkout": VisaCheckout,
                 }
 
+            account_funding: Optional[AccountFunding]
             amount_authorized: Optional[int]
             """
             The authorized amount.
@@ -1204,6 +1243,7 @@ class Charge(
             If this Card is part of a card wallet, this contains the details of the card wallet.
             """
             _inner_class_types = {
+                "account_funding": AccountFunding,
                 "checks": Checks,
                 "decremental_authorization": DecrementalAuthorization,
                 "extended_authorization": ExtendedAuthorization,
@@ -1963,6 +2003,22 @@ class Charge(
                         """
 
                     class NetworkToken(StripeObject):
+                        exp_month: Optional[int]
+                        """
+                        Two-digit number representing the network token's expiration month.
+                        """
+                        exp_year: Optional[int]
+                        """
+                        Four-digit number representing the network token's expiration year.
+                        """
+                        fingerprint: Optional[str]
+                        """
+                        Uniquely identifies this particular network token number.
+                        """
+                        last4: Optional[str]
+                        """
+                        The last four digits of the network token.
+                        """
                         used: bool
                         """
                         Indicates if Stripe used a network token, either user provided or Stripe managed when processing the transaction.
@@ -2744,6 +2800,39 @@ class Charge(
             Routing number of the bank account.
             """
 
+        class Vipps(StripeObject):
+            class Card(StripeObject):
+                brand: Optional[str]
+                """
+                Brand of the card used in the transaction
+                """
+                country: Optional[str]
+                """
+                Two-letter ISO code representing the country of the card
+                """
+                exp_month: Optional[int]
+                """
+                Two digit number representing the card's expiration month
+                """
+                exp_year: Optional[int]
+                """
+                Two digit number representing the card's expiration year
+                """
+                last4: Optional[str]
+                """
+                The last 4 digits of the card
+                """
+
+            card: Optional[Card]
+            """
+            Internal card details
+            """
+            reference: Optional[str]
+            """
+            The order reference that will be displayed to customers in the Vipps application
+            """
+            _inner_class_types = {"card": Card}
+
         class Wechat(StripeObject):
             pass
 
@@ -2843,6 +2932,7 @@ class Charge(
         """
         upi: Optional[Upi]
         us_bank_account: Optional[UsBankAccount]
+        vipps: Optional[Vipps]
         wechat: Optional[Wechat]
         wechat_pay: Optional[WechatPay]
         wero: Optional[Wero]
@@ -2914,6 +3004,7 @@ class Charge(
             "twint": Twint,
             "upi": Upi,
             "us_bank_account": UsBankAccount,
+            "vipps": Vipps,
             "wechat": Wechat,
             "wechat_pay": WechatPay,
             "wero": Wero,
@@ -3084,7 +3175,7 @@ class Charge(
     level3: Optional[Level3]
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     metadata: UntypedStripeObject[str]
     """

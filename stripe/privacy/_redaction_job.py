@@ -60,7 +60,7 @@ class RedactionJob(
     class Objects(StripeObject):
         charges: Optional[List[str]]
         """
-        Charge object identifiers usually starting with `ch_`
+        Charge object identifiers usually starting with `ch_` or `py_`
         """
         checkout_sessions: Optional[List[str]]
         """
@@ -105,7 +105,7 @@ class RedactionJob(
     """
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     object: Literal["privacy.redaction_job"]
     """

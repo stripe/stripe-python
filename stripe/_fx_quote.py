@@ -88,7 +88,7 @@ class FxQuote(
         """
         The details required to use an FX Quote for a transfer
         """
-        type: Union[Literal["payment", "transfer"], str]
+        type: Union[Literal["currency_conversion", "payment", "transfer"], str]
         """
         The transaction type for which the FX Quote will be used.
         """
@@ -104,7 +104,7 @@ class FxQuote(
     """
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     lock_duration: Union[Literal["day", "five_minutes", "hour", "none"], str]
     """

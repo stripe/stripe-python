@@ -16,7 +16,7 @@ class SubscriptionModifyParams(RequestOptions):
     """
     application_fee_percent: NotRequired["Literal['']|float"]
     """
-    A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. The request must be made by a platform account on a connected account in order to set an application fee percentage. For more information, see the application fees [documentation](https://stripe.com/docs/connect/subscriptions#collecting-fees-on-subscriptions).
+    A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. The request must be made by a platform account on a connected account in order to set an application fee percentage. For more information, see the application fees [documentation](https://docs.stripe.com/connect/subscriptions#collect-fees).
     """
     automatic_tax: NotRequired["SubscriptionModifyParamsAutomaticTax"]
     """
@@ -339,7 +339,11 @@ class SubscriptionModifyParamsAutomaticTaxLiability(TypedDict):
 
 
 class SubscriptionModifyParamsBillingCycleAnchor(TypedDict):
-    type: Union[Literal["now", "unchanged"], str]
+    timestamp: NotRequired[int]
+    """
+    A Unix timestamp within one price interval of the current time. For subscriptions with multiple items, Stripe considers the smallest interval among recurring prices. Only valid when `type` is `timestamp`.
+    """
+    type: Union[Literal["now", "timestamp", "unchanged"], str]
     """
     Determines how the billing cycle anchor changes when the subscription is updated.
     """

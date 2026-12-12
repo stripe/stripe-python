@@ -63,6 +63,7 @@ class V1BillingMeterNoMeterFoundEvent(Event):
                         "meter_event_no_customer_defined",
                         "meter_event_value_too_many_digits",
                         "missing_dimension_payload_keys",
+                        "missing_tenant_payload_keys",
                         "no_meter",
                         "timestamp_in_future",
                         "timestamp_too_far_in_past",
@@ -94,7 +95,7 @@ class V1BillingMeterNoMeterFoundEvent(Event):
 
         developer_message_summary: str
         """
-        Extra field included in the event's `data` when fetched from /v2/events.
+        Extra field included in the event's `data` when fetched from /v2/core/events.
         """
         reason: Reason
         """

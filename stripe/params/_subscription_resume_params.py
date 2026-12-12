@@ -35,7 +35,11 @@ class SubscriptionResumeParams(RequestOptions):
 
 
 class SubscriptionResumeParamsBillingCycleAnchor(TypedDict):
-    type: Union[Literal["now", "unchanged"], str]
+    timestamp: NotRequired[int]
+    """
+    A Unix timestamp within one price interval of the current time. For subscriptions with multiple items, Stripe considers the smallest interval among recurring prices. Only valid when `type` is `timestamp`.
+    """
+    type: Union[Literal["now", "timestamp", "unchanged"], str]
     """
     Determines how the billing cycle anchor changes when the subscription resumes.
     """

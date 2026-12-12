@@ -167,6 +167,8 @@ if TYPE_CHECKING:
         AccountCreateParamsDocumentsCompanyTaxIdVerification as AccountCreateParamsDocumentsCompanyTaxIdVerification,
         AccountCreateParamsDocumentsProofOfAddress as AccountCreateParamsDocumentsProofOfAddress,
         AccountCreateParamsDocumentsProofOfBusinessPresence as AccountCreateParamsDocumentsProofOfBusinessPresence,
+        AccountCreateParamsDocumentsProofOfRegistration as AccountCreateParamsDocumentsProofOfRegistration,
+        AccountCreateParamsDocumentsProofOfRegistrationSigner as AccountCreateParamsDocumentsProofOfRegistrationSigner,
         AccountCreateParamsDocumentsProofOfUltimateBeneficialOwnership as AccountCreateParamsDocumentsProofOfUltimateBeneficialOwnership,
         AccountCreateParamsDocumentsProofOfUltimateBeneficialOwnershipSigner as AccountCreateParamsDocumentsProofOfUltimateBeneficialOwnershipSigner,
         AccountCreateParamsGroups as AccountCreateParamsGroups,
@@ -1032,6 +1034,7 @@ if TYPE_CHECKING:
         ConfirmationTokenCreateParamsPaymentMethodDataUpiMandateOptions as ConfirmationTokenCreateParamsPaymentMethodDataUpiMandateOptions,
         ConfirmationTokenCreateParamsPaymentMethodDataUsBankAccount as ConfirmationTokenCreateParamsPaymentMethodDataUsBankAccount,
         ConfirmationTokenCreateParamsPaymentMethodDataUsBankAccountExternalToken as ConfirmationTokenCreateParamsPaymentMethodDataUsBankAccountExternalToken,
+        ConfirmationTokenCreateParamsPaymentMethodDataVipps as ConfirmationTokenCreateParamsPaymentMethodDataVipps,
         ConfirmationTokenCreateParamsPaymentMethodDataWechatPay as ConfirmationTokenCreateParamsPaymentMethodDataWechatPay,
         ConfirmationTokenCreateParamsPaymentMethodDataWero as ConfirmationTokenCreateParamsPaymentMethodDataWero,
         ConfirmationTokenCreateParamsPaymentMethodDataZip as ConfirmationTokenCreateParamsPaymentMethodDataZip,
@@ -2346,6 +2349,14 @@ if TYPE_CHECKING:
         PaymentIntentConfirmParamsPaymentDetailsLodgingDelivery as PaymentIntentConfirmParamsPaymentDetailsLodgingDelivery,
         PaymentIntentConfirmParamsPaymentDetailsLodgingDeliveryRecipient as PaymentIntentConfirmParamsPaymentDetailsLodgingDeliveryRecipient,
         PaymentIntentConfirmParamsPaymentDetailsLodgingPassenger as PaymentIntentConfirmParamsPaymentDetailsLodgingPassenger,
+        PaymentIntentConfirmParamsPaymentDetailsMoneyServices as PaymentIntentConfirmParamsPaymentDetailsMoneyServices,
+        PaymentIntentConfirmParamsPaymentDetailsMoneyServicesAccountFunding as PaymentIntentConfirmParamsPaymentDetailsMoneyServicesAccountFunding,
+        PaymentIntentConfirmParamsPaymentDetailsMoneyServicesAccountFundingSenderDetails as PaymentIntentConfirmParamsPaymentDetailsMoneyServicesAccountFundingSenderDetails,
+        PaymentIntentConfirmParamsPaymentDetailsMoneyServicesAccountFundingSenderDetailsAddress as PaymentIntentConfirmParamsPaymentDetailsMoneyServicesAccountFundingSenderDetailsAddress,
+        PaymentIntentConfirmParamsPaymentDetailsMoneyServicesAccountFundingSenderDetailsDateOfBirth as PaymentIntentConfirmParamsPaymentDetailsMoneyServicesAccountFundingSenderDetailsDateOfBirth,
+        PaymentIntentConfirmParamsPaymentDetailsMoneyServicesBeneficiaryDetails as PaymentIntentConfirmParamsPaymentDetailsMoneyServicesBeneficiaryDetails,
+        PaymentIntentConfirmParamsPaymentDetailsMoneyServicesBeneficiaryDetailsAddress as PaymentIntentConfirmParamsPaymentDetailsMoneyServicesBeneficiaryDetailsAddress,
+        PaymentIntentConfirmParamsPaymentDetailsMoneyServicesBeneficiaryDetailsDateOfBirth as PaymentIntentConfirmParamsPaymentDetailsMoneyServicesBeneficiaryDetailsDateOfBirth,
         PaymentIntentConfirmParamsPaymentDetailsSubscription as PaymentIntentConfirmParamsPaymentDetailsSubscription,
         PaymentIntentConfirmParamsPaymentDetailsSubscriptionAffiliate as PaymentIntentConfirmParamsPaymentDetailsSubscriptionAffiliate,
         PaymentIntentConfirmParamsPaymentDetailsSubscriptionBillingInterval as PaymentIntentConfirmParamsPaymentDetailsSubscriptionBillingInterval,
@@ -2417,6 +2428,7 @@ if TYPE_CHECKING:
         PaymentIntentConfirmParamsPaymentMethodDataUpiMandateOptions as PaymentIntentConfirmParamsPaymentMethodDataUpiMandateOptions,
         PaymentIntentConfirmParamsPaymentMethodDataUsBankAccount as PaymentIntentConfirmParamsPaymentMethodDataUsBankAccount,
         PaymentIntentConfirmParamsPaymentMethodDataUsBankAccountExternalToken as PaymentIntentConfirmParamsPaymentMethodDataUsBankAccountExternalToken,
+        PaymentIntentConfirmParamsPaymentMethodDataVipps as PaymentIntentConfirmParamsPaymentMethodDataVipps,
         PaymentIntentConfirmParamsPaymentMethodDataWechatPay as PaymentIntentConfirmParamsPaymentMethodDataWechatPay,
         PaymentIntentConfirmParamsPaymentMethodDataWero as PaymentIntentConfirmParamsPaymentMethodDataWero,
         PaymentIntentConfirmParamsPaymentMethodDataZip as PaymentIntentConfirmParamsPaymentMethodDataZip,
@@ -2443,7 +2455,14 @@ if TYPE_CHECKING:
         PaymentIntentConfirmParamsPaymentMethodOptionsCardInstallments as PaymentIntentConfirmParamsPaymentMethodOptionsCardInstallments,
         PaymentIntentConfirmParamsPaymentMethodOptionsCardInstallmentsPlan as PaymentIntentConfirmParamsPaymentMethodOptionsCardInstallmentsPlan,
         PaymentIntentConfirmParamsPaymentMethodOptionsCardMandateOptions as PaymentIntentConfirmParamsPaymentMethodOptionsCardMandateOptions,
+        PaymentIntentConfirmParamsPaymentMethodOptionsCardNetworkToken as PaymentIntentConfirmParamsPaymentMethodOptionsCardNetworkToken,
+        PaymentIntentConfirmParamsPaymentMethodOptionsCardPaymentDetails as PaymentIntentConfirmParamsPaymentMethodOptionsCardPaymentDetails,
+        PaymentIntentConfirmParamsPaymentMethodOptionsCardPaymentDetailsMoneyServices as PaymentIntentConfirmParamsPaymentMethodOptionsCardPaymentDetailsMoneyServices,
+        PaymentIntentConfirmParamsPaymentMethodOptionsCardPaymentDetailsMoneyServicesAccountFunding as PaymentIntentConfirmParamsPaymentMethodOptionsCardPaymentDetailsMoneyServicesAccountFunding,
         PaymentIntentConfirmParamsPaymentMethodOptionsCardPresent as PaymentIntentConfirmParamsPaymentMethodOptionsCardPresent,
+        PaymentIntentConfirmParamsPaymentMethodOptionsCardPresentPaymentDetails as PaymentIntentConfirmParamsPaymentMethodOptionsCardPresentPaymentDetails,
+        PaymentIntentConfirmParamsPaymentMethodOptionsCardPresentPaymentDetailsMoneyServices as PaymentIntentConfirmParamsPaymentMethodOptionsCardPresentPaymentDetailsMoneyServices,
+        PaymentIntentConfirmParamsPaymentMethodOptionsCardPresentPaymentDetailsMoneyServicesAccountFunding as PaymentIntentConfirmParamsPaymentMethodOptionsCardPresentPaymentDetailsMoneyServicesAccountFunding,
         PaymentIntentConfirmParamsPaymentMethodOptionsCardPresentRouting as PaymentIntentConfirmParamsPaymentMethodOptionsCardPresentRouting,
         PaymentIntentConfirmParamsPaymentMethodOptionsCardStatementDetails as PaymentIntentConfirmParamsPaymentMethodOptionsCardStatementDetails,
         PaymentIntentConfirmParamsPaymentMethodOptionsCardStatementDetailsAddress as PaymentIntentConfirmParamsPaymentMethodOptionsCardStatementDetailsAddress,
@@ -2549,6 +2568,7 @@ if TYPE_CHECKING:
         PaymentIntentConfirmParamsPaymentMethodOptionsUsBankAccountFinancialConnectionsManualEntry as PaymentIntentConfirmParamsPaymentMethodOptionsUsBankAccountFinancialConnectionsManualEntry,
         PaymentIntentConfirmParamsPaymentMethodOptionsUsBankAccountMandateOptions as PaymentIntentConfirmParamsPaymentMethodOptionsUsBankAccountMandateOptions,
         PaymentIntentConfirmParamsPaymentMethodOptionsUsBankAccountNetworks as PaymentIntentConfirmParamsPaymentMethodOptionsUsBankAccountNetworks,
+        PaymentIntentConfirmParamsPaymentMethodOptionsVipps as PaymentIntentConfirmParamsPaymentMethodOptionsVipps,
         PaymentIntentConfirmParamsPaymentMethodOptionsWechatPay as PaymentIntentConfirmParamsPaymentMethodOptionsWechatPay,
         PaymentIntentConfirmParamsPaymentMethodOptionsWero as PaymentIntentConfirmParamsPaymentMethodOptionsWero,
         PaymentIntentConfirmParamsPaymentMethodOptionsZip as PaymentIntentConfirmParamsPaymentMethodOptionsZip,
@@ -2643,6 +2663,14 @@ if TYPE_CHECKING:
         PaymentIntentCreateParamsPaymentDetailsLodgingDelivery as PaymentIntentCreateParamsPaymentDetailsLodgingDelivery,
         PaymentIntentCreateParamsPaymentDetailsLodgingDeliveryRecipient as PaymentIntentCreateParamsPaymentDetailsLodgingDeliveryRecipient,
         PaymentIntentCreateParamsPaymentDetailsLodgingPassenger as PaymentIntentCreateParamsPaymentDetailsLodgingPassenger,
+        PaymentIntentCreateParamsPaymentDetailsMoneyServices as PaymentIntentCreateParamsPaymentDetailsMoneyServices,
+        PaymentIntentCreateParamsPaymentDetailsMoneyServicesAccountFunding as PaymentIntentCreateParamsPaymentDetailsMoneyServicesAccountFunding,
+        PaymentIntentCreateParamsPaymentDetailsMoneyServicesAccountFundingSenderDetails as PaymentIntentCreateParamsPaymentDetailsMoneyServicesAccountFundingSenderDetails,
+        PaymentIntentCreateParamsPaymentDetailsMoneyServicesAccountFundingSenderDetailsAddress as PaymentIntentCreateParamsPaymentDetailsMoneyServicesAccountFundingSenderDetailsAddress,
+        PaymentIntentCreateParamsPaymentDetailsMoneyServicesAccountFundingSenderDetailsDateOfBirth as PaymentIntentCreateParamsPaymentDetailsMoneyServicesAccountFundingSenderDetailsDateOfBirth,
+        PaymentIntentCreateParamsPaymentDetailsMoneyServicesBeneficiaryDetails as PaymentIntentCreateParamsPaymentDetailsMoneyServicesBeneficiaryDetails,
+        PaymentIntentCreateParamsPaymentDetailsMoneyServicesBeneficiaryDetailsAddress as PaymentIntentCreateParamsPaymentDetailsMoneyServicesBeneficiaryDetailsAddress,
+        PaymentIntentCreateParamsPaymentDetailsMoneyServicesBeneficiaryDetailsDateOfBirth as PaymentIntentCreateParamsPaymentDetailsMoneyServicesBeneficiaryDetailsDateOfBirth,
         PaymentIntentCreateParamsPaymentDetailsSubscription as PaymentIntentCreateParamsPaymentDetailsSubscription,
         PaymentIntentCreateParamsPaymentDetailsSubscriptionAffiliate as PaymentIntentCreateParamsPaymentDetailsSubscriptionAffiliate,
         PaymentIntentCreateParamsPaymentDetailsSubscriptionBillingInterval as PaymentIntentCreateParamsPaymentDetailsSubscriptionBillingInterval,
@@ -2714,6 +2742,7 @@ if TYPE_CHECKING:
         PaymentIntentCreateParamsPaymentMethodDataUpiMandateOptions as PaymentIntentCreateParamsPaymentMethodDataUpiMandateOptions,
         PaymentIntentCreateParamsPaymentMethodDataUsBankAccount as PaymentIntentCreateParamsPaymentMethodDataUsBankAccount,
         PaymentIntentCreateParamsPaymentMethodDataUsBankAccountExternalToken as PaymentIntentCreateParamsPaymentMethodDataUsBankAccountExternalToken,
+        PaymentIntentCreateParamsPaymentMethodDataVipps as PaymentIntentCreateParamsPaymentMethodDataVipps,
         PaymentIntentCreateParamsPaymentMethodDataWechatPay as PaymentIntentCreateParamsPaymentMethodDataWechatPay,
         PaymentIntentCreateParamsPaymentMethodDataWero as PaymentIntentCreateParamsPaymentMethodDataWero,
         PaymentIntentCreateParamsPaymentMethodDataZip as PaymentIntentCreateParamsPaymentMethodDataZip,
@@ -2740,7 +2769,14 @@ if TYPE_CHECKING:
         PaymentIntentCreateParamsPaymentMethodOptionsCardInstallments as PaymentIntentCreateParamsPaymentMethodOptionsCardInstallments,
         PaymentIntentCreateParamsPaymentMethodOptionsCardInstallmentsPlan as PaymentIntentCreateParamsPaymentMethodOptionsCardInstallmentsPlan,
         PaymentIntentCreateParamsPaymentMethodOptionsCardMandateOptions as PaymentIntentCreateParamsPaymentMethodOptionsCardMandateOptions,
+        PaymentIntentCreateParamsPaymentMethodOptionsCardNetworkToken as PaymentIntentCreateParamsPaymentMethodOptionsCardNetworkToken,
+        PaymentIntentCreateParamsPaymentMethodOptionsCardPaymentDetails as PaymentIntentCreateParamsPaymentMethodOptionsCardPaymentDetails,
+        PaymentIntentCreateParamsPaymentMethodOptionsCardPaymentDetailsMoneyServices as PaymentIntentCreateParamsPaymentMethodOptionsCardPaymentDetailsMoneyServices,
+        PaymentIntentCreateParamsPaymentMethodOptionsCardPaymentDetailsMoneyServicesAccountFunding as PaymentIntentCreateParamsPaymentMethodOptionsCardPaymentDetailsMoneyServicesAccountFunding,
         PaymentIntentCreateParamsPaymentMethodOptionsCardPresent as PaymentIntentCreateParamsPaymentMethodOptionsCardPresent,
+        PaymentIntentCreateParamsPaymentMethodOptionsCardPresentPaymentDetails as PaymentIntentCreateParamsPaymentMethodOptionsCardPresentPaymentDetails,
+        PaymentIntentCreateParamsPaymentMethodOptionsCardPresentPaymentDetailsMoneyServices as PaymentIntentCreateParamsPaymentMethodOptionsCardPresentPaymentDetailsMoneyServices,
+        PaymentIntentCreateParamsPaymentMethodOptionsCardPresentPaymentDetailsMoneyServicesAccountFunding as PaymentIntentCreateParamsPaymentMethodOptionsCardPresentPaymentDetailsMoneyServicesAccountFunding,
         PaymentIntentCreateParamsPaymentMethodOptionsCardPresentRouting as PaymentIntentCreateParamsPaymentMethodOptionsCardPresentRouting,
         PaymentIntentCreateParamsPaymentMethodOptionsCardStatementDetails as PaymentIntentCreateParamsPaymentMethodOptionsCardStatementDetails,
         PaymentIntentCreateParamsPaymentMethodOptionsCardStatementDetailsAddress as PaymentIntentCreateParamsPaymentMethodOptionsCardStatementDetailsAddress,
@@ -2846,6 +2882,7 @@ if TYPE_CHECKING:
         PaymentIntentCreateParamsPaymentMethodOptionsUsBankAccountFinancialConnectionsManualEntry as PaymentIntentCreateParamsPaymentMethodOptionsUsBankAccountFinancialConnectionsManualEntry,
         PaymentIntentCreateParamsPaymentMethodOptionsUsBankAccountMandateOptions as PaymentIntentCreateParamsPaymentMethodOptionsUsBankAccountMandateOptions,
         PaymentIntentCreateParamsPaymentMethodOptionsUsBankAccountNetworks as PaymentIntentCreateParamsPaymentMethodOptionsUsBankAccountNetworks,
+        PaymentIntentCreateParamsPaymentMethodOptionsVipps as PaymentIntentCreateParamsPaymentMethodOptionsVipps,
         PaymentIntentCreateParamsPaymentMethodOptionsWechatPay as PaymentIntentCreateParamsPaymentMethodOptionsWechatPay,
         PaymentIntentCreateParamsPaymentMethodOptionsWero as PaymentIntentCreateParamsPaymentMethodOptionsWero,
         PaymentIntentCreateParamsPaymentMethodOptionsZip as PaymentIntentCreateParamsPaymentMethodOptionsZip,
@@ -2987,6 +3024,14 @@ if TYPE_CHECKING:
         PaymentIntentModifyParamsPaymentDetailsLodgingDelivery as PaymentIntentModifyParamsPaymentDetailsLodgingDelivery,
         PaymentIntentModifyParamsPaymentDetailsLodgingDeliveryRecipient as PaymentIntentModifyParamsPaymentDetailsLodgingDeliveryRecipient,
         PaymentIntentModifyParamsPaymentDetailsLodgingPassenger as PaymentIntentModifyParamsPaymentDetailsLodgingPassenger,
+        PaymentIntentModifyParamsPaymentDetailsMoneyServices as PaymentIntentModifyParamsPaymentDetailsMoneyServices,
+        PaymentIntentModifyParamsPaymentDetailsMoneyServicesAccountFunding as PaymentIntentModifyParamsPaymentDetailsMoneyServicesAccountFunding,
+        PaymentIntentModifyParamsPaymentDetailsMoneyServicesAccountFundingSenderDetails as PaymentIntentModifyParamsPaymentDetailsMoneyServicesAccountFundingSenderDetails,
+        PaymentIntentModifyParamsPaymentDetailsMoneyServicesAccountFundingSenderDetailsAddress as PaymentIntentModifyParamsPaymentDetailsMoneyServicesAccountFundingSenderDetailsAddress,
+        PaymentIntentModifyParamsPaymentDetailsMoneyServicesAccountFundingSenderDetailsDateOfBirth as PaymentIntentModifyParamsPaymentDetailsMoneyServicesAccountFundingSenderDetailsDateOfBirth,
+        PaymentIntentModifyParamsPaymentDetailsMoneyServicesBeneficiaryDetails as PaymentIntentModifyParamsPaymentDetailsMoneyServicesBeneficiaryDetails,
+        PaymentIntentModifyParamsPaymentDetailsMoneyServicesBeneficiaryDetailsAddress as PaymentIntentModifyParamsPaymentDetailsMoneyServicesBeneficiaryDetailsAddress,
+        PaymentIntentModifyParamsPaymentDetailsMoneyServicesBeneficiaryDetailsDateOfBirth as PaymentIntentModifyParamsPaymentDetailsMoneyServicesBeneficiaryDetailsDateOfBirth,
         PaymentIntentModifyParamsPaymentDetailsSubscription as PaymentIntentModifyParamsPaymentDetailsSubscription,
         PaymentIntentModifyParamsPaymentDetailsSubscriptionAffiliate as PaymentIntentModifyParamsPaymentDetailsSubscriptionAffiliate,
         PaymentIntentModifyParamsPaymentDetailsSubscriptionBillingInterval as PaymentIntentModifyParamsPaymentDetailsSubscriptionBillingInterval,
@@ -3058,6 +3103,7 @@ if TYPE_CHECKING:
         PaymentIntentModifyParamsPaymentMethodDataUpiMandateOptions as PaymentIntentModifyParamsPaymentMethodDataUpiMandateOptions,
         PaymentIntentModifyParamsPaymentMethodDataUsBankAccount as PaymentIntentModifyParamsPaymentMethodDataUsBankAccount,
         PaymentIntentModifyParamsPaymentMethodDataUsBankAccountExternalToken as PaymentIntentModifyParamsPaymentMethodDataUsBankAccountExternalToken,
+        PaymentIntentModifyParamsPaymentMethodDataVipps as PaymentIntentModifyParamsPaymentMethodDataVipps,
         PaymentIntentModifyParamsPaymentMethodDataWechatPay as PaymentIntentModifyParamsPaymentMethodDataWechatPay,
         PaymentIntentModifyParamsPaymentMethodDataWero as PaymentIntentModifyParamsPaymentMethodDataWero,
         PaymentIntentModifyParamsPaymentMethodDataZip as PaymentIntentModifyParamsPaymentMethodDataZip,
@@ -3084,7 +3130,14 @@ if TYPE_CHECKING:
         PaymentIntentModifyParamsPaymentMethodOptionsCardInstallments as PaymentIntentModifyParamsPaymentMethodOptionsCardInstallments,
         PaymentIntentModifyParamsPaymentMethodOptionsCardInstallmentsPlan as PaymentIntentModifyParamsPaymentMethodOptionsCardInstallmentsPlan,
         PaymentIntentModifyParamsPaymentMethodOptionsCardMandateOptions as PaymentIntentModifyParamsPaymentMethodOptionsCardMandateOptions,
+        PaymentIntentModifyParamsPaymentMethodOptionsCardNetworkToken as PaymentIntentModifyParamsPaymentMethodOptionsCardNetworkToken,
+        PaymentIntentModifyParamsPaymentMethodOptionsCardPaymentDetails as PaymentIntentModifyParamsPaymentMethodOptionsCardPaymentDetails,
+        PaymentIntentModifyParamsPaymentMethodOptionsCardPaymentDetailsMoneyServices as PaymentIntentModifyParamsPaymentMethodOptionsCardPaymentDetailsMoneyServices,
+        PaymentIntentModifyParamsPaymentMethodOptionsCardPaymentDetailsMoneyServicesAccountFunding as PaymentIntentModifyParamsPaymentMethodOptionsCardPaymentDetailsMoneyServicesAccountFunding,
         PaymentIntentModifyParamsPaymentMethodOptionsCardPresent as PaymentIntentModifyParamsPaymentMethodOptionsCardPresent,
+        PaymentIntentModifyParamsPaymentMethodOptionsCardPresentPaymentDetails as PaymentIntentModifyParamsPaymentMethodOptionsCardPresentPaymentDetails,
+        PaymentIntentModifyParamsPaymentMethodOptionsCardPresentPaymentDetailsMoneyServices as PaymentIntentModifyParamsPaymentMethodOptionsCardPresentPaymentDetailsMoneyServices,
+        PaymentIntentModifyParamsPaymentMethodOptionsCardPresentPaymentDetailsMoneyServicesAccountFunding as PaymentIntentModifyParamsPaymentMethodOptionsCardPresentPaymentDetailsMoneyServicesAccountFunding,
         PaymentIntentModifyParamsPaymentMethodOptionsCardPresentRouting as PaymentIntentModifyParamsPaymentMethodOptionsCardPresentRouting,
         PaymentIntentModifyParamsPaymentMethodOptionsCardStatementDetails as PaymentIntentModifyParamsPaymentMethodOptionsCardStatementDetails,
         PaymentIntentModifyParamsPaymentMethodOptionsCardStatementDetailsAddress as PaymentIntentModifyParamsPaymentMethodOptionsCardStatementDetailsAddress,
@@ -3190,6 +3243,7 @@ if TYPE_CHECKING:
         PaymentIntentModifyParamsPaymentMethodOptionsUsBankAccountFinancialConnectionsManualEntry as PaymentIntentModifyParamsPaymentMethodOptionsUsBankAccountFinancialConnectionsManualEntry,
         PaymentIntentModifyParamsPaymentMethodOptionsUsBankAccountMandateOptions as PaymentIntentModifyParamsPaymentMethodOptionsUsBankAccountMandateOptions,
         PaymentIntentModifyParamsPaymentMethodOptionsUsBankAccountNetworks as PaymentIntentModifyParamsPaymentMethodOptionsUsBankAccountNetworks,
+        PaymentIntentModifyParamsPaymentMethodOptionsVipps as PaymentIntentModifyParamsPaymentMethodOptionsVipps,
         PaymentIntentModifyParamsPaymentMethodOptionsWechatPay as PaymentIntentModifyParamsPaymentMethodOptionsWechatPay,
         PaymentIntentModifyParamsPaymentMethodOptionsWero as PaymentIntentModifyParamsPaymentMethodOptionsWero,
         PaymentIntentModifyParamsPaymentMethodOptionsZip as PaymentIntentModifyParamsPaymentMethodOptionsZip,
@@ -3293,6 +3347,14 @@ if TYPE_CHECKING:
         PaymentIntentUpdateParamsPaymentDetailsLodgingDelivery as PaymentIntentUpdateParamsPaymentDetailsLodgingDelivery,
         PaymentIntentUpdateParamsPaymentDetailsLodgingDeliveryRecipient as PaymentIntentUpdateParamsPaymentDetailsLodgingDeliveryRecipient,
         PaymentIntentUpdateParamsPaymentDetailsLodgingPassenger as PaymentIntentUpdateParamsPaymentDetailsLodgingPassenger,
+        PaymentIntentUpdateParamsPaymentDetailsMoneyServices as PaymentIntentUpdateParamsPaymentDetailsMoneyServices,
+        PaymentIntentUpdateParamsPaymentDetailsMoneyServicesAccountFunding as PaymentIntentUpdateParamsPaymentDetailsMoneyServicesAccountFunding,
+        PaymentIntentUpdateParamsPaymentDetailsMoneyServicesAccountFundingSenderDetails as PaymentIntentUpdateParamsPaymentDetailsMoneyServicesAccountFundingSenderDetails,
+        PaymentIntentUpdateParamsPaymentDetailsMoneyServicesAccountFundingSenderDetailsAddress as PaymentIntentUpdateParamsPaymentDetailsMoneyServicesAccountFundingSenderDetailsAddress,
+        PaymentIntentUpdateParamsPaymentDetailsMoneyServicesAccountFundingSenderDetailsDateOfBirth as PaymentIntentUpdateParamsPaymentDetailsMoneyServicesAccountFundingSenderDetailsDateOfBirth,
+        PaymentIntentUpdateParamsPaymentDetailsMoneyServicesBeneficiaryDetails as PaymentIntentUpdateParamsPaymentDetailsMoneyServicesBeneficiaryDetails,
+        PaymentIntentUpdateParamsPaymentDetailsMoneyServicesBeneficiaryDetailsAddress as PaymentIntentUpdateParamsPaymentDetailsMoneyServicesBeneficiaryDetailsAddress,
+        PaymentIntentUpdateParamsPaymentDetailsMoneyServicesBeneficiaryDetailsDateOfBirth as PaymentIntentUpdateParamsPaymentDetailsMoneyServicesBeneficiaryDetailsDateOfBirth,
         PaymentIntentUpdateParamsPaymentDetailsSubscription as PaymentIntentUpdateParamsPaymentDetailsSubscription,
         PaymentIntentUpdateParamsPaymentDetailsSubscriptionAffiliate as PaymentIntentUpdateParamsPaymentDetailsSubscriptionAffiliate,
         PaymentIntentUpdateParamsPaymentDetailsSubscriptionBillingInterval as PaymentIntentUpdateParamsPaymentDetailsSubscriptionBillingInterval,
@@ -3364,6 +3426,7 @@ if TYPE_CHECKING:
         PaymentIntentUpdateParamsPaymentMethodDataUpiMandateOptions as PaymentIntentUpdateParamsPaymentMethodDataUpiMandateOptions,
         PaymentIntentUpdateParamsPaymentMethodDataUsBankAccount as PaymentIntentUpdateParamsPaymentMethodDataUsBankAccount,
         PaymentIntentUpdateParamsPaymentMethodDataUsBankAccountExternalToken as PaymentIntentUpdateParamsPaymentMethodDataUsBankAccountExternalToken,
+        PaymentIntentUpdateParamsPaymentMethodDataVipps as PaymentIntentUpdateParamsPaymentMethodDataVipps,
         PaymentIntentUpdateParamsPaymentMethodDataWechatPay as PaymentIntentUpdateParamsPaymentMethodDataWechatPay,
         PaymentIntentUpdateParamsPaymentMethodDataWero as PaymentIntentUpdateParamsPaymentMethodDataWero,
         PaymentIntentUpdateParamsPaymentMethodDataZip as PaymentIntentUpdateParamsPaymentMethodDataZip,
@@ -3390,7 +3453,14 @@ if TYPE_CHECKING:
         PaymentIntentUpdateParamsPaymentMethodOptionsCardInstallments as PaymentIntentUpdateParamsPaymentMethodOptionsCardInstallments,
         PaymentIntentUpdateParamsPaymentMethodOptionsCardInstallmentsPlan as PaymentIntentUpdateParamsPaymentMethodOptionsCardInstallmentsPlan,
         PaymentIntentUpdateParamsPaymentMethodOptionsCardMandateOptions as PaymentIntentUpdateParamsPaymentMethodOptionsCardMandateOptions,
+        PaymentIntentUpdateParamsPaymentMethodOptionsCardNetworkToken as PaymentIntentUpdateParamsPaymentMethodOptionsCardNetworkToken,
+        PaymentIntentUpdateParamsPaymentMethodOptionsCardPaymentDetails as PaymentIntentUpdateParamsPaymentMethodOptionsCardPaymentDetails,
+        PaymentIntentUpdateParamsPaymentMethodOptionsCardPaymentDetailsMoneyServices as PaymentIntentUpdateParamsPaymentMethodOptionsCardPaymentDetailsMoneyServices,
+        PaymentIntentUpdateParamsPaymentMethodOptionsCardPaymentDetailsMoneyServicesAccountFunding as PaymentIntentUpdateParamsPaymentMethodOptionsCardPaymentDetailsMoneyServicesAccountFunding,
         PaymentIntentUpdateParamsPaymentMethodOptionsCardPresent as PaymentIntentUpdateParamsPaymentMethodOptionsCardPresent,
+        PaymentIntentUpdateParamsPaymentMethodOptionsCardPresentPaymentDetails as PaymentIntentUpdateParamsPaymentMethodOptionsCardPresentPaymentDetails,
+        PaymentIntentUpdateParamsPaymentMethodOptionsCardPresentPaymentDetailsMoneyServices as PaymentIntentUpdateParamsPaymentMethodOptionsCardPresentPaymentDetailsMoneyServices,
+        PaymentIntentUpdateParamsPaymentMethodOptionsCardPresentPaymentDetailsMoneyServicesAccountFunding as PaymentIntentUpdateParamsPaymentMethodOptionsCardPresentPaymentDetailsMoneyServicesAccountFunding,
         PaymentIntentUpdateParamsPaymentMethodOptionsCardPresentRouting as PaymentIntentUpdateParamsPaymentMethodOptionsCardPresentRouting,
         PaymentIntentUpdateParamsPaymentMethodOptionsCardStatementDetails as PaymentIntentUpdateParamsPaymentMethodOptionsCardStatementDetails,
         PaymentIntentUpdateParamsPaymentMethodOptionsCardStatementDetailsAddress as PaymentIntentUpdateParamsPaymentMethodOptionsCardStatementDetailsAddress,
@@ -3496,6 +3566,7 @@ if TYPE_CHECKING:
         PaymentIntentUpdateParamsPaymentMethodOptionsUsBankAccountFinancialConnectionsManualEntry as PaymentIntentUpdateParamsPaymentMethodOptionsUsBankAccountFinancialConnectionsManualEntry,
         PaymentIntentUpdateParamsPaymentMethodOptionsUsBankAccountMandateOptions as PaymentIntentUpdateParamsPaymentMethodOptionsUsBankAccountMandateOptions,
         PaymentIntentUpdateParamsPaymentMethodOptionsUsBankAccountNetworks as PaymentIntentUpdateParamsPaymentMethodOptionsUsBankAccountNetworks,
+        PaymentIntentUpdateParamsPaymentMethodOptionsVipps as PaymentIntentUpdateParamsPaymentMethodOptionsVipps,
         PaymentIntentUpdateParamsPaymentMethodOptionsWechatPay as PaymentIntentUpdateParamsPaymentMethodOptionsWechatPay,
         PaymentIntentUpdateParamsPaymentMethodOptionsWero as PaymentIntentUpdateParamsPaymentMethodOptionsWero,
         PaymentIntentUpdateParamsPaymentMethodOptionsZip as PaymentIntentUpdateParamsPaymentMethodOptionsZip,
@@ -3807,6 +3878,8 @@ if TYPE_CHECKING:
         PaymentMethodConfigurationCreateParamsUpiDisplayPreference as PaymentMethodConfigurationCreateParamsUpiDisplayPreference,
         PaymentMethodConfigurationCreateParamsUsBankAccount as PaymentMethodConfigurationCreateParamsUsBankAccount,
         PaymentMethodConfigurationCreateParamsUsBankAccountDisplayPreference as PaymentMethodConfigurationCreateParamsUsBankAccountDisplayPreference,
+        PaymentMethodConfigurationCreateParamsVipps as PaymentMethodConfigurationCreateParamsVipps,
+        PaymentMethodConfigurationCreateParamsVippsDisplayPreference as PaymentMethodConfigurationCreateParamsVippsDisplayPreference,
         PaymentMethodConfigurationCreateParamsWechatPay as PaymentMethodConfigurationCreateParamsWechatPay,
         PaymentMethodConfigurationCreateParamsWechatPayDisplayPreference as PaymentMethodConfigurationCreateParamsWechatPayDisplayPreference,
         PaymentMethodConfigurationCreateParamsWero as PaymentMethodConfigurationCreateParamsWero,
@@ -3947,6 +4020,8 @@ if TYPE_CHECKING:
         PaymentMethodConfigurationModifyParamsUpiDisplayPreference as PaymentMethodConfigurationModifyParamsUpiDisplayPreference,
         PaymentMethodConfigurationModifyParamsUsBankAccount as PaymentMethodConfigurationModifyParamsUsBankAccount,
         PaymentMethodConfigurationModifyParamsUsBankAccountDisplayPreference as PaymentMethodConfigurationModifyParamsUsBankAccountDisplayPreference,
+        PaymentMethodConfigurationModifyParamsVipps as PaymentMethodConfigurationModifyParamsVipps,
+        PaymentMethodConfigurationModifyParamsVippsDisplayPreference as PaymentMethodConfigurationModifyParamsVippsDisplayPreference,
         PaymentMethodConfigurationModifyParamsWechatPay as PaymentMethodConfigurationModifyParamsWechatPay,
         PaymentMethodConfigurationModifyParamsWechatPayDisplayPreference as PaymentMethodConfigurationModifyParamsWechatPayDisplayPreference,
         PaymentMethodConfigurationModifyParamsWero as PaymentMethodConfigurationModifyParamsWero,
@@ -4087,6 +4162,8 @@ if TYPE_CHECKING:
         PaymentMethodConfigurationUpdateParamsUpiDisplayPreference as PaymentMethodConfigurationUpdateParamsUpiDisplayPreference,
         PaymentMethodConfigurationUpdateParamsUsBankAccount as PaymentMethodConfigurationUpdateParamsUsBankAccount,
         PaymentMethodConfigurationUpdateParamsUsBankAccountDisplayPreference as PaymentMethodConfigurationUpdateParamsUsBankAccountDisplayPreference,
+        PaymentMethodConfigurationUpdateParamsVipps as PaymentMethodConfigurationUpdateParamsVipps,
+        PaymentMethodConfigurationUpdateParamsVippsDisplayPreference as PaymentMethodConfigurationUpdateParamsVippsDisplayPreference,
         PaymentMethodConfigurationUpdateParamsWechatPay as PaymentMethodConfigurationUpdateParamsWechatPay,
         PaymentMethodConfigurationUpdateParamsWechatPayDisplayPreference as PaymentMethodConfigurationUpdateParamsWechatPayDisplayPreference,
         PaymentMethodConfigurationUpdateParamsWero as PaymentMethodConfigurationUpdateParamsWero,
@@ -4112,6 +4189,7 @@ if TYPE_CHECKING:
         PaymentMethodCreateParamsBlik as PaymentMethodCreateParamsBlik,
         PaymentMethodCreateParamsBoleto as PaymentMethodCreateParamsBoleto,
         PaymentMethodCreateParamsCard as PaymentMethodCreateParamsCard,
+        PaymentMethodCreateParamsCardNetworkToken as PaymentMethodCreateParamsCardNetworkToken,
         PaymentMethodCreateParamsCardNetworks as PaymentMethodCreateParamsCardNetworks,
         PaymentMethodCreateParamsCashapp as PaymentMethodCreateParamsCashapp,
         PaymentMethodCreateParamsCrypto as PaymentMethodCreateParamsCrypto,
@@ -4166,6 +4244,7 @@ if TYPE_CHECKING:
         PaymentMethodCreateParamsUpiMandateOptions as PaymentMethodCreateParamsUpiMandateOptions,
         PaymentMethodCreateParamsUsBankAccount as PaymentMethodCreateParamsUsBankAccount,
         PaymentMethodCreateParamsUsBankAccountExternalToken as PaymentMethodCreateParamsUsBankAccountExternalToken,
+        PaymentMethodCreateParamsVipps as PaymentMethodCreateParamsVipps,
         PaymentMethodCreateParamsWechatPay as PaymentMethodCreateParamsWechatPay,
         PaymentMethodCreateParamsWero as PaymentMethodCreateParamsWero,
         PaymentMethodCreateParamsZip as PaymentMethodCreateParamsZip,
@@ -4199,6 +4278,7 @@ if TYPE_CHECKING:
         PaymentMethodModifyParamsBillingDetails as PaymentMethodModifyParamsBillingDetails,
         PaymentMethodModifyParamsBillingDetailsAddress as PaymentMethodModifyParamsBillingDetailsAddress,
         PaymentMethodModifyParamsCard as PaymentMethodModifyParamsCard,
+        PaymentMethodModifyParamsCardNetworkToken as PaymentMethodModifyParamsCardNetworkToken,
         PaymentMethodModifyParamsCardNetworks as PaymentMethodModifyParamsCardNetworks,
         PaymentMethodModifyParamsUsBankAccount as PaymentMethodModifyParamsUsBankAccount,
     )
@@ -4210,6 +4290,7 @@ if TYPE_CHECKING:
         PaymentMethodUpdateParamsBillingDetails as PaymentMethodUpdateParamsBillingDetails,
         PaymentMethodUpdateParamsBillingDetailsAddress as PaymentMethodUpdateParamsBillingDetailsAddress,
         PaymentMethodUpdateParamsCard as PaymentMethodUpdateParamsCard,
+        PaymentMethodUpdateParamsCardNetworkToken as PaymentMethodUpdateParamsCardNetworkToken,
         PaymentMethodUpdateParamsCardNetworks as PaymentMethodUpdateParamsCardNetworks,
         PaymentMethodUpdateParamsUsBankAccount as PaymentMethodUpdateParamsUsBankAccount,
     )
@@ -4836,6 +4917,7 @@ if TYPE_CHECKING:
         SetupIntentConfirmParamsPaymentMethodDataUpiMandateOptions as SetupIntentConfirmParamsPaymentMethodDataUpiMandateOptions,
         SetupIntentConfirmParamsPaymentMethodDataUsBankAccount as SetupIntentConfirmParamsPaymentMethodDataUsBankAccount,
         SetupIntentConfirmParamsPaymentMethodDataUsBankAccountExternalToken as SetupIntentConfirmParamsPaymentMethodDataUsBankAccountExternalToken,
+        SetupIntentConfirmParamsPaymentMethodDataVipps as SetupIntentConfirmParamsPaymentMethodDataVipps,
         SetupIntentConfirmParamsPaymentMethodDataWechatPay as SetupIntentConfirmParamsPaymentMethodDataWechatPay,
         SetupIntentConfirmParamsPaymentMethodDataWero as SetupIntentConfirmParamsPaymentMethodDataWero,
         SetupIntentConfirmParamsPaymentMethodDataZip as SetupIntentConfirmParamsPaymentMethodDataZip,
@@ -4850,6 +4932,7 @@ if TYPE_CHECKING:
         SetupIntentConfirmParamsPaymentMethodOptionsBlikMandateOptions as SetupIntentConfirmParamsPaymentMethodOptionsBlikMandateOptions,
         SetupIntentConfirmParamsPaymentMethodOptionsCard as SetupIntentConfirmParamsPaymentMethodOptionsCard,
         SetupIntentConfirmParamsPaymentMethodOptionsCardMandateOptions as SetupIntentConfirmParamsPaymentMethodOptionsCardMandateOptions,
+        SetupIntentConfirmParamsPaymentMethodOptionsCardNetworkToken as SetupIntentConfirmParamsPaymentMethodOptionsCardNetworkToken,
         SetupIntentConfirmParamsPaymentMethodOptionsCardPresent as SetupIntentConfirmParamsPaymentMethodOptionsCardPresent,
         SetupIntentConfirmParamsPaymentMethodOptionsCardThreeDSecure as SetupIntentConfirmParamsPaymentMethodOptionsCardThreeDSecure,
         SetupIntentConfirmParamsPaymentMethodOptionsCardThreeDSecureNetworkOptions as SetupIntentConfirmParamsPaymentMethodOptionsCardThreeDSecureNetworkOptions,
@@ -4874,6 +4957,7 @@ if TYPE_CHECKING:
         SetupIntentConfirmParamsPaymentMethodOptionsUsBankAccountFinancialConnectionsManualEntry as SetupIntentConfirmParamsPaymentMethodOptionsUsBankAccountFinancialConnectionsManualEntry,
         SetupIntentConfirmParamsPaymentMethodOptionsUsBankAccountMandateOptions as SetupIntentConfirmParamsPaymentMethodOptionsUsBankAccountMandateOptions,
         SetupIntentConfirmParamsPaymentMethodOptionsUsBankAccountNetworks as SetupIntentConfirmParamsPaymentMethodOptionsUsBankAccountNetworks,
+        SetupIntentConfirmParamsRadarOptions as SetupIntentConfirmParamsRadarOptions,
     )
     from stripe.params._setup_intent_create_params import (
         SetupIntentCreateParams as SetupIntentCreateParams,
@@ -4950,6 +5034,7 @@ if TYPE_CHECKING:
         SetupIntentCreateParamsPaymentMethodDataUpiMandateOptions as SetupIntentCreateParamsPaymentMethodDataUpiMandateOptions,
         SetupIntentCreateParamsPaymentMethodDataUsBankAccount as SetupIntentCreateParamsPaymentMethodDataUsBankAccount,
         SetupIntentCreateParamsPaymentMethodDataUsBankAccountExternalToken as SetupIntentCreateParamsPaymentMethodDataUsBankAccountExternalToken,
+        SetupIntentCreateParamsPaymentMethodDataVipps as SetupIntentCreateParamsPaymentMethodDataVipps,
         SetupIntentCreateParamsPaymentMethodDataWechatPay as SetupIntentCreateParamsPaymentMethodDataWechatPay,
         SetupIntentCreateParamsPaymentMethodDataWero as SetupIntentCreateParamsPaymentMethodDataWero,
         SetupIntentCreateParamsPaymentMethodDataZip as SetupIntentCreateParamsPaymentMethodDataZip,
@@ -4964,6 +5049,7 @@ if TYPE_CHECKING:
         SetupIntentCreateParamsPaymentMethodOptionsBlikMandateOptions as SetupIntentCreateParamsPaymentMethodOptionsBlikMandateOptions,
         SetupIntentCreateParamsPaymentMethodOptionsCard as SetupIntentCreateParamsPaymentMethodOptionsCard,
         SetupIntentCreateParamsPaymentMethodOptionsCardMandateOptions as SetupIntentCreateParamsPaymentMethodOptionsCardMandateOptions,
+        SetupIntentCreateParamsPaymentMethodOptionsCardNetworkToken as SetupIntentCreateParamsPaymentMethodOptionsCardNetworkToken,
         SetupIntentCreateParamsPaymentMethodOptionsCardPresent as SetupIntentCreateParamsPaymentMethodOptionsCardPresent,
         SetupIntentCreateParamsPaymentMethodOptionsCardThreeDSecure as SetupIntentCreateParamsPaymentMethodOptionsCardThreeDSecure,
         SetupIntentCreateParamsPaymentMethodOptionsCardThreeDSecureNetworkOptions as SetupIntentCreateParamsPaymentMethodOptionsCardThreeDSecureNetworkOptions,
@@ -4988,6 +5074,7 @@ if TYPE_CHECKING:
         SetupIntentCreateParamsPaymentMethodOptionsUsBankAccountFinancialConnectionsManualEntry as SetupIntentCreateParamsPaymentMethodOptionsUsBankAccountFinancialConnectionsManualEntry,
         SetupIntentCreateParamsPaymentMethodOptionsUsBankAccountMandateOptions as SetupIntentCreateParamsPaymentMethodOptionsUsBankAccountMandateOptions,
         SetupIntentCreateParamsPaymentMethodOptionsUsBankAccountNetworks as SetupIntentCreateParamsPaymentMethodOptionsUsBankAccountNetworks,
+        SetupIntentCreateParamsRadarOptions as SetupIntentCreateParamsRadarOptions,
         SetupIntentCreateParamsSingleUse as SetupIntentCreateParamsSingleUse,
     )
     from stripe.params._setup_intent_list_params import (
@@ -5064,6 +5151,7 @@ if TYPE_CHECKING:
         SetupIntentModifyParamsPaymentMethodDataUpiMandateOptions as SetupIntentModifyParamsPaymentMethodDataUpiMandateOptions,
         SetupIntentModifyParamsPaymentMethodDataUsBankAccount as SetupIntentModifyParamsPaymentMethodDataUsBankAccount,
         SetupIntentModifyParamsPaymentMethodDataUsBankAccountExternalToken as SetupIntentModifyParamsPaymentMethodDataUsBankAccountExternalToken,
+        SetupIntentModifyParamsPaymentMethodDataVipps as SetupIntentModifyParamsPaymentMethodDataVipps,
         SetupIntentModifyParamsPaymentMethodDataWechatPay as SetupIntentModifyParamsPaymentMethodDataWechatPay,
         SetupIntentModifyParamsPaymentMethodDataWero as SetupIntentModifyParamsPaymentMethodDataWero,
         SetupIntentModifyParamsPaymentMethodDataZip as SetupIntentModifyParamsPaymentMethodDataZip,
@@ -5078,6 +5166,7 @@ if TYPE_CHECKING:
         SetupIntentModifyParamsPaymentMethodOptionsBlikMandateOptions as SetupIntentModifyParamsPaymentMethodOptionsBlikMandateOptions,
         SetupIntentModifyParamsPaymentMethodOptionsCard as SetupIntentModifyParamsPaymentMethodOptionsCard,
         SetupIntentModifyParamsPaymentMethodOptionsCardMandateOptions as SetupIntentModifyParamsPaymentMethodOptionsCardMandateOptions,
+        SetupIntentModifyParamsPaymentMethodOptionsCardNetworkToken as SetupIntentModifyParamsPaymentMethodOptionsCardNetworkToken,
         SetupIntentModifyParamsPaymentMethodOptionsCardPresent as SetupIntentModifyParamsPaymentMethodOptionsCardPresent,
         SetupIntentModifyParamsPaymentMethodOptionsCardThreeDSecure as SetupIntentModifyParamsPaymentMethodOptionsCardThreeDSecure,
         SetupIntentModifyParamsPaymentMethodOptionsCardThreeDSecureNetworkOptions as SetupIntentModifyParamsPaymentMethodOptionsCardThreeDSecureNetworkOptions,
@@ -5176,6 +5265,7 @@ if TYPE_CHECKING:
         SetupIntentUpdateParamsPaymentMethodDataUpiMandateOptions as SetupIntentUpdateParamsPaymentMethodDataUpiMandateOptions,
         SetupIntentUpdateParamsPaymentMethodDataUsBankAccount as SetupIntentUpdateParamsPaymentMethodDataUsBankAccount,
         SetupIntentUpdateParamsPaymentMethodDataUsBankAccountExternalToken as SetupIntentUpdateParamsPaymentMethodDataUsBankAccountExternalToken,
+        SetupIntentUpdateParamsPaymentMethodDataVipps as SetupIntentUpdateParamsPaymentMethodDataVipps,
         SetupIntentUpdateParamsPaymentMethodDataWechatPay as SetupIntentUpdateParamsPaymentMethodDataWechatPay,
         SetupIntentUpdateParamsPaymentMethodDataWero as SetupIntentUpdateParamsPaymentMethodDataWero,
         SetupIntentUpdateParamsPaymentMethodDataZip as SetupIntentUpdateParamsPaymentMethodDataZip,
@@ -5190,6 +5280,7 @@ if TYPE_CHECKING:
         SetupIntentUpdateParamsPaymentMethodOptionsBlikMandateOptions as SetupIntentUpdateParamsPaymentMethodOptionsBlikMandateOptions,
         SetupIntentUpdateParamsPaymentMethodOptionsCard as SetupIntentUpdateParamsPaymentMethodOptionsCard,
         SetupIntentUpdateParamsPaymentMethodOptionsCardMandateOptions as SetupIntentUpdateParamsPaymentMethodOptionsCardMandateOptions,
+        SetupIntentUpdateParamsPaymentMethodOptionsCardNetworkToken as SetupIntentUpdateParamsPaymentMethodOptionsCardNetworkToken,
         SetupIntentUpdateParamsPaymentMethodOptionsCardPresent as SetupIntentUpdateParamsPaymentMethodOptionsCardPresent,
         SetupIntentUpdateParamsPaymentMethodOptionsCardThreeDSecure as SetupIntentUpdateParamsPaymentMethodOptionsCardThreeDSecure,
         SetupIntentUpdateParamsPaymentMethodOptionsCardThreeDSecureNetworkOptions as SetupIntentUpdateParamsPaymentMethodOptionsCardThreeDSecureNetworkOptions,
@@ -6490,6 +6581,14 @@ _import_map = {
         False,
     ),
     "AccountCreateParamsDocumentsProofOfBusinessPresence": (
+        "stripe.params._account_create_params",
+        False,
+    ),
+    "AccountCreateParamsDocumentsProofOfRegistration": (
+        "stripe.params._account_create_params",
+        False,
+    ),
+    "AccountCreateParamsDocumentsProofOfRegistrationSigner": (
         "stripe.params._account_create_params",
         False,
     ),
@@ -9333,6 +9432,10 @@ _import_map = {
         False,
     ),
     "ConfirmationTokenCreateParamsPaymentMethodDataUsBankAccountExternalToken": (
+        "stripe.params._confirmation_token_create_params",
+        False,
+    ),
+    "ConfirmationTokenCreateParamsPaymentMethodDataVipps": (
         "stripe.params._confirmation_token_create_params",
         False,
     ),
@@ -13183,6 +13286,38 @@ _import_map = {
         "stripe.params._payment_intent_confirm_params",
         False,
     ),
+    "PaymentIntentConfirmParamsPaymentDetailsMoneyServices": (
+        "stripe.params._payment_intent_confirm_params",
+        False,
+    ),
+    "PaymentIntentConfirmParamsPaymentDetailsMoneyServicesAccountFunding": (
+        "stripe.params._payment_intent_confirm_params",
+        False,
+    ),
+    "PaymentIntentConfirmParamsPaymentDetailsMoneyServicesAccountFundingSenderDetails": (
+        "stripe.params._payment_intent_confirm_params",
+        False,
+    ),
+    "PaymentIntentConfirmParamsPaymentDetailsMoneyServicesAccountFundingSenderDetailsAddress": (
+        "stripe.params._payment_intent_confirm_params",
+        False,
+    ),
+    "PaymentIntentConfirmParamsPaymentDetailsMoneyServicesAccountFundingSenderDetailsDateOfBirth": (
+        "stripe.params._payment_intent_confirm_params",
+        False,
+    ),
+    "PaymentIntentConfirmParamsPaymentDetailsMoneyServicesBeneficiaryDetails": (
+        "stripe.params._payment_intent_confirm_params",
+        False,
+    ),
+    "PaymentIntentConfirmParamsPaymentDetailsMoneyServicesBeneficiaryDetailsAddress": (
+        "stripe.params._payment_intent_confirm_params",
+        False,
+    ),
+    "PaymentIntentConfirmParamsPaymentDetailsMoneyServicesBeneficiaryDetailsDateOfBirth": (
+        "stripe.params._payment_intent_confirm_params",
+        False,
+    ),
     "PaymentIntentConfirmParamsPaymentDetailsSubscription": (
         "stripe.params._payment_intent_confirm_params",
         False,
@@ -13467,6 +13602,10 @@ _import_map = {
         "stripe.params._payment_intent_confirm_params",
         False,
     ),
+    "PaymentIntentConfirmParamsPaymentMethodDataVipps": (
+        "stripe.params._payment_intent_confirm_params",
+        False,
+    ),
     "PaymentIntentConfirmParamsPaymentMethodDataWechatPay": (
         "stripe.params._payment_intent_confirm_params",
         False,
@@ -13571,7 +13710,35 @@ _import_map = {
         "stripe.params._payment_intent_confirm_params",
         False,
     ),
+    "PaymentIntentConfirmParamsPaymentMethodOptionsCardNetworkToken": (
+        "stripe.params._payment_intent_confirm_params",
+        False,
+    ),
+    "PaymentIntentConfirmParamsPaymentMethodOptionsCardPaymentDetails": (
+        "stripe.params._payment_intent_confirm_params",
+        False,
+    ),
+    "PaymentIntentConfirmParamsPaymentMethodOptionsCardPaymentDetailsMoneyServices": (
+        "stripe.params._payment_intent_confirm_params",
+        False,
+    ),
+    "PaymentIntentConfirmParamsPaymentMethodOptionsCardPaymentDetailsMoneyServicesAccountFunding": (
+        "stripe.params._payment_intent_confirm_params",
+        False,
+    ),
     "PaymentIntentConfirmParamsPaymentMethodOptionsCardPresent": (
+        "stripe.params._payment_intent_confirm_params",
+        False,
+    ),
+    "PaymentIntentConfirmParamsPaymentMethodOptionsCardPresentPaymentDetails": (
+        "stripe.params._payment_intent_confirm_params",
+        False,
+    ),
+    "PaymentIntentConfirmParamsPaymentMethodOptionsCardPresentPaymentDetailsMoneyServices": (
+        "stripe.params._payment_intent_confirm_params",
+        False,
+    ),
+    "PaymentIntentConfirmParamsPaymentMethodOptionsCardPresentPaymentDetailsMoneyServicesAccountFunding": (
         "stripe.params._payment_intent_confirm_params",
         False,
     ),
@@ -13995,6 +14162,10 @@ _import_map = {
         "stripe.params._payment_intent_confirm_params",
         False,
     ),
+    "PaymentIntentConfirmParamsPaymentMethodOptionsVipps": (
+        "stripe.params._payment_intent_confirm_params",
+        False,
+    ),
     "PaymentIntentConfirmParamsPaymentMethodOptionsWechatPay": (
         "stripe.params._payment_intent_confirm_params",
         False,
@@ -14363,6 +14534,38 @@ _import_map = {
         "stripe.params._payment_intent_create_params",
         False,
     ),
+    "PaymentIntentCreateParamsPaymentDetailsMoneyServices": (
+        "stripe.params._payment_intent_create_params",
+        False,
+    ),
+    "PaymentIntentCreateParamsPaymentDetailsMoneyServicesAccountFunding": (
+        "stripe.params._payment_intent_create_params",
+        False,
+    ),
+    "PaymentIntentCreateParamsPaymentDetailsMoneyServicesAccountFundingSenderDetails": (
+        "stripe.params._payment_intent_create_params",
+        False,
+    ),
+    "PaymentIntentCreateParamsPaymentDetailsMoneyServicesAccountFundingSenderDetailsAddress": (
+        "stripe.params._payment_intent_create_params",
+        False,
+    ),
+    "PaymentIntentCreateParamsPaymentDetailsMoneyServicesAccountFundingSenderDetailsDateOfBirth": (
+        "stripe.params._payment_intent_create_params",
+        False,
+    ),
+    "PaymentIntentCreateParamsPaymentDetailsMoneyServicesBeneficiaryDetails": (
+        "stripe.params._payment_intent_create_params",
+        False,
+    ),
+    "PaymentIntentCreateParamsPaymentDetailsMoneyServicesBeneficiaryDetailsAddress": (
+        "stripe.params._payment_intent_create_params",
+        False,
+    ),
+    "PaymentIntentCreateParamsPaymentDetailsMoneyServicesBeneficiaryDetailsDateOfBirth": (
+        "stripe.params._payment_intent_create_params",
+        False,
+    ),
     "PaymentIntentCreateParamsPaymentDetailsSubscription": (
         "stripe.params._payment_intent_create_params",
         False,
@@ -14647,6 +14850,10 @@ _import_map = {
         "stripe.params._payment_intent_create_params",
         False,
     ),
+    "PaymentIntentCreateParamsPaymentMethodDataVipps": (
+        "stripe.params._payment_intent_create_params",
+        False,
+    ),
     "PaymentIntentCreateParamsPaymentMethodDataWechatPay": (
         "stripe.params._payment_intent_create_params",
         False,
@@ -14751,7 +14958,35 @@ _import_map = {
         "stripe.params._payment_intent_create_params",
         False,
     ),
+    "PaymentIntentCreateParamsPaymentMethodOptionsCardNetworkToken": (
+        "stripe.params._payment_intent_create_params",
+        False,
+    ),
+    "PaymentIntentCreateParamsPaymentMethodOptionsCardPaymentDetails": (
+        "stripe.params._payment_intent_create_params",
+        False,
+    ),
+    "PaymentIntentCreateParamsPaymentMethodOptionsCardPaymentDetailsMoneyServices": (
+        "stripe.params._payment_intent_create_params",
+        False,
+    ),
+    "PaymentIntentCreateParamsPaymentMethodOptionsCardPaymentDetailsMoneyServicesAccountFunding": (
+        "stripe.params._payment_intent_create_params",
+        False,
+    ),
     "PaymentIntentCreateParamsPaymentMethodOptionsCardPresent": (
+        "stripe.params._payment_intent_create_params",
+        False,
+    ),
+    "PaymentIntentCreateParamsPaymentMethodOptionsCardPresentPaymentDetails": (
+        "stripe.params._payment_intent_create_params",
+        False,
+    ),
+    "PaymentIntentCreateParamsPaymentMethodOptionsCardPresentPaymentDetailsMoneyServices": (
+        "stripe.params._payment_intent_create_params",
+        False,
+    ),
+    "PaymentIntentCreateParamsPaymentMethodOptionsCardPresentPaymentDetailsMoneyServicesAccountFunding": (
         "stripe.params._payment_intent_create_params",
         False,
     ),
@@ -15172,6 +15407,10 @@ _import_map = {
         False,
     ),
     "PaymentIntentCreateParamsPaymentMethodOptionsUsBankAccountNetworks": (
+        "stripe.params._payment_intent_create_params",
+        False,
+    ),
+    "PaymentIntentCreateParamsPaymentMethodOptionsVipps": (
         "stripe.params._payment_intent_create_params",
         False,
     ),
@@ -15699,6 +15938,38 @@ _import_map = {
         "stripe.params._payment_intent_modify_params",
         False,
     ),
+    "PaymentIntentModifyParamsPaymentDetailsMoneyServices": (
+        "stripe.params._payment_intent_modify_params",
+        False,
+    ),
+    "PaymentIntentModifyParamsPaymentDetailsMoneyServicesAccountFunding": (
+        "stripe.params._payment_intent_modify_params",
+        False,
+    ),
+    "PaymentIntentModifyParamsPaymentDetailsMoneyServicesAccountFundingSenderDetails": (
+        "stripe.params._payment_intent_modify_params",
+        False,
+    ),
+    "PaymentIntentModifyParamsPaymentDetailsMoneyServicesAccountFundingSenderDetailsAddress": (
+        "stripe.params._payment_intent_modify_params",
+        False,
+    ),
+    "PaymentIntentModifyParamsPaymentDetailsMoneyServicesAccountFundingSenderDetailsDateOfBirth": (
+        "stripe.params._payment_intent_modify_params",
+        False,
+    ),
+    "PaymentIntentModifyParamsPaymentDetailsMoneyServicesBeneficiaryDetails": (
+        "stripe.params._payment_intent_modify_params",
+        False,
+    ),
+    "PaymentIntentModifyParamsPaymentDetailsMoneyServicesBeneficiaryDetailsAddress": (
+        "stripe.params._payment_intent_modify_params",
+        False,
+    ),
+    "PaymentIntentModifyParamsPaymentDetailsMoneyServicesBeneficiaryDetailsDateOfBirth": (
+        "stripe.params._payment_intent_modify_params",
+        False,
+    ),
     "PaymentIntentModifyParamsPaymentDetailsSubscription": (
         "stripe.params._payment_intent_modify_params",
         False,
@@ -15983,6 +16254,10 @@ _import_map = {
         "stripe.params._payment_intent_modify_params",
         False,
     ),
+    "PaymentIntentModifyParamsPaymentMethodDataVipps": (
+        "stripe.params._payment_intent_modify_params",
+        False,
+    ),
     "PaymentIntentModifyParamsPaymentMethodDataWechatPay": (
         "stripe.params._payment_intent_modify_params",
         False,
@@ -16087,7 +16362,35 @@ _import_map = {
         "stripe.params._payment_intent_modify_params",
         False,
     ),
+    "PaymentIntentModifyParamsPaymentMethodOptionsCardNetworkToken": (
+        "stripe.params._payment_intent_modify_params",
+        False,
+    ),
+    "PaymentIntentModifyParamsPaymentMethodOptionsCardPaymentDetails": (
+        "stripe.params._payment_intent_modify_params",
+        False,
+    ),
+    "PaymentIntentModifyParamsPaymentMethodOptionsCardPaymentDetailsMoneyServices": (
+        "stripe.params._payment_intent_modify_params",
+        False,
+    ),
+    "PaymentIntentModifyParamsPaymentMethodOptionsCardPaymentDetailsMoneyServicesAccountFunding": (
+        "stripe.params._payment_intent_modify_params",
+        False,
+    ),
     "PaymentIntentModifyParamsPaymentMethodOptionsCardPresent": (
+        "stripe.params._payment_intent_modify_params",
+        False,
+    ),
+    "PaymentIntentModifyParamsPaymentMethodOptionsCardPresentPaymentDetails": (
+        "stripe.params._payment_intent_modify_params",
+        False,
+    ),
+    "PaymentIntentModifyParamsPaymentMethodOptionsCardPresentPaymentDetailsMoneyServices": (
+        "stripe.params._payment_intent_modify_params",
+        False,
+    ),
+    "PaymentIntentModifyParamsPaymentMethodOptionsCardPresentPaymentDetailsMoneyServicesAccountFunding": (
         "stripe.params._payment_intent_modify_params",
         False,
     ),
@@ -16511,6 +16814,10 @@ _import_map = {
         "stripe.params._payment_intent_modify_params",
         False,
     ),
+    "PaymentIntentModifyParamsPaymentMethodOptionsVipps": (
+        "stripe.params._payment_intent_modify_params",
+        False,
+    ),
     "PaymentIntentModifyParamsPaymentMethodOptionsWechatPay": (
         "stripe.params._payment_intent_modify_params",
         False,
@@ -16891,6 +17198,38 @@ _import_map = {
         "stripe.params._payment_intent_update_params",
         False,
     ),
+    "PaymentIntentUpdateParamsPaymentDetailsMoneyServices": (
+        "stripe.params._payment_intent_update_params",
+        False,
+    ),
+    "PaymentIntentUpdateParamsPaymentDetailsMoneyServicesAccountFunding": (
+        "stripe.params._payment_intent_update_params",
+        False,
+    ),
+    "PaymentIntentUpdateParamsPaymentDetailsMoneyServicesAccountFundingSenderDetails": (
+        "stripe.params._payment_intent_update_params",
+        False,
+    ),
+    "PaymentIntentUpdateParamsPaymentDetailsMoneyServicesAccountFundingSenderDetailsAddress": (
+        "stripe.params._payment_intent_update_params",
+        False,
+    ),
+    "PaymentIntentUpdateParamsPaymentDetailsMoneyServicesAccountFundingSenderDetailsDateOfBirth": (
+        "stripe.params._payment_intent_update_params",
+        False,
+    ),
+    "PaymentIntentUpdateParamsPaymentDetailsMoneyServicesBeneficiaryDetails": (
+        "stripe.params._payment_intent_update_params",
+        False,
+    ),
+    "PaymentIntentUpdateParamsPaymentDetailsMoneyServicesBeneficiaryDetailsAddress": (
+        "stripe.params._payment_intent_update_params",
+        False,
+    ),
+    "PaymentIntentUpdateParamsPaymentDetailsMoneyServicesBeneficiaryDetailsDateOfBirth": (
+        "stripe.params._payment_intent_update_params",
+        False,
+    ),
     "PaymentIntentUpdateParamsPaymentDetailsSubscription": (
         "stripe.params._payment_intent_update_params",
         False,
@@ -17175,6 +17514,10 @@ _import_map = {
         "stripe.params._payment_intent_update_params",
         False,
     ),
+    "PaymentIntentUpdateParamsPaymentMethodDataVipps": (
+        "stripe.params._payment_intent_update_params",
+        False,
+    ),
     "PaymentIntentUpdateParamsPaymentMethodDataWechatPay": (
         "stripe.params._payment_intent_update_params",
         False,
@@ -17279,7 +17622,35 @@ _import_map = {
         "stripe.params._payment_intent_update_params",
         False,
     ),
+    "PaymentIntentUpdateParamsPaymentMethodOptionsCardNetworkToken": (
+        "stripe.params._payment_intent_update_params",
+        False,
+    ),
+    "PaymentIntentUpdateParamsPaymentMethodOptionsCardPaymentDetails": (
+        "stripe.params._payment_intent_update_params",
+        False,
+    ),
+    "PaymentIntentUpdateParamsPaymentMethodOptionsCardPaymentDetailsMoneyServices": (
+        "stripe.params._payment_intent_update_params",
+        False,
+    ),
+    "PaymentIntentUpdateParamsPaymentMethodOptionsCardPaymentDetailsMoneyServicesAccountFunding": (
+        "stripe.params._payment_intent_update_params",
+        False,
+    ),
     "PaymentIntentUpdateParamsPaymentMethodOptionsCardPresent": (
+        "stripe.params._payment_intent_update_params",
+        False,
+    ),
+    "PaymentIntentUpdateParamsPaymentMethodOptionsCardPresentPaymentDetails": (
+        "stripe.params._payment_intent_update_params",
+        False,
+    ),
+    "PaymentIntentUpdateParamsPaymentMethodOptionsCardPresentPaymentDetailsMoneyServices": (
+        "stripe.params._payment_intent_update_params",
+        False,
+    ),
+    "PaymentIntentUpdateParamsPaymentMethodOptionsCardPresentPaymentDetailsMoneyServicesAccountFunding": (
         "stripe.params._payment_intent_update_params",
         False,
     ),
@@ -17700,6 +18071,10 @@ _import_map = {
         False,
     ),
     "PaymentIntentUpdateParamsPaymentMethodOptionsUsBankAccountNetworks": (
+        "stripe.params._payment_intent_update_params",
+        False,
+    ),
+    "PaymentIntentUpdateParamsPaymentMethodOptionsVipps": (
         "stripe.params._payment_intent_update_params",
         False,
     ),
@@ -18867,6 +19242,14 @@ _import_map = {
         "stripe.params._payment_method_configuration_create_params",
         False,
     ),
+    "PaymentMethodConfigurationCreateParamsVipps": (
+        "stripe.params._payment_method_configuration_create_params",
+        False,
+    ),
+    "PaymentMethodConfigurationCreateParamsVippsDisplayPreference": (
+        "stripe.params._payment_method_configuration_create_params",
+        False,
+    ),
     "PaymentMethodConfigurationCreateParamsWechatPay": (
         "stripe.params._payment_method_configuration_create_params",
         False,
@@ -19408,6 +19791,14 @@ _import_map = {
         False,
     ),
     "PaymentMethodConfigurationModifyParamsUsBankAccountDisplayPreference": (
+        "stripe.params._payment_method_configuration_modify_params",
+        False,
+    ),
+    "PaymentMethodConfigurationModifyParamsVipps": (
+        "stripe.params._payment_method_configuration_modify_params",
+        False,
+    ),
+    "PaymentMethodConfigurationModifyParamsVippsDisplayPreference": (
         "stripe.params._payment_method_configuration_modify_params",
         False,
     ),
@@ -19955,6 +20346,14 @@ _import_map = {
         "stripe.params._payment_method_configuration_update_params",
         False,
     ),
+    "PaymentMethodConfigurationUpdateParamsVipps": (
+        "stripe.params._payment_method_configuration_update_params",
+        False,
+    ),
+    "PaymentMethodConfigurationUpdateParamsVippsDisplayPreference": (
+        "stripe.params._payment_method_configuration_update_params",
+        False,
+    ),
     "PaymentMethodConfigurationUpdateParamsWechatPay": (
         "stripe.params._payment_method_configuration_update_params",
         False,
@@ -20044,6 +20443,10 @@ _import_map = {
         False,
     ),
     "PaymentMethodCreateParamsCard": (
+        "stripe.params._payment_method_create_params",
+        False,
+    ),
+    "PaymentMethodCreateParamsCardNetworkToken": (
         "stripe.params._payment_method_create_params",
         False,
     ),
@@ -20263,6 +20666,10 @@ _import_map = {
         "stripe.params._payment_method_create_params",
         False,
     ),
+    "PaymentMethodCreateParamsVipps": (
+        "stripe.params._payment_method_create_params",
+        False,
+    ),
     "PaymentMethodCreateParamsWechatPay": (
         "stripe.params._payment_method_create_params",
         False,
@@ -20323,6 +20730,10 @@ _import_map = {
         "stripe.params._payment_method_modify_params",
         False,
     ),
+    "PaymentMethodModifyParamsCardNetworkToken": (
+        "stripe.params._payment_method_modify_params",
+        False,
+    ),
     "PaymentMethodModifyParamsCardNetworks": (
         "stripe.params._payment_method_modify_params",
         False,
@@ -20348,6 +20759,10 @@ _import_map = {
         False,
     ),
     "PaymentMethodUpdateParamsCard": (
+        "stripe.params._payment_method_update_params",
+        False,
+    ),
+    "PaymentMethodUpdateParamsCardNetworkToken": (
         "stripe.params._payment_method_update_params",
         False,
     ),
@@ -21939,6 +22354,10 @@ _import_map = {
         "stripe.params._setup_intent_confirm_params",
         False,
     ),
+    "SetupIntentConfirmParamsPaymentMethodDataVipps": (
+        "stripe.params._setup_intent_confirm_params",
+        False,
+    ),
     "SetupIntentConfirmParamsPaymentMethodDataWechatPay": (
         "stripe.params._setup_intent_confirm_params",
         False,
@@ -21992,6 +22411,10 @@ _import_map = {
         False,
     ),
     "SetupIntentConfirmParamsPaymentMethodOptionsCardMandateOptions": (
+        "stripe.params._setup_intent_confirm_params",
+        False,
+    ),
+    "SetupIntentConfirmParamsPaymentMethodOptionsCardNetworkToken": (
         "stripe.params._setup_intent_confirm_params",
         False,
     ),
@@ -22088,6 +22511,10 @@ _import_map = {
         False,
     ),
     "SetupIntentConfirmParamsPaymentMethodOptionsUsBankAccountNetworks": (
+        "stripe.params._setup_intent_confirm_params",
+        False,
+    ),
+    "SetupIntentConfirmParamsRadarOptions": (
         "stripe.params._setup_intent_confirm_params",
         False,
     ),
@@ -22387,6 +22814,10 @@ _import_map = {
         "stripe.params._setup_intent_create_params",
         False,
     ),
+    "SetupIntentCreateParamsPaymentMethodDataVipps": (
+        "stripe.params._setup_intent_create_params",
+        False,
+    ),
     "SetupIntentCreateParamsPaymentMethodDataWechatPay": (
         "stripe.params._setup_intent_create_params",
         False,
@@ -22440,6 +22871,10 @@ _import_map = {
         False,
     ),
     "SetupIntentCreateParamsPaymentMethodOptionsCardMandateOptions": (
+        "stripe.params._setup_intent_create_params",
+        False,
+    ),
+    "SetupIntentCreateParamsPaymentMethodOptionsCardNetworkToken": (
         "stripe.params._setup_intent_create_params",
         False,
     ),
@@ -22536,6 +22971,10 @@ _import_map = {
         False,
     ),
     "SetupIntentCreateParamsPaymentMethodOptionsUsBankAccountNetworks": (
+        "stripe.params._setup_intent_create_params",
+        False,
+    ),
+    "SetupIntentCreateParamsRadarOptions": (
         "stripe.params._setup_intent_create_params",
         False,
     ),
@@ -22827,6 +23266,10 @@ _import_map = {
         "stripe.params._setup_intent_modify_params",
         False,
     ),
+    "SetupIntentModifyParamsPaymentMethodDataVipps": (
+        "stripe.params._setup_intent_modify_params",
+        False,
+    ),
     "SetupIntentModifyParamsPaymentMethodDataWechatPay": (
         "stripe.params._setup_intent_modify_params",
         False,
@@ -22880,6 +23323,10 @@ _import_map = {
         False,
     ),
     "SetupIntentModifyParamsPaymentMethodOptionsCardMandateOptions": (
+        "stripe.params._setup_intent_modify_params",
+        False,
+    ),
+    "SetupIntentModifyParamsPaymentMethodOptionsCardNetworkToken": (
         "stripe.params._setup_intent_modify_params",
         False,
     ),
@@ -23259,6 +23706,10 @@ _import_map = {
         "stripe.params._setup_intent_update_params",
         False,
     ),
+    "SetupIntentUpdateParamsPaymentMethodDataVipps": (
+        "stripe.params._setup_intent_update_params",
+        False,
+    ),
     "SetupIntentUpdateParamsPaymentMethodDataWechatPay": (
         "stripe.params._setup_intent_update_params",
         False,
@@ -23312,6 +23763,10 @@ _import_map = {
         False,
     ),
     "SetupIntentUpdateParamsPaymentMethodOptionsCardMandateOptions": (
+        "stripe.params._setup_intent_update_params",
+        False,
+    ),
+    "SetupIntentUpdateParamsPaymentMethodOptionsCardNetworkToken": (
         "stripe.params._setup_intent_update_params",
         False,
     ),

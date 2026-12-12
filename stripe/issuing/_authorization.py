@@ -349,7 +349,7 @@ class Authorization(
         """
         is_amount_controllable: bool
         """
-        If set `true`, you may provide [amount](https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount) to control how much to hold for the authorization.
+        If set `true`, you may provide [amount](https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount) to approve a lower amount than requested. You can't approve more than the requested amount, except for [fuel dispenser status checks](https://docs.stripe.com/issuing/purchases/authorizations#fuel-dispenser-authorizations).
         """
         merchant_amount: int
         """
@@ -600,7 +600,7 @@ class Authorization(
     """
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     merchant_amount: int
     """
@@ -1016,7 +1016,7 @@ class Authorization(
             **params: Unpack["AuthorizationCaptureParams"],
         ) -> "Authorization":
             """
-            Capture a test-mode authorization.
+            Capture an Authorization in a sandbox.
             """
             return cast(
                 "Authorization",
@@ -1037,7 +1037,7 @@ class Authorization(
             **params: Unpack["AuthorizationCaptureParams"],
         ) -> "Authorization":
             """
-            Capture a test-mode authorization.
+            Capture an Authorization in a sandbox.
             """
             ...
 
@@ -1046,7 +1046,7 @@ class Authorization(
             self, **params: Unpack["AuthorizationCaptureParams"]
         ) -> "Authorization":
             """
-            Capture a test-mode authorization.
+            Capture an Authorization in a sandbox.
             """
             ...
 
@@ -1055,7 +1055,7 @@ class Authorization(
             self, **params: Unpack["AuthorizationCaptureParams"]
         ) -> "Authorization":
             """
-            Capture a test-mode authorization.
+            Capture an Authorization in a sandbox.
             """
             return cast(
                 "Authorization",
@@ -1078,7 +1078,7 @@ class Authorization(
             **params: Unpack["AuthorizationCaptureParams"],
         ) -> "Authorization":
             """
-            Capture a test-mode authorization.
+            Capture an Authorization in a sandbox.
             """
             return cast(
                 "Authorization",
@@ -1099,7 +1099,7 @@ class Authorization(
             **params: Unpack["AuthorizationCaptureParams"],
         ) -> "Authorization":
             """
-            Capture a test-mode authorization.
+            Capture an Authorization in a sandbox.
             """
             ...
 
@@ -1108,7 +1108,7 @@ class Authorization(
             self, **params: Unpack["AuthorizationCaptureParams"]
         ) -> "Authorization":
             """
-            Capture a test-mode authorization.
+            Capture an Authorization in a sandbox.
             """
             ...
 
@@ -1117,7 +1117,7 @@ class Authorization(
             self, **params: Unpack["AuthorizationCaptureParams"]
         ) -> "Authorization":
             """
-            Capture a test-mode authorization.
+            Capture an Authorization in a sandbox.
             """
             return cast(
                 "Authorization",
@@ -1137,7 +1137,7 @@ class Authorization(
             cls, **params: Unpack["AuthorizationCreateParams"]
         ) -> "Authorization":
             """
-            Create a test-mode authorization.
+            Create an Authorization in a sandbox.
             """
             return cast(
                 "Authorization",
@@ -1153,7 +1153,7 @@ class Authorization(
             cls, **params: Unpack["AuthorizationCreateParams"]
         ) -> "Authorization":
             """
-            Create a test-mode authorization.
+            Create an Authorization in a sandbox.
             """
             return cast(
                 "Authorization",
@@ -1172,7 +1172,7 @@ class Authorization(
             **params: Unpack["AuthorizationExpireParams"],
         ) -> "Authorization":
             """
-            Expire a test-mode Authorization.
+            Expire an Authorization in a sandbox.
             """
             return cast(
                 "Authorization",
@@ -1193,7 +1193,7 @@ class Authorization(
             **params: Unpack["AuthorizationExpireParams"],
         ) -> "Authorization":
             """
-            Expire a test-mode Authorization.
+            Expire an Authorization in a sandbox.
             """
             ...
 
@@ -1202,7 +1202,7 @@ class Authorization(
             self, **params: Unpack["AuthorizationExpireParams"]
         ) -> "Authorization":
             """
-            Expire a test-mode Authorization.
+            Expire an Authorization in a sandbox.
             """
             ...
 
@@ -1211,7 +1211,7 @@ class Authorization(
             self, **params: Unpack["AuthorizationExpireParams"]
         ) -> "Authorization":
             """
-            Expire a test-mode Authorization.
+            Expire an Authorization in a sandbox.
             """
             return cast(
                 "Authorization",
@@ -1234,7 +1234,7 @@ class Authorization(
             **params: Unpack["AuthorizationExpireParams"],
         ) -> "Authorization":
             """
-            Expire a test-mode Authorization.
+            Expire an Authorization in a sandbox.
             """
             return cast(
                 "Authorization",
@@ -1255,7 +1255,7 @@ class Authorization(
             **params: Unpack["AuthorizationExpireParams"],
         ) -> "Authorization":
             """
-            Expire a test-mode Authorization.
+            Expire an Authorization in a sandbox.
             """
             ...
 
@@ -1264,7 +1264,7 @@ class Authorization(
             self, **params: Unpack["AuthorizationExpireParams"]
         ) -> "Authorization":
             """
-            Expire a test-mode Authorization.
+            Expire an Authorization in a sandbox.
             """
             ...
 
@@ -1273,7 +1273,7 @@ class Authorization(
             self, **params: Unpack["AuthorizationExpireParams"]
         ) -> "Authorization":
             """
-            Expire a test-mode Authorization.
+            Expire an Authorization in a sandbox.
             """
             return cast(
                 "Authorization",
@@ -1420,7 +1420,7 @@ class Authorization(
             **params: Unpack["AuthorizationIncrementParams"],
         ) -> "Authorization":
             """
-            Increment a test-mode Authorization.
+            Increment an Authorization in a sandbox.
             """
             return cast(
                 "Authorization",
@@ -1441,7 +1441,7 @@ class Authorization(
             **params: Unpack["AuthorizationIncrementParams"],
         ) -> "Authorization":
             """
-            Increment a test-mode Authorization.
+            Increment an Authorization in a sandbox.
             """
             ...
 
@@ -1450,7 +1450,7 @@ class Authorization(
             self, **params: Unpack["AuthorizationIncrementParams"]
         ) -> "Authorization":
             """
-            Increment a test-mode Authorization.
+            Increment an Authorization in a sandbox.
             """
             ...
 
@@ -1459,7 +1459,7 @@ class Authorization(
             self, **params: Unpack["AuthorizationIncrementParams"]
         ) -> "Authorization":
             """
-            Increment a test-mode Authorization.
+            Increment an Authorization in a sandbox.
             """
             return cast(
                 "Authorization",
@@ -1482,7 +1482,7 @@ class Authorization(
             **params: Unpack["AuthorizationIncrementParams"],
         ) -> "Authorization":
             """
-            Increment a test-mode Authorization.
+            Increment an Authorization in a sandbox.
             """
             return cast(
                 "Authorization",
@@ -1503,7 +1503,7 @@ class Authorization(
             **params: Unpack["AuthorizationIncrementParams"],
         ) -> "Authorization":
             """
-            Increment a test-mode Authorization.
+            Increment an Authorization in a sandbox.
             """
             ...
 
@@ -1512,7 +1512,7 @@ class Authorization(
             self, **params: Unpack["AuthorizationIncrementParams"]
         ) -> "Authorization":
             """
-            Increment a test-mode Authorization.
+            Increment an Authorization in a sandbox.
             """
             ...
 
@@ -1521,7 +1521,7 @@ class Authorization(
             self, **params: Unpack["AuthorizationIncrementParams"]
         ) -> "Authorization":
             """
-            Increment a test-mode Authorization.
+            Increment an Authorization in a sandbox.
             """
             return cast(
                 "Authorization",
@@ -1544,7 +1544,7 @@ class Authorization(
             **params: Unpack["AuthorizationRespondParams"],
         ) -> "Authorization":
             """
-            Respond to a fraud challenge on a testmode Issuing authorization, simulating either a confirmation of fraud or a correction of legitimacy.
+            Respond to a fraud challenge on an Issuing Authorization in a sandbox, simulating either a confirmation of fraud or a correction of legitimacy.
             """
             return cast(
                 "Authorization",
@@ -1565,7 +1565,7 @@ class Authorization(
             **params: Unpack["AuthorizationRespondParams"],
         ) -> "Authorization":
             """
-            Respond to a fraud challenge on a testmode Issuing authorization, simulating either a confirmation of fraud or a correction of legitimacy.
+            Respond to a fraud challenge on an Issuing Authorization in a sandbox, simulating either a confirmation of fraud or a correction of legitimacy.
             """
             ...
 
@@ -1574,7 +1574,7 @@ class Authorization(
             self, **params: Unpack["AuthorizationRespondParams"]
         ) -> "Authorization":
             """
-            Respond to a fraud challenge on a testmode Issuing authorization, simulating either a confirmation of fraud or a correction of legitimacy.
+            Respond to a fraud challenge on an Issuing Authorization in a sandbox, simulating either a confirmation of fraud or a correction of legitimacy.
             """
             ...
 
@@ -1583,7 +1583,7 @@ class Authorization(
             self, **params: Unpack["AuthorizationRespondParams"]
         ) -> "Authorization":
             """
-            Respond to a fraud challenge on a testmode Issuing authorization, simulating either a confirmation of fraud or a correction of legitimacy.
+            Respond to a fraud challenge on an Issuing Authorization in a sandbox, simulating either a confirmation of fraud or a correction of legitimacy.
             """
             return cast(
                 "Authorization",
@@ -1606,7 +1606,7 @@ class Authorization(
             **params: Unpack["AuthorizationRespondParams"],
         ) -> "Authorization":
             """
-            Respond to a fraud challenge on a testmode Issuing authorization, simulating either a confirmation of fraud or a correction of legitimacy.
+            Respond to a fraud challenge on an Issuing Authorization in a sandbox, simulating either a confirmation of fraud or a correction of legitimacy.
             """
             return cast(
                 "Authorization",
@@ -1627,7 +1627,7 @@ class Authorization(
             **params: Unpack["AuthorizationRespondParams"],
         ) -> "Authorization":
             """
-            Respond to a fraud challenge on a testmode Issuing authorization, simulating either a confirmation of fraud or a correction of legitimacy.
+            Respond to a fraud challenge on an Issuing Authorization in a sandbox, simulating either a confirmation of fraud or a correction of legitimacy.
             """
             ...
 
@@ -1636,7 +1636,7 @@ class Authorization(
             self, **params: Unpack["AuthorizationRespondParams"]
         ) -> "Authorization":
             """
-            Respond to a fraud challenge on a testmode Issuing authorization, simulating either a confirmation of fraud or a correction of legitimacy.
+            Respond to a fraud challenge on an Issuing Authorization in a sandbox, simulating either a confirmation of fraud or a correction of legitimacy.
             """
             ...
 
@@ -1645,7 +1645,7 @@ class Authorization(
             self, **params: Unpack["AuthorizationRespondParams"]
         ) -> "Authorization":
             """
-            Respond to a fraud challenge on a testmode Issuing authorization, simulating either a confirmation of fraud or a correction of legitimacy.
+            Respond to a fraud challenge on an Issuing Authorization in a sandbox, simulating either a confirmation of fraud or a correction of legitimacy.
             """
             return cast(
                 "Authorization",
@@ -1668,7 +1668,7 @@ class Authorization(
             **params: Unpack["AuthorizationReverseParams"],
         ) -> "Authorization":
             """
-            Reverse a test-mode Authorization.
+            Reverse an Authorization in a sandbox.
             """
             return cast(
                 "Authorization",
@@ -1689,7 +1689,7 @@ class Authorization(
             **params: Unpack["AuthorizationReverseParams"],
         ) -> "Authorization":
             """
-            Reverse a test-mode Authorization.
+            Reverse an Authorization in a sandbox.
             """
             ...
 
@@ -1698,7 +1698,7 @@ class Authorization(
             self, **params: Unpack["AuthorizationReverseParams"]
         ) -> "Authorization":
             """
-            Reverse a test-mode Authorization.
+            Reverse an Authorization in a sandbox.
             """
             ...
 
@@ -1707,7 +1707,7 @@ class Authorization(
             self, **params: Unpack["AuthorizationReverseParams"]
         ) -> "Authorization":
             """
-            Reverse a test-mode Authorization.
+            Reverse an Authorization in a sandbox.
             """
             return cast(
                 "Authorization",
@@ -1730,7 +1730,7 @@ class Authorization(
             **params: Unpack["AuthorizationReverseParams"],
         ) -> "Authorization":
             """
-            Reverse a test-mode Authorization.
+            Reverse an Authorization in a sandbox.
             """
             return cast(
                 "Authorization",
@@ -1751,7 +1751,7 @@ class Authorization(
             **params: Unpack["AuthorizationReverseParams"],
         ) -> "Authorization":
             """
-            Reverse a test-mode Authorization.
+            Reverse an Authorization in a sandbox.
             """
             ...
 
@@ -1760,7 +1760,7 @@ class Authorization(
             self, **params: Unpack["AuthorizationReverseParams"]
         ) -> "Authorization":
             """
-            Reverse a test-mode Authorization.
+            Reverse an Authorization in a sandbox.
             """
             ...
 
@@ -1769,7 +1769,7 @@ class Authorization(
             self, **params: Unpack["AuthorizationReverseParams"]
         ) -> "Authorization":
             """
-            Reverse a test-mode Authorization.
+            Reverse an Authorization in a sandbox.
             """
             return cast(
                 "Authorization",

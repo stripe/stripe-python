@@ -196,7 +196,7 @@ class InvoiceLineItemUpdateParamsPriceDataProductData(TypedDict):
 class InvoiceLineItemUpdateParamsPriceDataProductDataTaxDetails(TypedDict):
     performance_location: NotRequired[str]
     """
-    A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+    A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-codes), this is required, optional, or not supported.
     """
     tax_code: NotRequired["Literal['']|str"]
     """

@@ -8,7 +8,7 @@ from typing_extensions import NotRequired, TypedDict
 class SubscriptionScheduleListParams(RequestOptions):
     canceled_at: NotRequired["SubscriptionScheduleListParamsCanceledAt|int"]
     """
-    Only return subscription schedules that were created canceled the given date interval.
+    Only return subscription schedules that were canceled during the given date interval.
     """
     completed_at: NotRequired["SubscriptionScheduleListParamsCompletedAt|int"]
     """

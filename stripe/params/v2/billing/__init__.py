@@ -4,73 +4,111 @@ from importlib import import_module
 from typing_extensions import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from stripe.params.v2.billing import (
-        bill_settings as bill_settings,
-        collection_settings as collection_settings,
+    from stripe.params.v2.billing import contracts as contracts
+    from stripe.params.v2.billing._contract_activate_params import (
+        ContractActivateParams as ContractActivateParams,
     )
-    from stripe.params.v2.billing._bill_setting_create_params import (
-        BillSettingCreateParams as BillSettingCreateParams,
-        BillSettingCreateParamsCalculation as BillSettingCreateParamsCalculation,
-        BillSettingCreateParamsCalculationTax as BillSettingCreateParamsCalculationTax,
-        BillSettingCreateParamsInvoice as BillSettingCreateParamsInvoice,
-        BillSettingCreateParamsInvoiceTimeUntilDue as BillSettingCreateParamsInvoiceTimeUntilDue,
+    from stripe.params.v2.billing._contract_cancel_params import (
+        ContractCancelParams as ContractCancelParams,
+        ContractCancelParamsEffectiveAt as ContractCancelParamsEffectiveAt,
+        ContractCancelParamsTerm as ContractCancelParamsTerm,
+        ContractCancelParamsTermTerm as ContractCancelParamsTermTerm,
     )
-    from stripe.params.v2.billing._bill_setting_list_params import (
-        BillSettingListParams as BillSettingListParams,
+    from stripe.params.v2.billing._contract_create_params import (
+        ContractCreateParams as ContractCreateParams,
+        ContractCreateParamsBillingCycleAnchor as ContractCreateParamsBillingCycleAnchor,
+        ContractCreateParamsBillingCycleAnchorConfig as ContractCreateParamsBillingCycleAnchorConfig,
+        ContractCreateParamsBillingSettings as ContractCreateParamsBillingSettings,
+        ContractCreateParamsBillingSettingsInvoiceTimeUntilDue as ContractCreateParamsBillingSettingsInvoiceTimeUntilDue,
+        ContractCreateParamsBillingSettingsTax as ContractCreateParamsBillingSettingsTax,
+        ContractCreateParamsTerm as ContractCreateParamsTerm,
+        ContractCreateParamsTermPricingOverride as ContractCreateParamsTermPricingOverride,
+        ContractCreateParamsTermPricingOverrideCriterion as ContractCreateParamsTermPricingOverrideCriterion,
+        ContractCreateParamsTermPricingOverrideCriterionTerm as ContractCreateParamsTermPricingOverrideCriterionTerm,
+        ContractCreateParamsTermPricingOverrideEndsAt as ContractCreateParamsTermPricingOverrideEndsAt,
+        ContractCreateParamsTermPricingOverrideMultiply as ContractCreateParamsTermPricingOverrideMultiply,
+        ContractCreateParamsTermPricingOverrideOverwrite as ContractCreateParamsTermPricingOverrideOverwrite,
+        ContractCreateParamsTermPricingOverrideOverwriteTier as ContractCreateParamsTermPricingOverrideOverwriteTier,
+        ContractCreateParamsTermPricingOverrideStartsAt as ContractCreateParamsTermPricingOverrideStartsAt,
+        ContractCreateParamsTermRecurringPrice as ContractCreateParamsTermRecurringPrice,
+        ContractCreateParamsTermRecurringPriceEndsAt as ContractCreateParamsTermRecurringPriceEndsAt,
+        ContractCreateParamsTermRecurringPriceStartsAt as ContractCreateParamsTermRecurringPriceStartsAt,
+        ContractCreateParamsTermScheduledFee as ContractCreateParamsTermScheduledFee,
+        ContractCreateParamsTermScheduledFeeBillSchedule as ContractCreateParamsTermScheduledFeeBillSchedule,
+        ContractCreateParamsTermScheduledFeeBillScheduleCustom as ContractCreateParamsTermScheduledFeeBillScheduleCustom,
+        ContractCreateParamsTermScheduledFeeBillScheduleCustomBillAt as ContractCreateParamsTermScheduledFeeBillScheduleCustomBillAt,
+        ContractCreateParamsTermScheduledFeeServicePeriod as ContractCreateParamsTermScheduledFeeServicePeriod,
+        ContractCreateParamsTermScheduledFeeServicePeriodEndsAt as ContractCreateParamsTermScheduledFeeServicePeriodEndsAt,
+        ContractCreateParamsTermScheduledFeeServicePeriodStartsAt as ContractCreateParamsTermScheduledFeeServicePeriodStartsAt,
+        ContractCreateParamsTermTimeCommitment as ContractCreateParamsTermTimeCommitment,
+        ContractCreateParamsTermTimeCommitmentEndsAt as ContractCreateParamsTermTimeCommitmentEndsAt,
+        ContractCreateParamsTermTimeCommitmentNoticePeriod as ContractCreateParamsTermTimeCommitmentNoticePeriod,
+        ContractCreateParamsTermTimeCommitmentRecurringInterval as ContractCreateParamsTermTimeCommitmentRecurringInterval,
+        ContractCreateParamsTermTimeCommitmentStartsAt as ContractCreateParamsTermTimeCommitmentStartsAt,
     )
-    from stripe.params.v2.billing._bill_setting_retrieve_params import (
-        BillSettingRetrieveParams as BillSettingRetrieveParams,
+    from stripe.params.v2.billing._contract_delete_params import (
+        ContractDeleteParams as ContractDeleteParams,
     )
-    from stripe.params.v2.billing._bill_setting_update_params import (
-        BillSettingUpdateParams as BillSettingUpdateParams,
-        BillSettingUpdateParamsCalculation as BillSettingUpdateParamsCalculation,
-        BillSettingUpdateParamsCalculationTax as BillSettingUpdateParamsCalculationTax,
-        BillSettingUpdateParamsInvoice as BillSettingUpdateParamsInvoice,
-        BillSettingUpdateParamsInvoiceTimeUntilDue as BillSettingUpdateParamsInvoiceTimeUntilDue,
+    from stripe.params.v2.billing._contract_list_params import (
+        ContractListParams as ContractListParams,
     )
-    from stripe.params.v2.billing._collection_setting_create_params import (
-        CollectionSettingCreateParams as CollectionSettingCreateParams,
-        CollectionSettingCreateParamsEmailDelivery as CollectionSettingCreateParamsEmailDelivery,
-        CollectionSettingCreateParamsEmailDeliveryPaymentDue as CollectionSettingCreateParamsEmailDeliveryPaymentDue,
-        CollectionSettingCreateParamsPaymentMethodOptions as CollectionSettingCreateParamsPaymentMethodOptions,
-        CollectionSettingCreateParamsPaymentMethodOptionsAcssDebit as CollectionSettingCreateParamsPaymentMethodOptionsAcssDebit,
-        CollectionSettingCreateParamsPaymentMethodOptionsAcssDebitMandateOptions as CollectionSettingCreateParamsPaymentMethodOptionsAcssDebitMandateOptions,
-        CollectionSettingCreateParamsPaymentMethodOptionsBancontact as CollectionSettingCreateParamsPaymentMethodOptionsBancontact,
-        CollectionSettingCreateParamsPaymentMethodOptionsCard as CollectionSettingCreateParamsPaymentMethodOptionsCard,
-        CollectionSettingCreateParamsPaymentMethodOptionsCardMandateOptions as CollectionSettingCreateParamsPaymentMethodOptionsCardMandateOptions,
-        CollectionSettingCreateParamsPaymentMethodOptionsCustomerBalance as CollectionSettingCreateParamsPaymentMethodOptionsCustomerBalance,
-        CollectionSettingCreateParamsPaymentMethodOptionsCustomerBalanceBankTransfer as CollectionSettingCreateParamsPaymentMethodOptionsCustomerBalanceBankTransfer,
-        CollectionSettingCreateParamsPaymentMethodOptionsCustomerBalanceBankTransferEuBankTransfer as CollectionSettingCreateParamsPaymentMethodOptionsCustomerBalanceBankTransferEuBankTransfer,
-        CollectionSettingCreateParamsPaymentMethodOptionsKonbini as CollectionSettingCreateParamsPaymentMethodOptionsKonbini,
-        CollectionSettingCreateParamsPaymentMethodOptionsSepaDebit as CollectionSettingCreateParamsPaymentMethodOptionsSepaDebit,
-        CollectionSettingCreateParamsPaymentMethodOptionsUsBankAccount as CollectionSettingCreateParamsPaymentMethodOptionsUsBankAccount,
-        CollectionSettingCreateParamsPaymentMethodOptionsUsBankAccountFinancialConnections as CollectionSettingCreateParamsPaymentMethodOptionsUsBankAccountFinancialConnections,
-        CollectionSettingCreateParamsPaymentMethodOptionsUsBankAccountFinancialConnectionsFilters as CollectionSettingCreateParamsPaymentMethodOptionsUsBankAccountFinancialConnectionsFilters,
+    from stripe.params.v2.billing._contract_retrieve_params import (
+        ContractRetrieveParams as ContractRetrieveParams,
     )
-    from stripe.params.v2.billing._collection_setting_list_params import (
-        CollectionSettingListParams as CollectionSettingListParams,
-    )
-    from stripe.params.v2.billing._collection_setting_retrieve_params import (
-        CollectionSettingRetrieveParams as CollectionSettingRetrieveParams,
-    )
-    from stripe.params.v2.billing._collection_setting_update_params import (
-        CollectionSettingUpdateParams as CollectionSettingUpdateParams,
-        CollectionSettingUpdateParamsEmailDelivery as CollectionSettingUpdateParamsEmailDelivery,
-        CollectionSettingUpdateParamsEmailDeliveryPaymentDue as CollectionSettingUpdateParamsEmailDeliveryPaymentDue,
-        CollectionSettingUpdateParamsPaymentMethodOptions as CollectionSettingUpdateParamsPaymentMethodOptions,
-        CollectionSettingUpdateParamsPaymentMethodOptionsAcssDebit as CollectionSettingUpdateParamsPaymentMethodOptionsAcssDebit,
-        CollectionSettingUpdateParamsPaymentMethodOptionsAcssDebitMandateOptions as CollectionSettingUpdateParamsPaymentMethodOptionsAcssDebitMandateOptions,
-        CollectionSettingUpdateParamsPaymentMethodOptionsBancontact as CollectionSettingUpdateParamsPaymentMethodOptionsBancontact,
-        CollectionSettingUpdateParamsPaymentMethodOptionsCard as CollectionSettingUpdateParamsPaymentMethodOptionsCard,
-        CollectionSettingUpdateParamsPaymentMethodOptionsCardMandateOptions as CollectionSettingUpdateParamsPaymentMethodOptionsCardMandateOptions,
-        CollectionSettingUpdateParamsPaymentMethodOptionsCustomerBalance as CollectionSettingUpdateParamsPaymentMethodOptionsCustomerBalance,
-        CollectionSettingUpdateParamsPaymentMethodOptionsCustomerBalanceBankTransfer as CollectionSettingUpdateParamsPaymentMethodOptionsCustomerBalanceBankTransfer,
-        CollectionSettingUpdateParamsPaymentMethodOptionsCustomerBalanceBankTransferEuBankTransfer as CollectionSettingUpdateParamsPaymentMethodOptionsCustomerBalanceBankTransferEuBankTransfer,
-        CollectionSettingUpdateParamsPaymentMethodOptionsKonbini as CollectionSettingUpdateParamsPaymentMethodOptionsKonbini,
-        CollectionSettingUpdateParamsPaymentMethodOptionsSepaDebit as CollectionSettingUpdateParamsPaymentMethodOptionsSepaDebit,
-        CollectionSettingUpdateParamsPaymentMethodOptionsUsBankAccount as CollectionSettingUpdateParamsPaymentMethodOptionsUsBankAccount,
-        CollectionSettingUpdateParamsPaymentMethodOptionsUsBankAccountFinancialConnections as CollectionSettingUpdateParamsPaymentMethodOptionsUsBankAccountFinancialConnections,
-        CollectionSettingUpdateParamsPaymentMethodOptionsUsBankAccountFinancialConnectionsFilters as CollectionSettingUpdateParamsPaymentMethodOptionsUsBankAccountFinancialConnectionsFilters,
+    from stripe.params.v2.billing._contract_update_params import (
+        ContractUpdateParams as ContractUpdateParams,
+        ContractUpdateParamsAction as ContractUpdateParamsAction,
+        ContractUpdateParamsActionAddTerm as ContractUpdateParamsActionAddTerm,
+        ContractUpdateParamsActionAddTermPricingOverride as ContractUpdateParamsActionAddTermPricingOverride,
+        ContractUpdateParamsActionAddTermPricingOverrideCriterion as ContractUpdateParamsActionAddTermPricingOverrideCriterion,
+        ContractUpdateParamsActionAddTermPricingOverrideCriterionTerm as ContractUpdateParamsActionAddTermPricingOverrideCriterionTerm,
+        ContractUpdateParamsActionAddTermPricingOverrideEndsAt as ContractUpdateParamsActionAddTermPricingOverrideEndsAt,
+        ContractUpdateParamsActionAddTermPricingOverrideMultiply as ContractUpdateParamsActionAddTermPricingOverrideMultiply,
+        ContractUpdateParamsActionAddTermPricingOverrideOverwrite as ContractUpdateParamsActionAddTermPricingOverrideOverwrite,
+        ContractUpdateParamsActionAddTermPricingOverrideOverwriteTier as ContractUpdateParamsActionAddTermPricingOverrideOverwriteTier,
+        ContractUpdateParamsActionAddTermPricingOverrideStartsAt as ContractUpdateParamsActionAddTermPricingOverrideStartsAt,
+        ContractUpdateParamsActionAddTermRecurringPrice as ContractUpdateParamsActionAddTermRecurringPrice,
+        ContractUpdateParamsActionAddTermRecurringPriceEndsAt as ContractUpdateParamsActionAddTermRecurringPriceEndsAt,
+        ContractUpdateParamsActionAddTermRecurringPriceStartsAt as ContractUpdateParamsActionAddTermRecurringPriceStartsAt,
+        ContractUpdateParamsActionAddTermScheduledFee as ContractUpdateParamsActionAddTermScheduledFee,
+        ContractUpdateParamsActionAddTermScheduledFeeBillSchedule as ContractUpdateParamsActionAddTermScheduledFeeBillSchedule,
+        ContractUpdateParamsActionAddTermScheduledFeeBillScheduleCustom as ContractUpdateParamsActionAddTermScheduledFeeBillScheduleCustom,
+        ContractUpdateParamsActionAddTermScheduledFeeBillScheduleCustomBillAt as ContractUpdateParamsActionAddTermScheduledFeeBillScheduleCustomBillAt,
+        ContractUpdateParamsActionAddTermScheduledFeeServicePeriod as ContractUpdateParamsActionAddTermScheduledFeeServicePeriod,
+        ContractUpdateParamsActionAddTermScheduledFeeServicePeriodEndsAt as ContractUpdateParamsActionAddTermScheduledFeeServicePeriodEndsAt,
+        ContractUpdateParamsActionAddTermScheduledFeeServicePeriodStartsAt as ContractUpdateParamsActionAddTermScheduledFeeServicePeriodStartsAt,
+        ContractUpdateParamsActionAddTermTimeCommitment as ContractUpdateParamsActionAddTermTimeCommitment,
+        ContractUpdateParamsActionAddTermTimeCommitmentEndsAt as ContractUpdateParamsActionAddTermTimeCommitmentEndsAt,
+        ContractUpdateParamsActionAddTermTimeCommitmentNoticePeriod as ContractUpdateParamsActionAddTermTimeCommitmentNoticePeriod,
+        ContractUpdateParamsActionAddTermTimeCommitmentRecurringInterval as ContractUpdateParamsActionAddTermTimeCommitmentRecurringInterval,
+        ContractUpdateParamsActionAddTermTimeCommitmentStartsAt as ContractUpdateParamsActionAddTermTimeCommitmentStartsAt,
+        ContractUpdateParamsActionRemoveTerm as ContractUpdateParamsActionRemoveTerm,
+        ContractUpdateParamsActionRemoveTermTerm as ContractUpdateParamsActionRemoveTermTerm,
+        ContractUpdateParamsActionUpdateTerm as ContractUpdateParamsActionUpdateTerm,
+        ContractUpdateParamsActionUpdateTermPricingOverride as ContractUpdateParamsActionUpdateTermPricingOverride,
+        ContractUpdateParamsActionUpdateTermPricingOverrideEndsAt as ContractUpdateParamsActionUpdateTermPricingOverrideEndsAt,
+        ContractUpdateParamsActionUpdateTermPricingOverrideStartsAt as ContractUpdateParamsActionUpdateTermPricingOverrideStartsAt,
+        ContractUpdateParamsActionUpdateTermRecurringPrice as ContractUpdateParamsActionUpdateTermRecurringPrice,
+        ContractUpdateParamsActionUpdateTermRecurringPriceEndsAt as ContractUpdateParamsActionUpdateTermRecurringPriceEndsAt,
+        ContractUpdateParamsActionUpdateTermRecurringPriceStartsAt as ContractUpdateParamsActionUpdateTermRecurringPriceStartsAt,
+        ContractUpdateParamsActionUpdateTermScheduledFee as ContractUpdateParamsActionUpdateTermScheduledFee,
+        ContractUpdateParamsActionUpdateTermScheduledFeeBillSchedule as ContractUpdateParamsActionUpdateTermScheduledFeeBillSchedule,
+        ContractUpdateParamsActionUpdateTermScheduledFeeBillScheduleCustom as ContractUpdateParamsActionUpdateTermScheduledFeeBillScheduleCustom,
+        ContractUpdateParamsActionUpdateTermScheduledFeeBillScheduleCustomBillAt as ContractUpdateParamsActionUpdateTermScheduledFeeBillScheduleCustomBillAt,
+        ContractUpdateParamsActionUpdateTermScheduledFeeServicePeriod as ContractUpdateParamsActionUpdateTermScheduledFeeServicePeriod,
+        ContractUpdateParamsActionUpdateTermScheduledFeeServicePeriodEndsAt as ContractUpdateParamsActionUpdateTermScheduledFeeServicePeriodEndsAt,
+        ContractUpdateParamsActionUpdateTermScheduledFeeServicePeriodStartsAt as ContractUpdateParamsActionUpdateTermScheduledFeeServicePeriodStartsAt,
+        ContractUpdateParamsActionUpdateTermTerm as ContractUpdateParamsActionUpdateTermTerm,
+        ContractUpdateParamsActionUpdateTermTimeCommitment as ContractUpdateParamsActionUpdateTermTimeCommitment,
+        ContractUpdateParamsActionUpdateTermTimeCommitmentEndsAt as ContractUpdateParamsActionUpdateTermTimeCommitmentEndsAt,
+        ContractUpdateParamsActionUpdateTermTimeCommitmentNoticePeriod as ContractUpdateParamsActionUpdateTermTimeCommitmentNoticePeriod,
+        ContractUpdateParamsActionUpdateTermTimeCommitmentRecurringInterval as ContractUpdateParamsActionUpdateTermTimeCommitmentRecurringInterval,
+        ContractUpdateParamsActionUpdateTermTimeCommitmentStartsAt as ContractUpdateParamsActionUpdateTermTimeCommitmentStartsAt,
+        ContractUpdateParamsBillingSettings as ContractUpdateParamsBillingSettings,
+        ContractUpdateParamsBillingSettingsInvoiceTimeUntilDue as ContractUpdateParamsBillingSettingsInvoiceTimeUntilDue,
+        ContractUpdateParamsBillingSettingsTax as ContractUpdateParamsBillingSettingsTax,
+        ContractUpdateParamsCancellation as ContractUpdateParamsCancellation,
+        ContractUpdateParamsCancellationEffectiveAt as ContractUpdateParamsCancellationEffectiveAt,
     )
     from stripe.params.v2.billing._meter_event_adjustment_create_params import (
         MeterEventAdjustmentCreateParams as MeterEventAdjustmentCreateParams,
@@ -86,216 +124,372 @@ if TYPE_CHECKING:
         MeterEventStreamCreateParams as MeterEventStreamCreateParams,
         MeterEventStreamCreateParamsEvent as MeterEventStreamCreateParamsEvent,
     )
-    from stripe.params.v2.billing._profile_create_params import (
-        ProfileCreateParams as ProfileCreateParams,
-    )
-    from stripe.params.v2.billing._profile_list_params import (
-        ProfileListParams as ProfileListParams,
-    )
-    from stripe.params.v2.billing._profile_retrieve_params import (
-        ProfileRetrieveParams as ProfileRetrieveParams,
-    )
-    from stripe.params.v2.billing._profile_update_params import (
-        ProfileUpdateParams as ProfileUpdateParams,
-    )
 
 # name -> (import_target, is_submodule)
 _import_map = {
-    "bill_settings": ("stripe.params.v2.billing.bill_settings", True),
-    "collection_settings": (
-        "stripe.params.v2.billing.collection_settings",
-        True,
-    ),
-    "BillSettingCreateParams": (
-        "stripe.params.v2.billing._bill_setting_create_params",
+    "contracts": ("stripe.params.v2.billing.contracts", True),
+    "ContractActivateParams": (
+        "stripe.params.v2.billing._contract_activate_params",
         False,
     ),
-    "BillSettingCreateParamsCalculation": (
-        "stripe.params.v2.billing._bill_setting_create_params",
+    "ContractCancelParams": (
+        "stripe.params.v2.billing._contract_cancel_params",
         False,
     ),
-    "BillSettingCreateParamsCalculationTax": (
-        "stripe.params.v2.billing._bill_setting_create_params",
+    "ContractCancelParamsEffectiveAt": (
+        "stripe.params.v2.billing._contract_cancel_params",
         False,
     ),
-    "BillSettingCreateParamsInvoice": (
-        "stripe.params.v2.billing._bill_setting_create_params",
+    "ContractCancelParamsTerm": (
+        "stripe.params.v2.billing._contract_cancel_params",
         False,
     ),
-    "BillSettingCreateParamsInvoiceTimeUntilDue": (
-        "stripe.params.v2.billing._bill_setting_create_params",
+    "ContractCancelParamsTermTerm": (
+        "stripe.params.v2.billing._contract_cancel_params",
         False,
     ),
-    "BillSettingListParams": (
-        "stripe.params.v2.billing._bill_setting_list_params",
+    "ContractCreateParams": (
+        "stripe.params.v2.billing._contract_create_params",
         False,
     ),
-    "BillSettingRetrieveParams": (
-        "stripe.params.v2.billing._bill_setting_retrieve_params",
+    "ContractCreateParamsBillingCycleAnchor": (
+        "stripe.params.v2.billing._contract_create_params",
         False,
     ),
-    "BillSettingUpdateParams": (
-        "stripe.params.v2.billing._bill_setting_update_params",
+    "ContractCreateParamsBillingCycleAnchorConfig": (
+        "stripe.params.v2.billing._contract_create_params",
         False,
     ),
-    "BillSettingUpdateParamsCalculation": (
-        "stripe.params.v2.billing._bill_setting_update_params",
+    "ContractCreateParamsBillingSettings": (
+        "stripe.params.v2.billing._contract_create_params",
         False,
     ),
-    "BillSettingUpdateParamsCalculationTax": (
-        "stripe.params.v2.billing._bill_setting_update_params",
+    "ContractCreateParamsBillingSettingsInvoiceTimeUntilDue": (
+        "stripe.params.v2.billing._contract_create_params",
         False,
     ),
-    "BillSettingUpdateParamsInvoice": (
-        "stripe.params.v2.billing._bill_setting_update_params",
+    "ContractCreateParamsBillingSettingsTax": (
+        "stripe.params.v2.billing._contract_create_params",
         False,
     ),
-    "BillSettingUpdateParamsInvoiceTimeUntilDue": (
-        "stripe.params.v2.billing._bill_setting_update_params",
+    "ContractCreateParamsTerm": (
+        "stripe.params.v2.billing._contract_create_params",
         False,
     ),
-    "CollectionSettingCreateParams": (
-        "stripe.params.v2.billing._collection_setting_create_params",
+    "ContractCreateParamsTermPricingOverride": (
+        "stripe.params.v2.billing._contract_create_params",
         False,
     ),
-    "CollectionSettingCreateParamsEmailDelivery": (
-        "stripe.params.v2.billing._collection_setting_create_params",
+    "ContractCreateParamsTermPricingOverrideCriterion": (
+        "stripe.params.v2.billing._contract_create_params",
         False,
     ),
-    "CollectionSettingCreateParamsEmailDeliveryPaymentDue": (
-        "stripe.params.v2.billing._collection_setting_create_params",
+    "ContractCreateParamsTermPricingOverrideCriterionTerm": (
+        "stripe.params.v2.billing._contract_create_params",
         False,
     ),
-    "CollectionSettingCreateParamsPaymentMethodOptions": (
-        "stripe.params.v2.billing._collection_setting_create_params",
+    "ContractCreateParamsTermPricingOverrideEndsAt": (
+        "stripe.params.v2.billing._contract_create_params",
         False,
     ),
-    "CollectionSettingCreateParamsPaymentMethodOptionsAcssDebit": (
-        "stripe.params.v2.billing._collection_setting_create_params",
+    "ContractCreateParamsTermPricingOverrideMultiply": (
+        "stripe.params.v2.billing._contract_create_params",
         False,
     ),
-    "CollectionSettingCreateParamsPaymentMethodOptionsAcssDebitMandateOptions": (
-        "stripe.params.v2.billing._collection_setting_create_params",
+    "ContractCreateParamsTermPricingOverrideOverwrite": (
+        "stripe.params.v2.billing._contract_create_params",
         False,
     ),
-    "CollectionSettingCreateParamsPaymentMethodOptionsBancontact": (
-        "stripe.params.v2.billing._collection_setting_create_params",
+    "ContractCreateParamsTermPricingOverrideOverwriteTier": (
+        "stripe.params.v2.billing._contract_create_params",
         False,
     ),
-    "CollectionSettingCreateParamsPaymentMethodOptionsCard": (
-        "stripe.params.v2.billing._collection_setting_create_params",
+    "ContractCreateParamsTermPricingOverrideStartsAt": (
+        "stripe.params.v2.billing._contract_create_params",
         False,
     ),
-    "CollectionSettingCreateParamsPaymentMethodOptionsCardMandateOptions": (
-        "stripe.params.v2.billing._collection_setting_create_params",
+    "ContractCreateParamsTermRecurringPrice": (
+        "stripe.params.v2.billing._contract_create_params",
         False,
     ),
-    "CollectionSettingCreateParamsPaymentMethodOptionsCustomerBalance": (
-        "stripe.params.v2.billing._collection_setting_create_params",
+    "ContractCreateParamsTermRecurringPriceEndsAt": (
+        "stripe.params.v2.billing._contract_create_params",
         False,
     ),
-    "CollectionSettingCreateParamsPaymentMethodOptionsCustomerBalanceBankTransfer": (
-        "stripe.params.v2.billing._collection_setting_create_params",
+    "ContractCreateParamsTermRecurringPriceStartsAt": (
+        "stripe.params.v2.billing._contract_create_params",
         False,
     ),
-    "CollectionSettingCreateParamsPaymentMethodOptionsCustomerBalanceBankTransferEuBankTransfer": (
-        "stripe.params.v2.billing._collection_setting_create_params",
+    "ContractCreateParamsTermScheduledFee": (
+        "stripe.params.v2.billing._contract_create_params",
         False,
     ),
-    "CollectionSettingCreateParamsPaymentMethodOptionsKonbini": (
-        "stripe.params.v2.billing._collection_setting_create_params",
+    "ContractCreateParamsTermScheduledFeeBillSchedule": (
+        "stripe.params.v2.billing._contract_create_params",
         False,
     ),
-    "CollectionSettingCreateParamsPaymentMethodOptionsSepaDebit": (
-        "stripe.params.v2.billing._collection_setting_create_params",
+    "ContractCreateParamsTermScheduledFeeBillScheduleCustom": (
+        "stripe.params.v2.billing._contract_create_params",
         False,
     ),
-    "CollectionSettingCreateParamsPaymentMethodOptionsUsBankAccount": (
-        "stripe.params.v2.billing._collection_setting_create_params",
+    "ContractCreateParamsTermScheduledFeeBillScheduleCustomBillAt": (
+        "stripe.params.v2.billing._contract_create_params",
         False,
     ),
-    "CollectionSettingCreateParamsPaymentMethodOptionsUsBankAccountFinancialConnections": (
-        "stripe.params.v2.billing._collection_setting_create_params",
+    "ContractCreateParamsTermScheduledFeeServicePeriod": (
+        "stripe.params.v2.billing._contract_create_params",
         False,
     ),
-    "CollectionSettingCreateParamsPaymentMethodOptionsUsBankAccountFinancialConnectionsFilters": (
-        "stripe.params.v2.billing._collection_setting_create_params",
+    "ContractCreateParamsTermScheduledFeeServicePeriodEndsAt": (
+        "stripe.params.v2.billing._contract_create_params",
         False,
     ),
-    "CollectionSettingListParams": (
-        "stripe.params.v2.billing._collection_setting_list_params",
+    "ContractCreateParamsTermScheduledFeeServicePeriodStartsAt": (
+        "stripe.params.v2.billing._contract_create_params",
         False,
     ),
-    "CollectionSettingRetrieveParams": (
-        "stripe.params.v2.billing._collection_setting_retrieve_params",
+    "ContractCreateParamsTermTimeCommitment": (
+        "stripe.params.v2.billing._contract_create_params",
         False,
     ),
-    "CollectionSettingUpdateParams": (
-        "stripe.params.v2.billing._collection_setting_update_params",
+    "ContractCreateParamsTermTimeCommitmentEndsAt": (
+        "stripe.params.v2.billing._contract_create_params",
         False,
     ),
-    "CollectionSettingUpdateParamsEmailDelivery": (
-        "stripe.params.v2.billing._collection_setting_update_params",
+    "ContractCreateParamsTermTimeCommitmentNoticePeriod": (
+        "stripe.params.v2.billing._contract_create_params",
         False,
     ),
-    "CollectionSettingUpdateParamsEmailDeliveryPaymentDue": (
-        "stripe.params.v2.billing._collection_setting_update_params",
+    "ContractCreateParamsTermTimeCommitmentRecurringInterval": (
+        "stripe.params.v2.billing._contract_create_params",
         False,
     ),
-    "CollectionSettingUpdateParamsPaymentMethodOptions": (
-        "stripe.params.v2.billing._collection_setting_update_params",
+    "ContractCreateParamsTermTimeCommitmentStartsAt": (
+        "stripe.params.v2.billing._contract_create_params",
         False,
     ),
-    "CollectionSettingUpdateParamsPaymentMethodOptionsAcssDebit": (
-        "stripe.params.v2.billing._collection_setting_update_params",
+    "ContractDeleteParams": (
+        "stripe.params.v2.billing._contract_delete_params",
         False,
     ),
-    "CollectionSettingUpdateParamsPaymentMethodOptionsAcssDebitMandateOptions": (
-        "stripe.params.v2.billing._collection_setting_update_params",
+    "ContractListParams": (
+        "stripe.params.v2.billing._contract_list_params",
         False,
     ),
-    "CollectionSettingUpdateParamsPaymentMethodOptionsBancontact": (
-        "stripe.params.v2.billing._collection_setting_update_params",
+    "ContractRetrieveParams": (
+        "stripe.params.v2.billing._contract_retrieve_params",
         False,
     ),
-    "CollectionSettingUpdateParamsPaymentMethodOptionsCard": (
-        "stripe.params.v2.billing._collection_setting_update_params",
+    "ContractUpdateParams": (
+        "stripe.params.v2.billing._contract_update_params",
         False,
     ),
-    "CollectionSettingUpdateParamsPaymentMethodOptionsCardMandateOptions": (
-        "stripe.params.v2.billing._collection_setting_update_params",
+    "ContractUpdateParamsAction": (
+        "stripe.params.v2.billing._contract_update_params",
         False,
     ),
-    "CollectionSettingUpdateParamsPaymentMethodOptionsCustomerBalance": (
-        "stripe.params.v2.billing._collection_setting_update_params",
+    "ContractUpdateParamsActionAddTerm": (
+        "stripe.params.v2.billing._contract_update_params",
         False,
     ),
-    "CollectionSettingUpdateParamsPaymentMethodOptionsCustomerBalanceBankTransfer": (
-        "stripe.params.v2.billing._collection_setting_update_params",
+    "ContractUpdateParamsActionAddTermPricingOverride": (
+        "stripe.params.v2.billing._contract_update_params",
         False,
     ),
-    "CollectionSettingUpdateParamsPaymentMethodOptionsCustomerBalanceBankTransferEuBankTransfer": (
-        "stripe.params.v2.billing._collection_setting_update_params",
+    "ContractUpdateParamsActionAddTermPricingOverrideCriterion": (
+        "stripe.params.v2.billing._contract_update_params",
         False,
     ),
-    "CollectionSettingUpdateParamsPaymentMethodOptionsKonbini": (
-        "stripe.params.v2.billing._collection_setting_update_params",
+    "ContractUpdateParamsActionAddTermPricingOverrideCriterionTerm": (
+        "stripe.params.v2.billing._contract_update_params",
         False,
     ),
-    "CollectionSettingUpdateParamsPaymentMethodOptionsSepaDebit": (
-        "stripe.params.v2.billing._collection_setting_update_params",
+    "ContractUpdateParamsActionAddTermPricingOverrideEndsAt": (
+        "stripe.params.v2.billing._contract_update_params",
         False,
     ),
-    "CollectionSettingUpdateParamsPaymentMethodOptionsUsBankAccount": (
-        "stripe.params.v2.billing._collection_setting_update_params",
+    "ContractUpdateParamsActionAddTermPricingOverrideMultiply": (
+        "stripe.params.v2.billing._contract_update_params",
         False,
     ),
-    "CollectionSettingUpdateParamsPaymentMethodOptionsUsBankAccountFinancialConnections": (
-        "stripe.params.v2.billing._collection_setting_update_params",
+    "ContractUpdateParamsActionAddTermPricingOverrideOverwrite": (
+        "stripe.params.v2.billing._contract_update_params",
         False,
     ),
-    "CollectionSettingUpdateParamsPaymentMethodOptionsUsBankAccountFinancialConnectionsFilters": (
-        "stripe.params.v2.billing._collection_setting_update_params",
+    "ContractUpdateParamsActionAddTermPricingOverrideOverwriteTier": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsActionAddTermPricingOverrideStartsAt": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsActionAddTermRecurringPrice": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsActionAddTermRecurringPriceEndsAt": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsActionAddTermRecurringPriceStartsAt": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsActionAddTermScheduledFee": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsActionAddTermScheduledFeeBillSchedule": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsActionAddTermScheduledFeeBillScheduleCustom": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsActionAddTermScheduledFeeBillScheduleCustomBillAt": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsActionAddTermScheduledFeeServicePeriod": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsActionAddTermScheduledFeeServicePeriodEndsAt": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsActionAddTermScheduledFeeServicePeriodStartsAt": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsActionAddTermTimeCommitment": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsActionAddTermTimeCommitmentEndsAt": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsActionAddTermTimeCommitmentNoticePeriod": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsActionAddTermTimeCommitmentRecurringInterval": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsActionAddTermTimeCommitmentStartsAt": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsActionRemoveTerm": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsActionRemoveTermTerm": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsActionUpdateTerm": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsActionUpdateTermPricingOverride": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsActionUpdateTermPricingOverrideEndsAt": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsActionUpdateTermPricingOverrideStartsAt": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsActionUpdateTermRecurringPrice": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsActionUpdateTermRecurringPriceEndsAt": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsActionUpdateTermRecurringPriceStartsAt": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsActionUpdateTermScheduledFee": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsActionUpdateTermScheduledFeeBillSchedule": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsActionUpdateTermScheduledFeeBillScheduleCustom": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsActionUpdateTermScheduledFeeBillScheduleCustomBillAt": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsActionUpdateTermScheduledFeeServicePeriod": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsActionUpdateTermScheduledFeeServicePeriodEndsAt": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsActionUpdateTermScheduledFeeServicePeriodStartsAt": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsActionUpdateTermTerm": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsActionUpdateTermTimeCommitment": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsActionUpdateTermTimeCommitmentEndsAt": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsActionUpdateTermTimeCommitmentNoticePeriod": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsActionUpdateTermTimeCommitmentRecurringInterval": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsActionUpdateTermTimeCommitmentStartsAt": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsBillingSettings": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsBillingSettingsInvoiceTimeUntilDue": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsBillingSettingsTax": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsCancellation": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsCancellationEffectiveAt": (
+        "stripe.params.v2.billing._contract_update_params",
         False,
     ),
     "MeterEventAdjustmentCreateParams": (
@@ -320,22 +514,6 @@ _import_map = {
     ),
     "MeterEventStreamCreateParamsEvent": (
         "stripe.params.v2.billing._meter_event_stream_create_params",
-        False,
-    ),
-    "ProfileCreateParams": (
-        "stripe.params.v2.billing._profile_create_params",
-        False,
-    ),
-    "ProfileListParams": (
-        "stripe.params.v2.billing._profile_list_params",
-        False,
-    ),
-    "ProfileRetrieveParams": (
-        "stripe.params.v2.billing._profile_retrieve_params",
-        False,
-    ),
-    "ProfileUpdateParams": (
-        "stripe.params.v2.billing._profile_update_params",
         False,
     ),
 }

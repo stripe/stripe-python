@@ -69,7 +69,7 @@ class Alert(CreateableAPIResource["Alert"], ListableAPIResource["Alert"]):
     """
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     object: Literal["billing.alert"]
     """
@@ -195,7 +195,7 @@ class Alert(CreateableAPIResource["Alert"], ListableAPIResource["Alert"]):
         cls, id: str, /, **params: Unpack["AlertArchiveParams"]
     ) -> "Alert":
         """
-        Archives this alert, removing it from the list view and APIs. This is non-reversible.
+        Archives this alert, removing it from the list view and list results. You can still retrieve an archived alert, but you can't reactivate it. This is non-reversible.
         """
         return cast(
             "Alert",
@@ -210,21 +210,21 @@ class Alert(CreateableAPIResource["Alert"], ListableAPIResource["Alert"]):
     @staticmethod
     def archive(id: str, /, **params: Unpack["AlertArchiveParams"]) -> "Alert":
         """
-        Archives this alert, removing it from the list view and APIs. This is non-reversible.
+        Archives this alert, removing it from the list view and list results. You can still retrieve an archived alert, but you can't reactivate it. This is non-reversible.
         """
         ...
 
     @overload
     def archive(self, **params: Unpack["AlertArchiveParams"]) -> "Alert":
         """
-        Archives this alert, removing it from the list view and APIs. This is non-reversible.
+        Archives this alert, removing it from the list view and list results. You can still retrieve an archived alert, but you can't reactivate it. This is non-reversible.
         """
         ...
 
     @class_method_variant("_cls_archive")
     def archive(self, **params: Unpack["AlertArchiveParams"]) -> "Alert":
         """
-        Archives this alert, removing it from the list view and APIs. This is non-reversible.
+        Archives this alert, removing it from the list view and list results. You can still retrieve an archived alert, but you can't reactivate it. This is non-reversible.
         """
         return cast(
             "Alert",
@@ -242,7 +242,7 @@ class Alert(CreateableAPIResource["Alert"], ListableAPIResource["Alert"]):
         cls, id: str, /, **params: Unpack["AlertArchiveParams"]
     ) -> "Alert":
         """
-        Archives this alert, removing it from the list view and APIs. This is non-reversible.
+        Archives this alert, removing it from the list view and list results. You can still retrieve an archived alert, but you can't reactivate it. This is non-reversible.
         """
         return cast(
             "Alert",
@@ -259,7 +259,7 @@ class Alert(CreateableAPIResource["Alert"], ListableAPIResource["Alert"]):
         id: str, /, **params: Unpack["AlertArchiveParams"]
     ) -> "Alert":
         """
-        Archives this alert, removing it from the list view and APIs. This is non-reversible.
+        Archives this alert, removing it from the list view and list results. You can still retrieve an archived alert, but you can't reactivate it. This is non-reversible.
         """
         ...
 
@@ -268,7 +268,7 @@ class Alert(CreateableAPIResource["Alert"], ListableAPIResource["Alert"]):
         self, **params: Unpack["AlertArchiveParams"]
     ) -> "Alert":
         """
-        Archives this alert, removing it from the list view and APIs. This is non-reversible.
+        Archives this alert, removing it from the list view and list results. You can still retrieve an archived alert, but you can't reactivate it. This is non-reversible.
         """
         ...
 
@@ -277,7 +277,7 @@ class Alert(CreateableAPIResource["Alert"], ListableAPIResource["Alert"]):
         self, **params: Unpack["AlertArchiveParams"]
     ) -> "Alert":
         """
-        Archives this alert, removing it from the list view and APIs. This is non-reversible.
+        Archives this alert, removing it from the list view and list results. You can still retrieve an archived alert, but you can't reactivate it. This is non-reversible.
         """
         return cast(
             "Alert",

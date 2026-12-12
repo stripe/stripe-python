@@ -12,6 +12,10 @@ class ReceivedDebitListParams(TypedDict):
     """
     The page limit.
     """
+    spending_mandate: NotRequired[str]
+    """
+    Filter by the SpendingMandate ID.
+    """
 
 
 class ReceivedDebitListParamsCreated(TypedDict):

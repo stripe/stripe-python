@@ -18,6 +18,7 @@ if TYPE_CHECKING:
     from stripe._customer import Customer
     from stripe._payment_intent import PaymentIntent
     from stripe._payment_method import PaymentMethod
+    from stripe._payment_record import PaymentRecord
     from stripe._transfer_reversal import TransferReversal
     from stripe.params._refund_cancel_params import RefundCancelParams
     from stripe.params._refund_create_params import RefundCreateParams
@@ -508,6 +509,10 @@ class Refund(
     payment_method: Optional[ExpandableField["PaymentMethod"]]
     """
     ID of the payment method associated with this refund.
+    """
+    payment_record: Optional[ExpandableField["PaymentRecord"]]
+    """
+    ID of the PaymentRecord associated with the payment that has been refunded.
     """
     pending_reason: Optional[
         Union[
