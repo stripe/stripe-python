@@ -1,6 +1,7 @@
 from typing import Dict, Optional, Union, cast
 
 from stripe._error_object import ErrorObject
+from stripe._util import get_header
 
 
 class StripeError(Exception):
@@ -52,7 +53,7 @@ class StripeError(Exception):
             self.headers,
             self.code,
         )
-        self.request_id = self.headers.get("request-id", None)
+        self.request_id = get_header(self.headers, "Request-Id")
         self.error = self._construct_error_object()
 
     def __str__(self):

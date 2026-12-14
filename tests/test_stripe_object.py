@@ -241,6 +241,28 @@ class TestStripeObject(object):
             stripe.PromotionCode.Restrictions.CurrencyOptions,
         )
 
+    def test_map_to_nested_object_is_serializable(self):
+        obj = stripe.PromotionCode.construct_from(SAMPLE_PROMOTION_CODE, "key")
+
+        assert json.loads(str(obj)) == SAMPLE_PROMOTION_CODE
+        assert json.loads(json.dumps(obj.to_dict())) == SAMPLE_PROMOTION_CODE
+        assert (
+            type(obj.to_dict()["restrictions"]["currency_options"]["gbp"])
+            is dict
+        )
+
+    def test_refresh_on_null_map_to_nested_object(self):
+        obj = stripe.PromotionCode.construct_from(
+            {
+                "id": "promo_123",
+                "object": "promotion_code",
+                "restrictions": {"currency_options": None},
+            },
+            "key",
+        )
+
+        assert obj.restrictions.currency_options is None
+
     def test_to_json(self):
         obj = StripeObject.construct_from(SAMPLE_INVOICE, "key")
 
@@ -845,6 +867,34 @@ class TestStripeObject(object):
 
         # Verify that we're actually deep copying nested values.
         assert id(nested) != id(copied.nested)
+
+    @pytest.mark.parametrize("copy_method", [copy, deepcopy])
+    def test_copy_preserves_resource_class(self, copy_method):
+        customer = stripe.Customer.construct_from(
+            {"id": "cus_1", "object": "customer"}, "mykey"
+        )
+
+        copied = copy_method(customer)
+
+        assert type(copied) is stripe.Customer
+        assert copied == customer
+        assert hasattr(copied, "delete")
+
+    @pytest.mark.parametrize("copy_method", [copy, deepcopy])
+    def test_copy_preserves_list_object_class(self, copy_method):
+        list_object = stripe.ListObject.construct_from(
+            {
+                "object": "list",
+                "data": [{"id": "cus_1"}],
+                "url": "/v1/customers",
+            },
+            "mykey",
+        )
+
+        copied = copy_method(list_object)
+
+        assert type(copied) is stripe.ListObject
+        assert [c.id for c in copied] == ["cus_1"]
 
     def test_to_dict_recursive(self):
         foo = StripeObject.construct_from({"value": "foo"}, "mykey")
