@@ -9,6 +9,9 @@ aiohttp == 3.12.15
 # httpx2 requires anyio >= 4.10 since 2.9.0
 anyio[trio] == 4.10.0
 
+fastapi >= 0.115.0
+# Newer pydantic-core releases lack wheels for PyPy 3.9 and 3.10.
+pydantic == 2.11.10; implementation_name == "pypy" and python_version < "3.11"
 pytest-mock >= 2.0.0
 pytest-xdist >= 1.31.0
 pytest >= 6.0.0,<9.0.0

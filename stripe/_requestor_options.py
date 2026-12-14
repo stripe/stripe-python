@@ -2,7 +2,7 @@
 import stripe  # noqa: IMP101
 from stripe._base_address import BaseAddresses
 
-from typing import Optional, Union
+from typing import Any, Dict, Optional, Union
 from typing_extensions import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -10,7 +10,11 @@ if TYPE_CHECKING:
 
 
 class RequestorOptions(object):
-    api_key: Optional[str]
+    # Keep the key out of vars() so JSON encoders that walk instance state
+    # don't include it. Other options still use ordinary attributes.
+    __slots__ = ("__dict__", "__weakref__", "_api_key")
+
+    _api_key: Optional[str]
     stripe_account: Optional[str]
     stripe_context: "Optional[Union[str, StripeContext]]"
     stripe_version: Optional[str]
@@ -47,6 +51,29 @@ class RequestorOptions(object):
                 )
 
         self.max_network_retries = max_network_retries
+
+    @property
+    def api_key(self) -> Optional[str]:
+        return self._api_key
+
+    @api_key.setter
+    def api_key(self, value: Optional[str]) -> None:
+        self._api_key = value
+
+    def __getstate__(self) -> Dict[str, Any]:
+        # Preserve the existing pickle shape without reading the live module
+        # key from _GlobalRequestorOptions, which never sets the slot.
+        state = vars(self).copy()
+        if hasattr(self, "_api_key"):
+            state["api_key"] = self._api_key
+        return state
+
+    def __setstate__(self, state: Dict[str, Any]) -> None:
+        # Older pickles stored the key alongside the other instance options.
+        attributes = state.copy()
+        if "api_key" in attributes:
+            self._api_key = attributes.pop("api_key")
+        vars(self).update(attributes)
 
     def to_dict(self):
         """
