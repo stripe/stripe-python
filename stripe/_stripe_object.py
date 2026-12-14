@@ -543,21 +543,23 @@ class StripeObject:
             ) or self._get_inner_class_type(k)
             is_dict = self._get_inner_class_is_beneath_dict(k)
             if is_dict:
-                obj = {
-                    k: None
-                    if v is None
-                    else cast(
-                        StripeObject,
-                        _util._convert_to_stripe_object(  # pyright: ignore[reportPrivateUsage]
-                            resp=v,
+                map_value: Optional[Dict[str, Optional[Dict[str, Any]]]] = v
+                obj = (
+                    None
+                    if map_value is None
+                    else {
+                        key: None
+                        if item is None
+                        else _util._convert_to_stripe_object(  # pyright: ignore[reportPrivateUsage]
+                            resp=item,
                             params=None,
                             klass_=inner_class,
                             requestor=self._requestor,
                             api_mode=api_mode,
-                        ),
-                    )
-                    for k, v in v.items()
-                }
+                        )
+                        for key, item in map_value.items()
+                    }
+                )
             else:
                 obj = cast(
                     Union[StripeObject, List[StripeObject]],
@@ -703,22 +705,29 @@ class StripeObject:
         used by __str__ to serialize the whole object
         """
 
-        def maybe_to_dict_recursive(
-            value: Optional[Union[StripeObject, Dict[str, Any]]],
-        ) -> Optional[Dict[str, Any]]:
+        def maybe_to_dict_recursive(value: Any) -> Any:
             if value is None:
                 return None
             elif isinstance(value, StripeObject):
                 return value._to_dict_recursive(for_json=for_json)
+            elif isinstance(value, list):
+                list_value: List[Any] = value
+                return [maybe_to_dict_recursive(item) for item in list_value]
+            elif isinstance(value, dict):
+                # Map-of-objects fields are stored as plain dicts whose
+                # values are StripeObjects.
+                dict_value: Dict[str, Any] = value
+                return {
+                    key: maybe_to_dict_recursive(item)
+                    for key, item in dict_value.items()
+                }
             elif for_json:
                 return _make_suitable_for_json(value)
             else:
                 return value
 
         return {
-            key: list(map(maybe_to_dict_recursive, cast(List[Any], value)))
-            if isinstance(value, list)
-            else maybe_to_dict_recursive(value)
+            key: maybe_to_dict_recursive(value)
             for key, value in self._data.items()
         }
 
