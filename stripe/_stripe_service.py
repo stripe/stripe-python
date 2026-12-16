@@ -45,7 +45,7 @@ class StripeService(object):
     ) -> StripeObject:
         if _param_encodings:
             params = _coerce_v2_params(params, _param_encodings)
-        return self._requestor.request(
+        result = self._requestor.request(
             method,
             url,
             params,
@@ -53,6 +53,8 @@ class StripeService(object):
             base_address=base_address,
             usage=["stripe_client"],
         )
+        result._apply_usage(["stripe_client"])
+        return result
 
     async def _request_async(
         self,
@@ -66,7 +68,7 @@ class StripeService(object):
     ) -> StripeObject:
         if _param_encodings:
             params = _coerce_v2_params(params, _param_encodings)
-        return await self._requestor.request_async(
+        result = await self._requestor.request_async(
             method,
             url,
             params,
@@ -74,6 +76,8 @@ class StripeService(object):
             base_address=base_address,
             usage=["stripe_client"],
         )
+        result._apply_usage(["stripe_client"])
+        return result
 
     # V2 search uses POST but sends limit in the URL rather than the JSON body.
     # Rebuild the initial query from params; pagination uses the ordinary request path.

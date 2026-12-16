@@ -470,3 +470,76 @@ class TestStripeClient(object):
 
         customer.delete()
         http_client_mock.assert_requested("delete", path=path, usage=None)
+
+    def test_stripe_client_sends_usage_when_paginating_list(
+        self, stripe_mock_stripe_client, http_client_mock
+    ):
+        http_client_mock.stub_request(
+            "get",
+            path="/v1/customers",
+            rbody='{"object": "list", "url": "/v1/customers", "has_more": true, "data": [{"id": "cus_1", "object": "customer"}]}',
+        )
+        http_client_mock.stub_request(
+            "get",
+            path="/v1/customers",
+            query_string="starting_after=cus_1",
+            rbody='{"object": "list", "url": "/v1/customers", "has_more": false, "data": [{"id": "cus_2", "object": "customer"}]}',
+        )
+
+        stripe_mock_stripe_client.customers.list().next_page()
+
+        http_client_mock.assert_requested(
+            "get",
+            path="/v1/customers",
+            query_string="starting_after=cus_1",
+            usage=["stripe_client"],
+        )
+
+    def test_stripe_client_sends_usage_when_paginating_embedded_list(
+        self, stripe_mock_stripe_client, http_client_mock
+    ):
+        http_client_mock.stub_request(
+            "get",
+            path="/v1/invoices/in_123",
+            rbody='{"id": "in_123", "object": "invoice", "lines": {"object": "list", "url": "/v1/invoices/in_123/lines", "has_more": true, "data": [{"id": "il_1", "object": "line_item"}]}}',
+        )
+        http_client_mock.stub_request(
+            "get",
+            path="/v1/invoices/in_123/lines",
+            query_string="starting_after=il_1",
+            rbody='{"object": "list", "url": "/v1/invoices/in_123/lines", "has_more": false, "data": [{"id": "il_2", "object": "line_item"}]}',
+        )
+
+        invoice = stripe_mock_stripe_client.invoices.retrieve("in_123")
+        invoice.lines.next_page()
+
+        http_client_mock.assert_requested(
+            "get",
+            path="/v1/invoices/in_123/lines",
+            query_string="starting_after=il_1",
+            usage=["stripe_client"],
+        )
+
+    def test_legacy_embedded_list_pagination_sends_no_usage(
+        self, http_client_mock
+    ):
+        http_client_mock.stub_request(
+            "get",
+            path="/v1/invoices/in_123",
+            rbody='{"id": "in_123", "object": "invoice", "lines": {"object": "list", "url": "/v1/invoices/in_123/lines", "has_more": true, "data": [{"id": "il_1", "object": "line_item"}]}}',
+        )
+        http_client_mock.stub_request(
+            "get",
+            path="/v1/invoices/in_123/lines",
+            query_string="starting_after=il_1",
+            rbody='{"object": "list", "url": "/v1/invoices/in_123/lines", "has_more": false, "data": [{"id": "il_2", "object": "line_item"}]}',
+        )
+
+        stripe.Invoice.retrieve("in_123").lines.next_page()
+
+        http_client_mock.assert_requested(
+            "get",
+            path="/v1/invoices/in_123/lines",
+            query_string="starting_after=il_1",
+            usage=None,
+        )

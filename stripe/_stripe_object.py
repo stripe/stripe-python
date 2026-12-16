@@ -102,6 +102,17 @@ def _serialize_list(
     return params
 
 
+def _apply_usage_to_value(value: Any, usage: List[str]) -> None:
+    if isinstance(value, StripeObject):
+        value._apply_usage(usage)  # pyright: ignore[reportPrivateUsage]
+    elif isinstance(value, list):
+        for item in cast(List[Any], value):
+            _apply_usage_to_value(item, usage)
+    elif isinstance(value, dict):
+        for item in cast(Dict[str, Any], value).values():
+            _apply_usage_to_value(item, usage)
+
+
 class StripeObject:
     """
     The base class for every response returned by the Stripe API.
@@ -119,6 +130,11 @@ class StripeObject:
 
     _retrieve_params: Mapping[str, Any]
     _previous: Optional[Mapping[str, Any]]
+
+    # Pageable objects make their own follow-up requests, so they need to
+    # remember the usage of the client call that produced them.
+    _carries_usage = False
+    _usage: Optional[List[str]] = None
 
     def __init__(
         self,
@@ -575,6 +591,19 @@ class StripeObject:
 
         self._previous = values
 
+    def _apply_usage(self, usage: Optional[List[str]]) -> None:
+        """
+        Records `usage` on this object and on every pageable object nested in
+        it. Embedded lists (e.g. an invoice's `lines`) are hydrated as part of
+        their parent's response, so this is the only way they learn it.
+        """
+        if usage is None:
+            return
+        if self._carries_usage:
+            self._usage = usage
+        for value in self._data.values():
+            _apply_usage_to_value(value, usage)
+
     def _request(
         self,
         method: Literal["get", "post", "delete"],
@@ -589,14 +618,16 @@ class StripeObject:
 
         request_options, request_params = extract_options_from_dict(params)
 
-        return self._requestor.request(
+        result = self._requestor.request(
             method,
             url,
             params=request_params,
             options=request_options,
             base_address=base_address,
-            usage=usage,
+            usage=usage if usage is not None else self._usage,
         )
+        result._apply_usage(self._usage)
+        return result
 
     async def _request_async(
         self,
@@ -612,14 +643,16 @@ class StripeObject:
 
         request_options, request_params = extract_options_from_dict(params)
 
-        return await self._requestor.request_async(
+        result = await self._requestor.request_async(
             method,
             url,
             params=request_params,
             options=request_options,
             base_address=base_address,
-            usage=usage,
+            usage=usage if usage is not None else self._usage,
         )
+        result._apply_usage(self._usage)
+        return result
 
     def _request_stream(
         self,

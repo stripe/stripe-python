@@ -17,6 +17,8 @@ class ListObject(StripeObject, Generic[T]):
     to iterate over this and all following pages.
     """
 
+    _carries_usage = True
+
     OBJECT_NAME = "list"
     data: List[T]
     next_page_url: Optional[str]

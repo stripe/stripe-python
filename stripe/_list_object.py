@@ -27,6 +27,7 @@ T = TypeVar("T", bound=StripeObject)
 
 
 class ListObject(StripeObject, Generic[T]):
+    _carries_usage = True
     OBJECT_NAME = "list"
     data: List[T]
     has_more: bool

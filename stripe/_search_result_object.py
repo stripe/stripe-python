@@ -24,6 +24,7 @@ T = TypeVar("T", bound=StripeObject)
 
 
 class SearchResultObject(StripeObject, Generic[T]):
+    _carries_usage = True
     OBJECT_NAME = "search_result"
     data: List[T]
     has_more: bool

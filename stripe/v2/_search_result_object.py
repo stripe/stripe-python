@@ -20,6 +20,8 @@ T = TypeVar("T", bound=StripeObject)
 class SearchResultObject(StripeObject, Generic[T]):
     """A page of API v2 search results with POST-based auto-pagination."""
 
+    _carries_usage = True
+
     OBJECT_NAME = "v2.search_result"
     data: List[T]
     next_page_url: Optional[str]
