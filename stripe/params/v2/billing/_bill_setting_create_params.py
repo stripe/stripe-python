@@ -37,9 +37,9 @@ class BillSettingCreateParamsCalculation(TypedDict):
 
 
 class BillSettingCreateParamsCalculationTax(TypedDict):
-    type: Union[Literal["automatic", "manual"], str]
+    type: Union[Literal["automatic", "manual", "off"], str]
     """
-    Determines if tax is calculated automatically based on a PTC or manually based on rules defined by the business. Defaults to "manual".
+    Determines how tax is calculated. Create and update requests accept "automatic" or "manual" and default to "manual".
     """
 
 

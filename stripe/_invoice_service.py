@@ -173,7 +173,7 @@ class InvoiceService(StripeService):
         options: Optional["RequestOptions"] = None,
     ) -> "Invoice":
         """
-        Draft invoices are fully editable. Once an invoice is [finalized](https://docs.stripe.com/docs/billing/invoices/workflow#finalized),
+        Draft invoices are fully editable. Once an invoice is [finalized](https://docs.stripe.com/docs/invoicing/integration/workflow-transitions#finalized),
         you can no longer change most of its details, including monetary values and collection_method. For most invoices,
         this also includes description.
 
@@ -200,7 +200,7 @@ class InvoiceService(StripeService):
         options: Optional["RequestOptions"] = None,
     ) -> "Invoice":
         """
-        Draft invoices are fully editable. Once an invoice is [finalized](https://docs.stripe.com/docs/billing/invoices/workflow#finalized),
+        Draft invoices are fully editable. Once an invoice is [finalized](https://docs.stripe.com/docs/invoicing/integration/workflow-transitions#finalized),
         you can no longer change most of its details, including monetary values and collection_method. For most invoices,
         this also includes description.
 

@@ -88,7 +88,7 @@ class FxQuote(
         """
         The details required to use an FX Quote for a transfer
         """
-        type: Union[Literal["payment", "transfer"], str]
+        type: Union[Literal["currency_conversion", "payment", "transfer"], str]
         """
         The transaction type for which the FX Quote will be used.
         """

@@ -10,6 +10,10 @@ class TransactionCreateUnlinkedRefundParams(TypedDict):
     """
     The total amount to attempt to refund. This amount is in the provided currency, or defaults to the cards currency, and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).
     """
+    atm_data: NotRequired["TransactionCreateUnlinkedRefundParamsAtmData"]
+    """
+    Details about ATM activity to simulate. Only allowed when `merchant_data.category` is `automated_cash_disburse`.
+    """
     card: str
     """
     Card associated with this unlinked refund transaction.
@@ -33,6 +37,17 @@ class TransactionCreateUnlinkedRefundParams(TypedDict):
     ]
     """
     Additional purchase information that is optionally provided by the merchant.
+    """
+
+
+class TransactionCreateUnlinkedRefundParamsAtmData(TypedDict):
+    location_descriptor: NotRequired[str]
+    """
+    The ATM location to simulate, such as a street address or branch descriptor.
+    """
+    name_descriptor: NotRequired[str]
+    """
+    The ATM institution or operator name, label, or identifier to simulate.
     """
 
 

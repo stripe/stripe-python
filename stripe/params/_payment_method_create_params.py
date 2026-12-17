@@ -502,6 +502,14 @@ class PaymentMethodCreateParamsCard(TypedDict):
     """
     Four-digit number representing the card's expiration year.
     """
+    last4: NotRequired[str]
+    """
+    The last 4 digits of the underlying card. Required if `number` is not provided, since Stripe can't derive the last 4 digits from a network token alone.
+    """
+    network_token: NotRequired["PaymentMethodCreateParamsCardNetworkToken"]
+    """
+    Credentials for an externally managed network token. If provided without `number`, this card is network token-only. If provided alongside `number`, Stripe can use the underlying card number, including as a fallback.
+    """
     networks: NotRequired["PaymentMethodCreateParamsCardNetworks"]
     """
     Contains information about card networks used to process the payment.
@@ -513,6 +521,25 @@ class PaymentMethodCreateParamsCard(TypedDict):
     token: NotRequired[str]
     """
     For backwards compatibility, you can alternatively provide a Stripe token (e.g., for Apple Pay, Amex Express Checkout, or legacy Checkout) into the card hash with format card: {token: "tok_visa"}.
+    """
+
+
+class PaymentMethodCreateParamsCardNetworkToken(TypedDict):
+    exp_month: NotRequired[int]
+    """
+    Two-digit number representing the card's expiration month.
+    """
+    exp_year: NotRequired[int]
+    """
+    Four-digit number representing the card's expiration year.
+    """
+    number: NotRequired[str]
+    """
+    The card number, as a string without any separators.
+    """
+    payment_account_reference: NotRequired[str]
+    """
+    Payment Account Reference
     """
 
 
@@ -945,6 +972,10 @@ class PaymentMethodCreateParamsUsBankAccount(TypedDict):
     routing_number: NotRequired[str]
     """
     Routing number of the bank account.
+    """
+    token: NotRequired[str]
+    """
+    The ID of a bank account [Token](https://docs.stripe.com/api/tokens/object) to use as a payment method.
     """
 
 

@@ -1324,6 +1324,12 @@ class AccountUpdateParamsConfigurationMerchantCapabilities(TypedDict):
     """
     Allow the merchant to process MobilePay payments.
     """
+    momo_payments: NotRequired[
+        "AccountUpdateParamsConfigurationMerchantCapabilitiesMomoPayments"
+    ]
+    """
+    Allow the merchant to process Momo payments.
+    """
     multibanco_payments: NotRequired[
         "AccountUpdateParamsConfigurationMerchantCapabilitiesMultibancoPayments"
     ]
@@ -2533,6 +2539,39 @@ class AccountUpdateParamsConfigurationMerchantCapabilitiesMobilepayPaymentsProte
 
 
 class AccountUpdateParamsConfigurationMerchantCapabilitiesMobilepayPaymentsProtectionsPspMigration(
+    TypedDict,
+):
+    requested: bool
+    """
+    To request a protection, pass true.
+    """
+
+
+class AccountUpdateParamsConfigurationMerchantCapabilitiesMomoPayments(
+    TypedDict,
+):
+    protections: NotRequired[
+        "AccountUpdateParamsConfigurationMerchantCapabilitiesMomoPaymentsProtections"
+    ]
+    """
+    Protection types to request for this capability (e.g. "psp_migration").
+    """
+    requested: NotRequired[bool]
+    """
+    To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+    """
+
+
+class AccountUpdateParamsConfigurationMerchantCapabilitiesMomoPaymentsProtections(
+    TypedDict,
+):
+    psp_migration: "AccountUpdateParamsConfigurationMerchantCapabilitiesMomoPaymentsProtectionsPspMigration"
+    """
+    Parameter to request psp_migration protection.
+    """
+
+
+class AccountUpdateParamsConfigurationMerchantCapabilitiesMomoPaymentsProtectionsPspMigration(
     TypedDict,
 ):
     requested: bool
@@ -9073,15 +9112,15 @@ class AccountUpdateParamsIdentityAttestationsOwnershipDeclaration(TypedDict):
 class AccountUpdateParamsIdentityAttestationsPersonsProvided(TypedDict):
     directors: NotRequired[bool]
     """
-    Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
+    Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
     """
     executives: NotRequired[bool]
     """
-    Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
+    Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
     """
     owners: NotRequired[bool]
     """
-    Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/create-person).
+    Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
     """
     ownership_exemption_reason: NotRequired[
         Literal[
@@ -11505,6 +11544,7 @@ class AccountUpdateParamsIdentityIndividualIdNumber(TypedDict):
             "pt_nif",
             "py_ruc",
             "ro_cnp",
+            "rs_jmbg",
             "sa_tin",
             "se_pin",
             "sg_fin",

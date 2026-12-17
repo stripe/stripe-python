@@ -54,6 +54,23 @@ class EventDestination(StripeObject):
         The Azure subscription containing the resource group and partner topic.
         """
 
+    class EventFilters(StripeObject):
+        class Typescript(StripeObject):
+            source: str
+            """
+            TypeScript expression evaluated against the thin event. Must return a boolean.
+            """
+
+        language: Literal["typescript"]
+        """
+        The language of the filter expression.
+        """
+        typescript: Typescript
+        """
+        The TypeScript expression. Present when language is typescript.
+        """
+        _inner_class_types = {"typescript": Typescript}
+
     class StatusDetails(StripeObject):
         class Disabled(StripeObject):
             reason: Union[
@@ -103,6 +120,16 @@ class EventDestination(StripeObject):
     enabled_events: List[str]
     """
     The list of event types enabled for delivery to this destination.
+    """
+    event_filters: UntypedStripeObject[EventFilters]
+    """
+    Filters that decide whether an event is delivered to this destination, keyed by event type.
+    An empty object means every enabled event is delivered.
+    """
+    event_filters_api_version: Optional[str]
+    """
+    The Stripe API version at which every expression in event_filters is compiled and evaluated.
+    Null until the first filter is added, and retained after every filter is removed.
     """
     event_payload: Literal["snapshot", "thin"]
     """
@@ -166,6 +193,7 @@ class EventDestination(StripeObject):
     _inner_class_types = {
         "amazon_eventbridge": AmazonEventbridge,
         "azure_event_grid": AzureEventGrid,
+        "event_filters": EventFilters,
         "status_details": StatusDetails,
         "webhook_endpoint": WebhookEndpoint,
     }

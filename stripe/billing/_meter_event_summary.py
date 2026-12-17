@@ -18,7 +18,7 @@ class MeterEventSummary(StripeObject):
     )
     aggregated_value: float
     """
-    Aggregated value of all the events within `start_time` (inclusive) and `end_time` (inclusive). The aggregation strategy is defined on meter via `default_aggregation`.
+    Aggregated value of all the events within `start_time` (inclusive) and `end_time` (exclusive). The aggregation strategy is defined on meter via `default_aggregation`.
     """
     dimensions: Optional[UntypedStripeObject[str]]
     """

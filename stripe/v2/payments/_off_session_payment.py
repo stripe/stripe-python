@@ -124,6 +124,64 @@ class OffSessionPayment(StripeObject):
             "tax": Tax,
         }
 
+    class AutomaticTax(StripeObject):
+        class Liability(StripeObject):
+            type: Union[Literal["self"], str]
+            """
+            The type of account liable for tax.
+            """
+
+        enabled: bool
+        """
+        Whether automatic tax calculation is enabled for this OffSessionPayment.
+        """
+        liability: Optional[Liability]
+        """
+        The account liable for tax. Null when automatic tax is disabled; otherwise,
+        an object with type set to `self`, indicating the account making the API request.
+        """
+        _inner_class_types = {"liability": Liability}
+
+    class Item(StripeObject):
+        class OneTimePrice(StripeObject):
+            class Item(StripeObject):
+                key: str
+                """
+                An opaque key for this Price entry, unique within the Off-Session Payment.
+                """
+                price: str
+                """
+                The ID of the resolved one-time Price.
+                """
+                quantity: int
+                """
+                Quantity of this price in the item group.
+                """
+
+            description: Optional[str]
+            """
+            A description of this item group.
+            """
+            items: List[Item]
+            """
+            The resolved price IDs and quantities in their original order.
+            """
+            metadata: Optional[UntypedStripeObject[str]]
+            """
+            Additional information about this item group.
+            """
+            _inner_class_types = {"items": Item}
+
+        one_time_price: OneTimePrice
+        """
+        The persisted one-time prices in this item group.
+        """
+        type: Union[Literal["one_time_price"], str]
+        """
+        The type of item. Currently, only `one_time_price` is supported.
+        """
+        _inner_class_types = {"one_time_price": OneTimePrice}
+
     class LatestPaymentAttemptRecordDetails(StripeObject):
         class FailureDetails(StripeObject):
             code: Optional[str]
@@ -208,20 +266,34 @@ class OffSessionPayment(StripeObject):
         True when you want to enable payments orchestration for this off-session payment. False otherwise.
         """
 
-    class RetryDetails(StripeObject):
+    class PresentmentDetails(StripeObject):
+        presentment_currency: str
+        """
+        Three-letter ISO currency code configured on the associated FuturePaymentContext, in lowercase, for example, cad.
+        """
+
+    class Retries(StripeObject):
         attempts: int
         """
         Number of authorization attempts so far.
+        """
+        enabled: bool
+        """
+        Whether retries are enabled for this OffSessionPayment.
         """
         retry_policy: Optional[str]
         """
         The pre-configured retry policy to use for the payment.
         """
-        retry_strategy: Union[
-            Literal["heuristic", "none", "scheduled", "smart"], str
-        ]
+
+    class TotalDetails(StripeObject):
+        amount_subtotal: Amount
         """
-        Indicates the strategy for how you want Stripe to retry the payment.
+        The subtotal of the items, including any inclusive tax and excluding exclusive tax.
+        """
+        amount_tax: Optional[Amount]
+        """
+        The calculated tax amount, including zero. Null when automatic tax was disabled.
         """
 
     class TransferData(StripeObject):
@@ -245,9 +317,9 @@ class OffSessionPayment(StripeObject):
     """
     Provides industry-specific information about the amount.
     """
-    amount_requested: Amount
+    amount_total: Amount
     """
-    Amount intended to be collected by this payment.
+    The total amount to collect, including tax when applicable.
     """
     application: Optional[str]
     """
@@ -257,18 +329,26 @@ class OffSessionPayment(StripeObject):
     """
     The amount of the application fee requested to be applied to the payment.
     """
-    cadence: Union[Literal["recurring", "unscheduled"], str]
+    automatic_tax: Optional[AutomaticTax]
     """
-    The frequency of the underlying payment.
+    Details about automatic tax calculation.
     """
     created: str
     """
     Creation time of the OffSessionPayment. Represented as a RFC 3339 date & time UTC
     value in millisecond precision, for example: 2022-09-18T13:22:18.123Z.
     """
-    customer: str
+    currency: str
     """
-    ID of the Customer to which this OffSessionPayment belongs.
+    Three-letter ISO currency code, in lowercase.
+    """
+    customer: Optional[str]
+    """
+    ID of the Customer to which this OffSessionPayment belongs, if one exists.
+    """
+    customer_account: Optional[str]
+    """
+    ID of the Account representing the customer to which this OffSessionPayment belongs, if one exists.
     """
     description: Optional[str]
     """
@@ -277,9 +357,10 @@ class OffSessionPayment(StripeObject):
     failure_reason: Optional[
         Union[
             Literal[
-                "authorization_expired",
+                "customer_invalid",
                 "exceeded_retry_window",
                 "no_valid_payment_method",
+                "payment_method_currency_invalid",
                 "rejected_by_partner",
                 "retries_exhausted",
             ],
@@ -289,13 +370,17 @@ class OffSessionPayment(StripeObject):
     """
     The reason why the OffSessionPayment failed.
     """
+    future_payment_context: Optional[str]
+    """
+    ID of the FuturePaymentContext associated with this OffSessionPayment, if one exists.
+    """
     id: str
     """
     Unique identifier for the object.
     """
-    last_authorization_attempt_error: Optional[str]
+    items: Optional[List[Item]]
     """
-    The payment error encountered in the previous attempt to authorize the payment.
+    The persisted item groups for this OffSessionPayment, in their original order. Null for raw-amount payments.
     """
     latest_payment_attempt_record: Optional[str]
     """
@@ -342,9 +427,13 @@ class OffSessionPayment(StripeObject):
     """
     Details about the payments orchestration configuration.
     """
-    retry_details: RetryDetails
+    presentment_details: Optional[PresentmentDetails]
     """
-    Details about the OffSessionPayment retries.
+    Presentment currency configured on the associated FuturePaymentContext, available regardless of payment progress. Null when the context has no Adaptive Pricing configuration.
+    """
+    retries: Retries
+    """
+    Retry configuration and attempts for this OffSessionPayment.
     """
     statement_descriptor: Optional[str]
     """
@@ -364,7 +453,7 @@ class OffSessionPayment(StripeObject):
             "canceled",
             "failed",
             "paused",
-            "pending",
+            "pending_initial_attempt",
             "pending_retry",
             "processing",
             "succeeded",
@@ -372,8 +461,8 @@ class OffSessionPayment(StripeObject):
         str,
     ]
     """
-    Status of this OffSessionPayment, one of `pending`, `pending_retry`, `processing`,
-    `failed`, `canceled`, or `succeeded`.
+    Status of this OffSessionPayment, one of `pending_initial_attempt`, `pending_retry`,
+    `processing`, `failed`, `canceled`, `succeeded`, or `paused`.
     """
     target_date: Optional[str]
     """
@@ -383,15 +472,23 @@ class OffSessionPayment(StripeObject):
     """
     Test clock that can be used to advance the retry attempts in a sandbox.
     """
+    total_details: Optional[TotalDetails]
+    """
+    Subtotal and tax for an itemized OffSessionPayment. Null for raw-amount payments.
+    """
     transfer_data: Optional[TransferData]
     """
     The data that automatically creates a Transfer after the payment finalizes. Learn more about the use case for [connected accounts](https://docs.stripe.com/payments/connected-accounts).
     """
     _inner_class_types = {
         "amount_details": AmountDetails,
+        "automatic_tax": AutomaticTax,
+        "items": Item,
         "latest_payment_attempt_record_details": LatestPaymentAttemptRecordDetails,
         "payment_details": PaymentDetails,
         "payments_orchestration": PaymentsOrchestration,
-        "retry_details": RetryDetails,
+        "presentment_details": PresentmentDetails,
+        "retries": Retries,
+        "total_details": TotalDetails,
         "transfer_data": TransferData,
     }

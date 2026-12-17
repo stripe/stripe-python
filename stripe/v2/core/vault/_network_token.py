@@ -28,6 +28,24 @@ class NetworkToken(StripeObject):
         The cryptogram value.
         """
 
+    class UnderlyingCard(StripeObject):
+        exp_month: Optional[str]
+        """
+        The month the underlying card expires.
+        """
+        exp_year: Optional[str]
+        """
+        The year the underlying card expires.
+        """
+        last4: Optional[str]
+        """
+        The last four digits of the underlying card number.
+        """
+        payment_account_reference: Optional[str]
+        """
+        The Payment Account Reference (PAR) for the underlying card.
+        """
+
     created: str
     """
     Created timestamp.
@@ -68,4 +86,11 @@ class NetworkToken(StripeObject):
     """
     Closed Enum. The status of the network token.
     """
-    _inner_class_types = {"cryptogram": Cryptogram}
+    underlying_card: Optional[UnderlyingCard]
+    """
+    The card underlying this network token. Present when the card network has reported at least one of its fields.
+    """
+    _inner_class_types = {
+        "cryptogram": Cryptogram,
+        "underlying_card": UnderlyingCard,
+    }

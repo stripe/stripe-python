@@ -37,7 +37,7 @@ class FxQuoteCreateParamsUsage(TypedDict):
     """
     The transfer transaction details that are intended for the FX Quote.
     """
-    type: Union[Literal["payment", "transfer"], str]
+    type: Union[Literal["currency_conversion", "payment", "transfer"], str]
     """
     Which transaction the FX Quote will be used for
     """

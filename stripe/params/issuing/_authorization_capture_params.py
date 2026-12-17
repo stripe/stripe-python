@@ -7,6 +7,10 @@ from typing_extensions import Literal, NotRequired, TypedDict
 
 
 class AuthorizationCaptureParams(RequestOptions):
+    atm_data: NotRequired["AuthorizationCaptureParamsAtmData"]
+    """
+    Details about ATM activity to simulate on the capture Transaction. Omitted or null fields fall back to the Authorization's `atm_data`. Only allowed when the Authorization's `merchant_data.category` is `automated_cash_disburse`.
+    """
     capture_amount: NotRequired[int]
     """
     The amount to capture from the authorization. If not provided, the full amount of the authorization will be captured. This amount is in the authorization currency and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).
@@ -36,6 +40,17 @@ class AuthorizationCaptureParams(RequestOptions):
     ]
     """
     Synthetic settlement values for this purchase capture. If omitted, defaults to the final signed transaction amount, transaction currency, and effective merchant-to-cardholder exchange rate. Supply all three fields to override. This does not create a settlement or change funding.
+    """
+
+
+class AuthorizationCaptureParamsAtmData(TypedDict):
+    location_descriptor: NotRequired[str]
+    """
+    The ATM location to simulate, such as a street address or branch descriptor.
+    """
+    name_descriptor: NotRequired[str]
+    """
+    The ATM institution or operator name, label, or identifier to simulate.
     """
 
 

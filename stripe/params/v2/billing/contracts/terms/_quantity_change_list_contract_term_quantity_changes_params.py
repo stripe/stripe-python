@@ -6,5 +6,5 @@ from typing_extensions import NotRequired, TypedDict
 class QuantityChangeListContractTermQuantityChangesParams(TypedDict):
     limit: NotRequired[int]
     """
-    Maximum results per page.
+    The maximum number of quantity changes to return on one page.
     """

@@ -82,7 +82,7 @@ class ReceivedCredit(ListableAPIResource["ReceivedCredit"]):
             """
             network: Literal["stripe"]
             """
-            The rails the ReceivedCredit was sent over. A FinancialAccount can only send funds over `stripe`.
+            The rails used to move the funds. A FinancialAccount can only move funds over `stripe`.
             """
 
         class UsBankAccount(StripeObject):

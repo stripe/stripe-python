@@ -141,6 +141,7 @@ if TYPE_CHECKING:
         AccountCreateParamsCapabilitiesUpiPayments as AccountCreateParamsCapabilitiesUpiPayments,
         AccountCreateParamsCapabilitiesUsBankAccountAchPayments as AccountCreateParamsCapabilitiesUsBankAccountAchPayments,
         AccountCreateParamsCapabilitiesUsBankTransferPayments as AccountCreateParamsCapabilitiesUsBankTransferPayments,
+        AccountCreateParamsCapabilitiesVippsPayments as AccountCreateParamsCapabilitiesVippsPayments,
         AccountCreateParamsCapabilitiesWeroPayments as AccountCreateParamsCapabilitiesWeroPayments,
         AccountCreateParamsCapabilitiesZipPayments as AccountCreateParamsCapabilitiesZipPayments,
         AccountCreateParamsCard as AccountCreateParamsCard,
@@ -173,6 +174,8 @@ if TYPE_CHECKING:
         AccountCreateParamsDocumentsCompanyTaxIdVerification as AccountCreateParamsDocumentsCompanyTaxIdVerification,
         AccountCreateParamsDocumentsProofOfAddress as AccountCreateParamsDocumentsProofOfAddress,
         AccountCreateParamsDocumentsProofOfBusinessPresence as AccountCreateParamsDocumentsProofOfBusinessPresence,
+        AccountCreateParamsDocumentsProofOfRegistration as AccountCreateParamsDocumentsProofOfRegistration,
+        AccountCreateParamsDocumentsProofOfRegistrationSigner as AccountCreateParamsDocumentsProofOfRegistrationSigner,
         AccountCreateParamsDocumentsProofOfUltimateBeneficialOwnership as AccountCreateParamsDocumentsProofOfUltimateBeneficialOwnership,
         AccountCreateParamsDocumentsProofOfUltimateBeneficialOwnershipSigner as AccountCreateParamsDocumentsProofOfUltimateBeneficialOwnershipSigner,
         AccountCreateParamsGroups as AccountCreateParamsGroups,
@@ -612,6 +615,7 @@ if TYPE_CHECKING:
         AccountUpdateParamsCapabilitiesUpiPayments as AccountUpdateParamsCapabilitiesUpiPayments,
         AccountUpdateParamsCapabilitiesUsBankAccountAchPayments as AccountUpdateParamsCapabilitiesUsBankAccountAchPayments,
         AccountUpdateParamsCapabilitiesUsBankTransferPayments as AccountUpdateParamsCapabilitiesUsBankTransferPayments,
+        AccountUpdateParamsCapabilitiesVippsPayments as AccountUpdateParamsCapabilitiesVippsPayments,
         AccountUpdateParamsCapabilitiesWeroPayments as AccountUpdateParamsCapabilitiesWeroPayments,
         AccountUpdateParamsCapabilitiesZipPayments as AccountUpdateParamsCapabilitiesZipPayments,
         AccountUpdateParamsCard as AccountUpdateParamsCard,
@@ -1985,6 +1989,10 @@ if TYPE_CHECKING:
         InvoiceRenderingTemplateCreateParamsRenderingSettingsInvoicePdfBlock as InvoiceRenderingTemplateCreateParamsRenderingSettingsInvoicePdfBlock,
         InvoiceRenderingTemplateCreateParamsRenderingSettingsInvoicePdfBlockCustomPlainText as InvoiceRenderingTemplateCreateParamsRenderingSettingsInvoicePdfBlockCustomPlainText,
         InvoiceRenderingTemplateCreateParamsRenderingSettingsInvoicePdfBlockCustomPlainTextCel as InvoiceRenderingTemplateCreateParamsRenderingSettingsInvoicePdfBlockCustomPlainTextCel,
+        InvoiceRenderingTemplateCreateParamsRenderingSettingsLineItems as InvoiceRenderingTemplateCreateParamsRenderingSettingsLineItems,
+        InvoiceRenderingTemplateCreateParamsRenderingSettingsLineItemsColumn as InvoiceRenderingTemplateCreateParamsRenderingSettingsLineItemsColumn,
+        InvoiceRenderingTemplateCreateParamsRenderingSettingsLineItemsColumnCustomPlainTextCel as InvoiceRenderingTemplateCreateParamsRenderingSettingsLineItemsColumnCustomPlainTextCel,
+        InvoiceRenderingTemplateCreateParamsRenderingSettingsLineItemsSummaryItem as InvoiceRenderingTemplateCreateParamsRenderingSettingsLineItemsSummaryItem,
         InvoiceRenderingTemplateCreateParamsSummaryItemPolicy as InvoiceRenderingTemplateCreateParamsSummaryItemPolicy,
     )
     from stripe.params._invoice_rendering_template_list_params import (
@@ -1998,6 +2006,10 @@ if TYPE_CHECKING:
         InvoiceRenderingTemplateModifyParamsRenderingSettingsInvoicePdfBlock as InvoiceRenderingTemplateModifyParamsRenderingSettingsInvoicePdfBlock,
         InvoiceRenderingTemplateModifyParamsRenderingSettingsInvoicePdfBlockCustomPlainText as InvoiceRenderingTemplateModifyParamsRenderingSettingsInvoicePdfBlockCustomPlainText,
         InvoiceRenderingTemplateModifyParamsRenderingSettingsInvoicePdfBlockCustomPlainTextCel as InvoiceRenderingTemplateModifyParamsRenderingSettingsInvoicePdfBlockCustomPlainTextCel,
+        InvoiceRenderingTemplateModifyParamsRenderingSettingsLineItems as InvoiceRenderingTemplateModifyParamsRenderingSettingsLineItems,
+        InvoiceRenderingTemplateModifyParamsRenderingSettingsLineItemsColumn as InvoiceRenderingTemplateModifyParamsRenderingSettingsLineItemsColumn,
+        InvoiceRenderingTemplateModifyParamsRenderingSettingsLineItemsColumnCustomPlainTextCel as InvoiceRenderingTemplateModifyParamsRenderingSettingsLineItemsColumnCustomPlainTextCel,
+        InvoiceRenderingTemplateModifyParamsRenderingSettingsLineItemsSummaryItem as InvoiceRenderingTemplateModifyParamsRenderingSettingsLineItemsSummaryItem,
         InvoiceRenderingTemplateModifyParamsSummaryItemPolicy as InvoiceRenderingTemplateModifyParamsSummaryItemPolicy,
     )
     from stripe.params._invoice_rendering_template_retrieve_params import (
@@ -2014,6 +2026,10 @@ if TYPE_CHECKING:
         InvoiceRenderingTemplateUpdateParamsRenderingSettingsInvoicePdfBlock as InvoiceRenderingTemplateUpdateParamsRenderingSettingsInvoicePdfBlock,
         InvoiceRenderingTemplateUpdateParamsRenderingSettingsInvoicePdfBlockCustomPlainText as InvoiceRenderingTemplateUpdateParamsRenderingSettingsInvoicePdfBlockCustomPlainText,
         InvoiceRenderingTemplateUpdateParamsRenderingSettingsInvoicePdfBlockCustomPlainTextCel as InvoiceRenderingTemplateUpdateParamsRenderingSettingsInvoicePdfBlockCustomPlainTextCel,
+        InvoiceRenderingTemplateUpdateParamsRenderingSettingsLineItems as InvoiceRenderingTemplateUpdateParamsRenderingSettingsLineItems,
+        InvoiceRenderingTemplateUpdateParamsRenderingSettingsLineItemsColumn as InvoiceRenderingTemplateUpdateParamsRenderingSettingsLineItemsColumn,
+        InvoiceRenderingTemplateUpdateParamsRenderingSettingsLineItemsColumnCustomPlainTextCel as InvoiceRenderingTemplateUpdateParamsRenderingSettingsLineItemsColumnCustomPlainTextCel,
+        InvoiceRenderingTemplateUpdateParamsRenderingSettingsLineItemsSummaryItem as InvoiceRenderingTemplateUpdateParamsRenderingSettingsLineItemsSummaryItem,
         InvoiceRenderingTemplateUpdateParamsSummaryItemPolicy as InvoiceRenderingTemplateUpdateParamsSummaryItemPolicy,
     )
     from stripe.params._invoice_retrieve_params import (
@@ -2774,6 +2790,7 @@ if TYPE_CHECKING:
         PaymentIntentConfirmParamsPaymentMethodOptionsCardInstallments as PaymentIntentConfirmParamsPaymentMethodOptionsCardInstallments,
         PaymentIntentConfirmParamsPaymentMethodOptionsCardInstallmentsPlan as PaymentIntentConfirmParamsPaymentMethodOptionsCardInstallmentsPlan,
         PaymentIntentConfirmParamsPaymentMethodOptionsCardMandateOptions as PaymentIntentConfirmParamsPaymentMethodOptionsCardMandateOptions,
+        PaymentIntentConfirmParamsPaymentMethodOptionsCardNetworkToken as PaymentIntentConfirmParamsPaymentMethodOptionsCardNetworkToken,
         PaymentIntentConfirmParamsPaymentMethodOptionsCardPaymentDetails as PaymentIntentConfirmParamsPaymentMethodOptionsCardPaymentDetails,
         PaymentIntentConfirmParamsPaymentMethodOptionsCardPaymentDetailsMoneyServices as PaymentIntentConfirmParamsPaymentMethodOptionsCardPaymentDetailsMoneyServices,
         PaymentIntentConfirmParamsPaymentMethodOptionsCardPaymentDetailsMoneyServicesAccountFunding as PaymentIntentConfirmParamsPaymentMethodOptionsCardPaymentDetailsMoneyServicesAccountFunding,
@@ -2903,6 +2920,7 @@ if TYPE_CHECKING:
         PaymentIntentConfirmParamsPaymentMethodOptionsUsBankAccountMandateOptions as PaymentIntentConfirmParamsPaymentMethodOptionsUsBankAccountMandateOptions,
         PaymentIntentConfirmParamsPaymentMethodOptionsUsBankAccountNetworks as PaymentIntentConfirmParamsPaymentMethodOptionsUsBankAccountNetworks,
         PaymentIntentConfirmParamsPaymentMethodOptionsVipps as PaymentIntentConfirmParamsPaymentMethodOptionsVipps,
+        PaymentIntentConfirmParamsPaymentMethodOptionsVippsMandateOptions as PaymentIntentConfirmParamsPaymentMethodOptionsVippsMandateOptions,
         PaymentIntentConfirmParamsPaymentMethodOptionsVippsPaymentDetails as PaymentIntentConfirmParamsPaymentMethodOptionsVippsPaymentDetails,
         PaymentIntentConfirmParamsPaymentMethodOptionsVippsPaymentDetailsMoneyServices as PaymentIntentConfirmParamsPaymentMethodOptionsVippsPaymentDetailsMoneyServices,
         PaymentIntentConfirmParamsPaymentMethodOptionsVippsPaymentDetailsMoneyServicesAccountFunding as PaymentIntentConfirmParamsPaymentMethodOptionsVippsPaymentDetailsMoneyServicesAccountFunding,
@@ -3132,6 +3150,7 @@ if TYPE_CHECKING:
         PaymentIntentCreateParamsPaymentMethodOptionsCardInstallments as PaymentIntentCreateParamsPaymentMethodOptionsCardInstallments,
         PaymentIntentCreateParamsPaymentMethodOptionsCardInstallmentsPlan as PaymentIntentCreateParamsPaymentMethodOptionsCardInstallmentsPlan,
         PaymentIntentCreateParamsPaymentMethodOptionsCardMandateOptions as PaymentIntentCreateParamsPaymentMethodOptionsCardMandateOptions,
+        PaymentIntentCreateParamsPaymentMethodOptionsCardNetworkToken as PaymentIntentCreateParamsPaymentMethodOptionsCardNetworkToken,
         PaymentIntentCreateParamsPaymentMethodOptionsCardPaymentDetails as PaymentIntentCreateParamsPaymentMethodOptionsCardPaymentDetails,
         PaymentIntentCreateParamsPaymentMethodOptionsCardPaymentDetailsMoneyServices as PaymentIntentCreateParamsPaymentMethodOptionsCardPaymentDetailsMoneyServices,
         PaymentIntentCreateParamsPaymentMethodOptionsCardPaymentDetailsMoneyServicesAccountFunding as PaymentIntentCreateParamsPaymentMethodOptionsCardPaymentDetailsMoneyServicesAccountFunding,
@@ -3261,6 +3280,7 @@ if TYPE_CHECKING:
         PaymentIntentCreateParamsPaymentMethodOptionsUsBankAccountMandateOptions as PaymentIntentCreateParamsPaymentMethodOptionsUsBankAccountMandateOptions,
         PaymentIntentCreateParamsPaymentMethodOptionsUsBankAccountNetworks as PaymentIntentCreateParamsPaymentMethodOptionsUsBankAccountNetworks,
         PaymentIntentCreateParamsPaymentMethodOptionsVipps as PaymentIntentCreateParamsPaymentMethodOptionsVipps,
+        PaymentIntentCreateParamsPaymentMethodOptionsVippsMandateOptions as PaymentIntentCreateParamsPaymentMethodOptionsVippsMandateOptions,
         PaymentIntentCreateParamsPaymentMethodOptionsVippsPaymentDetails as PaymentIntentCreateParamsPaymentMethodOptionsVippsPaymentDetails,
         PaymentIntentCreateParamsPaymentMethodOptionsVippsPaymentDetailsMoneyServices as PaymentIntentCreateParamsPaymentMethodOptionsVippsPaymentDetailsMoneyServices,
         PaymentIntentCreateParamsPaymentMethodOptionsVippsPaymentDetailsMoneyServicesAccountFunding as PaymentIntentCreateParamsPaymentMethodOptionsVippsPaymentDetailsMoneyServicesAccountFunding,
@@ -3548,6 +3568,7 @@ if TYPE_CHECKING:
         PaymentIntentModifyParamsPaymentMethodOptionsCardInstallments as PaymentIntentModifyParamsPaymentMethodOptionsCardInstallments,
         PaymentIntentModifyParamsPaymentMethodOptionsCardInstallmentsPlan as PaymentIntentModifyParamsPaymentMethodOptionsCardInstallmentsPlan,
         PaymentIntentModifyParamsPaymentMethodOptionsCardMandateOptions as PaymentIntentModifyParamsPaymentMethodOptionsCardMandateOptions,
+        PaymentIntentModifyParamsPaymentMethodOptionsCardNetworkToken as PaymentIntentModifyParamsPaymentMethodOptionsCardNetworkToken,
         PaymentIntentModifyParamsPaymentMethodOptionsCardPaymentDetails as PaymentIntentModifyParamsPaymentMethodOptionsCardPaymentDetails,
         PaymentIntentModifyParamsPaymentMethodOptionsCardPaymentDetailsMoneyServices as PaymentIntentModifyParamsPaymentMethodOptionsCardPaymentDetailsMoneyServices,
         PaymentIntentModifyParamsPaymentMethodOptionsCardPaymentDetailsMoneyServicesAccountFunding as PaymentIntentModifyParamsPaymentMethodOptionsCardPaymentDetailsMoneyServicesAccountFunding,
@@ -3677,6 +3698,7 @@ if TYPE_CHECKING:
         PaymentIntentModifyParamsPaymentMethodOptionsUsBankAccountMandateOptions as PaymentIntentModifyParamsPaymentMethodOptionsUsBankAccountMandateOptions,
         PaymentIntentModifyParamsPaymentMethodOptionsUsBankAccountNetworks as PaymentIntentModifyParamsPaymentMethodOptionsUsBankAccountNetworks,
         PaymentIntentModifyParamsPaymentMethodOptionsVipps as PaymentIntentModifyParamsPaymentMethodOptionsVipps,
+        PaymentIntentModifyParamsPaymentMethodOptionsVippsMandateOptions as PaymentIntentModifyParamsPaymentMethodOptionsVippsMandateOptions,
         PaymentIntentModifyParamsPaymentMethodOptionsVippsPaymentDetails as PaymentIntentModifyParamsPaymentMethodOptionsVippsPaymentDetails,
         PaymentIntentModifyParamsPaymentMethodOptionsVippsPaymentDetailsMoneyServices as PaymentIntentModifyParamsPaymentMethodOptionsVippsPaymentDetailsMoneyServices,
         PaymentIntentModifyParamsPaymentMethodOptionsVippsPaymentDetailsMoneyServicesAccountFunding as PaymentIntentModifyParamsPaymentMethodOptionsVippsPaymentDetailsMoneyServicesAccountFunding,
@@ -3921,6 +3943,7 @@ if TYPE_CHECKING:
         PaymentIntentUpdateParamsPaymentMethodOptionsCardInstallments as PaymentIntentUpdateParamsPaymentMethodOptionsCardInstallments,
         PaymentIntentUpdateParamsPaymentMethodOptionsCardInstallmentsPlan as PaymentIntentUpdateParamsPaymentMethodOptionsCardInstallmentsPlan,
         PaymentIntentUpdateParamsPaymentMethodOptionsCardMandateOptions as PaymentIntentUpdateParamsPaymentMethodOptionsCardMandateOptions,
+        PaymentIntentUpdateParamsPaymentMethodOptionsCardNetworkToken as PaymentIntentUpdateParamsPaymentMethodOptionsCardNetworkToken,
         PaymentIntentUpdateParamsPaymentMethodOptionsCardPaymentDetails as PaymentIntentUpdateParamsPaymentMethodOptionsCardPaymentDetails,
         PaymentIntentUpdateParamsPaymentMethodOptionsCardPaymentDetailsMoneyServices as PaymentIntentUpdateParamsPaymentMethodOptionsCardPaymentDetailsMoneyServices,
         PaymentIntentUpdateParamsPaymentMethodOptionsCardPaymentDetailsMoneyServicesAccountFunding as PaymentIntentUpdateParamsPaymentMethodOptionsCardPaymentDetailsMoneyServicesAccountFunding,
@@ -4050,6 +4073,7 @@ if TYPE_CHECKING:
         PaymentIntentUpdateParamsPaymentMethodOptionsUsBankAccountMandateOptions as PaymentIntentUpdateParamsPaymentMethodOptionsUsBankAccountMandateOptions,
         PaymentIntentUpdateParamsPaymentMethodOptionsUsBankAccountNetworks as PaymentIntentUpdateParamsPaymentMethodOptionsUsBankAccountNetworks,
         PaymentIntentUpdateParamsPaymentMethodOptionsVipps as PaymentIntentUpdateParamsPaymentMethodOptionsVipps,
+        PaymentIntentUpdateParamsPaymentMethodOptionsVippsMandateOptions as PaymentIntentUpdateParamsPaymentMethodOptionsVippsMandateOptions,
         PaymentIntentUpdateParamsPaymentMethodOptionsVippsPaymentDetails as PaymentIntentUpdateParamsPaymentMethodOptionsVippsPaymentDetails,
         PaymentIntentUpdateParamsPaymentMethodOptionsVippsPaymentDetailsMoneyServices as PaymentIntentUpdateParamsPaymentMethodOptionsVippsPaymentDetailsMoneyServices,
         PaymentIntentUpdateParamsPaymentMethodOptionsVippsPaymentDetailsMoneyServicesAccountFunding as PaymentIntentUpdateParamsPaymentMethodOptionsVippsPaymentDetailsMoneyServicesAccountFunding,
@@ -4764,6 +4788,7 @@ if TYPE_CHECKING:
         PaymentMethodCreateParamsBlik as PaymentMethodCreateParamsBlik,
         PaymentMethodCreateParamsBoleto as PaymentMethodCreateParamsBoleto,
         PaymentMethodCreateParamsCard as PaymentMethodCreateParamsCard,
+        PaymentMethodCreateParamsCardNetworkToken as PaymentMethodCreateParamsCardNetworkToken,
         PaymentMethodCreateParamsCardNetworks as PaymentMethodCreateParamsCardNetworks,
         PaymentMethodCreateParamsCarecredit as PaymentMethodCreateParamsCarecredit,
         PaymentMethodCreateParamsCashapp as PaymentMethodCreateParamsCashapp,
@@ -4860,6 +4885,7 @@ if TYPE_CHECKING:
         PaymentMethodModifyParamsBillingDetails as PaymentMethodModifyParamsBillingDetails,
         PaymentMethodModifyParamsBillingDetailsAddress as PaymentMethodModifyParamsBillingDetailsAddress,
         PaymentMethodModifyParamsCard as PaymentMethodModifyParamsCard,
+        PaymentMethodModifyParamsCardNetworkToken as PaymentMethodModifyParamsCardNetworkToken,
         PaymentMethodModifyParamsCardNetworks as PaymentMethodModifyParamsCardNetworks,
         PaymentMethodModifyParamsCustom as PaymentMethodModifyParamsCustom,
         PaymentMethodModifyParamsUsBankAccount as PaymentMethodModifyParamsUsBankAccount,
@@ -4872,6 +4898,7 @@ if TYPE_CHECKING:
         PaymentMethodUpdateParamsBillingDetails as PaymentMethodUpdateParamsBillingDetails,
         PaymentMethodUpdateParamsBillingDetailsAddress as PaymentMethodUpdateParamsBillingDetailsAddress,
         PaymentMethodUpdateParamsCard as PaymentMethodUpdateParamsCard,
+        PaymentMethodUpdateParamsCardNetworkToken as PaymentMethodUpdateParamsCardNetworkToken,
         PaymentMethodUpdateParamsCardNetworks as PaymentMethodUpdateParamsCardNetworks,
         PaymentMethodUpdateParamsCustom as PaymentMethodUpdateParamsCustom,
         PaymentMethodUpdateParamsUsBankAccount as PaymentMethodUpdateParamsUsBankAccount,
@@ -5660,6 +5687,7 @@ if TYPE_CHECKING:
         SetupIntentConfirmParamsPaymentMethodOptionsBlikMandateOptions as SetupIntentConfirmParamsPaymentMethodOptionsBlikMandateOptions,
         SetupIntentConfirmParamsPaymentMethodOptionsCard as SetupIntentConfirmParamsPaymentMethodOptionsCard,
         SetupIntentConfirmParamsPaymentMethodOptionsCardMandateOptions as SetupIntentConfirmParamsPaymentMethodOptionsCardMandateOptions,
+        SetupIntentConfirmParamsPaymentMethodOptionsCardNetworkToken as SetupIntentConfirmParamsPaymentMethodOptionsCardNetworkToken,
         SetupIntentConfirmParamsPaymentMethodOptionsCardPresent as SetupIntentConfirmParamsPaymentMethodOptionsCardPresent,
         SetupIntentConfirmParamsPaymentMethodOptionsCardThreeDSecure as SetupIntentConfirmParamsPaymentMethodOptionsCardThreeDSecure,
         SetupIntentConfirmParamsPaymentMethodOptionsCardThreeDSecureNetworkOptions as SetupIntentConfirmParamsPaymentMethodOptionsCardThreeDSecureNetworkOptions,
@@ -5686,6 +5714,8 @@ if TYPE_CHECKING:
         SetupIntentConfirmParamsPaymentMethodOptionsUsBankAccountFinancialConnectionsManualEntry as SetupIntentConfirmParamsPaymentMethodOptionsUsBankAccountFinancialConnectionsManualEntry,
         SetupIntentConfirmParamsPaymentMethodOptionsUsBankAccountMandateOptions as SetupIntentConfirmParamsPaymentMethodOptionsUsBankAccountMandateOptions,
         SetupIntentConfirmParamsPaymentMethodOptionsUsBankAccountNetworks as SetupIntentConfirmParamsPaymentMethodOptionsUsBankAccountNetworks,
+        SetupIntentConfirmParamsPaymentMethodOptionsVipps as SetupIntentConfirmParamsPaymentMethodOptionsVipps,
+        SetupIntentConfirmParamsPaymentMethodOptionsVippsMandateOptions as SetupIntentConfirmParamsPaymentMethodOptionsVippsMandateOptions,
         SetupIntentConfirmParamsRadarOptions as SetupIntentConfirmParamsRadarOptions,
         SetupIntentConfirmParamsSetupDetails as SetupIntentConfirmParamsSetupDetails,
         SetupIntentConfirmParamsSetupDetailsBenefit as SetupIntentConfirmParamsSetupDetailsBenefit,
@@ -5792,6 +5822,7 @@ if TYPE_CHECKING:
         SetupIntentCreateParamsPaymentMethodOptionsBlikMandateOptions as SetupIntentCreateParamsPaymentMethodOptionsBlikMandateOptions,
         SetupIntentCreateParamsPaymentMethodOptionsCard as SetupIntentCreateParamsPaymentMethodOptionsCard,
         SetupIntentCreateParamsPaymentMethodOptionsCardMandateOptions as SetupIntentCreateParamsPaymentMethodOptionsCardMandateOptions,
+        SetupIntentCreateParamsPaymentMethodOptionsCardNetworkToken as SetupIntentCreateParamsPaymentMethodOptionsCardNetworkToken,
         SetupIntentCreateParamsPaymentMethodOptionsCardPresent as SetupIntentCreateParamsPaymentMethodOptionsCardPresent,
         SetupIntentCreateParamsPaymentMethodOptionsCardThreeDSecure as SetupIntentCreateParamsPaymentMethodOptionsCardThreeDSecure,
         SetupIntentCreateParamsPaymentMethodOptionsCardThreeDSecureNetworkOptions as SetupIntentCreateParamsPaymentMethodOptionsCardThreeDSecureNetworkOptions,
@@ -5818,6 +5849,8 @@ if TYPE_CHECKING:
         SetupIntentCreateParamsPaymentMethodOptionsUsBankAccountFinancialConnectionsManualEntry as SetupIntentCreateParamsPaymentMethodOptionsUsBankAccountFinancialConnectionsManualEntry,
         SetupIntentCreateParamsPaymentMethodOptionsUsBankAccountMandateOptions as SetupIntentCreateParamsPaymentMethodOptionsUsBankAccountMandateOptions,
         SetupIntentCreateParamsPaymentMethodOptionsUsBankAccountNetworks as SetupIntentCreateParamsPaymentMethodOptionsUsBankAccountNetworks,
+        SetupIntentCreateParamsPaymentMethodOptionsVipps as SetupIntentCreateParamsPaymentMethodOptionsVipps,
+        SetupIntentCreateParamsPaymentMethodOptionsVippsMandateOptions as SetupIntentCreateParamsPaymentMethodOptionsVippsMandateOptions,
         SetupIntentCreateParamsRadarOptions as SetupIntentCreateParamsRadarOptions,
         SetupIntentCreateParamsSetupDetails as SetupIntentCreateParamsSetupDetails,
         SetupIntentCreateParamsSetupDetailsBenefit as SetupIntentCreateParamsSetupDetailsBenefit,
@@ -5924,6 +5957,7 @@ if TYPE_CHECKING:
         SetupIntentModifyParamsPaymentMethodOptionsBlikMandateOptions as SetupIntentModifyParamsPaymentMethodOptionsBlikMandateOptions,
         SetupIntentModifyParamsPaymentMethodOptionsCard as SetupIntentModifyParamsPaymentMethodOptionsCard,
         SetupIntentModifyParamsPaymentMethodOptionsCardMandateOptions as SetupIntentModifyParamsPaymentMethodOptionsCardMandateOptions,
+        SetupIntentModifyParamsPaymentMethodOptionsCardNetworkToken as SetupIntentModifyParamsPaymentMethodOptionsCardNetworkToken,
         SetupIntentModifyParamsPaymentMethodOptionsCardPresent as SetupIntentModifyParamsPaymentMethodOptionsCardPresent,
         SetupIntentModifyParamsPaymentMethodOptionsCardThreeDSecure as SetupIntentModifyParamsPaymentMethodOptionsCardThreeDSecure,
         SetupIntentModifyParamsPaymentMethodOptionsCardThreeDSecureNetworkOptions as SetupIntentModifyParamsPaymentMethodOptionsCardThreeDSecureNetworkOptions,
@@ -5950,6 +5984,8 @@ if TYPE_CHECKING:
         SetupIntentModifyParamsPaymentMethodOptionsUsBankAccountFinancialConnectionsManualEntry as SetupIntentModifyParamsPaymentMethodOptionsUsBankAccountFinancialConnectionsManualEntry,
         SetupIntentModifyParamsPaymentMethodOptionsUsBankAccountMandateOptions as SetupIntentModifyParamsPaymentMethodOptionsUsBankAccountMandateOptions,
         SetupIntentModifyParamsPaymentMethodOptionsUsBankAccountNetworks as SetupIntentModifyParamsPaymentMethodOptionsUsBankAccountNetworks,
+        SetupIntentModifyParamsPaymentMethodOptionsVipps as SetupIntentModifyParamsPaymentMethodOptionsVipps,
+        SetupIntentModifyParamsPaymentMethodOptionsVippsMandateOptions as SetupIntentModifyParamsPaymentMethodOptionsVippsMandateOptions,
         SetupIntentModifyParamsSetupDetails as SetupIntentModifyParamsSetupDetails,
         SetupIntentModifyParamsSetupDetailsBenefit as SetupIntentModifyParamsSetupDetailsBenefit,
         SetupIntentModifyParamsSetupDetailsBenefitFrMealVoucher as SetupIntentModifyParamsSetupDetailsBenefitFrMealVoucher,
@@ -6053,6 +6089,7 @@ if TYPE_CHECKING:
         SetupIntentUpdateParamsPaymentMethodOptionsBlikMandateOptions as SetupIntentUpdateParamsPaymentMethodOptionsBlikMandateOptions,
         SetupIntentUpdateParamsPaymentMethodOptionsCard as SetupIntentUpdateParamsPaymentMethodOptionsCard,
         SetupIntentUpdateParamsPaymentMethodOptionsCardMandateOptions as SetupIntentUpdateParamsPaymentMethodOptionsCardMandateOptions,
+        SetupIntentUpdateParamsPaymentMethodOptionsCardNetworkToken as SetupIntentUpdateParamsPaymentMethodOptionsCardNetworkToken,
         SetupIntentUpdateParamsPaymentMethodOptionsCardPresent as SetupIntentUpdateParamsPaymentMethodOptionsCardPresent,
         SetupIntentUpdateParamsPaymentMethodOptionsCardThreeDSecure as SetupIntentUpdateParamsPaymentMethodOptionsCardThreeDSecure,
         SetupIntentUpdateParamsPaymentMethodOptionsCardThreeDSecureNetworkOptions as SetupIntentUpdateParamsPaymentMethodOptionsCardThreeDSecureNetworkOptions,
@@ -6079,6 +6116,8 @@ if TYPE_CHECKING:
         SetupIntentUpdateParamsPaymentMethodOptionsUsBankAccountFinancialConnectionsManualEntry as SetupIntentUpdateParamsPaymentMethodOptionsUsBankAccountFinancialConnectionsManualEntry,
         SetupIntentUpdateParamsPaymentMethodOptionsUsBankAccountMandateOptions as SetupIntentUpdateParamsPaymentMethodOptionsUsBankAccountMandateOptions,
         SetupIntentUpdateParamsPaymentMethodOptionsUsBankAccountNetworks as SetupIntentUpdateParamsPaymentMethodOptionsUsBankAccountNetworks,
+        SetupIntentUpdateParamsPaymentMethodOptionsVipps as SetupIntentUpdateParamsPaymentMethodOptionsVipps,
+        SetupIntentUpdateParamsPaymentMethodOptionsVippsMandateOptions as SetupIntentUpdateParamsPaymentMethodOptionsVippsMandateOptions,
         SetupIntentUpdateParamsSetupDetails as SetupIntentUpdateParamsSetupDetails,
         SetupIntentUpdateParamsSetupDetailsBenefit as SetupIntentUpdateParamsSetupDetailsBenefit,
         SetupIntentUpdateParamsSetupDetailsBenefitFrMealVoucher as SetupIntentUpdateParamsSetupDetailsBenefitFrMealVoucher,
@@ -7350,6 +7389,10 @@ _import_map = {
         "stripe.params._account_create_params",
         False,
     ),
+    "AccountCreateParamsCapabilitiesVippsPayments": (
+        "stripe.params._account_create_params",
+        False,
+    ),
     "AccountCreateParamsCapabilitiesWeroPayments": (
         "stripe.params._account_create_params",
         False,
@@ -7472,6 +7515,14 @@ _import_map = {
         False,
     ),
     "AccountCreateParamsDocumentsProofOfBusinessPresence": (
+        "stripe.params._account_create_params",
+        False,
+    ),
+    "AccountCreateParamsDocumentsProofOfRegistration": (
+        "stripe.params._account_create_params",
+        False,
+    ),
+    "AccountCreateParamsDocumentsProofOfRegistrationSigner": (
         "stripe.params._account_create_params",
         False,
     ),
@@ -8892,6 +8943,10 @@ _import_map = {
         False,
     ),
     "AccountUpdateParamsCapabilitiesUsBankTransferPayments": (
+        "stripe.params._account_update_params",
+        False,
+    ),
+    "AccountUpdateParamsCapabilitiesVippsPayments": (
         "stripe.params._account_update_params",
         False,
     ),
@@ -12838,6 +12893,22 @@ _import_map = {
         "stripe.params._invoice_rendering_template_create_params",
         False,
     ),
+    "InvoiceRenderingTemplateCreateParamsRenderingSettingsLineItems": (
+        "stripe.params._invoice_rendering_template_create_params",
+        False,
+    ),
+    "InvoiceRenderingTemplateCreateParamsRenderingSettingsLineItemsColumn": (
+        "stripe.params._invoice_rendering_template_create_params",
+        False,
+    ),
+    "InvoiceRenderingTemplateCreateParamsRenderingSettingsLineItemsColumnCustomPlainTextCel": (
+        "stripe.params._invoice_rendering_template_create_params",
+        False,
+    ),
+    "InvoiceRenderingTemplateCreateParamsRenderingSettingsLineItemsSummaryItem": (
+        "stripe.params._invoice_rendering_template_create_params",
+        False,
+    ),
     "InvoiceRenderingTemplateCreateParamsSummaryItemPolicy": (
         "stripe.params._invoice_rendering_template_create_params",
         False,
@@ -12871,6 +12942,22 @@ _import_map = {
         False,
     ),
     "InvoiceRenderingTemplateModifyParamsRenderingSettingsInvoicePdfBlockCustomPlainTextCel": (
+        "stripe.params._invoice_rendering_template_modify_params",
+        False,
+    ),
+    "InvoiceRenderingTemplateModifyParamsRenderingSettingsLineItems": (
+        "stripe.params._invoice_rendering_template_modify_params",
+        False,
+    ),
+    "InvoiceRenderingTemplateModifyParamsRenderingSettingsLineItemsColumn": (
+        "stripe.params._invoice_rendering_template_modify_params",
+        False,
+    ),
+    "InvoiceRenderingTemplateModifyParamsRenderingSettingsLineItemsColumnCustomPlainTextCel": (
+        "stripe.params._invoice_rendering_template_modify_params",
+        False,
+    ),
+    "InvoiceRenderingTemplateModifyParamsRenderingSettingsLineItemsSummaryItem": (
         "stripe.params._invoice_rendering_template_modify_params",
         False,
     ),
@@ -12911,6 +12998,22 @@ _import_map = {
         False,
     ),
     "InvoiceRenderingTemplateUpdateParamsRenderingSettingsInvoicePdfBlockCustomPlainTextCel": (
+        "stripe.params._invoice_rendering_template_update_params",
+        False,
+    ),
+    "InvoiceRenderingTemplateUpdateParamsRenderingSettingsLineItems": (
+        "stripe.params._invoice_rendering_template_update_params",
+        False,
+    ),
+    "InvoiceRenderingTemplateUpdateParamsRenderingSettingsLineItemsColumn": (
+        "stripe.params._invoice_rendering_template_update_params",
+        False,
+    ),
+    "InvoiceRenderingTemplateUpdateParamsRenderingSettingsLineItemsColumnCustomPlainTextCel": (
+        "stripe.params._invoice_rendering_template_update_params",
+        False,
+    ),
+    "InvoiceRenderingTemplateUpdateParamsRenderingSettingsLineItemsSummaryItem": (
         "stripe.params._invoice_rendering_template_update_params",
         False,
     ),
@@ -15607,6 +15710,10 @@ _import_map = {
         "stripe.params._payment_intent_confirm_params",
         False,
     ),
+    "PaymentIntentConfirmParamsPaymentMethodOptionsCardNetworkToken": (
+        "stripe.params._payment_intent_confirm_params",
+        False,
+    ),
     "PaymentIntentConfirmParamsPaymentMethodOptionsCardPaymentDetails": (
         "stripe.params._payment_intent_confirm_params",
         False,
@@ -16120,6 +16227,10 @@ _import_map = {
         False,
     ),
     "PaymentIntentConfirmParamsPaymentMethodOptionsVipps": (
+        "stripe.params._payment_intent_confirm_params",
+        False,
+    ),
+    "PaymentIntentConfirmParamsPaymentMethodOptionsVippsMandateOptions": (
         "stripe.params._payment_intent_confirm_params",
         False,
     ),
@@ -17031,6 +17142,10 @@ _import_map = {
         "stripe.params._payment_intent_create_params",
         False,
     ),
+    "PaymentIntentCreateParamsPaymentMethodOptionsCardNetworkToken": (
+        "stripe.params._payment_intent_create_params",
+        False,
+    ),
     "PaymentIntentCreateParamsPaymentMethodOptionsCardPaymentDetails": (
         "stripe.params._payment_intent_create_params",
         False,
@@ -17544,6 +17659,10 @@ _import_map = {
         False,
     ),
     "PaymentIntentCreateParamsPaymentMethodOptionsVipps": (
+        "stripe.params._payment_intent_create_params",
+        False,
+    ),
+    "PaymentIntentCreateParamsPaymentMethodOptionsVippsMandateOptions": (
         "stripe.params._payment_intent_create_params",
         False,
     ),
@@ -18655,6 +18774,10 @@ _import_map = {
         "stripe.params._payment_intent_modify_params",
         False,
     ),
+    "PaymentIntentModifyParamsPaymentMethodOptionsCardNetworkToken": (
+        "stripe.params._payment_intent_modify_params",
+        False,
+    ),
     "PaymentIntentModifyParamsPaymentMethodOptionsCardPaymentDetails": (
         "stripe.params._payment_intent_modify_params",
         False,
@@ -19168,6 +19291,10 @@ _import_map = {
         False,
     ),
     "PaymentIntentModifyParamsPaymentMethodOptionsVipps": (
+        "stripe.params._payment_intent_modify_params",
+        False,
+    ),
+    "PaymentIntentModifyParamsPaymentMethodOptionsVippsMandateOptions": (
         "stripe.params._payment_intent_modify_params",
         False,
     ),
@@ -20099,6 +20226,10 @@ _import_map = {
         "stripe.params._payment_intent_update_params",
         False,
     ),
+    "PaymentIntentUpdateParamsPaymentMethodOptionsCardNetworkToken": (
+        "stripe.params._payment_intent_update_params",
+        False,
+    ),
     "PaymentIntentUpdateParamsPaymentMethodOptionsCardPaymentDetails": (
         "stripe.params._payment_intent_update_params",
         False,
@@ -20612,6 +20743,10 @@ _import_map = {
         False,
     ),
     "PaymentIntentUpdateParamsPaymentMethodOptionsVipps": (
+        "stripe.params._payment_intent_update_params",
+        False,
+    ),
+    "PaymentIntentUpdateParamsPaymentMethodOptionsVippsMandateOptions": (
         "stripe.params._payment_intent_update_params",
         False,
     ),
@@ -23263,6 +23398,10 @@ _import_map = {
         "stripe.params._payment_method_create_params",
         False,
     ),
+    "PaymentMethodCreateParamsCardNetworkToken": (
+        "stripe.params._payment_method_create_params",
+        False,
+    ),
     "PaymentMethodCreateParamsCardNetworks": (
         "stripe.params._payment_method_create_params",
         False,
@@ -23575,6 +23714,10 @@ _import_map = {
         "stripe.params._payment_method_modify_params",
         False,
     ),
+    "PaymentMethodModifyParamsCardNetworkToken": (
+        "stripe.params._payment_method_modify_params",
+        False,
+    ),
     "PaymentMethodModifyParamsCardNetworks": (
         "stripe.params._payment_method_modify_params",
         False,
@@ -23604,6 +23747,10 @@ _import_map = {
         False,
     ),
     "PaymentMethodUpdateParamsCard": (
+        "stripe.params._payment_method_update_params",
+        False,
+    ),
+    "PaymentMethodUpdateParamsCardNetworkToken": (
         "stripe.params._payment_method_update_params",
         False,
     ),
@@ -25811,6 +25958,10 @@ _import_map = {
         "stripe.params._setup_intent_confirm_params",
         False,
     ),
+    "SetupIntentConfirmParamsPaymentMethodOptionsCardNetworkToken": (
+        "stripe.params._setup_intent_confirm_params",
+        False,
+    ),
     "SetupIntentConfirmParamsPaymentMethodOptionsCardPresent": (
         "stripe.params._setup_intent_confirm_params",
         False,
@@ -25912,6 +26063,14 @@ _import_map = {
         False,
     ),
     "SetupIntentConfirmParamsPaymentMethodOptionsUsBankAccountNetworks": (
+        "stripe.params._setup_intent_confirm_params",
+        False,
+    ),
+    "SetupIntentConfirmParamsPaymentMethodOptionsVipps": (
+        "stripe.params._setup_intent_confirm_params",
+        False,
+    ),
+    "SetupIntentConfirmParamsPaymentMethodOptionsVippsMandateOptions": (
         "stripe.params._setup_intent_confirm_params",
         False,
     ),
@@ -26331,6 +26490,10 @@ _import_map = {
         "stripe.params._setup_intent_create_params",
         False,
     ),
+    "SetupIntentCreateParamsPaymentMethodOptionsCardNetworkToken": (
+        "stripe.params._setup_intent_create_params",
+        False,
+    ),
     "SetupIntentCreateParamsPaymentMethodOptionsCardPresent": (
         "stripe.params._setup_intent_create_params",
         False,
@@ -26432,6 +26595,14 @@ _import_map = {
         False,
     ),
     "SetupIntentCreateParamsPaymentMethodOptionsUsBankAccountNetworks": (
+        "stripe.params._setup_intent_create_params",
+        False,
+    ),
+    "SetupIntentCreateParamsPaymentMethodOptionsVipps": (
+        "stripe.params._setup_intent_create_params",
+        False,
+    ),
+    "SetupIntentCreateParamsPaymentMethodOptionsVippsMandateOptions": (
         "stripe.params._setup_intent_create_params",
         False,
     ),
@@ -26843,6 +27014,10 @@ _import_map = {
         "stripe.params._setup_intent_modify_params",
         False,
     ),
+    "SetupIntentModifyParamsPaymentMethodOptionsCardNetworkToken": (
+        "stripe.params._setup_intent_modify_params",
+        False,
+    ),
     "SetupIntentModifyParamsPaymentMethodOptionsCardPresent": (
         "stripe.params._setup_intent_modify_params",
         False,
@@ -26944,6 +27119,14 @@ _import_map = {
         False,
     ),
     "SetupIntentModifyParamsPaymentMethodOptionsUsBankAccountNetworks": (
+        "stripe.params._setup_intent_modify_params",
+        False,
+    ),
+    "SetupIntentModifyParamsPaymentMethodOptionsVipps": (
+        "stripe.params._setup_intent_modify_params",
+        False,
+    ),
+    "SetupIntentModifyParamsPaymentMethodOptionsVippsMandateOptions": (
         "stripe.params._setup_intent_modify_params",
         False,
     ),
@@ -27343,6 +27526,10 @@ _import_map = {
         "stripe.params._setup_intent_update_params",
         False,
     ),
+    "SetupIntentUpdateParamsPaymentMethodOptionsCardNetworkToken": (
+        "stripe.params._setup_intent_update_params",
+        False,
+    ),
     "SetupIntentUpdateParamsPaymentMethodOptionsCardPresent": (
         "stripe.params._setup_intent_update_params",
         False,
@@ -27444,6 +27631,14 @@ _import_map = {
         False,
     ),
     "SetupIntentUpdateParamsPaymentMethodOptionsUsBankAccountNetworks": (
+        "stripe.params._setup_intent_update_params",
+        False,
+    ),
+    "SetupIntentUpdateParamsPaymentMethodOptionsVipps": (
+        "stripe.params._setup_intent_update_params",
+        False,
+    ),
+    "SetupIntentUpdateParamsPaymentMethodOptionsVippsMandateOptions": (
         "stripe.params._setup_intent_update_params",
         False,
     ),

@@ -76,6 +76,8 @@ if TYPE_CHECKING:
     from stripe.params.terminal._reader_timeout_input_collection_params import (
         ReaderTimeoutInputCollectionParams,
     )
+    from stripe.terminal._device_asset_version import DeviceAssetVersion
+    from stripe.terminal._device_deploy_group import DeviceDeployGroup
     from stripe.terminal._location import Location
 
 
@@ -143,6 +145,7 @@ class Reader(
                         "bank_account_unusable",
                         "bank_account_unverified",
                         "bank_account_verification_failed",
+                        "billing_cycle_anchor_invalid_timestamp",
                         "billing_invalid_mandate",
                         "bitcoin_upgrade_required",
                         "capability_not_active",
@@ -405,7 +408,7 @@ class Reader(
 
             Create a SetupIntent when you're ready to collect your customer's payment credentials.
             Don't maintain long-lived, unconfirmed SetupIntents because they might not be valid.
-            The SetupIntent transitions through multiple [statuses](https://docs.stripe.com/payments/intents#intent-statuses) as it guides
+            The SetupIntent transitions through multiple [statuses](https://docs.stripe.com/payments/paymentintents/lifecycle#lifecycle) as it guides
             you through the setup process.
 
             Successful SetupIntents result in payment credentials that are optimized for future payments.
@@ -647,11 +650,25 @@ class Reader(
                 """
                 Override showing a tipping selection screen on this transaction.
                 """
+                surcharge_notice: Optional[str]
+                """
+                Surcharge notice to be displayed to the cardholder on the reader screen.
+                """
                 tipping: Optional[Tipping]
                 """
                 Represents a per-transaction tipping configuration
                 """
                 _inner_class_types = {"tipping": Tipping}
+
+            class Surcharge(StripeObject):
+                maximum_amount: Optional[int]
+                """
+                The maximum surcharge amount allowed for this PaymentIntent. Not returned when surcharge validation is disabled.
+                """
+                status: Union[Literal["available", "unavailable"], str]
+                """
+                Whether a surcharge can be applied to this PaymentIntent.
+                """
 
             account: Optional[str]
             """
@@ -660,6 +677,10 @@ class Reader(
             collect_config: Optional[CollectConfig]
             """
             Represents a per-transaction override of a reader configuration
+            """
+            currency: Optional[str]
+            """
+            Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
             """
             payment_intent: ExpandableField["PaymentIntent"]
             """
@@ -673,14 +694,51 @@ class Reader(
 
             Related guides: [Payment Methods](https://docs.stripe.com/payments/payment-methods) and [More Payment Scenarios](https://docs.stripe.com/payments/more-payment-scenarios).
             """
-            _inner_class_types = {"collect_config": CollectConfig}
+            surcharge: Optional[Surcharge]
+            """
+            Represents a surcharge to be displayed on the reader
+            """
+            _inner_class_types = {
+                "collect_config": CollectConfig,
+                "surcharge": Surcharge,
+            }
 
         class ConfirmPaymentIntent(StripeObject):
             class ConfirmConfig(StripeObject):
+                class Surcharge(StripeObject):
+                    class Consent(StripeObject):
+                        collection: Union[Literal["disabled", "enabled"], str]
+                        """
+                        Surcharge amount to be used when confirming the PaymentIntent
+                        """
+                        notice: Optional[str]
+                        """
+                        The notice to display to the customer when collecting consent for surcharging.
+                        """
+
+                    amount: int
+                    """
+                    Surcharge amount to be used when confirming the PaymentIntent
+                    """
+                    consent: Optional[Consent]
+                    """
+                    The consent information for the surcharge.
+                    """
+                    _inner_class_types = {"consent": Consent}
+
+                amount_surcharge: Optional[int]
+                """
+                Surcharge amount to be used when confirming the PaymentIntent
+                """
                 return_url: Optional[str]
                 """
                 If the customer doesn't abandon authenticating the payment, they're redirected to this URL after completion.
                 """
+                surcharge: Optional[Surcharge]
+                """
+                Configure surcharge related parameters for the transaction.
+                """
+                _inner_class_types = {"surcharge": Surcharge}
 
             account: Optional[str]
             """
@@ -689,6 +747,10 @@ class Reader(
             confirm_config: Optional[ConfirmConfig]
             """
             Represents a per-transaction override of a reader configuration
+            """
+            currency: Optional[str]
+            """
+            Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
             """
             payment_intent: ExpandableField["PaymentIntent"]
             """
@@ -1027,6 +1089,46 @@ class Reader(
             "set_reader_display": SetReaderDisplay,
         }
 
+    class DeploymentDetails(StripeObject):
+        completion_status: Union[
+            Literal[
+                "deferred_battery_insufficient",
+                "deferred_user",
+                "failed_download",
+                "failed_install",
+                "failed_unknown",
+                "pending",
+                "served",
+                "success",
+            ],
+            str,
+        ]
+        """
+        The result of the update
+        """
+        latest_deploy_plan: str
+        """
+        The DeployPlan this reader most recently checked for updates against
+        """
+
+    class DeviceHealthDetail(StripeObject):
+        type: Union[Literal["unrecoverable_tamper"], str]
+        """
+        The type of condition affecting the reader's device health.
+        """
+
+    class Software(StripeObject):
+        device_asset_versions: Optional[
+            List[ExpandableField["DeviceAssetVersion"]]
+        ]
+        """
+        list of installed android apks on this reader
+        """
+        version: str
+        """
+        A description of software versions on this reader
+        """
+
     action: Optional[Action]
     """
     The most recent action performed by the reader.
@@ -1034,6 +1136,24 @@ class Reader(
     deleted: Optional[Literal[True]]
     """
     Always true for a deleted object
+    """
+    deployment_details: Optional[DeploymentDetails]
+    """
+    Details about the last deployment for this Reader.
+    """
+    device_deploy_group: Optional[ExpandableField["DeviceDeployGroup"]]
+    """
+    The DeviceDeployGroup which this reader belongs to.
+    """
+    device_health: Union[
+        Literal["needs_attention", "no_issues_detected", "unavailable"], str
+    ]
+    """
+    The reported device health of the reader. Device health is currently available only for smart readers. `needs_attention` indicates a reported security issue. Informational only, reports can originate from unauthenticated devices, so this field should not be used to block payments or money movement.
+    """
+    device_health_details: List[DeviceHealthDetail]
+    """
+    The reported conditions affecting the reader's device health. Empty when device health is unavailable or no conditions are reported. Informational only, reports can originate from unauthenticated devices, so this field should not be used to block payments or money movement.
     """
     device_sw_version: Optional[str]
     """
@@ -1085,6 +1205,10 @@ class Reader(
     """
     Custom label given to the reader for easier identification.
     """
+    last_reported_at: Optional[int]
+    """
+    The last time this reader reported to Stripe backend. Measured in seconds since the Unix epoch.
+    """
     last_seen_at: Optional[int]
     """
     The last time this reader reported to Stripe backend. Timestamp is measured in milliseconds since the Unix epoch. Unlike most other Stripe timestamp fields which use seconds, this field uses milliseconds.
@@ -1108,6 +1232,10 @@ class Reader(
     serial_number: str
     """
     Serial number of the reader.
+    """
+    software: Optional[Software]
+    """
+    A description of software versions on this reader.
     """
     status: Optional[Union[Literal["offline", "online"], str]]
     """
@@ -3045,7 +3173,12 @@ class Reader(
     def test_helpers(self):
         return self.TestHelpers(self)
 
-    _inner_class_types = {"action": Action}
+    _inner_class_types = {
+        "action": Action,
+        "deployment_details": DeploymentDetails,
+        "device_health_details": DeviceHealthDetail,
+        "software": Software,
+    }
 
 
 Reader.TestHelpers._resource_cls = Reader

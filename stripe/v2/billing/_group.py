@@ -534,7 +534,7 @@ class Group(StripeObject):
     """
     Set of key-value pairs that you can attach to an object for storing additional structured information.
     """
-    next_billing_date: str
+    next_billing_date: Optional[str]
     """
     The date when the billing group will next create a consolidated invoice.
     """

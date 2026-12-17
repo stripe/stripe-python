@@ -88,7 +88,7 @@ class BalanceSettings(
             """
             schedule: Optional[Schedule]
             """
-            Details on when funds from charges are available, and when they are paid out to an external account. See our [Setting Bank and Debit Card Payouts](https://docs.stripe.com/connect/bank-transfers#payout-information) documentation for details.
+            Details on when funds from charges are available, and when they are paid out to an external account. For details, see [Manage payout schedule](https://docs.stripe.com/connect/manage-payout-schedule).
             """
             statement_descriptor: Optional[str]
             """

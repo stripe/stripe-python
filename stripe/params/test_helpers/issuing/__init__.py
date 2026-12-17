@@ -6,6 +6,7 @@ from typing_extensions import TYPE_CHECKING
 if TYPE_CHECKING:
     from stripe.params.test_helpers.issuing._authorization_capture_params import (
         AuthorizationCaptureParams as AuthorizationCaptureParams,
+        AuthorizationCaptureParamsAtmData as AuthorizationCaptureParamsAtmData,
         AuthorizationCaptureParamsNetworkData as AuthorizationCaptureParamsNetworkData,
         AuthorizationCaptureParamsPurchaseDetails as AuthorizationCaptureParamsPurchaseDetails,
         AuthorizationCaptureParamsPurchaseDetailsFleet as AuthorizationCaptureParamsPurchaseDetailsFleet,
@@ -110,6 +111,7 @@ if TYPE_CHECKING:
     )
     from stripe.params.test_helpers.issuing._transaction_create_force_capture_params import (
         TransactionCreateForceCaptureParams as TransactionCreateForceCaptureParams,
+        TransactionCreateForceCaptureParamsAtmData as TransactionCreateForceCaptureParamsAtmData,
         TransactionCreateForceCaptureParamsMerchantData as TransactionCreateForceCaptureParamsMerchantData,
         TransactionCreateForceCaptureParamsNetworkData as TransactionCreateForceCaptureParamsNetworkData,
         TransactionCreateForceCaptureParamsPurchaseDetails as TransactionCreateForceCaptureParamsPurchaseDetails,
@@ -128,6 +130,7 @@ if TYPE_CHECKING:
     )
     from stripe.params.test_helpers.issuing._transaction_create_unlinked_refund_params import (
         TransactionCreateUnlinkedRefundParams as TransactionCreateUnlinkedRefundParams,
+        TransactionCreateUnlinkedRefundParamsAtmData as TransactionCreateUnlinkedRefundParamsAtmData,
         TransactionCreateUnlinkedRefundParamsMerchantData as TransactionCreateUnlinkedRefundParamsMerchantData,
         TransactionCreateUnlinkedRefundParamsPurchaseDetails as TransactionCreateUnlinkedRefundParamsPurchaseDetails,
         TransactionCreateUnlinkedRefundParamsPurchaseDetailsFleet as TransactionCreateUnlinkedRefundParamsPurchaseDetailsFleet,
@@ -144,11 +147,16 @@ if TYPE_CHECKING:
     )
     from stripe.params.test_helpers.issuing._transaction_refund_params import (
         TransactionRefundParams as TransactionRefundParams,
+        TransactionRefundParamsAtmData as TransactionRefundParamsAtmData,
     )
 
 # name -> (import_target, is_submodule)
 _import_map = {
     "AuthorizationCaptureParams": (
+        "stripe.params.test_helpers.issuing._authorization_capture_params",
+        False,
+    ),
+    "AuthorizationCaptureParamsAtmData": (
         "stripe.params.test_helpers.issuing._authorization_capture_params",
         False,
     ),
@@ -408,6 +416,10 @@ _import_map = {
         "stripe.params.test_helpers.issuing._transaction_create_force_capture_params",
         False,
     ),
+    "TransactionCreateForceCaptureParamsAtmData": (
+        "stripe.params.test_helpers.issuing._transaction_create_force_capture_params",
+        False,
+    ),
     "TransactionCreateForceCaptureParamsMerchantData": (
         "stripe.params.test_helpers.issuing._transaction_create_force_capture_params",
         False,
@@ -472,6 +484,10 @@ _import_map = {
         "stripe.params.test_helpers.issuing._transaction_create_unlinked_refund_params",
         False,
     ),
+    "TransactionCreateUnlinkedRefundParamsAtmData": (
+        "stripe.params.test_helpers.issuing._transaction_create_unlinked_refund_params",
+        False,
+    ),
     "TransactionCreateUnlinkedRefundParamsMerchantData": (
         "stripe.params.test_helpers.issuing._transaction_create_unlinked_refund_params",
         False,
@@ -525,6 +541,10 @@ _import_map = {
         False,
     ),
     "TransactionRefundParams": (
+        "stripe.params.test_helpers.issuing._transaction_refund_params",
+        False,
+    ),
+    "TransactionRefundParamsAtmData": (
         "stripe.params.test_helpers.issuing._transaction_refund_params",
         False,
     ),

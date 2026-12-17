@@ -1,8 +1,6 @@
 # -*- coding: utf-8 -*-
 # File generated from our OpenAPI spec
-from decimal import Decimal
 from stripe._stripe_object import StripeObject, UntypedStripeObject
-from stripe.v2._amount import Amount
 from typing import ClassVar, List, Optional, Union
 from typing_extensions import Literal, TYPE_CHECKING
 
@@ -12,7 +10,14 @@ if TYPE_CHECKING:
 
 class Contract(StripeObject):
     """
-    Contract resource representing a comprehensive sales agreement.
+    A contract is a sales agreement between you and a customer. It records what the customer buys, the price they agreed
+    to pay, and how long the agreement lasts.
+    You describe the agreement with terms. Each term is one part of the deal. For example, a recurring price term can
+    bill 50 seats at $20 per seat each month, a scheduled fee term can bill a $5,000 setup fee in two payments, and a
+    pricing override term can give 20% off the seats for the first three months.
+    A contract starts in `draft` status, where you can review and change it without billing the customer. When you
+    activate it, the status changes to `active` and billing starts. The contract becomes `ended` when nothing is left to
+    bill, or `canceled` if you cancel it first.
     """
 
     OBJECT_NAME: ClassVar[Literal["v2.billing.contract"]] = (
@@ -22,492 +27,145 @@ class Contract(StripeObject):
     class BillingCycleAnchor(StripeObject):
         timestamp: str
         """
-        The billing cycle anchor as a UTC timestamp.
+        The anchor time. Recurring prices bill at this time of day, on the same day of each interval. For example, a monthly
+        price with an anchor on the 15th bills on the 15th of each month.
         """
 
     class BillingSettings(StripeObject):
-        class BillSettingsDetails(StripeObject):
-            class Calculation(StripeObject):
-                class Tax(StripeObject):
-                    type: Literal["automatic", "manual"]
-                    """
-                    The type of tax calculation.
-                    """
-
-                tax: Optional[Tax]
-                """
-                Tax calculation settings.
-                """
-                _inner_class_types = {"tax": Tax}
-
-            class Invoice(StripeObject):
-                class TimeUntilDue(StripeObject):
-                    interval: Literal["day", "month", "week", "year"]
-                    """
-                    The interval unit.
-                    """
-                    interval_count: int
-                    """
-                    The number of intervals.
-                    """
-
-                time_until_due: Optional[TimeUntilDue]
-                """
-                The number of time units before the invoice is past due.
-                """
-                _inner_class_types = {"time_until_due": TimeUntilDue}
-
-            calculation: Optional[Calculation]
+        class InvoiceTimeUntilDue(StripeObject):
+            interval: Literal["day", "month", "week", "year"]
             """
-            Calculation settings.
+            The unit of time: `day`, `week`, `month`, or `year`.
             """
-            invoice: Optional[Invoice]
+            interval_count: int
             """
-            Invoice settings.
-            """
-            _inner_class_types = {
-                "calculation": Calculation,
-                "invoice": Invoice,
-            }
-
-        class BillingProfileDetails(StripeObject):
-            customer: str
-            """
-            The customer who pays for the contract invoice.
-            """
-            default_payment_method: Optional[str]
-            """
-            The default payment method for the contract.
+            The number of units. For example, `30` with an `interval` of `day` is 30 days.
             """
 
-        class CollectionSettingsDetails(StripeObject):
-            collection_method: Literal["charge_automatically", "send_invoice"]
+        class Tax(StripeObject):
+            type: Literal["automatic", "manual", "off"]
             """
-            The collection method.
-            """
-            payment_method_configuration: Optional[str]
-            """
-            The payment method configuration.
+            How Stripe calculates tax. With `automatic`, Stripe Tax calculates tax automatically based on the customer's
+            information.
             """
 
-        bill_settings_details: Optional[BillSettingsDetails]
+        collection_method: Literal["charge_automatically", "send_invoice"]
         """
-        The bill settings details configures invoice and tax settings for the contract.
+        How Stripe collects payment. With `charge_automatically`, Stripe charges the customer's payment method. With
+        `send_invoice`, Stripe emails the invoice and the customer pays it by the due date.
         """
-        billing_profile_details: BillingProfileDetails
+        default_payment_method: Optional[str]
         """
-        The billing profile details configures who is charged for the contract.
+        The ID of the payment method that Stripe charges for the contract's invoices, for example `pm_123`. This is the
+        contract's own payment method, or the customer's default payment method if the contract doesn't set one. Empty if
+        neither is set.
         """
-        collection_settings_details: CollectionSettingsDetails
+        invoice_time_until_due: Optional[InvoiceTimeUntilDue]
         """
-        The collection settings details configures how payments are collected on the contract.
+        How long the customer has to pay an invoice before it's past due. For example, `{interval: "day", interval_count:
+        30}` gives the customer 30 days. Applies when `collection_method` is `send_invoice`.
+        """
+        payment_method_configuration: Optional[str]
+        """
+        The ID of the payment method configuration that controls which payment methods the customer can use to pay
+        invoices, for example `pmc_123`. This is the contract's own configuration, or the one that the contract inherits
+        from the customer or your account.
+        """
+        tax: Optional[Tax]
+        """
+        How Stripe calculates tax on the contract's invoices.
         """
         _inner_class_types = {
-            "bill_settings_details": BillSettingsDetails,
-            "billing_profile_details": BillingProfileDetails,
-            "collection_settings_details": CollectionSettingsDetails,
+            "invoice_time_until_due": InvoiceTimeUntilDue,
+            "tax": Tax,
         }
 
     class CollectionStatusTransitions(StripeObject):
         blocked_at: Optional[str]
         """
-        The timestamp when the contract's collection status transitioned to blocked.
+        Time at which `collection_status` last changed to `blocked`, meaning that Stripe couldn't finalize an invoice, so
+        payment collection required a manual action.
         """
         current_at: Optional[str]
         """
-        The timestamp when the contract's collection status transitioned to current.
+        Time at which `collection_status` last changed to `current`, meaning that the customer paid all invoices that were
+        due.
         """
         past_due_at: Optional[str]
         """
-        The timestamp when the contract's collection status transitioned to past due.
+        Time at which `collection_status` last changed to `past_due`, meaning that an invoice remained unpaid after a
+        failed payment attempt or after its due date.
         """
         unpaid_at: Optional[str]
         """
-        The timestamp when the contract's collection status transitioned to unpaid.
+        Time at which `collection_status` last changed to `unpaid`, meaning that all attempts to collect an invoice failed.
         """
-
-    class OneTimeFees(StripeObject):
-        class Data(StripeObject):
-            class BillAt(StripeObject):
-                timestamp: str
-                """
-                The timestamp at which the fee will be billed.
-                """
-
-            amount: Amount
-            """
-            The amount billed for this fee.
-            """
-            bill_at: BillAt
-            """
-            When this fee will be billed. Always contains a concrete timestamp.
-            """
-            id: str
-            """
-            The id of the one-time fee.
-            """
-            lookup_key: Optional[str]
-            """
-            The user-provided lookup key.
-            """
-            metadata: Optional[UntypedStripeObject[str]]
-            """
-            Set of key-value pairs.
-            """
-            product: str
-            """
-            The id of the product for this fee.
-            """
-            _inner_class_types = {"bill_at": BillAt}
-
-        data: List[Data]
-        """
-        The one-time fees for this page.
-        """
-        _inner_class_types = {"data": Data}
-
-    class PricingLines(StripeObject):
-        class Data(StripeObject):
-            class EndsAt(StripeObject):
-                timestamp: str
-                """
-                The timestamp when the item ends.
-                """
-
-            class Pricing(StripeObject):
-                class PriceDetails(StripeObject):
-                    class PricingOverrides(StripeObject):
-                        class Data(StripeObject):
-                            class EndsAt(StripeObject):
-                                timestamp: str
-                                """
-                                The timestamp when the item ends.
-                                """
-
-                            class OverwritePrice(StripeObject):
-                                class Tier(StripeObject):
-                                    flat_amount: Optional[str]
-                                    """
-                                    Price for the entire tier, represented as a decimal string in minor currency units.
-                                    """
-                                    flat_amount_decimal: Optional[Decimal]
-                                    """
-                                    Price for the entire tier in minor currency units.
-                                    """
-                                    unit_amount: Optional[str]
-                                    """
-                                    Per-unit price for units included in this tier, represented as a decimal string in minor currency units.
-                                    """
-                                    unit_amount_decimal: Optional[Decimal]
-                                    """
-                                    Per-unit price for units included in this tier in minor currency units.
-                                    """
-                                    up_to: Optional[int]
-                                    """
-                                    Up to and including this whole-number quantity is contained in the tier. If omitted, the tier has no upper bound.
-                                    """
-                                    up_to_decimal: Optional[Decimal]
-                                    """
-                                    Up to and including this quantity will be contained in the tier.
-                                    """
-                                    up_to_inf: Optional[Literal["inf"]]
-                                    """
-                                    No upper bound to this tier.
-                                    """
-                                    _field_encodings = {
-                                        "flat_amount_decimal": "decimal_string",
-                                        "unit_amount_decimal": "decimal_string",
-                                        "up_to": "int64_string",
-                                        "up_to_decimal": "decimal_string",
-                                    }
-
-                                billing_scheme: Optional[
-                                    Literal["per_unit", "tiered"]
-                                ]
-                                """
-                                Defines whether the price override is billed per unit or by tiers.
-                                """
-                                tiering_mode: Optional[
-                                    Literal["graduated", "volume"]
-                                ]
-                                """
-                                Defines whether the tiered price should be graduated or volume-based.
-                                """
-                                tiers: Optional[List[Tier]]
-                                """
-                                Each element represents a pricing tier.
-                                """
-                                tiers_mode: Optional[
-                                    Literal["graduated", "volume"]
-                                ]
-                                """
-                                Defines whether the tiered price should be graduated or volume-based.
-                                """
-                                unit_amount: Optional[str]
-                                """
-                                The per-unit amount to be charged, represented as a decimal string in minor currency units.
-                                """
-                                _inner_class_types = {"tiers": Tier}
-
-                            class StartsAt(StripeObject):
-                                timestamp: str
-                                """
-                                The timestamp when the item starts.
-                                """
-
-                            ends_at: Optional[EndsAt]
-                            """
-                            Timestamp when this override ends.
-                            """
-                            id: str
-                            """
-                            The ID of the pricing override.
-                            """
-                            lookup_key: Optional[str]
-                            """
-                            The user-provided lookup key for this override.
-                            """
-                            metadata: Optional[UntypedStripeObject[str]]
-                            """
-                            Set of key-value pairs.
-                            """
-                            overwrite_price: Optional[OverwritePrice]
-                            """
-                            Details for an overwrite_price override.
-                            """
-                            priority: int
-                            """
-                            The priority of this override relative to others. Lower number = higher priority.
-                            """
-                            starts_at: StartsAt
-                            """
-                            Timestamp when this override starts.
-                            """
-                            type: Union[Literal["overwrite_price"], str]
-                            """
-                            The type of override.
-                            """
-                            _inner_class_types = {
-                                "ends_at": EndsAt,
-                                "overwrite_price": OverwritePrice,
-                                "starts_at": StartsAt,
-                            }
-
-                        data: List[Data]
-                        """
-                        The pricing line overrides.
-                        """
-                        _inner_class_types = {"data": Data}
-
-                    current_quantity: Decimal
-                    """
-                    The current quantity on this pricing line.
-                    """
-                    price: str
-                    """
-                    The ID of the V1 price.
-                    """
-                    pricing_overrides: Optional[PricingOverrides]
-                    """
-                    The overwrite_price overrides embedded directly on this pricing line.
-                    """
-                    _inner_class_types = {
-                        "pricing_overrides": PricingOverrides
-                    }
-                    _field_encodings = {"current_quantity": "decimal_string"}
-
-                price_details: Optional[PriceDetails]
-                """
-                V1 price details. Present when `type` is `price`.
-                """
-                type: Union[Literal["price"], str]
-                """
-                The type of pricing.
-                """
-                _inner_class_types = {"price_details": PriceDetails}
-
-            class StartsAt(StripeObject):
-                timestamp: str
-                """
-                The timestamp when the item starts.
-                """
-
-            ends_at: Optional[EndsAt]
-            """
-            Timestamp when the pricing line ends.
-            """
-            id: str
-            """
-            The id of the pricing line.
-            """
-            lookup_key: Optional[str]
-            """
-            The user-provided lookup key for the pricing line.
-            """
-            metadata: Optional[UntypedStripeObject[str]]
-            """
-            Set of key-value pairs.
-            """
-            pricing: Pricing
-            """
-            The pricing configuration for the pricing line.
-            """
-            starts_at: StartsAt
-            """
-            Timestamp when the pricing line starts.
-            """
-            _inner_class_types = {
-                "ends_at": EndsAt,
-                "pricing": Pricing,
-                "starts_at": StartsAt,
-            }
-
-        data: List[Data]
-        """
-        The pricing lines for this page.
-        """
-        _inner_class_types = {"data": Data}
-
-    class PricingOverrides(StripeObject):
-        class Data(StripeObject):
-            class EndsAt(StripeObject):
-                timestamp: str
-                """
-                The timestamp when the item ends.
-                """
-
-            class MultiplyPricing(StripeObject):
-                class Criterion(StripeObject):
-                    pricing_line_ids: Optional[List[str]]
-                    """
-                    Filter by pricing line IDs.
-                    """
-                    pricing_line_lookup_keys: Optional[List[str]]
-                    """
-                    Filter by pricing line lookup keys.
-                    """
-                    type: Union[Literal["exclude", "include"], str]
-                    """
-                    Whether to include or exclude items matching these criteria.
-                    """
-
-                criteria: List[Criterion]
-                """
-                Criteria determining which rates the multiply_pricing override applies to.
-                """
-                factor: str
-                """
-                The multiply_pricing factor, represented as a decimal string. e.g. "0.8" for a 20% reduction.
-                """
-                _inner_class_types = {"criteria": Criterion}
-
-            class StartsAt(StripeObject):
-                timestamp: str
-                """
-                The timestamp when the item starts.
-                """
-
-            ends_at: Optional[EndsAt]
-            """
-            Resolved timestamp when the pricing override ends.
-            """
-            id: str
-            """
-            The ID of the pricing override.
-            """
-            lookup_key: Optional[str]
-            """
-            The user-provided lookup key for the pricing override.
-            """
-            metadata: Optional[UntypedStripeObject[str]]
-            """
-            Set of key-value pairs.
-            """
-            multiply_pricing: Optional[MultiplyPricing]
-            """
-            Details for a multiply_pricing override.
-            """
-            priority: int
-            """
-            The priority of this override relative to others. Lower number = higher priority.
-            """
-            starts_at: StartsAt
-            """
-            Resolved timestamp when the pricing override starts.
-            """
-            type: Union[Literal["multiply_pricing"], str]
-            """
-            The type of pricing override.
-            """
-            _inner_class_types = {
-                "ends_at": EndsAt,
-                "multiply_pricing": MultiplyPricing,
-                "starts_at": StartsAt,
-            }
-
-        data: List[Data]
-        """
-        The pricing overrides for this page.
-        """
-        _inner_class_types = {"data": Data}
 
     class StatusTransitions(StripeObject):
         activated_at: Optional[str]
         """
-        The timestamp when the contract was activated.
+        Time at which the contract was activated and started billing. Empty while the contract is a `draft`.
         """
         canceled_at: Optional[str]
         """
-        The timestamp when the contract was canceled.
+        Time at which the contract was canceled. Empty if the contract isn't canceled.
         """
         ended_at: Optional[str]
         """
-        The timestamp when the contract ended.
+        Time at which the contract ended because nothing was left to bill. Empty if the contract hasn't ended.
         """
 
     class Terms(StripeObject):
         data: List["ContractTerm"]
         """
-        All terms in display order.
+        The terms.
+        """
+        has_more: bool
+        """
+        Whether the contract has more terms than this list includes. Use the List contract terms API to get more terms.
         """
 
     billing_cycle_anchor: Optional[BillingCycleAnchor]
     """
-    The billing cycle anchor.
+    The reference time that sets the billing times of the contract's recurring prices. For example, a monthly price with
+    an anchor on the 15th bills on the 15th of each month. If this is empty, each recurring price term anchors to its
+    own start time.
     """
     billing_settings: Optional[BillingSettings]
     """
-    The billing settings.
+    How Stripe creates and collects the contract's invoices, such as the payment method and the tax settings.
     """
     collection_status: Union[
         Literal["blocked", "current", "past_due", "unpaid"], str
     ]
     """
-    The collection status of the contract that indicates whether there are any outstanding invoices for the contract.
+    Whether the customer is up to date with payments for the contract's invoices.
     """
     collection_status_transitions: CollectionStatusTransitions
     """
-    Historical timestamps of when the contract's collection status transitioned into each status.
+    The times at which `collection_status` last changed to each value.
     """
     contract_number: str
     """
-    A unique user-provided contract number e.g. C-2026-0001.
+    Your own reference number for the contract, for example `C-2026-0001`. It's unique among your `draft` and `active`
+    contracts.
     """
     created: str
     """
-    Timestamp of when the contract was created.
+    Time at which the contract was created.
     """
     currency: str
     """
-    The currency.
+    Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase, for example
+    `usd`. All prices and amounts on the contract use this currency.
     """
     customer: str
     """
-    The customer id.
+    The ID of the contract's customer, for example `cus_123`.
     """
     id: str
     """
-    The contract id.
+    Unique identifier for the contract, for example `cntrct_123`.
     """
     livemode: bool
     """
@@ -515,43 +173,35 @@ class Contract(StripeObject):
     """
     metadata: Optional[UntypedStripeObject[str]]
     """
-    Set of key-value pairs.
+    Set of [key-value pairs](https://docs.stripe.com/docs/api/metadata) that you can attach to an object.
     """
     object: Literal["v2.billing.contract"]
     """
     String representing the object's type. Objects of the same type share the same value of the object field.
     """
-    one_time_fees: Optional[OneTimeFees]
-    """
-    The one-time fees. Only populated when `one_time_fees` is passed in the `include` parameter.
-    """
-    pricing_lines: Optional[PricingLines]
-    """
-    The pricing lines. Only populated when `pricing_lines` is passed in the `include` parameter.
-    """
-    pricing_overrides: Optional[PricingOverrides]
-    """
-    The pricing overrides. Only populated when `pricing_overrides` is passed in the `include` parameter.
-    """
     status: Union[Literal["active", "canceled", "draft", "ended"], str]
     """
-    The current status of the contract.
+    The lifecycle status of the contract: `draft`, `active`, `ended`, or `canceled`. Stripe bills the customer only
+    while the contract is `active`.
     """
     status_transitions: Optional[StatusTransitions]
     """
-    Historical timestamps of when the contract transitioned into each status.
+    The times at which the contract changed status, for example when it was activated.
     """
     terms: Optional[Terms]
     """
-    All terms in display order. Only populated when `terms` is included.
+    The terms of the contract. Each term is one part of the agreement, such as a recurring price or a pricing override.
+    Present only when you include `terms` in the `include` parameter. If the contract has more terms than the response
+    contains, use the List contract terms endpoint to get all terms.
+    """
+    test_clock: Optional[str]
+    """
+    The test clock this contract's customer is attached to, if any.
     """
     _inner_class_types = {
         "billing_cycle_anchor": BillingCycleAnchor,
         "billing_settings": BillingSettings,
         "collection_status_transitions": CollectionStatusTransitions,
-        "one_time_fees": OneTimeFees,
-        "pricing_lines": PricingLines,
-        "pricing_overrides": PricingOverrides,
         "status_transitions": StatusTransitions,
         "terms": Terms,
     }

@@ -6,19 +6,9 @@ from typing_extensions import Literal, NotRequired, TypedDict
 
 class ContractActivateParams(TypedDict):
     include: NotRequired[
-        List[
-            Union[
-                Literal[
-                    "billing_settings",
-                    "one_time_fees",
-                    "pricing_lines",
-                    "pricing_overrides",
-                    "terms",
-                ],
-                str,
-            ]
-        ]
+        List[Union[Literal["billing_settings", "terms"], str]]
     ]
     """
-    Additional fields to include in the response.
+    Extra data to add to the response. The response doesn't contain the contract's terms or billing settings unless you
+    include them. For example, pass `include: ["terms"]` to get the terms.
     """

@@ -50,7 +50,7 @@ class CustomerPaymentToken(StripeObject):
     class UsBankAccount(StripeObject):
         account_type: Optional[Union[Literal["checking", "savings"], str]]
         """
-        Account type: `checkings` or `savings`.
+        Account type: `checking` or `savings`.
         """
         bank_name: Optional[str]
         """

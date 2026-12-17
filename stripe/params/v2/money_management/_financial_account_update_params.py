@@ -19,7 +19,8 @@ class FinancialAccountUpdateParams(TypedDict):
         "FinancialAccountUpdateParamsForwardingSettings"
     ]
     """
-    Forwarding settings for a closed FinancialAccount. Post-close forwarding updates are not yet implemented.
+    Forwarding settings to update after the FinancialAccount is closed.
+    Settings omitted from the request retain their current values.
     """
     metadata: NotRequired[
         "Dict[str, Optional[str]]|UntypedStripeObject[Optional[str]]"

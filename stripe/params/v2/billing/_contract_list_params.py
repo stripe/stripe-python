@@ -7,26 +7,16 @@ from typing_extensions import Literal, NotRequired, TypedDict
 class ContractListParams(TypedDict):
     customer: NotRequired[str]
     """
-    Filter by customer id.
+    Only return contracts for this customer, for example `cus_123`.
     """
     include: NotRequired[
-        List[
-            Union[
-                Literal[
-                    "billing_settings",
-                    "one_time_fees",
-                    "pricing_lines",
-                    "pricing_overrides",
-                    "terms",
-                ],
-                str,
-            ]
-        ]
+        List[Union[Literal["billing_settings", "terms"], str]]
     ]
     """
-    Additional fields to include in the response.
+    Extra data to add to the response. The response doesn't contain the contract's terms or billing settings unless you
+    include them. For example, pass `include: ["terms"]` to get the terms.
     """
     limit: NotRequired[int]
     """
-    The limit for the number of results per page.
+    The maximum number of contracts to return on one page.
     """

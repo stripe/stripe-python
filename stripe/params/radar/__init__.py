@@ -93,6 +93,8 @@ if TYPE_CHECKING:
         PaymentEvaluationCreateParamsPaymentDetailsPaymentMethodDetailsBillingDetails as PaymentEvaluationCreateParamsPaymentDetailsPaymentMethodDetailsBillingDetails,
         PaymentEvaluationCreateParamsPaymentDetailsPaymentMethodDetailsBillingDetailsAddress as PaymentEvaluationCreateParamsPaymentDetailsPaymentMethodDetailsBillingDetailsAddress,
         PaymentEvaluationCreateParamsPaymentDetailsPaymentMethodDetailsCard as PaymentEvaluationCreateParamsPaymentDetailsPaymentMethodDetailsCard,
+        PaymentEvaluationCreateParamsPaymentDetailsPaymentMethodDetailsCashapp as PaymentEvaluationCreateParamsPaymentDetailsPaymentMethodDetailsCashapp,
+        PaymentEvaluationCreateParamsPaymentDetailsPaymentMethodDetailsPaypal as PaymentEvaluationCreateParamsPaymentDetailsPaymentMethodDetailsPaypal,
         PaymentEvaluationCreateParamsPaymentDetailsShippingDetails as PaymentEvaluationCreateParamsPaymentDetailsShippingDetails,
         PaymentEvaluationCreateParamsPaymentDetailsShippingDetailsAddress as PaymentEvaluationCreateParamsPaymentDetailsShippingDetailsAddress,
     )
@@ -384,6 +386,14 @@ _import_map = {
         False,
     ),
     "PaymentEvaluationCreateParamsPaymentDetailsPaymentMethodDetailsCard": (
+        "stripe.params.radar._payment_evaluation_create_params",
+        False,
+    ),
+    "PaymentEvaluationCreateParamsPaymentDetailsPaymentMethodDetailsCashapp": (
+        "stripe.params.radar._payment_evaluation_create_params",
+        False,
+    ),
+    "PaymentEvaluationCreateParamsPaymentDetailsPaymentMethodDetailsPaypal": (
         "stripe.params.radar._payment_evaluation_create_params",
         False,
     ),

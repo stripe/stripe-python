@@ -83,6 +83,10 @@ class InboundTransfer(StripeObject):
             """
             Open Enum. The return reason for the failed InboundTransfer.
             """
+            return_code: Optional[str]
+            """
+            The return code reported by the bank, such as `R01`.
+            """
 
         class BankDebitProcessing(StripeObject):
             pass
@@ -91,6 +95,10 @@ class InboundTransfer(StripeObject):
             pass
 
         class BankDebitReturned(StripeObject):
+            return_code: Optional[str]
+            """
+            The return code reported by the bank, such as `R02`.
+            """
             return_reason: Union[
                 Literal[
                     "bank_account_closed",
@@ -196,10 +204,6 @@ class InboundTransfer(StripeObject):
     object: Literal["v2.money_management.inbound_transfer"]
     """
     String representing the object's type. Objects of the same type share the same value of the object field.
-    """
-    receipt_url: Optional[str]
-    """
-    A hosted transaction receipt URL that is provided when money movement is considered regulated under Stripe's money transmission licenses.
     """
     statement_descriptor: Optional[str]
     """

@@ -27,7 +27,7 @@ class PriceService(StripeService):
         options: Optional["RequestOptions"] = None,
     ) -> "ListObject[Price]":
         """
-        Returns a list of your active prices, excluding [inline prices](https://docs.stripe.com/docs/products-prices/pricing-models#inline-pricing). For the list of inactive prices, set active to false.
+        Returns a list of your active prices, excluding [inline prices](https://docs.stripe.com/docs/products-prices/how-products-and-prices-work#inline-pricing). For the list of inactive prices, set active to false.
         """
         return cast(
             "ListObject[Price]",
@@ -46,7 +46,7 @@ class PriceService(StripeService):
         options: Optional["RequestOptions"] = None,
     ) -> "ListObject[Price]":
         """
-        Returns a list of your active prices, excluding [inline prices](https://docs.stripe.com/docs/products-prices/pricing-models#inline-pricing). For the list of inactive prices, set active to false.
+        Returns a list of your active prices, excluding [inline prices](https://docs.stripe.com/docs/products-prices/how-products-and-prices-work#inline-pricing). For the list of inactive prices, set active to false.
         """
         return cast(
             "ListObject[Price]",

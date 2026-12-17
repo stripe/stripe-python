@@ -45,7 +45,7 @@ class PaymentEvaluationCreateParams(RequestOptions):
         ]
     ]
     """
-    The signals to return in the Payment Evaluation response. Must include `fraudulent_payment`. If omitted for a tokenized card payment, the default signals are `fraudulent_payment`, `fraudulent_dispute`, and `early_fraud_warning`.
+    The signals to return in the Payment Evaluation response. Must include `fraudulent_payment`. If omitted, defaults to requesting only `fraudulent_payment`.
     """
 
 
@@ -234,9 +234,25 @@ class PaymentEvaluationCreateParamsPaymentDetailsPaymentMethodDetails(
     """
     Masked/raw PAN card details to use as an alternative to a payment_method token.
     """
+    cashapp: NotRequired[
+        "PaymentEvaluationCreateParamsPaymentDetailsPaymentMethodDetailsCashapp"
+    ]
+    """
+    Inline Cash App Pay details.
+    """
     payment_method: str
     """
     ID of the payment method used in this payment evaluation.
+    """
+    paypal: NotRequired[
+        "PaymentEvaluationCreateParamsPaymentDetailsPaymentMethodDetailsPaypal"
+    ]
+    """
+    Inline PayPal details.
+    """
+    type: NotRequired["Literal['card', 'cashapp', 'paypal']|str"]
+    """
+    Type of the inline payment method details. Required when `payment_method` is omitted.
     """
 
 
@@ -318,6 +334,40 @@ class PaymentEvaluationCreateParamsPaymentDetailsPaymentMethodDetailsCard(
     number: NotRequired[str]
     """
     The card number, as a string without any separators.
+    """
+
+
+class PaymentEvaluationCreateParamsPaymentDetailsPaymentMethodDetailsCashapp(
+    TypedDict,
+):
+    buyer_id: str
+    """
+    A unique and immutable identifier assigned by Cash App to every buyer.
+    """
+    cashtag: NotRequired[str]
+    """
+    A public identifier for buyers using Cash App.
+    """
+
+
+class PaymentEvaluationCreateParamsPaymentDetailsPaymentMethodDetailsPaypal(
+    TypedDict,
+):
+    country: NotRequired[str]
+    """
+    Two-letter ISO code representing the buyer's country.
+    """
+    payer_email: str
+    """
+    PayPal account owner's email.
+    """
+    payer_id: str
+    """
+    PayPal account PayerID. This identifier uniquely identifies the PayPal customer.
+    """
+    payer_name: NotRequired[str]
+    """
+    PayPal account owner's full name.
     """
 
 

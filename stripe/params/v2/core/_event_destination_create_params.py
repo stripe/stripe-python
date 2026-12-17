@@ -24,6 +24,19 @@ class EventDestinationCreateParams(TypedDict):
     """
     The list of event types enabled for delivery to this destination.
     """
+    event_filters: NotRequired[
+        "Dict[str, EventDestinationCreateParamsEventFilters]|UntypedStripeObject[EventDestinationCreateParamsEventFilters]"
+    ]
+    """
+    Filters keyed by event type. Omit this field or pass an empty object to deliver every
+    enabled event. Null is invalid.
+    """
+    event_filters_api_version: NotRequired[str]
+    """
+    Stripe API version used to compile every filter. Defaults to the request Stripe-Version when
+    omitted. Only released GA versions from 2026-03-25.dahlia through the latest released GA
+    version are accepted.
+    """
     event_payload: Literal["snapshot", "thin"]
     """
     Whether to deliver as snapshot or thin events.
@@ -60,6 +73,12 @@ class EventDestinationCreateParams(TypedDict):
     snapshot_api_version: NotRequired[str]
     """
     For snapshot events only, the Stripe API version used to render event objects; do not provide this for thin events.
+    """
+    status: NotRequired[Literal["disabled", "enabled"]]
+    """
+    The initial status of the destination. Defaults to `enabled`. A destination created as
+    `disabled` receives no delivery attempts until it is enabled. After creation, use the enable
+    and disable actions to change the status.
     """
     type: Union[
         Literal["amazon_eventbridge", "azure_event_grid", "webhook_endpoint"],
@@ -99,6 +118,24 @@ class EventDestinationCreateParamsAzureEventGrid(TypedDict):
     azure_subscription_id: str
     """
     The Azure subscription where Stripe creates the partner topic.
+    """
+
+
+class EventDestinationCreateParamsEventFilters(TypedDict):
+    language: Literal["typescript"]
+    """
+    The language of the filter expression.
+    """
+    typescript: "EventDestinationCreateParamsEventFiltersTypescript"
+    """
+    The TypeScript expression. Present when language is typescript.
+    """
+
+
+class EventDestinationCreateParamsEventFiltersTypescript(TypedDict):
+    source: str
+    """
+    TypeScript expression evaluated against the thin event. Must return a boolean.
     """
 
 
