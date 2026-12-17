@@ -54,7 +54,7 @@ class PayoutMethod(StripeObject):
     class BankAccount(StripeObject):
         bank_account_type: Literal["checking", "futsu", "savings", "toza"]
         """
-        The type of bank account (checking or savings).
+        The type of bank account. `futsu` and `toza` are Japan-specific types.
         """
         bank_name: str
         """

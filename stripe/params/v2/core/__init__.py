@@ -183,6 +183,9 @@ if TYPE_CHECKING:
         AccountCreateParamsConfigurationMerchantCapabilitiesMobilepayPayments as AccountCreateParamsConfigurationMerchantCapabilitiesMobilepayPayments,
         AccountCreateParamsConfigurationMerchantCapabilitiesMobilepayPaymentsProtections as AccountCreateParamsConfigurationMerchantCapabilitiesMobilepayPaymentsProtections,
         AccountCreateParamsConfigurationMerchantCapabilitiesMobilepayPaymentsProtectionsPspMigration as AccountCreateParamsConfigurationMerchantCapabilitiesMobilepayPaymentsProtectionsPspMigration,
+        AccountCreateParamsConfigurationMerchantCapabilitiesMomoPayments as AccountCreateParamsConfigurationMerchantCapabilitiesMomoPayments,
+        AccountCreateParamsConfigurationMerchantCapabilitiesMomoPaymentsProtections as AccountCreateParamsConfigurationMerchantCapabilitiesMomoPaymentsProtections,
+        AccountCreateParamsConfigurationMerchantCapabilitiesMomoPaymentsProtectionsPspMigration as AccountCreateParamsConfigurationMerchantCapabilitiesMomoPaymentsProtectionsPspMigration,
         AccountCreateParamsConfigurationMerchantCapabilitiesMultibancoPayments as AccountCreateParamsConfigurationMerchantCapabilitiesMultibancoPayments,
         AccountCreateParamsConfigurationMerchantCapabilitiesMultibancoPaymentsProtections as AccountCreateParamsConfigurationMerchantCapabilitiesMultibancoPaymentsProtections,
         AccountCreateParamsConfigurationMerchantCapabilitiesMultibancoPaymentsProtectionsPspMigration as AccountCreateParamsConfigurationMerchantCapabilitiesMultibancoPaymentsProtectionsPspMigration,
@@ -1144,6 +1147,9 @@ if TYPE_CHECKING:
         AccountUpdateParamsConfigurationMerchantCapabilitiesMobilepayPayments as AccountUpdateParamsConfigurationMerchantCapabilitiesMobilepayPayments,
         AccountUpdateParamsConfigurationMerchantCapabilitiesMobilepayPaymentsProtections as AccountUpdateParamsConfigurationMerchantCapabilitiesMobilepayPaymentsProtections,
         AccountUpdateParamsConfigurationMerchantCapabilitiesMobilepayPaymentsProtectionsPspMigration as AccountUpdateParamsConfigurationMerchantCapabilitiesMobilepayPaymentsProtectionsPspMigration,
+        AccountUpdateParamsConfigurationMerchantCapabilitiesMomoPayments as AccountUpdateParamsConfigurationMerchantCapabilitiesMomoPayments,
+        AccountUpdateParamsConfigurationMerchantCapabilitiesMomoPaymentsProtections as AccountUpdateParamsConfigurationMerchantCapabilitiesMomoPaymentsProtections,
+        AccountUpdateParamsConfigurationMerchantCapabilitiesMomoPaymentsProtectionsPspMigration as AccountUpdateParamsConfigurationMerchantCapabilitiesMomoPaymentsProtectionsPspMigration,
         AccountUpdateParamsConfigurationMerchantCapabilitiesMultibancoPayments as AccountUpdateParamsConfigurationMerchantCapabilitiesMultibancoPayments,
         AccountUpdateParamsConfigurationMerchantCapabilitiesMultibancoPaymentsProtections as AccountUpdateParamsConfigurationMerchantCapabilitiesMultibancoPaymentsProtections,
         AccountUpdateParamsConfigurationMerchantCapabilitiesMultibancoPaymentsProtectionsPspMigration as AccountUpdateParamsConfigurationMerchantCapabilitiesMultibancoPaymentsProtectionsPspMigration,
@@ -1820,6 +1826,8 @@ if TYPE_CHECKING:
         EventDestinationCreateParams as EventDestinationCreateParams,
         EventDestinationCreateParamsAmazonEventbridge as EventDestinationCreateParamsAmazonEventbridge,
         EventDestinationCreateParamsAzureEventGrid as EventDestinationCreateParamsAzureEventGrid,
+        EventDestinationCreateParamsEventFilters as EventDestinationCreateParamsEventFilters,
+        EventDestinationCreateParamsEventFiltersTypescript as EventDestinationCreateParamsEventFiltersTypescript,
         EventDestinationCreateParamsWebhookEndpoint as EventDestinationCreateParamsWebhookEndpoint,
     )
     from stripe.params.v2.core._event_destination_delete_params import (
@@ -1842,6 +1850,8 @@ if TYPE_CHECKING:
     )
     from stripe.params.v2.core._event_destination_update_params import (
         EventDestinationUpdateParams as EventDestinationUpdateParams,
+        EventDestinationUpdateParamsEventFilters as EventDestinationUpdateParamsEventFilters,
+        EventDestinationUpdateParamsEventFiltersTypescript as EventDestinationUpdateParamsEventFiltersTypescript,
         EventDestinationUpdateParamsWebhookEndpoint as EventDestinationUpdateParamsWebhookEndpoint,
     )
     from stripe.params.v2.core._event_list_params import (
@@ -2550,6 +2560,18 @@ _import_map = {
         False,
     ),
     "AccountCreateParamsConfigurationMerchantCapabilitiesMobilepayPaymentsProtectionsPspMigration": (
+        "stripe.params.v2.core._account_create_params",
+        False,
+    ),
+    "AccountCreateParamsConfigurationMerchantCapabilitiesMomoPayments": (
+        "stripe.params.v2.core._account_create_params",
+        False,
+    ),
+    "AccountCreateParamsConfigurationMerchantCapabilitiesMomoPaymentsProtections": (
+        "stripe.params.v2.core._account_create_params",
+        False,
+    ),
+    "AccountCreateParamsConfigurationMerchantCapabilitiesMomoPaymentsProtectionsPspMigration": (
         "stripe.params.v2.core._account_create_params",
         False,
     ),
@@ -6314,6 +6336,18 @@ _import_map = {
         "stripe.params.v2.core._account_update_params",
         False,
     ),
+    "AccountUpdateParamsConfigurationMerchantCapabilitiesMomoPayments": (
+        "stripe.params.v2.core._account_update_params",
+        False,
+    ),
+    "AccountUpdateParamsConfigurationMerchantCapabilitiesMomoPaymentsProtections": (
+        "stripe.params.v2.core._account_update_params",
+        False,
+    ),
+    "AccountUpdateParamsConfigurationMerchantCapabilitiesMomoPaymentsProtectionsPspMigration": (
+        "stripe.params.v2.core._account_update_params",
+        False,
+    ),
     "AccountUpdateParamsConfigurationMerchantCapabilitiesMultibancoPayments": (
         "stripe.params.v2.core._account_update_params",
         False,
@@ -8906,6 +8940,14 @@ _import_map = {
         "stripe.params.v2.core._event_destination_create_params",
         False,
     ),
+    "EventDestinationCreateParamsEventFilters": (
+        "stripe.params.v2.core._event_destination_create_params",
+        False,
+    ),
+    "EventDestinationCreateParamsEventFiltersTypescript": (
+        "stripe.params.v2.core._event_destination_create_params",
+        False,
+    ),
     "EventDestinationCreateParamsWebhookEndpoint": (
         "stripe.params.v2.core._event_destination_create_params",
         False,
@@ -8935,6 +8977,14 @@ _import_map = {
         False,
     ),
     "EventDestinationUpdateParams": (
+        "stripe.params.v2.core._event_destination_update_params",
+        False,
+    ),
+    "EventDestinationUpdateParamsEventFilters": (
+        "stripe.params.v2.core._event_destination_update_params",
+        False,
+    ),
+    "EventDestinationUpdateParamsEventFiltersTypescript": (
         "stripe.params.v2.core._event_destination_update_params",
         False,
     ),

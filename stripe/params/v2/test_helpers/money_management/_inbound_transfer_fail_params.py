@@ -10,3 +10,7 @@ class InboundTransferFailParams(TypedDict):
     """
     The failure reason to attach to the failed InboundTransfer.
     """
+    return_code: NotRequired[str]
+    """
+    The ACH return code to simulate, such as `R01`. Supported only for ACH InboundTransfers. When `failure_reason` is omitted, it's derived from this code.
+    """

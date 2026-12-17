@@ -199,6 +199,12 @@ if TYPE_CHECKING:
     from stripe.params.v2.money_management._outbound_setup_intent_cancel_params import (
         OutboundSetupIntentCancelParams as OutboundSetupIntentCancelParams,
     )
+    from stripe.params.v2.money_management._outbound_setup_intent_create_from_financial_connections_params import (
+        OutboundSetupIntentCreateFromFinancialConnectionsParams as OutboundSetupIntentCreateFromFinancialConnectionsParams,
+    )
+    from stripe.params.v2.money_management._outbound_setup_intent_create_from_token_params import (
+        OutboundSetupIntentCreateFromTokenParams as OutboundSetupIntentCreateFromTokenParams,
+    )
     from stripe.params.v2.money_management._outbound_setup_intent_create_params import (
         OutboundSetupIntentCreateParams as OutboundSetupIntentCreateParams,
         OutboundSetupIntentCreateParamsFromResource as OutboundSetupIntentCreateParamsFromResource,
@@ -812,6 +818,14 @@ _import_map = {
     ),
     "OutboundSetupIntentCancelParams": (
         "stripe.params.v2.money_management._outbound_setup_intent_cancel_params",
+        False,
+    ),
+    "OutboundSetupIntentCreateFromFinancialConnectionsParams": (
+        "stripe.params.v2.money_management._outbound_setup_intent_create_from_financial_connections_params",
+        False,
+    ),
+    "OutboundSetupIntentCreateFromTokenParams": (
+        "stripe.params.v2.money_management._outbound_setup_intent_create_from_token_params",
         False,
     ),
     "OutboundSetupIntentCreateParams": (

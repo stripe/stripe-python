@@ -27,13 +27,17 @@ class CurrencyConversion(StripeObject):
         A specific amount.
         """
 
+    balance_type: Literal["financial_account", "payments"]
+    """
+    The type of balance used for the conversion.
+    """
+    base_rate: str
+    """
+    The exchange rate used, excluding applicable fees.
+    """
     created: str
     """
     The time the Currency Conversion was created at.
-    """
-    exchange_rate: str
-    """
-    The exchange rate used, excluding applicable fees.
     """
     financial_account: Optional[str]
     """

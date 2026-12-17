@@ -102,8 +102,85 @@ class InvoiceRenderingTemplate(
             """
             _inner_class_types = {"blocks": Block}
 
+        class LineItems(StripeObject):
+            class Column(StripeObject):
+                class CustomPlainTextCel(StripeObject):
+                    cel_expression: str
+                    """
+                    The merchant's CEL expression for this column.
+                    """
+
+                custom_plain_text_cel: Optional[CustomPlainTextCel]
+                key: str
+                """
+                The stable key of this column within the template.
+                """
+                label: Optional[str]
+                """
+                The merchant's column heading. Null uses the standard heading in the invoice's language.
+                """
+                type: Union[
+                    Literal[
+                        "amount",
+                        "custom_plain_text_cel",
+                        "description",
+                        "quantity",
+                        "tax",
+                        "unit_price",
+                    ],
+                    str,
+                ]
+                """
+                The type of column.
+                """
+                visibility: Union[Literal["auto", "hidden", "visible"], str]
+                """
+                The column visibility mode. Tax defaults to auto, following invoice tax-display rules. Merchants can override it with visible or hidden; other columns use visible or hidden.
+                """
+                _inner_class_types = {
+                    "custom_plain_text_cel": CustomPlainTextCel,
+                }
+
+            class SummaryItem(StripeObject):
+                display_items: Optional[str]
+                """
+                Either `all` or `none`. For all summary items created from this policy, if `all`, every line item will be shown under the summary item header. If `none`, the line items will be hidden and only the summary item header will be shown.
+                """
+                filter: Optional[str]
+                """
+                A CEL expression that takes in a line item and returns a boolean indicating whether the line item should be considered when grouping.
+                """
+                group_by: Optional[str]
+                """
+                A CEL expression that takes in a line item and returns a string. Line items with the same string results are put in the same summary items. The string result will become the description of the summary item.
+                """
+
+            columns: Optional[List[Column]]
+            """
+            The ordered line item columns. Null uses the default columns.
+            """
+            hidden_if_zero: Optional[str]
+            """
+            The saved boolean CEL expression for hiding zero-amount lines. Null when unset.
+            """
+            summary_items: Optional[List[SummaryItem]]
+            """
+            The saved summary policies, applied in order. Null when unset.
+            """
+            _inner_class_types = {
+                "columns": Column,
+                "summary_items": SummaryItem,
+            }
+
         invoice_pdf: InvoicePdf
-        _inner_class_types = {"invoice_pdf": InvoicePdf}
+        line_items: Optional[LineItems]
+        """
+        Rendering settings for invoice line items.
+        """
+        _inner_class_types = {
+            "invoice_pdf": InvoicePdf,
+            "line_items": LineItems,
+        }
 
     class SummaryItemPolicy(StripeObject):
         display_items: Optional[str]
@@ -129,7 +206,7 @@ class InvoiceRenderingTemplate(
     """
     line_item_policy: Optional[LineItemPolicy]
     """
-    The policy that controls how individual line items are rendered
+    Deprecated: use rendering_settings.line_items.hidden_if_zero. The policy that controls how individual line items are rendered
     """
     livemode: bool
     """
@@ -154,7 +231,7 @@ class InvoiceRenderingTemplate(
     """
     summary_item_policies: Optional[List[SummaryItemPolicy]]
     """
-    The policies that control how line items are grouped into summary items
+    Deprecated: use rendering_settings.line_items.summary_items. The policies that control how line items are grouped into summary items
     """
     version: int
     """

@@ -554,6 +554,7 @@ class Invoice(
                     "bank_account_unusable",
                     "bank_account_unverified",
                     "bank_account_verification_failed",
+                    "billing_cycle_anchor_invalid_timestamp",
                     "billing_invalid_mandate",
                     "bitcoin_upgrade_required",
                     "capability_not_active",
@@ -816,7 +817,7 @@ class Invoice(
 
         Create a SetupIntent when you're ready to collect your customer's payment credentials.
         Don't maintain long-lived, unconfirmed SetupIntents because they might not be valid.
-        The SetupIntent transitions through multiple [statuses](https://docs.stripe.com/payments/intents#intent-statuses) as it guides
+        The SetupIntent transitions through multiple [statuses](https://docs.stripe.com/payments/paymentintents/lifecycle#lifecycle) as it guides
         you through the setup process.
 
         Successful SetupIntents result in payment credentials that are optimized for future payments.
@@ -2064,7 +2065,7 @@ class Invoice(
         Union[Literal["draft", "open", "paid", "uncollectible", "void"], str]
     ]
     """
-    The status of the invoice, one of `draft`, `open`, `paid`, `uncollectible`, or `void`. [Learn more](https://docs.stripe.com/billing/invoices/workflow#workflow-overview)
+    The status of the invoice, one of `draft`, `open`, `paid`, `uncollectible`, or `void`. [Learn more](https://docs.stripe.com/invoicing/overview#invoice-statuses)
     """
     status_details: Optional[StatusDetails]
     status_transitions: StatusTransitions
@@ -2955,7 +2956,7 @@ class Invoice(
         cls, id: str, /, **params: Unpack["InvoiceModifyParams"]
     ) -> "Invoice":
         """
-        Draft invoices are fully editable. Once an invoice is [finalized](https://docs.stripe.com/docs/billing/invoices/workflow#finalized),
+        Draft invoices are fully editable. Once an invoice is [finalized](https://docs.stripe.com/docs/invoicing/integration/workflow-transitions#finalized),
         you can no longer change most of its details, including monetary values and collection_method. For most invoices,
         this also includes description.
 
@@ -2978,7 +2979,7 @@ class Invoice(
         cls, id: str, /, **params: Unpack["InvoiceModifyParams"]
     ) -> "Invoice":
         """
-        Draft invoices are fully editable. Once an invoice is [finalized](https://docs.stripe.com/docs/billing/invoices/workflow#finalized),
+        Draft invoices are fully editable. Once an invoice is [finalized](https://docs.stripe.com/docs/invoicing/integration/workflow-transitions#finalized),
         you can no longer change most of its details, including monetary values and collection_method. For most invoices,
         this also includes description.
 

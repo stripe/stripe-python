@@ -26,6 +26,8 @@ class ConfirmationToken(APIResource["ConfirmationToken"]):
     to your server for confirming a PaymentIntent or SetupIntent. If the confirmation
     is successful, values present on the ConfirmationToken are written onto the Intent.
 
+    If unused, the ConfirmationToken expires 12 hours after creation.
+
     To learn more about how to use ConfirmationToken, visit the related guides:
     - [Finalize payments on the server](https://docs.stripe.com/payments/finalize-payments-on-the-server)
     - [Build two-step confirmation](https://docs.stripe.com/payments/build-a-two-step-confirmation).
@@ -613,6 +615,45 @@ class ConfirmationToken(APIResource["ConfirmationToken"]):
                     "payment_method_details": PaymentMethodDetails,
                 }
 
+            class NetworkToken(StripeObject):
+                exp_month: Optional[int]
+                """
+                Two-digit number representing the network token's expiration month.
+                """
+                exp_year: Optional[int]
+                """
+                Four-digit number representing the network token's expiration year.
+                """
+                fingerprint: Optional[str]
+                """
+                Uniquely identifies this particular network token number.
+                """
+                last4: Optional[str]
+                """
+                The last four digits of the network token.
+                """
+                source: Optional[
+                    Union[Literal["stripe_managed", "user_provided"], str]
+                ]
+                """
+                The source integration type of the network token.
+                """
+                status: Optional[
+                    Union[
+                        Literal[
+                            "active",
+                            "failed",
+                            "inactive",
+                            "provisioning",
+                            "revoked",
+                        ],
+                        str,
+                    ]
+                ]
+                """
+                The status of the network token.
+                """
+
             class Networks(StripeObject):
                 available: List[str]
                 """
@@ -884,6 +925,10 @@ class ConfirmationToken(APIResource["ConfirmationToken"]):
             """
             The last four digits of the card.
             """
+            network_token: Optional[NetworkToken]
+            """
+            If this card has a network token credential, this contains the details of the network token credential.
+            """
             networks: Optional[Networks]
             """
             Contains information about card networks that can be used to process the payment.
@@ -906,6 +951,7 @@ class ConfirmationToken(APIResource["ConfirmationToken"]):
                 "benefits": Benefits,
                 "checks": Checks,
                 "generated_from": GeneratedFrom,
+                "network_token": NetworkToken,
                 "networks": Networks,
                 "three_d_secure_usage": ThreeDSecureUsage,
                 "wallet": Wallet,
@@ -2086,7 +2132,7 @@ class ConfirmationToken(APIResource["ConfirmationToken"]):
     """
     expires_at: Optional[int]
     """
-    Time at which this ConfirmationToken expires and can no longer be used to confirm a PaymentIntent or SetupIntent.
+    Time at which this ConfirmationToken expires and can no longer be used to confirm a PaymentIntent or SetupIntent. If unused, the ConfirmationToken expires 12 hours after creation.
     """
     id: str
     """

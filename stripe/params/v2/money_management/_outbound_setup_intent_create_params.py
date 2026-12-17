@@ -109,7 +109,7 @@ class OutboundSetupIntentCreateParamsPayoutMethodDataBankAccount(TypedDict):
         Literal["checking", "futsu", "savings", "toza"]
     ]
     """
-    Closed Enum. The type of the bank account (checking or savings).
+    Closed Enum. The type of the bank account. `futsu` and `toza` are Japan-specific types.
     """
     branch_number: NotRequired[str]
     """

@@ -76,7 +76,7 @@ class CreditBalanceSummary(SingletonAPIResource["CreditBalanceSummary"]):
                 """
                 value: int
                 """
-                A positive integer representing the amount.
+                A non-negative integer representing the amount.
                 """
 
             custom_pricing_unit: Optional[CustomPricingUnit]
@@ -165,7 +165,7 @@ class CreditBalanceSummary(SingletonAPIResource["CreditBalanceSummary"]):
                 """
                 value: int
                 """
-                A positive integer representing the amount.
+                A non-negative integer representing the amount.
                 """
 
             custom_pricing_unit: Optional[CustomPricingUnit]

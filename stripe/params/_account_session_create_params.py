@@ -53,7 +53,7 @@ class AccountSessionCreateParamsComponents(TypedDict):
         "AccountSessionCreateParamsComponentsBalanceReport"
     ]
     """
-    Configuration for the [balance report](https://docs.stripe.com/connect/supported-embedded-components/financial-reports#balance-report) embedded component.
+    Configuration for the [balance report](https://docs.stripe.com/connect/supported-embedded-components/balance-report/) embedded component.
     """
     balances: NotRequired["AccountSessionCreateParamsComponentsBalances"]
     """
@@ -191,7 +191,7 @@ class AccountSessionCreateParamsComponents(TypedDict):
         "AccountSessionCreateParamsComponentsPaymentDisputes"
     ]
     """
-    Configuration for the [payment disputes](https://docs.stripe.com/connect/supported-embedded-components/payment-disputes/) embedded component.
+    Configuration for the [payment disputes](https://docs.stripe.com/connect/supported-embedded-components/disputes-for-a-payment/) embedded component.
     """
     payment_method_settings: NotRequired[
         "AccountSessionCreateParamsComponentsPaymentMethodSettings"
@@ -213,7 +213,7 @@ class AccountSessionCreateParamsComponents(TypedDict):
         "AccountSessionCreateParamsComponentsPayoutReconciliationReport"
     ]
     """
-    Configuration for the [payout reconciliation report](https://docs.stripe.com/connect/supported-embedded-components/financial-reports#payout-reconciliation-report) embedded component.
+    Configuration for the [payout reconciliation report](https://docs.stripe.com/connect/supported-embedded-components/payout-reconciliation-report/) embedded component.
     """
     payouts: NotRequired["AccountSessionCreateParamsComponentsPayouts"]
     """

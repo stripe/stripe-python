@@ -60,7 +60,7 @@ class RedactionJob(
     class Objects(StripeObject):
         charges: Optional[List[str]]
         """
-        Charge object identifiers usually starting with `ch_`
+        Charge object identifiers usually starting with `ch_` or `py_`
         """
         checkout_sessions: Optional[List[str]]
         """

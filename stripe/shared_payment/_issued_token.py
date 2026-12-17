@@ -20,7 +20,11 @@ if TYPE_CHECKING:
 
 class IssuedToken(CreateableAPIResource["IssuedToken"]):
     """
-    A SharedPaymentIssuedToken is a limited-use reference to a PaymentMethod that can be created with a secret key. When shared with another Stripe account (Seller), it enables that account to either process a payment on Stripe against a PaymentMethod that your Stripe account owns, or to forward a usable credential created against the originalPaymentMethod to then process the payment off-Stripe.
+    A SharedPaymentIssuedToken is a limited-use reference to a PaymentMethod that you create on your server. Sharing it with another Stripe account (the seller) lets that account process a payment on Stripe with your account's PaymentMethod, or forward a usable credential to process the payment off-Stripe.
+
+    {% if $features.spt_issuer_scoped_creation_lifecycle %}
+    With Vault for agents you can also create a token that you resolve yourself. To do this, omit `seller_details` or supply your account's own network business profile.
+    {% /if %}
     """
 
     OBJECT_NAME: ClassVar[Literal["shared_payment.issued_token"]] = (
@@ -307,7 +311,7 @@ class IssuedToken(CreateableAPIResource["IssuedToken"]):
         cls, **params: Unpack["IssuedTokenCreateParams"]
     ) -> "IssuedToken":
         """
-        Creates a new SharedPaymentIssuedToken object
+        Creates a SharedPaymentIssuedToken.
         """
         return cast(
             "IssuedToken",
@@ -323,7 +327,7 @@ class IssuedToken(CreateableAPIResource["IssuedToken"]):
         cls, **params: Unpack["IssuedTokenCreateParams"]
     ) -> "IssuedToken":
         """
-        Creates a new SharedPaymentIssuedToken object
+        Creates a SharedPaymentIssuedToken.
         """
         return cast(
             "IssuedToken",

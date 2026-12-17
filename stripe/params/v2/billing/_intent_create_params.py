@@ -243,9 +243,7 @@ class IntentCreateParamsActionDeactivate(TypedDict):
     """
     Details for deactivating a pricing plan subscription.
     """
-    type: Literal[
-        "pricing_plan_subscription_details", "v1_subscription_details"
-    ]
+    type: Literal["pricing_plan_subscription_details", "subscription_details"]
     """
     Type of the action details.
     """
@@ -350,9 +348,7 @@ class IntentCreateParamsActionModify(TypedDict):
     """
     Details for modifying a pricing plan subscription.
     """
-    type: Literal[
-        "pricing_plan_subscription_details", "v1_subscription_details"
-    ]
+    type: Literal["pricing_plan_subscription_details", "subscription_details"]
     """
     Type of the action details.
     """
@@ -514,17 +510,15 @@ class IntentCreateParamsActionSubscribe(TypedDict):
     """
     Details for subscribing to a pricing plan.
     """
-    type: Literal[
-        "pricing_plan_subscription_details", "v1_subscription_details"
+    subscription_details: NotRequired[
+        "IntentCreateParamsActionSubscribeSubscriptionDetails"
     ]
+    """
+    Details for subscribing to a subscription.
+    """
+    type: Literal["pricing_plan_subscription_details", "subscription_details"]
     """
     Type of the action details.
-    """
-    v1_subscription_details: NotRequired[
-        "IntentCreateParamsActionSubscribeV1SubscriptionDetails"
-    ]
-    """
-    Details for subscribing to a v1 subscription.
     """
 
 
@@ -639,13 +633,13 @@ class IntentCreateParamsActionSubscribePricingPlanSubscriptionDetailsOverridesPa
     """
 
 
-class IntentCreateParamsActionSubscribeV1SubscriptionDetails(TypedDict):
+class IntentCreateParamsActionSubscribeSubscriptionDetails(TypedDict):
     description: NotRequired[str]
     """
     The subscription's description, meant to be displayable to the customer.
     Use this field to optionally store an explanation of the subscription for rendering in Stripe surfaces and certain local payment methods UIs.
     """
-    items: List["IntentCreateParamsActionSubscribeV1SubscriptionDetailsItem"]
+    items: List["IntentCreateParamsActionSubscribeSubscriptionDetailsItem"]
     """
     A list of up to 20 subscription items, each with an attached price.
     """
@@ -655,7 +649,7 @@ class IntentCreateParamsActionSubscribeV1SubscriptionDetails(TypedDict):
     """
 
 
-class IntentCreateParamsActionSubscribeV1SubscriptionDetailsItem(TypedDict):
+class IntentCreateParamsActionSubscribeSubscriptionDetailsItem(TypedDict):
     metadata: NotRequired["Dict[str, str]|UntypedStripeObject[str]"]
     """
     Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format.

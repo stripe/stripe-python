@@ -28,7 +28,7 @@ class ConfigurationUpdateParams(TypedDict):
     """
     login_page: NotRequired["ConfigurationUpdateParamsLoginPage"]
     """
-    The hosted login page for this configuration. Learn more about the portal login page in our [integration docs](https://stripe.com/docs/billing/subscriptions/integrating-customer-portal#share).
+    The hosted login page for this configuration. Learn more about the portal login page in our [integration docs](https://docs.stripe.com/customer-management/activate-no-code-customer-portal#share).
     """
     metadata: NotRequired[
         "Literal['']|Dict[str, str]|UntypedStripeObject[str]"
@@ -58,6 +58,12 @@ class ConfigurationUpdateParamsBusinessProfile(TypedDict):
 
 
 class ConfigurationUpdateParamsFeatures(TypedDict):
+    browser_binding: NotRequired[
+        "ConfigurationUpdateParamsFeaturesBrowserBinding"
+    ]
+    """
+    Information about binding new portal sessions to their first browser.
+    """
     customer_update: NotRequired[
         "ConfigurationUpdateParamsFeaturesCustomerUpdate"
     ]
@@ -93,6 +99,13 @@ class ConfigurationUpdateParamsFeatures(TypedDict):
     ]
     """
     Information about updating subscriptions in the portal.
+    """
+
+
+class ConfigurationUpdateParamsFeaturesBrowserBinding(TypedDict):
+    enabled: bool
+    """
+    Whether the feature is enabled.
     """
 
 
@@ -271,7 +284,7 @@ class ConfigurationUpdateParamsFeaturesSubscriptionUpdateProductAdjustableQuanti
 ):
     enabled: bool
     """
-    Set to true if the quantity can be adjusted to any non-negative integer.
+    Set to true if the quantity can be adjusted within the `minimum` and `maximum` bounds.
     """
     maximum: NotRequired[int]
     """

@@ -95,7 +95,7 @@ class TestClock(
         cls, test_clock: str, /, **params: Unpack["TestClockAdvanceParams"]
     ) -> "TestClock":
         """
-        Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to Ready.
+        Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to ready.
         """
         return cast(
             "TestClock",
@@ -114,7 +114,7 @@ class TestClock(
         test_clock: str, /, **params: Unpack["TestClockAdvanceParams"]
     ) -> "TestClock":
         """
-        Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to Ready.
+        Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to ready.
         """
         ...
 
@@ -123,7 +123,7 @@ class TestClock(
         self, **params: Unpack["TestClockAdvanceParams"]
     ) -> "TestClock":
         """
-        Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to Ready.
+        Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to ready.
         """
         ...
 
@@ -132,7 +132,7 @@ class TestClock(
         self, **params: Unpack["TestClockAdvanceParams"]
     ) -> "TestClock":
         """
-        Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to Ready.
+        Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to ready.
         """
         return cast(
             "TestClock",
@@ -150,7 +150,7 @@ class TestClock(
         cls, test_clock: str, /, **params: Unpack["TestClockAdvanceParams"]
     ) -> "TestClock":
         """
-        Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to Ready.
+        Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to ready.
         """
         return cast(
             "TestClock",
@@ -169,7 +169,7 @@ class TestClock(
         test_clock: str, /, **params: Unpack["TestClockAdvanceParams"]
     ) -> "TestClock":
         """
-        Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to Ready.
+        Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to ready.
         """
         ...
 
@@ -178,7 +178,7 @@ class TestClock(
         self, **params: Unpack["TestClockAdvanceParams"]
     ) -> "TestClock":
         """
-        Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to Ready.
+        Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to ready.
         """
         ...
 
@@ -187,7 +187,7 @@ class TestClock(
         self, **params: Unpack["TestClockAdvanceParams"]
     ) -> "TestClock":
         """
-        Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to Ready.
+        Starts advancing a test clock to a specified time in the future. Advancement is done when status changes to ready.
         """
         return cast(
             "TestClock",

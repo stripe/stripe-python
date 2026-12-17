@@ -6,53 +6,47 @@ from typing_extensions import Literal, NotRequired, TypedDict
 
 class ContractCancelParams(TypedDict):
     include: NotRequired[
-        List[
-            Union[
-                Literal[
-                    "billing_settings",
-                    "one_time_fees",
-                    "pricing_lines",
-                    "pricing_overrides",
-                    "terms",
-                ],
-                str,
-            ]
-        ]
+        List[Union[Literal["billing_settings", "terms"], str]]
     ]
     """
-    Additional fields to include in the response.
+    Extra data to add to the response. The response doesn't contain the contract's terms or billing settings unless you
+    include them. For example, pass `include: ["terms"]` to get the terms.
     """
     proration_behavior: NotRequired["Literal['none', 'prorated']|str"]
     """
-    Top-level proration behavior for the cancellation. Defaults to `prorated` if not set.
+    Whether Stripe prorates charges for partial service periods when the cancellation takes effect. With `prorated`,
+    Stripe credits the unused part of a period that the customer already paid for. With `none`, Stripe doesn't create
+    debits or credits. Defaults to `prorated`. To specify per-term proration behavior, use `terms`.
     """
     terms: NotRequired[List["ContractCancelParamsTerm"]]
     """
-    Per-term proration overrides.
+    Proration settings for specific terms. Each entry overrides the top-level `proration_behavior` for one term. For
+    example, set `proration_behavior: "none"` for a term to not give a credit for that term only.
     """
 
 
 class ContractCancelParamsTerm(TypedDict):
     proration_behavior: NotRequired["Literal['none', 'prorated']|str"]
     """
-    Falls back to the contract cancellation's top-level proration behavior.
+    Whether Stripe prorates charges for partial service periods of this term: `prorated` or `none`. If you omit it,
+    Stripe uses the top-level `proration_behavior` of the request.
     """
     term: "ContractCancelParamsTermTerm"
     """
-    Select a term by ID or its unique lookup key.
+    The term that this setting applies to, by ID or `lookup_key`.
     """
 
 
 class ContractCancelParamsTermTerm(TypedDict):
     id: NotRequired[str]
     """
-    Select this term by its stable ID.
+    The ID of the term, for example `ctrm_123`. Required when `type` is `id`.
     """
     lookup_key: NotRequired[str]
     """
-    Select this term by its unique lookup key.
+    The `lookup_key` of the term, for example `seats`. Required when `type` is `lookup_key`.
     """
     type: Literal["id", "lookup_key"]
     """
-    Whether the selector uses a term ID or lookup key.
+    How you identify the term: `id` or `lookup_key`.
     """

@@ -216,6 +216,44 @@ class TestAPIRequestor(object):
             is_json=True,
         )
 
+    def test_encodes_stripe_object_values_preview(
+        self, requestor, http_client_mock
+    ):
+        http_client_mock.stub_request(
+            "post", path=self.v2_path, rbody="{}", rcode=200
+        )
+
+        requestor.request(
+            "post",
+            self.v2_path,
+            {"metadata": StripeObject.construct_from({"foo": "bar"}, "key")},
+            base_address="api",
+        )
+
+        http_client_mock.assert_requested(
+            "post",
+            content_type="application/json",
+            post_data='{"metadata": {"foo": "bar"}}',
+            is_json=True,
+        )
+
+    def test_merging_expand_does_not_modify_params(self, requestor):
+        params = {"expand": ["bar"]}
+
+        _, abs_url, *_ = requestor._args_for_request_with_retries(
+            "get",
+            self.v1_path + "?expand[]=foo",
+            params,
+            base_address="api",
+            api_mode="V1",
+        )
+
+        expanded = {
+            pair.split("=")[1] for pair in urlsplit(abs_url).query.split("&")
+        }
+        assert expanded == {"foo", "bar"}
+        assert params == {"expand": ["bar"]}
+
     def test_encodes_null_values_preview(self, requestor, http_client_mock):
         http_client_mock.stub_request(
             "post", path=self.v2_path, rbody="{}", rcode=200
@@ -1104,6 +1142,29 @@ class TestAPIRequestor(object):
                 "get", self.v1_path, {}, base_address="api"
             )
 
+    @pytest.mark.parametrize(
+        "make_rbody",
+        [
+            lambda: b'{"error": "invalid_grant"}',
+            lambda: iter([b'{"error": ', b'"invalid_grant"}']),
+        ],
+        ids=["bytes", "iterator"],
+    )
+    def test_extract_error_from_stream_request_for_raw_content(
+        self, requestor, http_client_mock, make_rbody
+    ):
+        http_client_mock.stub_request(
+            "get",
+            path=self.v1_path,
+            rbody=make_rbody(),
+            rcode=400,
+        )
+
+        with pytest.raises(stripe.oauth_error.InvalidGrantError):
+            requestor.request_stream(
+                "get", self.v1_path, {}, base_address="api"
+            )
+
     def test_extract_error_from_stream_request_for_response(
         self, requestor, http_client_mock
     ):
@@ -1135,6 +1196,12 @@ class TestAPIRequestor(object):
 
         with pytest.warns(UserWarning, match="test notice value"):
             requestor.request("get", self.v1_path, {}, base_address="api")
+
+    def test_stripe_notice_with_lowercase_header_name(self):
+        with pytest.warns(UserWarning, match="test notice value"):
+            _maybe_emit_stripe_notice(
+                {"stripe-notice": "test notice value"}, {}
+            )
 
     def test_stripe_notice_tells_humans_how_to_suppress_notices(self):
         with pytest.warns(UserWarning) as warning:

@@ -11,6 +11,10 @@ class TransactionCreateForceCaptureParams(RequestOptions):
     """
     The total amount to attempt to capture. This amount is in the provided currency, or defaults to the cards currency, and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).
     """
+    atm_data: NotRequired["TransactionCreateForceCaptureParamsAtmData"]
+    """
+    Details about ATM activity to simulate. Only allowed when `merchant_data.category` is `automated_cash_disburse`.
+    """
     card: str
     """
     Card associated with this transaction.
@@ -48,6 +52,17 @@ class TransactionCreateForceCaptureParams(RequestOptions):
     ]
     """
     Synthetic settlement values for this purchase force capture. If omitted, defaults to the final signed transaction amount, transaction currency, and effective merchant-to-cardholder exchange rate. Supply all three fields to override. This does not create a settlement or change funding.
+    """
+
+
+class TransactionCreateForceCaptureParamsAtmData(TypedDict):
+    location_descriptor: NotRequired[str]
+    """
+    The ATM location to simulate, such as a street address or branch descriptor.
+    """
+    name_descriptor: NotRequired[str]
+    """
+    The ATM institution or operator name, label, or identifier to simulate.
     """
 
 

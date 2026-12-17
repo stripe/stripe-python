@@ -4,7 +4,18 @@ from importlib import import_module
 from typing_extensions import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from stripe.v2.extend import object_definitions as object_definitions
+    from stripe.v2.extend import (
+        extensions as extensions,
+        object_definitions as object_definitions,
+    )
+    from stripe.v2.extend._extension import Extension as Extension
+    from stripe.v2.extend._extension_run import ExtensionRun as ExtensionRun
+    from stripe.v2.extend._extension_service import (
+        ExtensionService as ExtensionService,
+    )
+    from stripe.v2.extend._extension_version import (
+        ExtensionVersion as ExtensionVersion,
+    )
     from stripe.v2.extend._object_definition import (
         ObjectDefinition as ObjectDefinition,
     )
@@ -25,7 +36,12 @@ if TYPE_CHECKING:
 
 # name -> (import_target, is_submodule)
 _import_map = {
+    "extensions": ("stripe.v2.extend.extensions", True),
     "object_definitions": ("stripe.v2.extend.object_definitions", True),
+    "Extension": ("stripe.v2.extend._extension", False),
+    "ExtensionRun": ("stripe.v2.extend._extension_run", False),
+    "ExtensionService": ("stripe.v2.extend._extension_service", False),
+    "ExtensionVersion": ("stripe.v2.extend._extension_version", False),
     "ObjectDefinition": ("stripe.v2.extend._object_definition", False),
     "ObjectDefinitionService": (
         "stripe.v2.extend._object_definition_service",
