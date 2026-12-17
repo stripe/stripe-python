@@ -299,6 +299,7 @@ class AccountPerson(StripeObject):
                 "pl_pesel",
                 "pt_nif",
                 "ro_cnp",
+                "rs_jmbg",
                 "sa_tin",
                 "se_pin",
                 "sg_fin",

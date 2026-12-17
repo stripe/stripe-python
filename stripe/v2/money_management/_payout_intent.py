@@ -34,7 +34,14 @@ class PayoutIntent(StripeObject):
 
             network: Union[
                 Literal[
-                    "ach", "fedwire", "fps", "local", "rtp", "sepa", "swift"
+                    "ach",
+                    "fedwire",
+                    "fps",
+                    "local",
+                    "rtp",
+                    "sepa",
+                    "sepa_instant",
+                    "swift",
                 ],
                 str,
             ]
@@ -176,6 +183,10 @@ class PayoutIntent(StripeObject):
             """
 
         class HandleFailure(StripeObject):
+            failure_message: Optional[str]
+            """
+            A human-readable message with more detail about the failure, such as the limit that was exceeded and how to resolve it.
+            """
             failure_reason: Union[
                 Literal[
                     "account_not_configured_as_recipient",
@@ -203,6 +214,7 @@ class PayoutIntent(StripeObject):
                     "recipient_capability_not_active",
                     "review_rejected",
                     "to_destination_invalid",
+                    "transaction_limit_exceeded",
                     "unknown_failure",
                 ],
                 str,
@@ -330,7 +342,13 @@ class PayoutIntent(StripeObject):
                     List[
                         Union[
                             Literal[
-                                "ach", "fedwire", "fps", "rtp", "sepa", "swift"
+                                "ach",
+                                "fedwire",
+                                "fps",
+                                "rtp",
+                                "sepa",
+                                "sepa_instant",
+                                "swift",
                             ],
                             str,
                         ]

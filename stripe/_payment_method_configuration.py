@@ -1414,6 +1414,28 @@ class PaymentMethodConfiguration(
         display_preference: DisplayPreference
         _inner_class_types = {"display_preference": DisplayPreference}
 
+    class Vipps(StripeObject):
+        class DisplayPreference(StripeObject):
+            overridable: Optional[bool]
+            """
+            For child configs, whether or not the account's preference will be observed. If `false`, the parent configuration's default is used.
+            """
+            preference: Union[Literal["none", "off", "on"], str]
+            """
+            The account's display preference.
+            """
+            value: Union[Literal["off", "on"], str]
+            """
+            The effective display preference value.
+            """
+
+        available: bool
+        """
+        Whether this payment method may be offered at checkout. True if `display_preference` is `on` and the payment method's capability is active.
+        """
+        display_preference: DisplayPreference
+        _inner_class_types = {"display_preference": DisplayPreference}
+
     class WechatPay(StripeObject):
         class DisplayPreference(StripeObject):
             overridable: Optional[bool]
@@ -1531,7 +1553,7 @@ class PaymentMethodConfiguration(
     link: Optional[Link]
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     mb_way: Optional[MbWay]
     mobilepay: Optional[Mobilepay]
@@ -1574,6 +1596,7 @@ class PaymentMethodConfiguration(
     twint: Optional[Twint]
     upi: Optional[Upi]
     us_bank_account: Optional[UsBankAccount]
+    vipps: Optional[Vipps]
     wechat_pay: Optional[WechatPay]
     wero: Optional[Wero]
     zip: Optional[Zip]
@@ -1779,6 +1802,7 @@ class PaymentMethodConfiguration(
         "twint": Twint,
         "upi": Upi,
         "us_bank_account": UsBankAccount,
+        "vipps": Vipps,
         "wechat_pay": WechatPay,
         "wero": Wero,
         "zip": Zip,

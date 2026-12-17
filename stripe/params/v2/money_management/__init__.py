@@ -12,6 +12,17 @@ if TYPE_CHECKING:
     from stripe.params.v2.money_management._adjustment_retrieve_params import (
         AdjustmentRetrieveParams as AdjustmentRetrieveParams,
     )
+    from stripe.params.v2.money_management._currency_conversion_create_params import (
+        CurrencyConversionCreateParams as CurrencyConversionCreateParams,
+        CurrencyConversionCreateParamsFrom as CurrencyConversionCreateParamsFrom,
+        CurrencyConversionCreateParamsTo as CurrencyConversionCreateParamsTo,
+    )
+    from stripe.params.v2.money_management._currency_conversion_list_params import (
+        CurrencyConversionListParams as CurrencyConversionListParams,
+    )
+    from stripe.params.v2.money_management._currency_conversion_retrieve_params import (
+        CurrencyConversionRetrieveParams as CurrencyConversionRetrieveParams,
+    )
     from stripe.params.v2.money_management._financial_account_close_params import (
         FinancialAccountCloseParams as FinancialAccountCloseParams,
         FinancialAccountCloseParamsForwardingSettings as FinancialAccountCloseParamsForwardingSettings,
@@ -28,6 +39,9 @@ if TYPE_CHECKING:
     )
     from stripe.params.v2.money_management._financial_account_update_params import (
         FinancialAccountUpdateParams as FinancialAccountUpdateParams,
+        FinancialAccountUpdateParamsFlowSettings as FinancialAccountUpdateParamsFlowSettings,
+        FinancialAccountUpdateParamsFlowSettingsReceivedDebits as FinancialAccountUpdateParamsFlowSettingsReceivedDebits,
+        FinancialAccountUpdateParamsFlowSettingsReceivedDebitsAch as FinancialAccountUpdateParamsFlowSettingsReceivedDebitsAch,
     )
     from stripe.params.v2.money_management._financial_address_create_params import (
         FinancialAddressCreateParams as FinancialAddressCreateParams,
@@ -87,6 +101,9 @@ if TYPE_CHECKING:
     )
     from stripe.params.v2.money_management._outbound_setup_intent_cancel_params import (
         OutboundSetupIntentCancelParams as OutboundSetupIntentCancelParams,
+    )
+    from stripe.params.v2.money_management._outbound_setup_intent_create_from_financial_connections_params import (
+        OutboundSetupIntentCreateFromFinancialConnectionsParams as OutboundSetupIntentCreateFromFinancialConnectionsParams,
     )
     from stripe.params.v2.money_management._outbound_setup_intent_create_params import (
         OutboundSetupIntentCreateParams as OutboundSetupIntentCreateParams,
@@ -208,6 +225,25 @@ if TYPE_CHECKING:
     from stripe.params.v2.money_management._recipient_verification_retrieve_params import (
         RecipientVerificationRetrieveParams as RecipientVerificationRetrieveParams,
     )
+    from stripe.params.v2.money_management._spending_mandate_cancel_params import (
+        SpendingMandateCancelParams as SpendingMandateCancelParams,
+    )
+    from stripe.params.v2.money_management._spending_mandate_create_params import (
+        SpendingMandateCreateParams as SpendingMandateCreateParams,
+        SpendingMandateCreateParamsBankTransfer as SpendingMandateCreateParamsBankTransfer,
+        SpendingMandateCreateParamsBankTransferAch as SpendingMandateCreateParamsBankTransferAch,
+    )
+    from stripe.params.v2.money_management._spending_mandate_list_params import (
+        SpendingMandateListParams as SpendingMandateListParams,
+    )
+    from stripe.params.v2.money_management._spending_mandate_retrieve_params import (
+        SpendingMandateRetrieveParams as SpendingMandateRetrieveParams,
+    )
+    from stripe.params.v2.money_management._spending_mandate_update_params import (
+        SpendingMandateUpdateParams as SpendingMandateUpdateParams,
+        SpendingMandateUpdateParamsBankTransfer as SpendingMandateUpdateParamsBankTransfer,
+        SpendingMandateUpdateParamsBankTransferAch as SpendingMandateUpdateParamsBankTransferAch,
+    )
     from stripe.params.v2.money_management._transaction_entry_list_params import (
         TransactionEntryListParams as TransactionEntryListParams,
         TransactionEntryListParamsCreated as TransactionEntryListParamsCreated,
@@ -244,6 +280,26 @@ _import_map = {
         "stripe.params.v2.money_management._adjustment_retrieve_params",
         False,
     ),
+    "CurrencyConversionCreateParams": (
+        "stripe.params.v2.money_management._currency_conversion_create_params",
+        False,
+    ),
+    "CurrencyConversionCreateParamsFrom": (
+        "stripe.params.v2.money_management._currency_conversion_create_params",
+        False,
+    ),
+    "CurrencyConversionCreateParamsTo": (
+        "stripe.params.v2.money_management._currency_conversion_create_params",
+        False,
+    ),
+    "CurrencyConversionListParams": (
+        "stripe.params.v2.money_management._currency_conversion_list_params",
+        False,
+    ),
+    "CurrencyConversionRetrieveParams": (
+        "stripe.params.v2.money_management._currency_conversion_retrieve_params",
+        False,
+    ),
     "FinancialAccountCloseParams": (
         "stripe.params.v2.money_management._financial_account_close_params",
         False,
@@ -269,6 +325,18 @@ _import_map = {
         False,
     ),
     "FinancialAccountUpdateParams": (
+        "stripe.params.v2.money_management._financial_account_update_params",
+        False,
+    ),
+    "FinancialAccountUpdateParamsFlowSettings": (
+        "stripe.params.v2.money_management._financial_account_update_params",
+        False,
+    ),
+    "FinancialAccountUpdateParamsFlowSettingsReceivedDebits": (
+        "stripe.params.v2.money_management._financial_account_update_params",
+        False,
+    ),
+    "FinancialAccountUpdateParamsFlowSettingsReceivedDebitsAch": (
         "stripe.params.v2.money_management._financial_account_update_params",
         False,
     ),
@@ -402,6 +470,10 @@ _import_map = {
     ),
     "OutboundSetupIntentCancelParams": (
         "stripe.params.v2.money_management._outbound_setup_intent_cancel_params",
+        False,
+    ),
+    "OutboundSetupIntentCreateFromFinancialConnectionsParams": (
+        "stripe.params.v2.money_management._outbound_setup_intent_create_from_financial_connections_params",
         False,
     ),
     "OutboundSetupIntentCreateParams": (
@@ -650,6 +722,42 @@ _import_map = {
     ),
     "RecipientVerificationRetrieveParams": (
         "stripe.params.v2.money_management._recipient_verification_retrieve_params",
+        False,
+    ),
+    "SpendingMandateCancelParams": (
+        "stripe.params.v2.money_management._spending_mandate_cancel_params",
+        False,
+    ),
+    "SpendingMandateCreateParams": (
+        "stripe.params.v2.money_management._spending_mandate_create_params",
+        False,
+    ),
+    "SpendingMandateCreateParamsBankTransfer": (
+        "stripe.params.v2.money_management._spending_mandate_create_params",
+        False,
+    ),
+    "SpendingMandateCreateParamsBankTransferAch": (
+        "stripe.params.v2.money_management._spending_mandate_create_params",
+        False,
+    ),
+    "SpendingMandateListParams": (
+        "stripe.params.v2.money_management._spending_mandate_list_params",
+        False,
+    ),
+    "SpendingMandateRetrieveParams": (
+        "stripe.params.v2.money_management._spending_mandate_retrieve_params",
+        False,
+    ),
+    "SpendingMandateUpdateParams": (
+        "stripe.params.v2.money_management._spending_mandate_update_params",
+        False,
+    ),
+    "SpendingMandateUpdateParamsBankTransfer": (
+        "stripe.params.v2.money_management._spending_mandate_update_params",
+        False,
+    ),
+    "SpendingMandateUpdateParamsBankTransferAch": (
+        "stripe.params.v2.money_management._spending_mandate_update_params",
         False,
     ),
     "TransactionEntryListParams": (

@@ -22,6 +22,10 @@ class LocationUpdateParams(TypedDict):
     """
     The ID of a configuration that will be used to customize all readers in this location.
     """
+    device_deploy_groups: NotRequired["Literal['']|List[str]"]
+    """
+    An array of device deploy groups.
+    """
     display_name: NotRequired["Literal['']|str"]
     """
     A name for the location.

@@ -179,7 +179,15 @@ class Card(
         """
         carrier: Optional[
             Union[
-                Literal["correos", "dhl", "fedex", "royal_mail", "usps"], str
+                Literal[
+                    "australia_post",
+                    "correos",
+                    "dhl",
+                    "fedex",
+                    "royal_mail",
+                    "usps",
+                ],
+                str,
             ]
         ]
         """
@@ -207,7 +215,7 @@ class Card(
         """
         require_signature: Optional[bool]
         """
-        Whether a signature is required for card delivery. This feature is only supported for US users. Standard shipping service does not support signature on delivery. The default value for standard shipping service is false and for express and priority services is true.
+        Whether a signature is required for card delivery. This feature is only supported for US users. Standard shipping service does not support signature on delivery. Defaults to `false` for `standard`, `express`, and `priority` shipping; set it to `true` to require a signature for `express` or `priority` shipments.
         """
         service: Union[Literal["express", "priority", "standard"], str]
         """
@@ -1329,7 +1337,7 @@ class Card(
     """
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     metadata: UntypedStripeObject[str]
     """

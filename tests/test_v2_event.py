@@ -2,6 +2,7 @@
 # File copied from our code generator; changes here will be overwritten.
 import json
 import pickle
+from collections import OrderedDict
 import stripe
 from typing import Any, Callable, Dict, Optional, Union
 from typing_extensions import assert_type
@@ -14,6 +15,7 @@ from tests.http_client_mock import HTTPClientMock
 from stripe import DEFAULT_API_BASE
 from stripe._error import SignatureVerificationError
 from stripe._stripe_client import StripeClient
+from stripe._stripe_object import API_KEY_SERIALIZATION_CONSTANT
 from stripe.events._v1_billing_meter_error_report_triggered_event import (
     V1BillingMeterErrorReportTriggeredEventNotification,
     V1BillingMeterErrorReportTriggeredEvent,
@@ -68,6 +70,122 @@ class TestV2Event(object):
             api_key="worker-key-sentinel",
             stripe_context="acct_123",
         )
+
+    @pytest.mark.parametrize("saved_scope", [False, True])
+    @pytest.mark.parametrize("context", ["acct_123", None])
+    def test_reattached_old_event_pickle_uses_payload_context(
+        self, http_client_mock, v2_payload_no_data, saved_scope, context
+    ):
+        event_class = V1BillingMeterErrorReportTriggeredEvent
+        payload = json.loads(v2_payload_no_data)
+        payload["context"] = context
+        event = event_class.construct_from(payload, "producer-key-sentinel")
+
+        class OldEventPickle:
+            def __reduce__(self):
+                state = event._data.copy()
+                if saved_scope:
+                    state = OrderedDict(state)
+                    vars(state)["_stripe_restore_metadata"] = {
+                        "retrieve_params": {},
+                        "scope": {
+                            "stripe_version": "2017-08-15",
+                            "stripe_account": "acct_retrieving",
+                            "stripe_context": "acct_stale",
+                        },
+                    }
+                args = (
+                    event.id,
+                    API_KEY_SERIALIZATION_CONSTANT,
+                    "2017-08-15",
+                    "acct_retrieving",
+                )
+                return event_class, args, state
+
+        restored = pickle.loads(pickle.dumps(OldEventPickle()))
+        restored.reattach_api_key("worker-key-sentinel")
+        http_client_mock.stub_request(
+            "get",
+            path="/v1/billing/meters/mtr_123",
+            rbody='{"id": "mtr_123", "object": "billing.meter"}',
+        )
+
+        restored.fetch_related_object()
+
+        request = http_client_mock.get_last_call()
+        request.check(
+            method="get",
+            path="/v1/billing/meters/mtr_123",
+            api_key="worker-key-sentinel",
+            stripe_version="2017-08-15",
+        )
+        assert request.get_raw_header("Stripe-Account") is None
+        assert request.get_raw_header("Stripe-Context") == context
+
+    @pytest.mark.parametrize("restore", [False, True])
+    def test_constructed_event_fetch_uses_only_event_context(
+        self, http_client_mock, v2_payload_no_data, restore
+    ):
+        key = "producer-key-sentinel"
+        event = V1BillingMeterErrorReportTriggeredEvent.construct_from(
+            json.loads(v2_payload_no_data),
+            key,
+            stripe_account="acct_retrieving",
+            api_mode="V2",
+        )
+        if restore:
+            event = pickle.loads(pickle.dumps(event))
+            key = "worker-key-sentinel"
+            event.reattach_api_key(key)
+
+        http_client_mock.stub_request(
+            "get",
+            path="/v1/billing/meters/mtr_123",
+            rbody='{"id": "mtr_123", "object": "billing.meter"}',
+        )
+        event.fetch_related_object()
+
+        request = http_client_mock.get_last_call()
+        request.check(
+            method="get",
+            path="/v1/billing/meters/mtr_123",
+            api_key=key,
+            stripe_context="acct_123",
+        )
+        assert request.get_raw_header("Stripe-Account") is None
+
+    @pytest.mark.parametrize(
+        ("values", "expected_context"),
+        [
+            ({}, "acct_123"),
+            ({"context": "acct_new"}, "acct_new"),
+            ({"context": None}, None),
+        ],
+    )
+    def test_event_fetch_uses_context_after_partial_refresh(
+        self, http_client_mock, v2_payload_no_data, values, expected_context
+    ):
+        http_client_mock.stub_request(
+            "get", path="/v2/core/events/evt_234", rbody=v2_payload_no_data
+        )
+        http_client_mock.stub_request(
+            "get",
+            path="/v1/billing/meters/mtr_123",
+            rbody='{"id": "mtr_123", "object": "billing.meter"}',
+        )
+        client = StripeClient(
+            "producer-key-sentinel",
+            http_client=http_client_mock.get_mock_http_client(),
+        )
+        event = client.v2.core.events.retrieve("evt_234")
+        assert isinstance(event, V1BillingMeterErrorReportTriggeredEvent)
+        event.refresh_from(values, partial=True, api_mode="V2")
+
+        event.fetch_related_object()
+
+        request = http_client_mock.get_last_call()
+        request.check(method="get", path="/v1/billing/meters/mtr_123")
+        assert request.get_raw_header("Stripe-Context") == expected_context
 
     @pytest.fixture(scope="function")
     def v2_payload_no_data(self):
@@ -433,6 +551,45 @@ class TestV2Event(object):
         assert isinstance(meter, Meter)
         assert meter.event_name == "cool event"
 
+    @pytest.mark.anyio
+    async def test_async_fetches_send_usage_only_as_telemetry(
+        self,
+        http_client_mock: HTTPClientMock,
+        v2_payload_no_data,
+        v2_payload_with_data,
+        parse_event_notif: EventParser,
+    ):
+        path = "/v2/core/events/evt_234"
+        meter_path = "/v1/billing/meters/mtr_123"
+
+        # stubs only match requests without a query string, so a `usage`
+        # that leaks into the request params fails the fetch
+        http_client_mock.stub_request(
+            "get", path=path, rbody=v2_payload_with_data
+        )
+        http_client_mock.stub_request(
+            "get",
+            path=meter_path,
+            rbody=json.dumps({"id": "mtr_123", "object": "billing.meter"}),
+        )
+
+        event_notif = parse_event_notif(v2_payload_no_data)
+        assert event_notif.type == "v1.billing.meter.error_report_triggered"
+
+        event = await event_notif.fetch_event_async()
+        meter = await event_notif.fetch_related_object_async()
+
+        assert isinstance(event, V1BillingMeterErrorReportTriggeredEvent)
+        assert isinstance(meter, Meter)
+        http_client_mock.assert_requested(
+            "get",
+            path=path,
+            usage=["pushed_event_pull", "pushed_event_pull_async", "async"],
+        )
+        http_client_mock.assert_requested(
+            "get", path=meter_path, usage=["fetch_related_object", "async"]
+        )
+
     def test_related_object_retains_event_context(
         self, http_client_mock: HTTPClientMock
     ):
@@ -512,7 +669,6 @@ class TestV2Event(object):
         http_client_mock.stub_request(
             "get",
             path=path,
-            query_string="usage[0]=fetch_related_object",
             rbody=json.dumps({"id": "prod_shared", "object": "product"}),
         )
         http_client_mock.stub_request(

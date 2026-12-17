@@ -7,7 +7,7 @@ from stripe._listable_api_resource import ListableAPIResource
 from stripe._stripe_object import StripeObject, UntypedStripeObject
 from stripe._updateable_api_resource import UpdateableAPIResource
 from stripe._util import class_method_variant, sanitize_id
-from typing import ClassVar, Optional, cast, overload
+from typing import Any, ClassVar, List, Optional, cast, overload
 from typing_extensions import Literal, Unpack, TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -137,6 +137,14 @@ class Location(
     """
     Always true for a deleted object
     """
+    device_deploy_group_details: Optional[UntypedStripeObject[Any]]
+    """
+    A hash with key as device_type, value as ID of a device deploy group.
+    """
+    device_deploy_groups: Optional[List[str]]
+    """
+    An array of device deploy groups.
+    """
     display_name: str
     """
     The display name of the location.
@@ -155,7 +163,7 @@ class Location(
     """
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     metadata: UntypedStripeObject[str]
     """

@@ -123,7 +123,7 @@ class Event(ListableAPIResource["Event"]):
     """
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     object: Literal["event"]
     """
@@ -409,9 +409,14 @@ class Event(ListableAPIResource["Event"]):
         "tax.settings.updated",
         "tax_rate.created",
         "tax_rate.updated",
+        "terminal.device_asset_version.app_review_approved",
+        "terminal.device_asset_version.app_review_rejected",
         "terminal.reader.action_failed",
         "terminal.reader.action_succeeded",
         "terminal.reader.action_updated",
+        "terminal.reader.deployment_deferred",
+        "terminal.reader.deployment_failed",
+        "terminal.reader.deployment_succeeded",
         "test_helpers.test_clock.advancing",
         "test_helpers.test_clock.created",
         "test_helpers.test_clock.deleted",

@@ -448,6 +448,7 @@ class QuotePreviewInvoice(StripeObject):
                     "bank_account_unusable",
                     "bank_account_unverified",
                     "bank_account_verification_failed",
+                    "billing_cycle_anchor_invalid_timestamp",
                     "billing_invalid_mandate",
                     "bitcoin_upgrade_required",
                     "capability_not_active",
@@ -705,7 +706,7 @@ class QuotePreviewInvoice(StripeObject):
 
         Create a SetupIntent when you're ready to collect your customer's payment credentials.
         Don't maintain long-lived, unconfirmed SetupIntents because they might not be valid.
-        The SetupIntent transitions through multiple [statuses](https://docs.stripe.com/payments/intents#intent-statuses) as it guides
+        The SetupIntent transitions through multiple [statuses](https://docs.stripe.com/payments/paymentintents/lifecycle#lifecycle) as it guides
         you through the setup process.
 
         Successful SetupIntents result in payment credentials that are optimized for future payments.
@@ -738,6 +739,18 @@ class QuotePreviewInvoice(StripeObject):
         """
 
     class Parent(StripeObject):
+        class ContractDetails(StripeObject):
+            billing_reason: Union[
+                Literal["activate", "cancel", "cycle", "update"], str
+            ]
+            """
+            The reason the contract generated this invoice.
+            """
+            contract: str
+            """
+            The contract that generated this invoice
+            """
+
         class QuoteDetails(StripeObject):
             quote: str
             """
@@ -779,6 +792,10 @@ class QuotePreviewInvoice(StripeObject):
             """
             _inner_class_types = {"pause_collection": PauseCollection}
 
+        contract_details: Optional[ContractDetails]
+        """
+        Details about the contract that generated this invoice
+        """
         quote_details: Optional[QuoteDetails]
         """
         Details about the quote that generated this invoice
@@ -787,11 +804,17 @@ class QuotePreviewInvoice(StripeObject):
         """
         Details about the subscription that generated this invoice
         """
-        type: Union[Literal["quote_details", "subscription_details"], str]
+        type: Union[
+            Literal[
+                "contract_details", "quote_details", "subscription_details"
+            ],
+            str,
+        ]
         """
         The type of parent that generated this invoice
         """
         _inner_class_types = {
+            "contract_details": ContractDetails,
             "quote_details": QuoteDetails,
             "subscription_details": SubscriptionDetails,
         }
@@ -1216,6 +1239,7 @@ class QuotePreviewInvoice(StripeObject):
                         "twint",
                         "upi",
                         "us_bank_account",
+                        "vipps",
                         "wechat_pay",
                     ],
                     str,
@@ -1733,7 +1757,7 @@ class QuotePreviewInvoice(StripeObject):
     """
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     metadata: Optional[UntypedStripeObject[str]]
     """
@@ -1808,7 +1832,7 @@ class QuotePreviewInvoice(StripeObject):
         Union[Literal["draft", "open", "paid", "uncollectible", "void"], str]
     ]
     """
-    The status of the invoice, one of `draft`, `open`, `paid`, `uncollectible`, or `void`. [Learn more](https://docs.stripe.com/billing/invoices/workflow#workflow-overview)
+    The status of the invoice, one of `draft`, `open`, `paid`, `uncollectible`, or `void`. [Learn more](https://docs.stripe.com/invoicing/overview#invoice-statuses)
     """
     status_details: Optional[StatusDetails]
     status_transitions: StatusTransitions

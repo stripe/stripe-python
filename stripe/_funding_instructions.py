@@ -561,7 +561,16 @@ class FundingInstructions(StripeObject):
         """
         A list of financial addresses that can be used to fund a particular balance
         """
-        type: Union[Literal["eu_bank_transfer", "jp_bank_transfer"], str]
+        type: Union[
+            Literal[
+                "eu_bank_transfer",
+                "gb_bank_transfer",
+                "jp_bank_transfer",
+                "mx_bank_transfer",
+                "us_bank_transfer",
+            ],
+            str,
+        ]
         """
         The bank_transfer type
         """
@@ -578,7 +587,7 @@ class FundingInstructions(StripeObject):
     """
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     object: Literal["funding_instructions"]
     """

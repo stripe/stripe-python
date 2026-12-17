@@ -35,7 +35,7 @@ class SetupIntentUpdateParams(TypedDict):
     An arbitrary string attached to the object. Often useful for displaying to users.
     """
     excluded_payment_method_types: NotRequired[
-        "Literal['']|List[Union[Literal['acss_debit', 'affirm', 'afterpay_clearpay', 'alipay', 'alma', 'amazon_pay', 'au_becs_debit', 'bacs_debit', 'bancontact', 'billie', 'bizum', 'blik', 'boleto', 'card', 'cashapp', 'crypto', 'customer_balance', 'eps', 'fpx', 'giropay', 'gopay', 'grabpay', 'id_bank_transfer', 'ideal', 'kakao_pay', 'klarna', 'konbini', 'kr_card', 'mb_way', 'mobilepay', 'multibanco', 'naver_pay', 'nz_bank_account', 'oxxo', 'p24', 'pay_by_bank', 'payco', 'paynow', 'paypal', 'paypay', 'payto', 'pix', 'promptpay', 'qris', 'rechnung', 'revolut_pay', 'samsung_pay', 'satispay', 'scalapay', 'sepa_debit', 'sequra', 'shopeepay', 'sofort', 'stripe_balance', 'sunbit', 'swish', 'twint', 'upi', 'us_bank_account', 'wechat_pay', 'wero', 'zip'], str]]"
+        "Literal['']|List[Union[Literal['acss_debit', 'affirm', 'afterpay_clearpay', 'alipay', 'alma', 'amazon_pay', 'au_becs_debit', 'bacs_debit', 'bancontact', 'billie', 'bizum', 'blik', 'boleto', 'card', 'cashapp', 'crypto', 'customer_balance', 'eps', 'fpx', 'giropay', 'gopay', 'grabpay', 'id_bank_transfer', 'ideal', 'kakao_pay', 'klarna', 'konbini', 'kr_card', 'mb_way', 'mobilepay', 'multibanco', 'naver_pay', 'nz_bank_account', 'oxxo', 'p24', 'pay_by_bank', 'payco', 'paynow', 'paypal', 'paypay', 'payto', 'pix', 'promptpay', 'qris', 'rechnung', 'revolut_pay', 'samsung_pay', 'satispay', 'scalapay', 'sepa_debit', 'sequra', 'shopeepay', 'sofort', 'stripe_balance', 'sunbit', 'swish', 'twint', 'upi', 'us_bank_account', 'vipps', 'wechat_pay', 'wero', 'zip'], str]]"
     ]
     """
     The list of payment method types to exclude from use with this SetupIntent.
@@ -433,6 +433,7 @@ class SetupIntentUpdateParamsPaymentMethodData(TypedDict):
             "twint",
             "upi",
             "us_bank_account",
+            "vipps",
             "wechat_pay",
             "wero",
             "zip",
@@ -451,6 +452,10 @@ class SetupIntentUpdateParamsPaymentMethodData(TypedDict):
     ]
     """
     If this is an `us_bank_account` PaymentMethod, this hash contains details about the US bank account payment method.
+    """
+    vipps: NotRequired["SetupIntentUpdateParamsPaymentMethodDataVipps"]
+    """
+    If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
     """
     wechat_pay: NotRequired[
         "SetupIntentUpdateParamsPaymentMethodDataWechatPay"
@@ -977,6 +982,10 @@ class SetupIntentUpdateParamsPaymentMethodDataUsBankAccount(TypedDict):
     """
     Routing number of the bank account.
     """
+    token: NotRequired[str]
+    """
+    The ID of a bank account [Token](https://docs.stripe.com/api/tokens/object) to use as a payment method.
+    """
 
 
 class SetupIntentUpdateParamsPaymentMethodDataUsBankAccountExternalToken(
@@ -990,6 +999,10 @@ class SetupIntentUpdateParamsPaymentMethodDataUsBankAccountExternalToken(
     """
     The type of external token.
     """
+
+
+class SetupIntentUpdateParamsPaymentMethodDataVipps(TypedDict):
+    pass
 
 
 class SetupIntentUpdateParamsPaymentMethodDataWechatPay(TypedDict):
@@ -1194,6 +1207,12 @@ class SetupIntentUpdateParamsPaymentMethodOptionsCard(TypedDict):
     """
     Selected network to process this SetupIntent on. Depends on the available networks of the card attached to the SetupIntent. Can be only set confirm-time.
     """
+    network_token: NotRequired[
+        "SetupIntentUpdateParamsPaymentMethodOptionsCardNetworkToken"
+    ]
+    """
+    Network Token specific transaction options.
+    """
     request_three_d_secure: NotRequired[
         "Literal['any', 'automatic', 'challenge']|str"
     ]
@@ -1255,6 +1274,24 @@ class SetupIntentUpdateParamsPaymentMethodOptionsCardMandateOptions(TypedDict):
     supported_types: NotRequired[List[Literal["india"]]]
     """
     Specifies the type of mandates supported. Possible values are `india`.
+    """
+
+
+class SetupIntentUpdateParamsPaymentMethodOptionsCardNetworkToken(TypedDict):
+    cryptogram: str
+    """
+    The cryptogram, also known as the "token authentication verification value" (TAVV).
+    This value is base64-encoded and is retrieved from your Token Service
+    Provider.
+    """
+    electronic_commerce_indicator: NotRequired[
+        "Literal['02', '05', '06', '07', '20']|str"
+    ]
+    """
+    The Electronic Commerce Indicator (ECI) is returned by your Token Service
+    Provider along with a cryptogram for some networks. Please note that if
+    used alongside 3-D Secure, this ECI should still be the ECI returned by
+    your Token Service Provider.
     """
 
 

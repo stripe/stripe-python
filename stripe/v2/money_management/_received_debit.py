@@ -72,6 +72,10 @@ class ReceivedDebit(StripeObject):
         Deprecated: Use `bank_transfer.originating_bank_account.type` instead.
         Open Enum. The type of the payment method used to originate the debit.
         """
+        spending_mandate: Optional[str]
+        """
+        The ID of the SpendingMandate associated with this debit.
+        """
         statement_descriptor: Optional[str]
         """
         The statement descriptor set by the originator of the debit.
@@ -92,9 +96,12 @@ class ReceivedDebit(StripeObject):
             reason: Union[
                 Literal[
                     "capability_inactive",
+                    "debits_disabled",
                     "financial_address_inactive",
                     "insufficient_funds",
+                    "no_mandate",
                     "stripe_rejected",
+                    "transaction_limit_exceeded",
                 ],
                 str,
             ]
@@ -158,10 +165,6 @@ class ReceivedDebit(StripeObject):
     object: Literal["v2.money_management.received_debit"]
     """
     String representing the object's type. Objects of the same type share the same value of the object field.
-    """
-    receipt_url: Optional[str]
-    """
-    A link to the Stripe-hosted receipt for this ReceivedDebit.
     """
     status: Union[
         Literal["canceled", "failed", "pending", "returned", "succeeded"], str

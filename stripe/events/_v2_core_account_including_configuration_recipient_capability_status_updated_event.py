@@ -106,6 +106,7 @@ class V2CoreAccountIncludingConfigurationRecipientCapabilityStatusUpdatedEvent(
                 "bank_accounts.local",
                 "bank_accounts.rtp",
                 "bank_accounts.sepa",
+                "bank_accounts.sepa_instant",
                 "bank_accounts.swift",
                 "bank_accounts.wire",
                 "cards",

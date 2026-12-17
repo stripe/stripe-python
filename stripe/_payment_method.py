@@ -426,6 +426,45 @@ class PaymentMethod(
                 "payment_method_details": PaymentMethodDetails,
             }
 
+        class NetworkToken(StripeObject):
+            exp_month: Optional[int]
+            """
+            Two-digit number representing the network token's expiration month.
+            """
+            exp_year: Optional[int]
+            """
+            Four-digit number representing the network token's expiration year.
+            """
+            fingerprint: Optional[str]
+            """
+            Uniquely identifies this particular network token number.
+            """
+            last4: Optional[str]
+            """
+            The last four digits of the network token.
+            """
+            source: Optional[
+                Union[Literal["stripe_managed", "user_provided"], str]
+            ]
+            """
+            The source integration type of the network token.
+            """
+            status: Optional[
+                Union[
+                    Literal[
+                        "active",
+                        "failed",
+                        "inactive",
+                        "provisioning",
+                        "revoked",
+                    ],
+                    str,
+                ]
+            ]
+            """
+            The status of the network token.
+            """
+
         class Networks(StripeObject):
             available: List[str]
             """
@@ -696,6 +735,10 @@ class PaymentMethod(
         """
         The last four digits of the card.
         """
+        network_token: Optional[NetworkToken]
+        """
+        If this card has a network token credential, this contains the details of the network token credential.
+        """
         networks: Optional[Networks]
         """
         Contains information about card networks that can be used to process the payment.
@@ -717,6 +760,7 @@ class PaymentMethod(
         _inner_class_types = {
             "checks": Checks,
             "generated_from": GeneratedFrom,
+            "network_token": NetworkToken,
             "networks": Networks,
             "three_d_secure_usage": ThreeDSecureUsage,
             "wallet": Wallet,
@@ -1560,6 +1604,9 @@ class PaymentMethod(
             "status_details": StatusDetails,
         }
 
+    class Vipps(StripeObject):
+        pass
+
     class WechatPay(StripeObject):
         pass
 
@@ -1627,7 +1674,7 @@ class PaymentMethod(
     link: Optional[Link]
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     mb_way: Optional[MbWay]
     metadata: Optional[UntypedStripeObject[str]]
@@ -1743,6 +1790,7 @@ class PaymentMethod(
             "twint",
             "upi",
             "us_bank_account",
+            "vipps",
             "wechat_pay",
             "wero",
             "zip",
@@ -1754,6 +1802,7 @@ class PaymentMethod(
     """
     upi: Optional[Upi]
     us_bank_account: Optional[UsBankAccount]
+    vipps: Optional[Vipps]
     wechat_pay: Optional[WechatPay]
     wero: Optional[Wero]
     zip: Optional[Zip]
@@ -2285,6 +2334,7 @@ class PaymentMethod(
         "twint": Twint,
         "upi": Upi,
         "us_bank_account": UsBankAccount,
+        "vipps": Vipps,
         "wechat_pay": WechatPay,
         "wero": Wero,
         "zip": Zip,

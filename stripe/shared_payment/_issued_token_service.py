@@ -76,7 +76,7 @@ class IssuedTokenService(StripeService):
         options: Optional["RequestOptions"] = None,
     ) -> "IssuedToken":
         """
-        Creates a new SharedPaymentIssuedToken object
+        Creates a SharedPaymentIssuedToken.
         """
         return cast(
             "IssuedToken",
@@ -95,7 +95,7 @@ class IssuedTokenService(StripeService):
         options: Optional["RequestOptions"] = None,
     ) -> "IssuedToken":
         """
-        Creates a new SharedPaymentIssuedToken object
+        Creates a SharedPaymentIssuedToken.
         """
         return cast(
             "IssuedToken",

@@ -10,11 +10,17 @@ if TYPE_CHECKING:
     from stripe.params.v2.money_management.test_helpers._financial_address_credit_params import (
         FinancialAddressCreditParams,
     )
+    from stripe.params.v2.money_management.test_helpers._financial_address_debit_params import (
+        FinancialAddressDebitParams,
+    )
     from stripe.params.v2.money_management.test_helpers._financial_address_generate_microdeposits_params import (
         FinancialAddressGenerateMicrodepositsParams,
     )
     from stripe.v2.money_management._financial_address_credit_simulation import (
         FinancialAddressCreditSimulation,
+    )
+    from stripe.v2.money_management._financial_address_debit_simulation import (
+        FinancialAddressDebitSimulation,
     )
     from stripe.v2.money_management._financial_address_generated_microdeposits import (
         FinancialAddressGeneratedMicrodeposits,
@@ -60,6 +66,52 @@ class FinancialAddressService(StripeService):
             await self._request_async(
                 "post",
                 "/v2/money_management/test_helpers/financial_addresses/{id}/credit".format(
+                    id=sanitize_id(id),
+                ),
+                base_address="api",
+                params=params,
+                options=options,
+            ),
+        )
+
+    def debit(
+        self,
+        id: str,
+        /,
+        params: "FinancialAddressDebitParams",
+        options: Optional["RequestOptions"] = None,
+    ) -> "FinancialAddressDebitSimulation":
+        """
+        Simulate debiting a FinancialAddress in a Sandbox environment. This can be used to remove virtual funds and decrease your balance for testing.
+        """
+        return cast(
+            "FinancialAddressDebitSimulation",
+            self._request(
+                "post",
+                "/v2/money_management/test_helpers/financial_addresses/{id}/debit".format(
+                    id=sanitize_id(id),
+                ),
+                base_address="api",
+                params=params,
+                options=options,
+            ),
+        )
+
+    async def debit_async(
+        self,
+        id: str,
+        /,
+        params: "FinancialAddressDebitParams",
+        options: Optional["RequestOptions"] = None,
+    ) -> "FinancialAddressDebitSimulation":
+        """
+        Simulate debiting a FinancialAddress in a Sandbox environment. This can be used to remove virtual funds and decrease your balance for testing.
+        """
+        return cast(
+            "FinancialAddressDebitSimulation",
+            await self._request_async(
+                "post",
+                "/v2/money_management/test_helpers/financial_addresses/{id}/debit".format(
                     id=sanitize_id(id),
                 ),
                 base_address="api",

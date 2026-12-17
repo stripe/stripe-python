@@ -108,7 +108,7 @@ class OutboundTransferService(StripeService):
         options: Optional["RequestOptions"] = None,
     ) -> "OutboundTransfer":
         """
-        Retrieves the details of an existing OutboundTransfer by passing the unique OutboundTransfer ID from either the OutboundPayment create or list response.
+        Retrieves the details of an existing OutboundTransfer by passing the unique OutboundTransfer ID from either the OutboundTransfer create or list response.
         """
         return cast(
             "OutboundTransfer",
@@ -131,7 +131,7 @@ class OutboundTransferService(StripeService):
         options: Optional["RequestOptions"] = None,
     ) -> "OutboundTransfer":
         """
-        Retrieves the details of an existing OutboundTransfer by passing the unique OutboundTransfer ID from either the OutboundPayment create or list response.
+        Retrieves the details of an existing OutboundTransfer by passing the unique OutboundTransfer ID from either the OutboundTransfer create or list response.
         """
         return cast(
             "OutboundTransfer",

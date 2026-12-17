@@ -149,7 +149,7 @@ class PaymentIntentConfirmParams(RequestOptions):
     Set to `true` to fail the payment attempt if the PaymentIntent transitions into `requires_action`. This parameter is intended for simpler integrations that do not handle customer actions, like [saving cards without authentication](https://docs.stripe.com/payments/save-card-without-authentication).
     """
     excluded_payment_method_types: NotRequired[
-        "Literal['']|List[Union[Literal['acss_debit', 'affirm', 'afterpay_clearpay', 'alipay', 'alma', 'amazon_pay', 'au_becs_debit', 'bacs_debit', 'bancontact', 'billie', 'bizum', 'blik', 'boleto', 'card', 'cashapp', 'crypto', 'customer_balance', 'eps', 'fpx', 'giropay', 'gopay', 'grabpay', 'id_bank_transfer', 'ideal', 'kakao_pay', 'klarna', 'konbini', 'kr_card', 'mb_way', 'mobilepay', 'multibanco', 'naver_pay', 'nz_bank_account', 'oxxo', 'p24', 'pay_by_bank', 'payco', 'paynow', 'paypal', 'paypay', 'payto', 'pix', 'promptpay', 'qris', 'rechnung', 'revolut_pay', 'samsung_pay', 'satispay', 'scalapay', 'sepa_debit', 'sequra', 'shopeepay', 'sofort', 'stripe_balance', 'sunbit', 'swish', 'twint', 'upi', 'us_bank_account', 'wechat_pay', 'wero', 'zip'], str]]"
+        "Literal['']|List[Union[Literal['acss_debit', 'affirm', 'afterpay_clearpay', 'alipay', 'alma', 'amazon_pay', 'au_becs_debit', 'bacs_debit', 'bancontact', 'billie', 'bizum', 'blik', 'boleto', 'card', 'cashapp', 'crypto', 'customer_balance', 'eps', 'fpx', 'giropay', 'gopay', 'grabpay', 'id_bank_transfer', 'ideal', 'kakao_pay', 'klarna', 'konbini', 'kr_card', 'mb_way', 'mobilepay', 'multibanco', 'naver_pay', 'nz_bank_account', 'oxxo', 'p24', 'pay_by_bank', 'payco', 'paynow', 'paypal', 'paypay', 'payto', 'pix', 'promptpay', 'qris', 'rechnung', 'revolut_pay', 'samsung_pay', 'satispay', 'scalapay', 'sepa_debit', 'sequra', 'shopeepay', 'sofort', 'stripe_balance', 'sunbit', 'swish', 'twint', 'upi', 'us_bank_account', 'vipps', 'wechat_pay', 'wero', 'zip'], str]]"
     ]
     """
     The list of payment method types to exclude from use with this payment.
@@ -568,6 +568,12 @@ class PaymentIntentConfirmParamsPaymentDetails(TypedDict):
     """
     Lodging data for this PaymentIntent.
     """
+    money_services: NotRequired[
+        "Literal['']|PaymentIntentConfirmParamsPaymentDetailsMoneyServices"
+    ]
+    """
+    Money services details for this PaymentIntent.
+    """
     order_reference: NotRequired["Literal['']|str"]
     """
     A unique value assigned by the business to identify the transaction. Required for L2 and L3 rates.
@@ -956,7 +962,7 @@ class PaymentIntentConfirmParamsPaymentDetailsCarRentalDatumDriverDateOfBirth(
     """
     year: int
     """
-    Year of birth (must be greater than 1900).
+    Year of birth (1900 or later).
     """
 
 
@@ -2253,6 +2259,198 @@ class PaymentIntentConfirmParamsPaymentDetailsLodgingDatumTotalTaxTaxItem(
     """
 
 
+class PaymentIntentConfirmParamsPaymentDetailsMoneyServices(TypedDict):
+    account_funding: NotRequired[
+        "Literal['']|PaymentIntentConfirmParamsPaymentDetailsMoneyServicesAccountFunding"
+    ]
+    """
+    Account funding transaction details including sender information.
+    """
+    beneficiary_details: NotRequired[
+        "Literal['']|PaymentIntentConfirmParamsPaymentDetailsMoneyServicesBeneficiaryDetails"
+    ]
+    """
+    Inline identity details for the beneficiary of this transaction.
+    """
+    transaction_type: NotRequired["Literal['']|Literal['account_funding']|str"]
+    """
+    The type of money services transaction.
+    """
+
+
+class PaymentIntentConfirmParamsPaymentDetailsMoneyServicesAccountFunding(
+    TypedDict,
+):
+    sender_details: NotRequired[
+        "Literal['']|PaymentIntentConfirmParamsPaymentDetailsMoneyServicesAccountFundingSenderDetails"
+    ]
+    """
+    Inline identity details for the sender of this account funding transaction.
+    """
+
+
+class PaymentIntentConfirmParamsPaymentDetailsMoneyServicesAccountFundingSenderDetails(
+    TypedDict,
+):
+    address: NotRequired[
+        "PaymentIntentConfirmParamsPaymentDetailsMoneyServicesAccountFundingSenderDetailsAddress"
+    ]
+    """
+    Address.
+    """
+    date_of_birth: NotRequired[
+        "PaymentIntentConfirmParamsPaymentDetailsMoneyServicesAccountFundingSenderDetailsDateOfBirth"
+    ]
+    """
+    Date of birth.
+    """
+    email: NotRequired[str]
+    """
+    Email address.
+    """
+    given_name: NotRequired[str]
+    """
+    Given (first) name.
+    """
+    phone: NotRequired[str]
+    """
+    Phone number.
+    """
+    surname: NotRequired[str]
+    """
+    Surname (family name).
+    """
+
+
+class PaymentIntentConfirmParamsPaymentDetailsMoneyServicesAccountFundingSenderDetailsAddress(
+    TypedDict,
+):
+    city: NotRequired[str]
+    """
+    City, district, suburb, town, or village.
+    """
+    country: NotRequired[str]
+    """
+    Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
+    """
+    line1: NotRequired[str]
+    """
+    Address line 1, such as the street, PO Box, or company name.
+    """
+    line2: NotRequired[str]
+    """
+    Address line 2, such as the apartment, suite, unit, or building.
+    """
+    postal_code: NotRequired[str]
+    """
+    ZIP or postal code.
+    """
+    state: NotRequired[str]
+    """
+    State, county, province, or region ([ISO 3166-2](https://en.wikipedia.org/wiki/ISO_3166-2)).
+    """
+
+
+class PaymentIntentConfirmParamsPaymentDetailsMoneyServicesAccountFundingSenderDetailsDateOfBirth(
+    TypedDict,
+):
+    day: int
+    """
+    Day of birth, between 1 and 31.
+    """
+    month: int
+    """
+    Month of birth, between 1 and 12.
+    """
+    year: int
+    """
+    Four-digit year of birth.
+    """
+
+
+class PaymentIntentConfirmParamsPaymentDetailsMoneyServicesBeneficiaryDetails(
+    TypedDict,
+):
+    account_reference: NotRequired[str]
+    """
+    An opaque identifier for the beneficiary's account (e.g. bank account number, card first6+last4, or other unique identifier).
+    """
+    address: NotRequired[
+        "PaymentIntentConfirmParamsPaymentDetailsMoneyServicesBeneficiaryDetailsAddress"
+    ]
+    """
+    Address.
+    """
+    date_of_birth: NotRequired[
+        "PaymentIntentConfirmParamsPaymentDetailsMoneyServicesBeneficiaryDetailsDateOfBirth"
+    ]
+    """
+    Date of birth.
+    """
+    email: NotRequired[str]
+    """
+    Email address.
+    """
+    given_name: NotRequired[str]
+    """
+    Given (first) name.
+    """
+    phone: NotRequired[str]
+    """
+    Phone number.
+    """
+    surname: NotRequired[str]
+    """
+    Surname (family name).
+    """
+
+
+class PaymentIntentConfirmParamsPaymentDetailsMoneyServicesBeneficiaryDetailsAddress(
+    TypedDict,
+):
+    city: NotRequired[str]
+    """
+    City, district, suburb, town, or village.
+    """
+    country: NotRequired[str]
+    """
+    Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
+    """
+    line1: NotRequired[str]
+    """
+    Address line 1, such as the street, PO Box, or company name.
+    """
+    line2: NotRequired[str]
+    """
+    Address line 2, such as the apartment, suite, unit, or building.
+    """
+    postal_code: NotRequired[str]
+    """
+    ZIP or postal code.
+    """
+    state: NotRequired[str]
+    """
+    State, county, province, or region ([ISO 3166-2](https://en.wikipedia.org/wiki/ISO_3166-2)).
+    """
+
+
+class PaymentIntentConfirmParamsPaymentDetailsMoneyServicesBeneficiaryDetailsDateOfBirth(
+    TypedDict,
+):
+    day: int
+    """
+    Day of birth, between 1 and 31.
+    """
+    month: int
+    """
+    Month of birth, between 1 and 12.
+    """
+    year: int
+    """
+    Four-digit year of birth.
+    """
+
+
 class PaymentIntentConfirmParamsPaymentDetailsSubscription(TypedDict):
     affiliate: NotRequired[
         "PaymentIntentConfirmParamsPaymentDetailsSubscriptionAffiliate"
@@ -2672,6 +2870,7 @@ class PaymentIntentConfirmParamsPaymentMethodData(TypedDict):
             "twint",
             "upi",
             "us_bank_account",
+            "vipps",
             "wechat_pay",
             "wero",
             "zip",
@@ -2690,6 +2889,10 @@ class PaymentIntentConfirmParamsPaymentMethodData(TypedDict):
     ]
     """
     If this is an `us_bank_account` PaymentMethod, this hash contains details about the US bank account payment method.
+    """
+    vipps: NotRequired["PaymentIntentConfirmParamsPaymentMethodDataVipps"]
+    """
+    If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
     """
     wechat_pay: NotRequired[
         "PaymentIntentConfirmParamsPaymentMethodDataWechatPay"
@@ -3218,6 +3421,10 @@ class PaymentIntentConfirmParamsPaymentMethodDataUsBankAccount(TypedDict):
     """
     Routing number of the bank account.
     """
+    token: NotRequired[str]
+    """
+    The ID of a bank account [Token](https://docs.stripe.com/api/tokens/object) to use as a payment method.
+    """
 
 
 class PaymentIntentConfirmParamsPaymentMethodDataUsBankAccountExternalToken(
@@ -3231,6 +3438,10 @@ class PaymentIntentConfirmParamsPaymentMethodDataUsBankAccountExternalToken(
     """
     The type of external token.
     """
+
+
+class PaymentIntentConfirmParamsPaymentMethodDataVipps(TypedDict):
+    pass
 
 
 class PaymentIntentConfirmParamsPaymentMethodDataWechatPay(TypedDict):
@@ -3574,7 +3785,7 @@ class PaymentIntentConfirmParamsPaymentMethodOptions(TypedDict):
         "Literal['']|PaymentIntentConfirmParamsPaymentMethodOptionsShopeepay"
     ]
     """
-    If this is a `shopeepay` PaymentMethod, this sub-hash contains details about the ShopeePay payment method options.
+    If this is a `shopeepay` PaymentMethod, this sub-hash contains details about the ShopeePay / SPayLater payment method options.
     """
     sofort: NotRequired[
         "Literal['']|PaymentIntentConfirmParamsPaymentMethodOptionsSofort"
@@ -3617,6 +3828,12 @@ class PaymentIntentConfirmParamsPaymentMethodOptions(TypedDict):
     ]
     """
     If this is a `us_bank_account` PaymentMethod, this sub-hash contains details about the US bank account payment method options.
+    """
+    vipps: NotRequired[
+        "Literal['']|PaymentIntentConfirmParamsPaymentMethodOptionsVipps"
+    ]
+    """
+    If this is a `Vipps` PaymentMethod, this sub-hash contains details about the Vipps payment method options.
     """
     wechat_pay: NotRequired[
         "Literal['']|PaymentIntentConfirmParamsPaymentMethodOptionsWechatPay"
@@ -4061,6 +4278,18 @@ class PaymentIntentConfirmParamsPaymentMethodOptionsCard(TypedDict):
     """
     Selected network to process this PaymentIntent on. Depends on the available networks of the card attached to the PaymentIntent. Can be only set confirm-time.
     """
+    network_token: NotRequired[
+        "PaymentIntentConfirmParamsPaymentMethodOptionsCardNetworkToken"
+    ]
+    """
+    Network Token specific transaction options.
+    """
+    payment_details: NotRequired[
+        "PaymentIntentConfirmParamsPaymentMethodOptionsCardPaymentDetails"
+    ]
+    """
+    Payment details for payment method specific funding fields.
+    """
     request_decremental_authorization: NotRequired[
         "Literal['if_available', 'never']|str"
     ]
@@ -4235,6 +4464,59 @@ class PaymentIntentConfirmParamsPaymentMethodOptionsCardMandateOptions(
     """
 
 
+class PaymentIntentConfirmParamsPaymentMethodOptionsCardNetworkToken(
+    TypedDict
+):
+    cryptogram: str
+    """
+    The cryptogram, also known as the "token authentication verification value" (TAVV).
+    This value is base64-encoded and is retrieved from your Token Service
+    Provider.
+    """
+    electronic_commerce_indicator: NotRequired[
+        "Literal['02', '05', '06', '07', '20']|str"
+    ]
+    """
+    The Electronic Commerce Indicator (ECI) is returned by your Token Service
+    Provider along with a cryptogram for some networks. Please note that if
+    used alongside 3-D Secure, this ECI should still be the ECI returned by
+    your Token Service Provider.
+    """
+
+
+class PaymentIntentConfirmParamsPaymentMethodOptionsCardPaymentDetails(
+    TypedDict,
+):
+    money_services: NotRequired[
+        "PaymentIntentConfirmParamsPaymentMethodOptionsCardPaymentDetailsMoneyServices"
+    ]
+    """
+    Money services details for payment method specific funding fields.
+    """
+
+
+class PaymentIntentConfirmParamsPaymentMethodOptionsCardPaymentDetailsMoneyServices(
+    TypedDict,
+):
+    account_funding: NotRequired[
+        "PaymentIntentConfirmParamsPaymentMethodOptionsCardPaymentDetailsMoneyServicesAccountFunding"
+    ]
+    """
+    Payment method specific account funding transaction details.
+    """
+
+
+class PaymentIntentConfirmParamsPaymentMethodOptionsCardPaymentDetailsMoneyServicesAccountFunding(
+    TypedDict,
+):
+    digital_asset_category: NotRequired[
+        "Literal['blockchain_native', 'nft', 'other_non_fiat', 'stablecoin']|str"
+    ]
+    """
+    The category of digital asset being acquired through this account funding transaction.
+    """
+
+
 class PaymentIntentConfirmParamsPaymentMethodOptionsCardStatementDetails(
     TypedDict,
 ):
@@ -4373,6 +4655,12 @@ class PaymentIntentConfirmParamsPaymentMethodOptionsCardPresent(TypedDict):
 
     If `capture_method` is already set on the PaymentIntent, providing an empty value for this parameter unsets the stored value for this payment method type.
     """
+    payment_details: NotRequired[
+        "PaymentIntentConfirmParamsPaymentMethodOptionsCardPresentPaymentDetails"
+    ]
+    """
+    Payment details for payment method specific funding transaction fields.
+    """
     request_extended_authorization: NotRequired[bool]
     """
     Request ability to capture this payment beyond the standard [authorization validity window](https://docs.stripe.com/terminal/features/extended-authorizations#authorization-validity)
@@ -4386,6 +4674,39 @@ class PaymentIntentConfirmParamsPaymentMethodOptionsCardPresent(TypedDict):
     ]
     """
     Network routing priority on co-branded EMV cards supporting domestic debit and international card schemes.
+    """
+
+
+class PaymentIntentConfirmParamsPaymentMethodOptionsCardPresentPaymentDetails(
+    TypedDict,
+):
+    money_services: NotRequired[
+        "PaymentIntentConfirmParamsPaymentMethodOptionsCardPresentPaymentDetailsMoneyServices"
+    ]
+    """
+    Money services details for payment method specific funding fields.
+    """
+
+
+class PaymentIntentConfirmParamsPaymentMethodOptionsCardPresentPaymentDetailsMoneyServices(
+    TypedDict,
+):
+    account_funding: NotRequired[
+        "PaymentIntentConfirmParamsPaymentMethodOptionsCardPresentPaymentDetailsMoneyServicesAccountFunding"
+    ]
+    """
+    Payment method specific account funding transaction details.
+    """
+
+
+class PaymentIntentConfirmParamsPaymentMethodOptionsCardPresentPaymentDetailsMoneyServicesAccountFunding(
+    TypedDict,
+):
+    digital_asset_category: NotRequired[
+        "Literal['blockchain_native', 'nft', 'other_non_fiat', 'stablecoin']|str"
+    ]
+    """
+    The category of digital asset being acquired through this account funding transaction.
     """
 
 
@@ -6753,6 +7074,29 @@ class PaymentIntentConfirmParamsPaymentMethodOptionsUsBankAccountNetworks(
     """
 
 
+class PaymentIntentConfirmParamsPaymentMethodOptionsVipps(TypedDict):
+    capture_method: NotRequired["Literal['']|Literal['manual']"]
+    """
+    Controls when the funds are captured from the customer's account.
+
+    If provided, this parameter overrides the behavior of the top-level [capture_method](https://docs.stripe.com/api/payment_intents/update#update_payment_intent-capture_method) for this payment method type when finalizing the payment with this payment method type.
+
+    If `capture_method` is already set on the PaymentIntent, providing an empty value for this parameter unsets the stored value for this payment method type.
+    """
+    setup_future_usage: NotRequired[Literal["none"]]
+    """
+    Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+    If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](https://docs.stripe.com/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](https://docs.stripe.com/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+
+    If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+
+    When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
+
+    If you've already set `setup_future_usage` and you're performing a request using a publishable key, you can only update the value from `on_session` to `off_session`.
+    """
+
+
 class PaymentIntentConfirmParamsPaymentMethodOptionsWechatPay(TypedDict):
     app_id: NotRequired[str]
     """
@@ -6807,6 +7151,10 @@ class PaymentIntentConfirmParamsPaymentMethodOptionsZip(TypedDict):
 
 
 class PaymentIntentConfirmParamsRadarOptions(TypedDict):
+    is_free_trial: NotRequired[bool]
+    """
+    Whether this transaction starts a free trial. Set to `true` for a free trial or `false` otherwise. If omitted, retains the previously set value. If never set, Stripe uses Billing or metadata to determine trial status.
+    """
     referrer: NotRequired["Literal['']|str"]
     """
     The referrer URL of the current checkout session. You can use this to supply session-level referrer data when a Radar Session isn't available or doesn't contain a referrer.

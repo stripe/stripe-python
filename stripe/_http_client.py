@@ -4,15 +4,15 @@ import email
 import time
 import random
 import threading
-import json
 import asyncio
 import ssl
 from http.client import HTTPResponse
+from urllib.parse import urlparse
 
 # Used for global variables
 import stripe  # noqa: IMP101
 from stripe import _util
-from stripe._request_metrics import RequestMetrics
+from stripe._request_metrics import _TelemetryRecorder
 from stripe._error import APIConnectionError
 
 from typing import (
@@ -115,6 +115,7 @@ class HTTPClient(object):
         self._async_fallback_client = async_fallback_client
 
         self._thread_local = threading.local()
+        self._telemetry = _TelemetryRecorder()
 
     def _should_retry(
         self,
@@ -191,26 +192,10 @@ class HTTPClient(object):
     def _add_telemetry_header(
         self, headers: Mapping[str, str]
     ) -> Mapping[str, str]:
-        last_request_metrics = getattr(
-            self._thread_local, "last_request_metrics", None
-        )
-        if stripe.enable_telemetry and last_request_metrics:
-            telemetry = {
-                "last_request_metrics": last_request_metrics.payload()
-            }
-            ret = dict(headers)
-            ret["X-Stripe-Client-Telemetry"] = json.dumps(telemetry)
-            return ret
-        return headers
+        return self._telemetry.add_header(headers)
 
-    def _record_request_metrics(self, response, request_start, usage):
-        _, _, rheaders = response
-        if "Request-Id" in rheaders and stripe.enable_telemetry:
-            request_id = rheaders["Request-Id"]
-            request_duration_ms = _now_ms() - request_start
-            self._thread_local.last_request_metrics = RequestMetrics(
-                request_id, request_duration_ms, usage=usage
-            )
+    def _record_response_error(self, error: str) -> None:
+        self._telemetry.annotate_error(error)
 
     def request_with_retries(
         self,
@@ -301,11 +286,14 @@ class HTTPClient(object):
                 )
                 time.sleep(sleep_time)
             else:
+                self._telemetry.record(
+                    request_start,
+                    num_retries,
+                    _usage,
+                    response=response,
+                    connection_error=connection_error,
+                )
                 if response is not None:
-                    self._record_request_metrics(
-                        response, request_start, usage=_usage
-                    )
-
                     return response
                 else:
                     assert connection_error is not None
@@ -459,11 +447,14 @@ class HTTPClient(object):
                 )
                 await self.sleep_async(sleep_time)
             else:
+                self._telemetry.record(
+                    request_start,
+                    num_retries,
+                    _usage,
+                    response=response,
+                    connection_error=connection_error,
+                )
                 if response is not None:
-                    self._record_request_metrics(
-                        response, request_start, usage=_usage
-                    )
-
                     return response
                 else:
                     assert connection_error is not None
@@ -906,9 +897,13 @@ class PycurlClient(HTTPClient):
         return curl
 
     def parse_headers(self, data):
-        if "\r\n" not in data:
+        # libcurl reports the headers of every response on the connection, so
+        # an interim response (100 Continue, a proxy's reply to CONNECT) comes
+        # before the final one. Only the last block describes the response.
+        blocks = [block for block in data.split("\r\n\r\n") if block.strip()]
+        if not blocks or "\r\n" not in blocks[-1]:
             return {}
-        raw_headers = data.split("\r\n", 1)[1]
+        raw_headers = blocks[-1].split("\r\n", 1)[1]
         headers = email.message_from_string(raw_headers)
         return dict((k.lower(), v) for k, v in dict(headers).items())
 
@@ -1304,15 +1299,18 @@ class HTTPXClient(HTTPClient):
     def _get_request_args_kwargs(
         self, method: str, url: str, headers: Mapping[str, str], post_data
     ):
-        kwargs = {}
-
-        if self._timeout:
-            kwargs["timeout"] = self._timeout
         # `post_data` is an already-encoded body, which httpx takes as
         # `content`; passing it as `data` is deprecated.
         return [
             (method, url),
-            {"headers": headers, "content": post_data or None, **kwargs},
+            {
+                "headers": headers,
+                "content": post_data or None,
+                # When 'timeout' is None, httpx disables timeouts. A falsy
+                # timeout (e.g. 0) is treated as "no timeout" too, rather than
+                # being passed through as a zero-second timeout.
+                "timeout": self._timeout or None,
+            },
         ]
 
     def request(
@@ -1420,6 +1418,8 @@ class HTTPXClient(HTTPClient):
 
     async def close_async(self):
         await self._client_async.aclose()
+        if self._client is not None:
+            self._client.close()
 
 
 class AIOHTTPClient(HTTPClient):
@@ -1465,9 +1465,7 @@ class AIOHTTPClient(HTTPClient):
                         ssl=ssl_context
                     )
                 else:
-                    kwargs["connector"] = self.aiohttp.TCPConnector(
-                        verify_ssl=False
-                    )
+                    kwargs["connector"] = self.aiohttp.TCPConnector(ssl=False)
 
                 self._cached_session = self.aiohttp.ClientSession(**kwargs)
 
@@ -1487,13 +1485,10 @@ class AIOHTTPClient(HTTPClient):
         args = (method, url)
         kwargs = {}
         if self._proxy:
-            if self._proxy["http"] != self._proxy["https"]:
-                raise ValueError(
-                    "AIOHTTPClient does not support different proxies for HTTP and HTTPS."
-                )
-            kwargs["proxy"] = self._proxy["https"]
-        if self._timeout:
-            kwargs["timeout"] = self._timeout
+            proxy_url = self._proxy.get(urlparse(url).scheme)
+            if proxy_url:
+                kwargs["proxy"] = proxy_url
+        kwargs["timeout"] = self._timeout or None
 
         kwargs["headers"] = headers
         kwargs["data"] = post_data
