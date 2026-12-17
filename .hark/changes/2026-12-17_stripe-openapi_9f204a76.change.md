@@ -3,6 +3,7 @@ title: Update generated code
 pr_url: https://github.com/stripe/stripe-python/pull/2027
 semver_level: major
 is_stripe_api_change: true
+released_in_version: 17.3.0a1
 ---
 
 * Add support for new resources `v2.extend.ExtensionRun`, `v2.extend.ExtensionVersion`, and `v2.extend.Extension`
