@@ -162,7 +162,7 @@ class PaymentIntentUpdateParams(TypedDict):
     An arbitrary string attached to the object. Often useful for displaying to users.
     """
     excluded_payment_method_types: NotRequired[
-        "Literal['']|List[Union[Literal['acss_debit', 'affirm', 'afterpay_clearpay', 'alipay', 'alma', 'amazon_pay', 'au_becs_debit', 'bacs_debit', 'bancontact', 'billie', 'bizum', 'blik', 'boleto', 'card', 'cashapp', 'crypto', 'customer_balance', 'eps', 'fpx', 'giropay', 'grabpay', 'ideal', 'kakao_pay', 'klarna', 'konbini', 'kr_card', 'mb_way', 'mobilepay', 'multibanco', 'naver_pay', 'nz_bank_account', 'oxxo', 'p24', 'pay_by_bank', 'payco', 'paynow', 'paypal', 'paypay', 'payto', 'pix', 'promptpay', 'revolut_pay', 'samsung_pay', 'satispay', 'scalapay', 'sepa_debit', 'sequra', 'sofort', 'sunbit', 'swish', 'twint', 'upi', 'us_bank_account', 'wechat_pay', 'zip'], str]]"
+        "Literal['']|List[Union[Literal['acss_debit', 'affirm', 'afterpay_clearpay', 'alipay', 'alma', 'amazon_pay', 'au_becs_debit', 'bacs_debit', 'bancontact', 'billie', 'bizum', 'blik', 'boleto', 'card', 'cashapp', 'crypto', 'customer_balance', 'eps', 'fpx', 'giropay', 'grabpay', 'ideal', 'kakao_pay', 'klarna', 'konbini', 'kr_card', 'mb_way', 'mobilepay', 'multibanco', 'naver_pay', 'nz_bank_account', 'oxxo', 'p24', 'pay_by_bank', 'payco', 'paynow', 'paypal', 'paypay', 'payto', 'pix', 'promptpay', 'revolut_pay', 'samsung_pay', 'satispay', 'scalapay', 'sepa_debit', 'sequra', 'sofort', 'sunbit', 'swish', 'twint', 'upi', 'us_bank_account', 'wechat_pay', 'wero', 'zip'], str]]"
     ]
     """
     The list of payment method types to exclude from use with this payment.
@@ -620,7 +620,7 @@ class PaymentIntentUpdateParamsPaymentDetailsCarRentalDatumDriverDateOfBirth(
     """
     year: int
     """
-    Year of birth (must be greater than 1900).
+    Year of birth (1900 or later).
     """
 
 
@@ -1528,6 +1528,7 @@ class PaymentIntentUpdateParamsPaymentMethodData(TypedDict):
             "upi",
             "us_bank_account",
             "wechat_pay",
+            "wero",
             "zip",
         ],
         str,
@@ -1550,6 +1551,10 @@ class PaymentIntentUpdateParamsPaymentMethodData(TypedDict):
     ]
     """
     If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
+    """
+    wero: NotRequired["PaymentIntentUpdateParamsPaymentMethodDataWero"]
+    """
+    If this is a Wero PaymentMethod, this hash contains details about the Wero payment method.
     """
     zip: NotRequired["PaymentIntentUpdateParamsPaymentMethodDataZip"]
     """
@@ -2012,9 +2017,17 @@ class PaymentIntentUpdateParamsPaymentMethodDataUsBankAccount(TypedDict):
     """
     Routing number of the bank account.
     """
+    token: NotRequired[str]
+    """
+    The ID of a bank account [Token](https://docs.stripe.com/api/tokens/object) to use as a payment method.
+    """
 
 
 class PaymentIntentUpdateParamsPaymentMethodDataWechatPay(TypedDict):
+    pass
+
+
+class PaymentIntentUpdateParamsPaymentMethodDataWero(TypedDict):
     pass
 
 
@@ -2364,6 +2377,12 @@ class PaymentIntentUpdateParamsPaymentMethodOptions(TypedDict):
     ]
     """
     If this is a `wechat_pay` PaymentMethod, this sub-hash contains details about the WeChat Pay payment method options.
+    """
+    wero: NotRequired[
+        "Literal['']|PaymentIntentUpdateParamsPaymentMethodOptionsWero"
+    ]
+    """
+    If this is a `wero` PaymentMethod, this sub-hash contains details about the Wero payment method options.
     """
     zip: NotRequired[
         "Literal['']|PaymentIntentUpdateParamsPaymentMethodOptionsZip"
@@ -4207,6 +4226,21 @@ class PaymentIntentUpdateParamsPaymentMethodOptionsWechatPay(TypedDict):
     """
     The client type that the end customer will pay from
     """
+    setup_future_usage: NotRequired["Literal['none']|str"]
+    """
+    Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+    If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](https://docs.stripe.com/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](https://docs.stripe.com/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+
+    If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+
+    When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
+
+    If you've already set `setup_future_usage` and you're performing a request using a publishable key, you can only update the value from `on_session` to `off_session`.
+    """
+
+
+class PaymentIntentUpdateParamsPaymentMethodOptionsWero(TypedDict):
     setup_future_usage: NotRequired["Literal['none']|str"]
     """
     Indicates that you intend to make future payments with this PaymentIntent's payment method.

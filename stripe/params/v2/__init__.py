@@ -8,6 +8,7 @@ if TYPE_CHECKING:
         billing as billing,
         core as core,
         money_management as money_management,
+        signals as signals,
         test_helpers as test_helpers,
     )
 
@@ -16,6 +17,7 @@ _import_map = {
     "billing": ("stripe.params.v2.billing", True),
     "core": ("stripe.params.v2.core", True),
     "money_management": ("stripe.params.v2.money_management", True),
+    "signals": ("stripe.params.v2.signals", True),
     "test_helpers": ("stripe.params.v2.test_helpers", True),
 }
 if not TYPE_CHECKING:

@@ -9,6 +9,14 @@ if TYPE_CHECKING:
     from stripe.terminal._connection_token_service import (
         ConnectionTokenService,
     )
+    from stripe.terminal._deploy_plan_service import DeployPlanService
+    from stripe.terminal._device_asset_service import DeviceAssetService
+    from stripe.terminal._device_asset_version_service import (
+        DeviceAssetVersionService,
+    )
+    from stripe.terminal._device_deploy_group_service import (
+        DeviceDeployGroupService,
+    )
     from stripe.terminal._location_service import LocationService
     from stripe.terminal._onboarding_link_service import OnboardingLinkService
     from stripe.terminal._reader_service import ReaderService
@@ -22,6 +30,22 @@ _subservices = {
         "stripe.terminal._connection_token_service",
         "ConnectionTokenService",
     ],
+    "deploy_plans": [
+        "stripe.terminal._deploy_plan_service",
+        "DeployPlanService",
+    ],
+    "device_assets": [
+        "stripe.terminal._device_asset_service",
+        "DeviceAssetService",
+    ],
+    "device_asset_versions": [
+        "stripe.terminal._device_asset_version_service",
+        "DeviceAssetVersionService",
+    ],
+    "device_deploy_groups": [
+        "stripe.terminal._device_deploy_group_service",
+        "DeviceDeployGroupService",
+    ],
     "locations": ["stripe.terminal._location_service", "LocationService"],
     "onboarding_links": [
         "stripe.terminal._onboarding_link_service",
@@ -34,6 +58,10 @@ _subservices = {
 class TerminalService(StripeService):
     configurations: "ConfigurationService"
     connection_tokens: "ConnectionTokenService"
+    deploy_plans: "DeployPlanService"
+    device_assets: "DeviceAssetService"
+    device_asset_versions: "DeviceAssetVersionService"
+    device_deploy_groups: "DeviceDeployGroupService"
     locations: "LocationService"
     onboarding_links: "OnboardingLinkService"
     readers: "ReaderService"

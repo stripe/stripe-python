@@ -2606,6 +2606,9 @@ class Charge(
             Transaction ID of this particular WeChat Pay transaction.
             """
 
+        class Wero(StripeObject):
+            pass
+
         class Zip(StripeObject):
             pass
 
@@ -2677,6 +2680,7 @@ class Charge(
         us_bank_account: Optional[UsBankAccount]
         wechat: Optional[Wechat]
         wechat_pay: Optional[WechatPay]
+        wero: Optional[Wero]
         zip: Optional[Zip]
         _inner_class_types = {
             "ach_credit_transfer": AchCreditTransfer,
@@ -2741,6 +2745,7 @@ class Charge(
             "us_bank_account": UsBankAccount,
             "wechat": Wechat,
             "wechat_pay": WechatPay,
+            "wero": Wero,
             "zip": Zip,
         }
 
@@ -2902,7 +2907,7 @@ class Charge(
     level3: Optional[Level3]
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     metadata: UntypedStripeObject[str]
     """

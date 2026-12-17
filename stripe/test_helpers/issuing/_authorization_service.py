@@ -38,7 +38,7 @@ class AuthorizationService(StripeService):
         options: Optional["RequestOptions"] = None,
     ) -> "Authorization":
         """
-        Create a test-mode authorization.
+        Create an Authorization in a sandbox.
         """
         return cast(
             "Authorization",
@@ -57,7 +57,7 @@ class AuthorizationService(StripeService):
         options: Optional["RequestOptions"] = None,
     ) -> "Authorization":
         """
-        Create a test-mode authorization.
+        Create an Authorization in a sandbox.
         """
         return cast(
             "Authorization",
@@ -78,7 +78,7 @@ class AuthorizationService(StripeService):
         options: Optional["RequestOptions"] = None,
     ) -> "Authorization":
         """
-        Capture a test-mode authorization.
+        Capture an Authorization in a sandbox.
         """
         return cast(
             "Authorization",
@@ -101,7 +101,7 @@ class AuthorizationService(StripeService):
         options: Optional["RequestOptions"] = None,
     ) -> "Authorization":
         """
-        Capture a test-mode authorization.
+        Capture an Authorization in a sandbox.
         """
         return cast(
             "Authorization",
@@ -124,7 +124,7 @@ class AuthorizationService(StripeService):
         options: Optional["RequestOptions"] = None,
     ) -> "Authorization":
         """
-        Expire a test-mode Authorization.
+        Expire an Authorization in a sandbox.
         """
         return cast(
             "Authorization",
@@ -147,7 +147,7 @@ class AuthorizationService(StripeService):
         options: Optional["RequestOptions"] = None,
     ) -> "Authorization":
         """
-        Expire a test-mode Authorization.
+        Expire an Authorization in a sandbox.
         """
         return cast(
             "Authorization",
@@ -216,7 +216,7 @@ class AuthorizationService(StripeService):
         options: Optional["RequestOptions"] = None,
     ) -> "Authorization":
         """
-        Respond to a fraud challenge on a testmode Issuing authorization, simulating either a confirmation of fraud or a correction of legitimacy.
+        Respond to a fraud challenge on an Issuing Authorization in a sandbox, simulating either a confirmation of fraud or a correction of legitimacy.
         """
         return cast(
             "Authorization",
@@ -239,7 +239,7 @@ class AuthorizationService(StripeService):
         options: Optional["RequestOptions"] = None,
     ) -> "Authorization":
         """
-        Respond to a fraud challenge on a testmode Issuing authorization, simulating either a confirmation of fraud or a correction of legitimacy.
+        Respond to a fraud challenge on an Issuing Authorization in a sandbox, simulating either a confirmation of fraud or a correction of legitimacy.
         """
         return cast(
             "Authorization",
@@ -262,7 +262,7 @@ class AuthorizationService(StripeService):
         options: Optional["RequestOptions"] = None,
     ) -> "Authorization":
         """
-        Increment a test-mode Authorization.
+        Increment an Authorization in a sandbox.
         """
         return cast(
             "Authorization",
@@ -285,7 +285,7 @@ class AuthorizationService(StripeService):
         options: Optional["RequestOptions"] = None,
     ) -> "Authorization":
         """
-        Increment a test-mode Authorization.
+        Increment an Authorization in a sandbox.
         """
         return cast(
             "Authorization",
@@ -308,7 +308,7 @@ class AuthorizationService(StripeService):
         options: Optional["RequestOptions"] = None,
     ) -> "Authorization":
         """
-        Reverse a test-mode Authorization.
+        Reverse an Authorization in a sandbox.
         """
         return cast(
             "Authorization",
@@ -331,7 +331,7 @@ class AuthorizationService(StripeService):
         options: Optional["RequestOptions"] = None,
     ) -> "Authorization":
         """
-        Reverse a test-mode Authorization.
+        Reverse an Authorization in a sandbox.
         """
         return cast(
             "Authorization",

@@ -477,7 +477,7 @@ class Configuration(
         class EnterpriseEapPeap(StripeObject):
             ca_certificate_file: Optional[str]
             """
-            A File ID representing a PEM file containing the server certificate
+            A File ID representing a PEM file containing the server certificate. The certificate is not currently used to validate the identity of the server, but will be used in a future device update.
             """
             password: str
             """
@@ -559,7 +559,7 @@ class Configuration(
     """
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     name: Optional[str]
     """

@@ -214,6 +214,7 @@ class SetupIntentCreateParams(RequestOptions):
                     "upi",
                     "us_bank_account",
                     "wechat_pay",
+                    "wero",
                     "zip",
                 ],
                 str,
@@ -245,7 +246,7 @@ class SetupIntentCreateParams(RequestOptions):
     """
     on_behalf_of: NotRequired[str]
     """
-    The Stripe account ID created for this SetupIntent.
+    The Stripe account ID for which this SetupIntent is created.
     """
     payment_method: NotRequired[str]
     """
@@ -268,6 +269,10 @@ class SetupIntentCreateParams(RequestOptions):
     """
     Payment method-specific configuration for this SetupIntent.
     """
+    radar_options: NotRequired["SetupIntentCreateParamsRadarOptions"]
+    """
+    Options to configure Radar.
+    """
     return_url: NotRequired[str]
     """
     The URL to redirect your customer back to after they authenticate or cancel their payment on the payment method's app or site. To redirect to a mobile application, you can alternatively supply an application URI scheme. This parameter can only be used with [`confirm=true`](https://docs.stripe.com/api/setup_intents/create#create_setup_intent-confirm).
@@ -276,7 +281,7 @@ class SetupIntentCreateParams(RequestOptions):
     """
     If you populate this hash, this SetupIntent generates a `single_use` mandate after successful completion.
 
-    Single-use mandates are only valid for the following payment methods: `acss_debit`, `alipay`, `au_becs_debit`, `bacs_debit`, `bancontact`, `boleto`, `ideal`, `link`, `sepa_debit`, and `us_bank_account`.
+    Single-use mandates are only valid for the following payment methods: `acss_debit`, `alipay`, `au_becs_debit`, `bacs_debit`, `bancontact`, `boleto`, `ideal`, `link`, `nz_bank_account`, `sepa_debit`, and `us_bank_account`.
     """
     usage: NotRequired["Literal['off_session', 'on_session']|str"]
     """
@@ -661,6 +666,7 @@ class SetupIntentCreateParamsPaymentMethodData(TypedDict):
             "upi",
             "us_bank_account",
             "wechat_pay",
+            "wero",
             "zip",
         ],
         str,
@@ -683,6 +689,10 @@ class SetupIntentCreateParamsPaymentMethodData(TypedDict):
     ]
     """
     If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
+    """
+    wero: NotRequired["SetupIntentCreateParamsPaymentMethodDataWero"]
+    """
+    If this is a Wero PaymentMethod, this hash contains details about the Wero payment method.
     """
     zip: NotRequired["SetupIntentCreateParamsPaymentMethodDataZip"]
     """
@@ -1143,9 +1153,17 @@ class SetupIntentCreateParamsPaymentMethodDataUsBankAccount(TypedDict):
     """
     Routing number of the bank account.
     """
+    token: NotRequired[str]
+    """
+    The ID of a bank account [Token](https://docs.stripe.com/api/tokens/object) to use as a payment method.
+    """
 
 
 class SetupIntentCreateParamsPaymentMethodDataWechatPay(TypedDict):
+    pass
+
+
+class SetupIntentCreateParamsPaymentMethodDataWero(TypedDict):
     pass
 
 
@@ -1822,6 +1840,13 @@ class SetupIntentCreateParamsPaymentMethodOptionsUsBankAccountNetworks(
     ]
     """
     Triggers validations to run across the selected networks
+    """
+
+
+class SetupIntentCreateParamsRadarOptions(TypedDict):
+    is_free_trial: NotRequired[bool]
+    """
+    Whether this transaction starts a free trial. Set to `true` for a free trial or `false` otherwise. If omitted, retains the previously set value. If never set, Stripe uses Billing or metadata to determine trial status.
     """
 
 

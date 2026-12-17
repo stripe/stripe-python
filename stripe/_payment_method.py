@@ -1496,6 +1496,9 @@ class PaymentMethod(
     class WechatPay(StripeObject):
         pass
 
+    class Wero(StripeObject):
+        pass
+
     class Zip(StripeObject):
         pass
 
@@ -1551,7 +1554,7 @@ class PaymentMethod(
     link: Optional[Link]
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     mb_way: Optional[MbWay]
     metadata: Optional[UntypedStripeObject[str]]
@@ -1650,6 +1653,7 @@ class PaymentMethod(
             "upi",
             "us_bank_account",
             "wechat_pay",
+            "wero",
             "zip",
         ],
         str,
@@ -1660,6 +1664,7 @@ class PaymentMethod(
     upi: Optional[Upi]
     us_bank_account: Optional[UsBankAccount]
     wechat_pay: Optional[WechatPay]
+    wero: Optional[Wero]
     zip: Optional[Zip]
 
     @classmethod
@@ -2183,5 +2188,6 @@ class PaymentMethod(
         "upi": Upi,
         "us_bank_account": UsBankAccount,
         "wechat_pay": WechatPay,
+        "wero": Wero,
         "zip": Zip,
     }

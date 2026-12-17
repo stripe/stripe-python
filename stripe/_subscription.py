@@ -261,6 +261,36 @@ class Subscription(
         Why this subscription was canceled.
         """
 
+    class CollectionDetails(StripeObject):
+        class RequiresAttention(StripeObject):
+            class FailedInvoiceFinalization(StripeObject):
+                failed_at: int
+                """
+                Unix timestamp in seconds when the invoice failed finalization.
+                """
+                invoice: ExpandableField["Invoice"]
+                """
+                ID of the invoice that failed finalization.
+                """
+
+            failed_invoice_finalization: FailedInvoiceFinalization
+            """
+            The invoice whose finalization failed and when it failed.
+            """
+            reason: Union[Literal["failed_invoice_finalization"], str]
+            """
+            Reason collection requires attention.
+            """
+            _inner_class_types = {
+                "failed_invoice_finalization": FailedInvoiceFinalization,
+            }
+
+        requires_attention: Optional[RequiresAttention]
+        """
+        Information about a collection issue requiring attention, if any.
+        """
+        _inner_class_types = {"requires_attention": RequiresAttention}
+
     class InvoiceSettings(StripeObject):
         class CustomField(StripeObject):
             name: str
@@ -965,6 +995,10 @@ class Subscription(
     """
     Details about why this subscription was cancelled
     """
+    collection_details: Optional[CollectionDetails]
+    """
+    Details about collection issues that require attention on this subscription.
+    """
     collection_method: Union[
         Literal["charge_automatically", "send_invoice"], str
     ]
@@ -1034,7 +1068,7 @@ class Subscription(
     """
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     managed_payments: Optional[ManagedPayments]
     """
@@ -1979,6 +2013,7 @@ class Subscription(
         "billing_schedules": BillingSchedule,
         "billing_thresholds": BillingThresholds,
         "cancellation_details": CancellationDetails,
+        "collection_details": CollectionDetails,
         "invoice_settings": InvoiceSettings,
         "managed_payments": ManagedPayments,
         "pause_collection": PauseCollection,

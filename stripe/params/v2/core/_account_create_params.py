@@ -645,6 +645,12 @@ class AccountCreateParamsConfigurationMerchantCapabilities(TypedDict):
     """
     Allow the merchant to process US bank transfer payments.
     """
+    wero_payments: NotRequired[
+        "AccountCreateParamsConfigurationMerchantCapabilitiesWeroPayments"
+    ]
+    """
+    Allow the merchant to process Wero payments.
+    """
     zip_payments: NotRequired[
         "AccountCreateParamsConfigurationMerchantCapabilitiesZipPayments"
     ]
@@ -1121,6 +1127,15 @@ class AccountCreateParamsConfigurationMerchantCapabilitiesUsBankTransferPayments
     """
 
 
+class AccountCreateParamsConfigurationMerchantCapabilitiesWeroPayments(
+    TypedDict,
+):
+    requested: bool
+    """
+    To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+    """
+
+
 class AccountCreateParamsConfigurationMerchantCapabilitiesZipPayments(
     TypedDict,
 ):
@@ -1451,6 +1466,12 @@ class AccountCreateParamsConfigurationRecipientCapabilitiesBankAccounts(
     """
     Enables this Account to receive OutboundPayments to linked bank accounts over SEPA rails.
     """
+    sepa_instant: NotRequired[
+        "AccountCreateParamsConfigurationRecipientCapabilitiesBankAccountsSepaInstant"
+    ]
+    """
+    Enables this Account to receive OutboundPayments to linked bank accounts over SEPA instant (real time) rails.
+    """
     swift: NotRequired[
         "AccountCreateParamsConfigurationRecipientCapabilitiesBankAccountsSwift"
     ]
@@ -1505,6 +1526,15 @@ class AccountCreateParamsConfigurationRecipientCapabilitiesBankAccountsRtp(
 
 
 class AccountCreateParamsConfigurationRecipientCapabilitiesBankAccountsSepa(
+    TypedDict,
+):
+    requested: bool
+    """
+    To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+    """
+
+
+class AccountCreateParamsConfigurationRecipientCapabilitiesBankAccountsSepaInstant(
     TypedDict,
 ):
     requested: bool
@@ -1783,15 +1813,15 @@ class AccountCreateParamsIdentityAttestationsOwnershipDeclaration(TypedDict):
 class AccountCreateParamsIdentityAttestationsPersonsProvided(TypedDict):
     directors: NotRequired[bool]
     """
-    Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+    Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
     """
     executives: NotRequired[bool]
     """
-    Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+    Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
     """
     owners: NotRequired[bool]
     """
-    Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+    Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
     """
     ownership_exemption_reason: NotRequired[
         Literal[
@@ -2866,6 +2896,7 @@ class AccountCreateParamsIdentityIndividualIdNumber(TypedDict):
             "pl_pesel",
             "pt_nif",
             "ro_cnp",
+            "rs_jmbg",
             "sa_tin",
             "se_pin",
             "sg_fin",

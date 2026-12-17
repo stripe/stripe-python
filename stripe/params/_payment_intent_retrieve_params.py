@@ -8,7 +8,7 @@ from typing_extensions import NotRequired
 class PaymentIntentRetrieveParams(RequestOptions):
     client_secret: NotRequired[str]
     """
-    The client secret of the PaymentIntent. We require it if you use a publishable key to retrieve the source.
+    The client secret of the PaymentIntent. We require it if you use a publishable key to retrieve the PaymentIntent.
     """
     expand: NotRequired[List[str]]
     """
