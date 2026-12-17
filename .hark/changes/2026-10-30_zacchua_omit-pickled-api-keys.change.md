@@ -1,5 +1,6 @@
 ---
 title: Omit API keys from pickled StripeObjects
+pr_url: https://github.com/stripe/stripe-python/pull/1959
 semver_level: major
 released_in_version: 17.0.0
 ---
