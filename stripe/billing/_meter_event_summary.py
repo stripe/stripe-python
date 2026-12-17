@@ -18,7 +18,7 @@ class MeterEventSummary(StripeObject):
     )
     aggregated_value: float
     """
-    Aggregated value of all the events within `start_time` (inclusive) and `end_time` (inclusive). The aggregation strategy is defined on meter via `default_aggregation`.
+    Aggregated value of all the events within `start_time` (inclusive) and `end_time` (exclusive). The aggregation strategy is defined on meter via `default_aggregation`.
     """
     end_time: int
     """
@@ -30,7 +30,7 @@ class MeterEventSummary(StripeObject):
     """
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     meter: str
     """

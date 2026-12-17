@@ -148,6 +148,10 @@ class SetupIntentConfirmParams(RequestOptions):
     """
     Payment method-specific configuration for this SetupIntent.
     """
+    radar_options: NotRequired["SetupIntentConfirmParamsRadarOptions"]
+    """
+    Options to configure Radar.
+    """
     return_url: NotRequired[str]
     """
     The URL to redirect your customer back to after they authenticate on the payment method's app or site.
@@ -565,6 +569,7 @@ class SetupIntentConfirmParamsPaymentMethodData(TypedDict):
             "twint",
             "upi",
             "us_bank_account",
+            "vipps",
             "wechat_pay",
             "wero",
             "zip",
@@ -583,6 +588,10 @@ class SetupIntentConfirmParamsPaymentMethodData(TypedDict):
     ]
     """
     If this is an `us_bank_account` PaymentMethod, this hash contains details about the US bank account payment method.
+    """
+    vipps: NotRequired["SetupIntentConfirmParamsPaymentMethodDataVipps"]
+    """
+    If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
     """
     wechat_pay: NotRequired[
         "SetupIntentConfirmParamsPaymentMethodDataWechatPay"
@@ -1111,6 +1120,10 @@ class SetupIntentConfirmParamsPaymentMethodDataUsBankAccount(TypedDict):
     """
     Routing number of the bank account.
     """
+    token: NotRequired[str]
+    """
+    The ID of a bank account [Token](https://docs.stripe.com/api/tokens/object) to use as a payment method.
+    """
 
 
 class SetupIntentConfirmParamsPaymentMethodDataUsBankAccountExternalToken(
@@ -1124,6 +1137,10 @@ class SetupIntentConfirmParamsPaymentMethodDataUsBankAccountExternalToken(
     """
     The type of external token.
     """
+
+
+class SetupIntentConfirmParamsPaymentMethodDataVipps(TypedDict):
+    pass
 
 
 class SetupIntentConfirmParamsPaymentMethodDataWechatPay(TypedDict):
@@ -1330,6 +1347,12 @@ class SetupIntentConfirmParamsPaymentMethodOptionsCard(TypedDict):
     """
     Selected network to process this SetupIntent on. Depends on the available networks of the card attached to the SetupIntent. Can be only set confirm-time.
     """
+    network_token: NotRequired[
+        "SetupIntentConfirmParamsPaymentMethodOptionsCardNetworkToken"
+    ]
+    """
+    Network Token specific transaction options.
+    """
     request_three_d_secure: NotRequired[
         "Literal['any', 'automatic', 'challenge']|str"
     ]
@@ -1393,6 +1416,24 @@ class SetupIntentConfirmParamsPaymentMethodOptionsCardMandateOptions(
     supported_types: NotRequired[List[Literal["india"]]]
     """
     Specifies the type of mandates supported. Possible values are `india`.
+    """
+
+
+class SetupIntentConfirmParamsPaymentMethodOptionsCardNetworkToken(TypedDict):
+    cryptogram: str
+    """
+    The cryptogram, also known as the "token authentication verification value" (TAVV).
+    This value is base64-encoded and is retrieved from your Token Service
+    Provider.
+    """
+    electronic_commerce_indicator: NotRequired[
+        "Literal['02', '05', '06', '07', '20']|str"
+    ]
+    """
+    The Electronic Commerce Indicator (ECI) is returned by your Token Service
+    Provider along with a cryptogram for some networks. Please note that if
+    used alongside 3-D Secure, this ECI should still be the ECI returned by
+    your Token Service Provider.
     """
 
 
@@ -1847,4 +1888,11 @@ class SetupIntentConfirmParamsPaymentMethodOptionsUsBankAccountNetworks(
     ]
     """
     Triggers validations to run across the selected networks
+    """
+
+
+class SetupIntentConfirmParamsRadarOptions(TypedDict):
+    is_free_trial: NotRequired[bool]
+    """
+    Whether this transaction starts a free trial. Set to `true` for a free trial or `false` otherwise. If omitted, retains the previously set value. If never set, Stripe uses Billing or metadata to determine trial status.
     """

@@ -12,6 +12,10 @@ class InvoiceListParams(RequestOptions):
     """
     The collection method of the invoice to retrieve. Either `charge_automatically` or `send_invoice`.
     """
+    contract: NotRequired[str]
+    """
+    Only return invoices for the contract specified by this contract ID.
+    """
     created: NotRequired["InvoiceListParamsCreated|int"]
     """
     Only return invoices that were created during the given date interval.
@@ -45,7 +49,7 @@ class InvoiceListParams(RequestOptions):
         "Literal['draft', 'open', 'paid', 'uncollectible', 'void']|str"
     ]
     """
-    The status of the invoice, one of `draft`, `open`, `paid`, `uncollectible`, or `void`. [Learn more](https://docs.stripe.com/billing/invoices/workflow#workflow-overview)
+    The status of the invoice, one of `draft`, `open`, `paid`, `uncollectible`, or `void`. [Learn more](https://docs.stripe.com/invoicing/overview#invoice-statuses)
     """
     subscription: NotRequired[str]
     """

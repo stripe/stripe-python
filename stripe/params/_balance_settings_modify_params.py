@@ -55,7 +55,7 @@ class BalanceSettingsModifyParamsPaymentsPayouts(TypedDict):
     """
     schedule: NotRequired["BalanceSettingsModifyParamsPaymentsPayoutsSchedule"]
     """
-    Details on when funds from charges are available, and when they are paid out to an external account. For details, see our [Setting Bank and Debit Card Payouts](https://docs.stripe.com/connect/bank-transfers#payout-information) documentation.
+    Details on when funds from charges are available, and when they are paid out to an external account. For details, see [Manage payout schedule](https://docs.stripe.com/connect/manage-payout-schedule).
     """
     statement_descriptor: NotRequired[str]
     """

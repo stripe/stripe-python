@@ -97,9 +97,24 @@ class PaymentMethodUpdateParamsCard(TypedDict):
     """
     Four-digit number representing the card's expiration year.
     """
+    network_token: NotRequired["PaymentMethodUpdateParamsCardNetworkToken"]
+    """
+    Updates the network token's expiration. The network token number can't be updated; create a new PaymentMethod instead.
+    """
     networks: NotRequired["PaymentMethodUpdateParamsCardNetworks"]
     """
     Contains information about card networks used to process the payment.
+    """
+
+
+class PaymentMethodUpdateParamsCardNetworkToken(TypedDict):
+    exp_month: NotRequired[int]
+    """
+    Two-digit number representing the card's expiration month.
+    """
+    exp_year: NotRequired[int]
+    """
+    Four-digit number representing the card's expiration year.
     """
 
 

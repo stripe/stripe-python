@@ -42,7 +42,14 @@ class OutboundPaymentQuote(StripeObject):
 
             network: Union[
                 Literal[
-                    "ach", "fedwire", "fps", "local", "rtp", "sepa", "swift"
+                    "ach",
+                    "fedwire",
+                    "fps",
+                    "local",
+                    "rtp",
+                    "sepa",
+                    "sepa_instant",
+                    "swift",
                 ],
                 str,
             ]
@@ -169,7 +176,13 @@ class OutboundPaymentQuote(StripeObject):
                     List[
                         Union[
                             Literal[
-                                "ach", "fedwire", "fps", "rtp", "sepa", "swift"
+                                "ach",
+                                "fedwire",
+                                "fps",
+                                "rtp",
+                                "sepa",
+                                "sepa_instant",
+                                "swift",
                             ],
                             str,
                         ]
@@ -190,7 +203,7 @@ class OutboundPaymentQuote(StripeObject):
 
         credited: Amount
         """
-        The monetary amount being credited to the destination.
+        The monetary amount being credited to the payout method.
         """
         payout_method: str
         """

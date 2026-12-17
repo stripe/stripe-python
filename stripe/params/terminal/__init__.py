@@ -145,6 +145,88 @@ if TYPE_CHECKING:
     from stripe.params.terminal._connection_token_create_params import (
         ConnectionTokenCreateParams as ConnectionTokenCreateParams,
     )
+    from stripe.params.terminal._deploy_plan_activate_params import (
+        DeployPlanActivateParams as DeployPlanActivateParams,
+    )
+    from stripe.params.terminal._deploy_plan_advance_params import (
+        DeployPlanAdvanceParams as DeployPlanAdvanceParams,
+    )
+    from stripe.params.terminal._deploy_plan_create_params import (
+        DeployPlanCreateParams as DeployPlanCreateParams,
+        DeployPlanCreateParamsMandatoryUpdateConfiguration as DeployPlanCreateParamsMandatoryUpdateConfiguration,
+        DeployPlanCreateParamsMandatoryUpdateConfigurationDeferred as DeployPlanCreateParamsMandatoryUpdateConfigurationDeferred,
+        DeployPlanCreateParamsMandatoryUpdateConfigurationImmediate as DeployPlanCreateParamsMandatoryUpdateConfigurationImmediate,
+        DeployPlanCreateParamsMandatoryUpdateConfigurationNever as DeployPlanCreateParamsMandatoryUpdateConfigurationNever,
+        DeployPlanCreateParamsPreferredDeviceAssets as DeployPlanCreateParamsPreferredDeviceAssets,
+        DeployPlanCreateParamsPreferredDeviceAssetsAndroidApk as DeployPlanCreateParamsPreferredDeviceAssetsAndroidApk,
+    )
+    from stripe.params.terminal._deploy_plan_list_params import (
+        DeployPlanListParams as DeployPlanListParams,
+    )
+    from stripe.params.terminal._deploy_plan_pause_params import (
+        DeployPlanPauseParams as DeployPlanPauseParams,
+    )
+    from stripe.params.terminal._deploy_plan_retrieve_params import (
+        DeployPlanRetrieveParams as DeployPlanRetrieveParams,
+    )
+    from stripe.params.terminal._device_asset_archive_params import (
+        DeviceAssetArchiveParams as DeviceAssetArchiveParams,
+    )
+    from stripe.params.terminal._device_asset_create_params import (
+        DeviceAssetCreateParams as DeviceAssetCreateParams,
+        DeviceAssetCreateParamsAndroidApk as DeviceAssetCreateParamsAndroidApk,
+    )
+    from stripe.params.terminal._device_asset_list_params import (
+        DeviceAssetListParams as DeviceAssetListParams,
+    )
+    from stripe.params.terminal._device_asset_retrieve_params import (
+        DeviceAssetRetrieveParams as DeviceAssetRetrieveParams,
+    )
+    from stripe.params.terminal._device_asset_unarchive_params import (
+        DeviceAssetUnarchiveParams as DeviceAssetUnarchiveParams,
+    )
+    from stripe.params.terminal._device_asset_version_archive_params import (
+        DeviceAssetVersionArchiveParams as DeviceAssetVersionArchiveParams,
+    )
+    from stripe.params.terminal._device_asset_version_create_params import (
+        DeviceAssetVersionCreateParams as DeviceAssetVersionCreateParams,
+        DeviceAssetVersionCreateParamsAppReview as DeviceAssetVersionCreateParamsAppReview,
+    )
+    from stripe.params.terminal._device_asset_version_list_params import (
+        DeviceAssetVersionListParams as DeviceAssetVersionListParams,
+    )
+    from stripe.params.terminal._device_asset_version_modify_params import (
+        DeviceAssetVersionModifyParams as DeviceAssetVersionModifyParams,
+        DeviceAssetVersionModifyParamsAppReview as DeviceAssetVersionModifyParamsAppReview,
+    )
+    from stripe.params.terminal._device_asset_version_retrieve_params import (
+        DeviceAssetVersionRetrieveParams as DeviceAssetVersionRetrieveParams,
+    )
+    from stripe.params.terminal._device_asset_version_unarchive_params import (
+        DeviceAssetVersionUnarchiveParams as DeviceAssetVersionUnarchiveParams,
+    )
+    from stripe.params.terminal._device_asset_version_update_params import (
+        DeviceAssetVersionUpdateParams as DeviceAssetVersionUpdateParams,
+        DeviceAssetVersionUpdateParamsAppReview as DeviceAssetVersionUpdateParamsAppReview,
+    )
+    from stripe.params.terminal._device_deploy_group_create_params import (
+        DeviceDeployGroupCreateParams as DeviceDeployGroupCreateParams,
+    )
+    from stripe.params.terminal._device_deploy_group_delete_params import (
+        DeviceDeployGroupDeleteParams as DeviceDeployGroupDeleteParams,
+    )
+    from stripe.params.terminal._device_deploy_group_list_params import (
+        DeviceDeployGroupListParams as DeviceDeployGroupListParams,
+    )
+    from stripe.params.terminal._device_deploy_group_modify_params import (
+        DeviceDeployGroupModifyParams as DeviceDeployGroupModifyParams,
+    )
+    from stripe.params.terminal._device_deploy_group_retrieve_params import (
+        DeviceDeployGroupRetrieveParams as DeviceDeployGroupRetrieveParams,
+    )
+    from stripe.params.terminal._device_deploy_group_update_params import (
+        DeviceDeployGroupUpdateParams as DeviceDeployGroupUpdateParams,
+    )
     from stripe.params.terminal._location_create_params import (
         LocationCreateParams as LocationCreateParams,
         LocationCreateParamsAddress as LocationCreateParamsAddress,
@@ -199,6 +281,8 @@ if TYPE_CHECKING:
     from stripe.params.terminal._reader_confirm_payment_intent_params import (
         ReaderConfirmPaymentIntentParams as ReaderConfirmPaymentIntentParams,
         ReaderConfirmPaymentIntentParamsConfirmConfig as ReaderConfirmPaymentIntentParamsConfirmConfig,
+        ReaderConfirmPaymentIntentParamsConfirmConfigSurcharge as ReaderConfirmPaymentIntentParamsConfirmConfigSurcharge,
+        ReaderConfirmPaymentIntentParamsConfirmConfigSurchargeConsent as ReaderConfirmPaymentIntentParamsConfirmConfigSurchargeConsent,
     )
     from stripe.params.terminal._reader_create_params import (
         ReaderCreateParams as ReaderCreateParams,
@@ -208,6 +292,8 @@ if TYPE_CHECKING:
     )
     from stripe.params.terminal._reader_list_params import (
         ReaderListParams as ReaderListParams,
+        ReaderListParamsDeploymentDetails as ReaderListParamsDeploymentDetails,
+        ReaderListParamsDeviceHealthDetails as ReaderListParamsDeviceHealthDetails,
     )
     from stripe.params.terminal._reader_modify_params import (
         ReaderModifyParams as ReaderModifyParams,
@@ -759,6 +845,142 @@ _import_map = {
         "stripe.params.terminal._connection_token_create_params",
         False,
     ),
+    "DeployPlanActivateParams": (
+        "stripe.params.terminal._deploy_plan_activate_params",
+        False,
+    ),
+    "DeployPlanAdvanceParams": (
+        "stripe.params.terminal._deploy_plan_advance_params",
+        False,
+    ),
+    "DeployPlanCreateParams": (
+        "stripe.params.terminal._deploy_plan_create_params",
+        False,
+    ),
+    "DeployPlanCreateParamsMandatoryUpdateConfiguration": (
+        "stripe.params.terminal._deploy_plan_create_params",
+        False,
+    ),
+    "DeployPlanCreateParamsMandatoryUpdateConfigurationDeferred": (
+        "stripe.params.terminal._deploy_plan_create_params",
+        False,
+    ),
+    "DeployPlanCreateParamsMandatoryUpdateConfigurationImmediate": (
+        "stripe.params.terminal._deploy_plan_create_params",
+        False,
+    ),
+    "DeployPlanCreateParamsMandatoryUpdateConfigurationNever": (
+        "stripe.params.terminal._deploy_plan_create_params",
+        False,
+    ),
+    "DeployPlanCreateParamsPreferredDeviceAssets": (
+        "stripe.params.terminal._deploy_plan_create_params",
+        False,
+    ),
+    "DeployPlanCreateParamsPreferredDeviceAssetsAndroidApk": (
+        "stripe.params.terminal._deploy_plan_create_params",
+        False,
+    ),
+    "DeployPlanListParams": (
+        "stripe.params.terminal._deploy_plan_list_params",
+        False,
+    ),
+    "DeployPlanPauseParams": (
+        "stripe.params.terminal._deploy_plan_pause_params",
+        False,
+    ),
+    "DeployPlanRetrieveParams": (
+        "stripe.params.terminal._deploy_plan_retrieve_params",
+        False,
+    ),
+    "DeviceAssetArchiveParams": (
+        "stripe.params.terminal._device_asset_archive_params",
+        False,
+    ),
+    "DeviceAssetCreateParams": (
+        "stripe.params.terminal._device_asset_create_params",
+        False,
+    ),
+    "DeviceAssetCreateParamsAndroidApk": (
+        "stripe.params.terminal._device_asset_create_params",
+        False,
+    ),
+    "DeviceAssetListParams": (
+        "stripe.params.terminal._device_asset_list_params",
+        False,
+    ),
+    "DeviceAssetRetrieveParams": (
+        "stripe.params.terminal._device_asset_retrieve_params",
+        False,
+    ),
+    "DeviceAssetUnarchiveParams": (
+        "stripe.params.terminal._device_asset_unarchive_params",
+        False,
+    ),
+    "DeviceAssetVersionArchiveParams": (
+        "stripe.params.terminal._device_asset_version_archive_params",
+        False,
+    ),
+    "DeviceAssetVersionCreateParams": (
+        "stripe.params.terminal._device_asset_version_create_params",
+        False,
+    ),
+    "DeviceAssetVersionCreateParamsAppReview": (
+        "stripe.params.terminal._device_asset_version_create_params",
+        False,
+    ),
+    "DeviceAssetVersionListParams": (
+        "stripe.params.terminal._device_asset_version_list_params",
+        False,
+    ),
+    "DeviceAssetVersionModifyParams": (
+        "stripe.params.terminal._device_asset_version_modify_params",
+        False,
+    ),
+    "DeviceAssetVersionModifyParamsAppReview": (
+        "stripe.params.terminal._device_asset_version_modify_params",
+        False,
+    ),
+    "DeviceAssetVersionRetrieveParams": (
+        "stripe.params.terminal._device_asset_version_retrieve_params",
+        False,
+    ),
+    "DeviceAssetVersionUnarchiveParams": (
+        "stripe.params.terminal._device_asset_version_unarchive_params",
+        False,
+    ),
+    "DeviceAssetVersionUpdateParams": (
+        "stripe.params.terminal._device_asset_version_update_params",
+        False,
+    ),
+    "DeviceAssetVersionUpdateParamsAppReview": (
+        "stripe.params.terminal._device_asset_version_update_params",
+        False,
+    ),
+    "DeviceDeployGroupCreateParams": (
+        "stripe.params.terminal._device_deploy_group_create_params",
+        False,
+    ),
+    "DeviceDeployGroupDeleteParams": (
+        "stripe.params.terminal._device_deploy_group_delete_params",
+        False,
+    ),
+    "DeviceDeployGroupListParams": (
+        "stripe.params.terminal._device_deploy_group_list_params",
+        False,
+    ),
+    "DeviceDeployGroupModifyParams": (
+        "stripe.params.terminal._device_deploy_group_modify_params",
+        False,
+    ),
+    "DeviceDeployGroupRetrieveParams": (
+        "stripe.params.terminal._device_deploy_group_retrieve_params",
+        False,
+    ),
+    "DeviceDeployGroupUpdateParams": (
+        "stripe.params.terminal._device_deploy_group_update_params",
+        False,
+    ),
     "LocationCreateParams": (
         "stripe.params.terminal._location_create_params",
         False,
@@ -883,6 +1105,14 @@ _import_map = {
         "stripe.params.terminal._reader_confirm_payment_intent_params",
         False,
     ),
+    "ReaderConfirmPaymentIntentParamsConfirmConfigSurcharge": (
+        "stripe.params.terminal._reader_confirm_payment_intent_params",
+        False,
+    ),
+    "ReaderConfirmPaymentIntentParamsConfirmConfigSurchargeConsent": (
+        "stripe.params.terminal._reader_confirm_payment_intent_params",
+        False,
+    ),
     "ReaderCreateParams": (
         "stripe.params.terminal._reader_create_params",
         False,
@@ -892,6 +1122,14 @@ _import_map = {
         False,
     ),
     "ReaderListParams": ("stripe.params.terminal._reader_list_params", False),
+    "ReaderListParamsDeploymentDetails": (
+        "stripe.params.terminal._reader_list_params",
+        False,
+    ),
+    "ReaderListParamsDeviceHealthDetails": (
+        "stripe.params.terminal._reader_list_params",
+        False,
+    ),
     "ReaderModifyParams": (
         "stripe.params.terminal._reader_modify_params",
         False,

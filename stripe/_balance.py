@@ -22,6 +22,16 @@ class Balance(SingletonAPIResource["Balance"]):
     OBJECT_NAME: ClassVar[Literal["balance"]] = "balance"
 
     class Available(StripeObject):
+        class ForCurrencyConversion(StripeObject):
+            amount: int
+            """
+            Balance amount eligible for conversion.
+            """
+            to_currencies: List[str]
+            """
+            Supported destination currencies.
+            """
+
         class SourceTypes(StripeObject):
             bank_account: Optional[int]
             """
@@ -44,8 +54,15 @@ class Balance(SingletonAPIResource["Balance"]):
         """
         Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
         """
+        for_currency_conversion: Optional[ForCurrencyConversion]
+        """
+        Funds eligible for [currency conversion](https://docs.stripe.com/api/v2/money-management/currency-conversions?api-version=preview).
+        """
         source_types: Optional[SourceTypes]
-        _inner_class_types = {"source_types": SourceTypes}
+        _inner_class_types = {
+            "for_currency_conversion": ForCurrencyConversion,
+            "source_types": SourceTypes,
+        }
 
     class ConnectReserved(StripeObject):
         class SourceTypes(StripeObject):
@@ -332,7 +349,7 @@ class Balance(SingletonAPIResource["Balance"]):
     issuing: Optional[Issuing]
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     object: Literal["balance"]
     """

@@ -7,6 +7,11 @@ if TYPE_CHECKING:
     from stripe.params.v2.money_management.test_helpers._financial_address_credit_params import (
         FinancialAddressCreditParams as FinancialAddressCreditParams,
     )
+    from stripe.params.v2.money_management.test_helpers._financial_address_debit_params import (
+        FinancialAddressDebitParams as FinancialAddressDebitParams,
+        FinancialAddressDebitParamsNetworkDetails as FinancialAddressDebitParamsNetworkDetails,
+        FinancialAddressDebitParamsNetworkDetailsAch as FinancialAddressDebitParamsNetworkDetailsAch,
+    )
     from stripe.params.v2.money_management.test_helpers._financial_address_generate_microdeposits_params import (
         FinancialAddressGenerateMicrodepositsParams as FinancialAddressGenerateMicrodepositsParams,
     )
@@ -15,6 +20,18 @@ if TYPE_CHECKING:
 _import_map = {
     "FinancialAddressCreditParams": (
         "stripe.params.v2.money_management.test_helpers._financial_address_credit_params",
+        False,
+    ),
+    "FinancialAddressDebitParams": (
+        "stripe.params.v2.money_management.test_helpers._financial_address_debit_params",
+        False,
+    ),
+    "FinancialAddressDebitParamsNetworkDetails": (
+        "stripe.params.v2.money_management.test_helpers._financial_address_debit_params",
+        False,
+    ),
+    "FinancialAddressDebitParamsNetworkDetailsAch": (
+        "stripe.params.v2.money_management.test_helpers._financial_address_debit_params",
         False,
     ),
     "FinancialAddressGenerateMicrodepositsParams": (

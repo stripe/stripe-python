@@ -22,7 +22,7 @@ class Association(APIResource["Association"]):
         class Committed(StripeObject):
             transaction: str
             """
-            The [Tax Transaction](https://docs.stripe.com/api/tax/transaction/object)
+            The [Tax Transaction](https://docs.stripe.com/api/tax/transactions/object)
             """
 
         class Errored(StripeObject):

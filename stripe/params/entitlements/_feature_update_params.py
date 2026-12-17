@@ -8,7 +8,7 @@ from typing_extensions import Literal, NotRequired, TypedDict
 class FeatureUpdateParams(TypedDict):
     active: NotRequired[bool]
     """
-    Inactive features cannot be attached to new products and will not be returned from the features list endpoint.
+    Inactive features cannot be attached to new products. The features list endpoint returns them unless you set `archived` to `false`.
     """
     expand: NotRequired[List[str]]
     """

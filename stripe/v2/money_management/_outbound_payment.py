@@ -159,7 +159,13 @@ class OutboundPayment(StripeObject):
                     List[
                         Union[
                             Literal[
-                                "ach", "fedwire", "fps", "rtp", "sepa", "swift"
+                                "ach",
+                                "fedwire",
+                                "fps",
+                                "rtp",
+                                "sepa",
+                                "sepa_instant",
+                                "swift",
                             ],
                             str,
                         ]
@@ -180,7 +186,7 @@ class OutboundPayment(StripeObject):
 
         credited: Amount
         """
-        The monetary amount being credited to the destination.
+        The monetary amount being credited to the payout method.
         """
         payout_method: Optional[str]
         """
@@ -311,10 +317,6 @@ class OutboundPayment(StripeObject):
     purpose: Optional[Union[Literal["payroll"], str]]
     """
     The purpose of the OutboundPayment.
-    """
-    receipt_url: Optional[str]
-    """
-    A link to the Stripe-hosted receipt for this OutboundPayment. The receipt link remains active for 60 days from the OutboundPayment creation date. After this period, the link will expire and the receipt url value will be null.
     """
     recipient_notification: RecipientNotification
     """

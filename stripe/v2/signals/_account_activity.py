@@ -7,7 +7,7 @@ from typing_extensions import Literal
 
 class AccountActivity(StripeObject):
     """
-    Account Activity resource for the Signals API.
+    Account Activity resource for the Signals API. Account activities are available through the API for 180 days after creation.
     """
 
     OBJECT_NAME: ClassVar[Literal["v2.signals.account_activity"]] = (
@@ -37,19 +37,6 @@ class AccountActivity(StripeObject):
                 """
                 _inner_class_types = {"profile": Profile}
 
-            class Identity(StripeObject):
-                class BusinessDetails(StripeObject):
-                    registered_name: Optional[str]
-                    """
-                    Registered business name.
-                    """
-
-                business_details: BusinessDetails
-                """
-                Business details for identity data.
-                """
-                _inner_class_types = {"business_details": BusinessDetails}
-
             contact_email: Optional[str]
             """
             The account's contact email.
@@ -58,11 +45,7 @@ class AccountActivity(StripeObject):
             """
             Default account settings.
             """
-            identity: Optional[Identity]
-            """
-            Identity data.
-            """
-            _inner_class_types = {"defaults": Defaults, "identity": Identity}
+            _inner_class_types = {"defaults": Defaults}
 
         account: Optional[str]
         """
@@ -74,7 +57,7 @@ class AccountActivity(StripeObject):
         """
         data: Optional[Data]
         """
-        Inline account data to evaluate without creating a v2 account.
+        Inline account data for the activity.
         """
         _inner_class_types = {"data": Data}
 

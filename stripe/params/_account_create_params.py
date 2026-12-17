@@ -664,6 +664,10 @@ class AccountCreateParamsCapabilities(TypedDict):
     """
     The us_bank_transfer_payments capability.
     """
+    vipps_payments: NotRequired["AccountCreateParamsCapabilitiesVippsPayments"]
+    """
+    The vipps_payments capability.
+    """
     wero_payments: NotRequired["AccountCreateParamsCapabilitiesWeroPayments"]
     """
     The wero_payments capability.
@@ -1234,6 +1238,13 @@ class AccountCreateParamsCapabilitiesUsBankTransferPayments(TypedDict):
     """
 
 
+class AccountCreateParamsCapabilitiesVippsPayments(TypedDict):
+    requested: NotRequired[bool]
+    """
+    Passing true requests the capability for the account, if it is not already requested. A requested capability may not immediately become active. Any requirements to activate the capability are returned in the `requirements` arrays.
+    """
+
+
 class AccountCreateParamsCapabilitiesWeroPayments(TypedDict):
     requested: NotRequired[bool]
     """
@@ -1640,7 +1651,7 @@ class AccountCreateParamsController(TypedDict):
     """
     requirement_collection: NotRequired["Literal['application', 'stripe']|str"]
     """
-    A value indicating responsibility for collecting updated information when requirements on the account are due or change. Defaults to `stripe`.
+    Who collects updated information when the account's requirements are due or change. Defaults to `stripe`. Setting this to `application` can require you to acknowledge responsibility for collecting requirements in your [Platform profile](https://dashboard.stripe.com/settings/connect/platform-profile) before you create the account.
     """
     stripe_dashboard: NotRequired[
         "AccountCreateParamsControllerStripeDashboard"
@@ -1738,6 +1749,12 @@ class AccountCreateParamsDocuments(TypedDict):
     """
     One or more documents that demonstrate proof of business presence.
     """
+    proof_of_registration: NotRequired[
+        "AccountCreateParamsDocumentsProofOfRegistration"
+    ]
+    """
+    One or more documents showing the company's proof of registration with the national business registry.
+    """
     proof_of_ultimate_beneficial_ownership: NotRequired[
         "AccountCreateParamsDocumentsProofOfUltimateBeneficialOwnership"
     ]
@@ -1799,6 +1816,26 @@ class AccountCreateParamsDocumentsProofOfBusinessPresence(TypedDict):
     files: NotRequired[List[str]]
     """
     One or more document ids returned by a [file upload](https://docs.stripe.com/api#create_file) with a `purpose` value of `account_requirement`.
+    """
+
+
+class AccountCreateParamsDocumentsProofOfRegistration(TypedDict):
+    files: NotRequired[List[str]]
+    """
+    One or more document ids returned by a [file upload](https://docs.stripe.com/api#create_file) with a `purpose` value of `account_requirement`.
+    """
+    signer: NotRequired[
+        "AccountCreateParamsDocumentsProofOfRegistrationSigner"
+    ]
+    """
+    Information regarding the person signing the document if applicable.
+    """
+
+
+class AccountCreateParamsDocumentsProofOfRegistrationSigner(TypedDict):
+    person: NotRequired[str]
+    """
+    The token of the person signing the document, if applicable.
     """
 
 
@@ -2407,7 +2444,7 @@ class AccountCreateParamsSettingsPayouts(TypedDict):
     """
     schedule: NotRequired["AccountCreateParamsSettingsPayoutsSchedule"]
     """
-    Details on when funds from charges are available, and when they are paid out to an external account. For details, see our [Setting Bank and Debit Card Payouts](https://docs.stripe.com/connect/bank-transfers#payout-information) documentation.
+    Details on when funds from charges are available, and when they are paid out to an external account. For details, see [Manage payout schedule](https://docs.stripe.com/connect/manage-payout-schedule).
     """
     statement_descriptor: NotRequired[str]
     """
@@ -2428,7 +2465,7 @@ class AccountCreateParamsSettingsPayoutsSchedule(TypedDict):
     """
     monthly_anchor: NotRequired[int]
     """
-    The day of the month when available funds are paid out, specified as a number between 1--31. Payouts nominally scheduled between the 29th and 31st of the month are instead sent on the last day of a shorter month. Required and applicable only if `interval` is `monthly`.
+    The day of the month when available funds are paid out, specified as a number between 1--31. Payouts nominally scheduled between the 29th and 31st of the month are instead sent on the last day of a shorter month. Required and applicable only if `interval` is `monthly` and `monthly_payout_days` is not set.
     """
     monthly_payout_days: NotRequired[List[int]]
     """
@@ -2438,7 +2475,7 @@ class AccountCreateParamsSettingsPayoutsSchedule(TypedDict):
         "Literal['friday', 'monday', 'saturday', 'sunday', 'thursday', 'tuesday', 'wednesday']|str"
     ]
     """
-    The day of the week when available funds are paid out, specified as `monday`, `tuesday`, etc. Required and applicable only if `interval` is `weekly`.
+    The day of the week when available funds are paid out, specified as `monday`, `tuesday`, etc. Required and applicable only if `interval` is `weekly` and `weekly_payout_days` is not set.
     """
     weekly_payout_days: NotRequired[
         List[
@@ -2451,7 +2488,7 @@ class AccountCreateParamsSettingsPayoutsSchedule(TypedDict):
         ]
     ]
     """
-    The days of the week when available funds are paid out, specified as an array, e.g., [`monday`, `tuesday`]. Required and applicable only if `interval` is `weekly`.
+    The days of the week when available funds are paid out, specified as an array, e.g., [`monday`, `tuesday`]. Required and applicable only if `interval` is `weekly` and `weekly_anchor` is not set.
     """
 
 

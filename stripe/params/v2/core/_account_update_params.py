@@ -685,6 +685,12 @@ class AccountUpdateParamsConfigurationMerchantCapabilities(TypedDict):
     """
     Allow the merchant to process US bank transfer payments.
     """
+    wero_payments: NotRequired[
+        "AccountUpdateParamsConfigurationMerchantCapabilitiesWeroPayments"
+    ]
+    """
+    Allow the merchant to process Wero payments.
+    """
     zip_payments: NotRequired[
         "AccountUpdateParamsConfigurationMerchantCapabilitiesZipPayments"
     ]
@@ -1153,6 +1159,15 @@ class AccountUpdateParamsConfigurationMerchantCapabilitiesTwintPayments(
 
 
 class AccountUpdateParamsConfigurationMerchantCapabilitiesUsBankTransferPayments(
+    TypedDict,
+):
+    requested: NotRequired[bool]
+    """
+    To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+    """
+
+
+class AccountUpdateParamsConfigurationMerchantCapabilitiesWeroPayments(
     TypedDict,
 ):
     requested: NotRequired[bool]
@@ -1893,6 +1908,12 @@ class AccountUpdateParamsConfigurationRecipientCapabilitiesBankAccounts(
     """
     Enables this Account to receive OutboundPayments to linked bank accounts over SEPA rails.
     """
+    sepa_instant: NotRequired[
+        "AccountUpdateParamsConfigurationRecipientCapabilitiesBankAccountsSepaInstant"
+    ]
+    """
+    Enables this Account to receive OutboundPayments to linked bank accounts over SEPA instant (real time) rails.
+    """
     swift: NotRequired[
         "AccountUpdateParamsConfigurationRecipientCapabilitiesBankAccountsSwift"
     ]
@@ -1947,6 +1968,15 @@ class AccountUpdateParamsConfigurationRecipientCapabilitiesBankAccountsRtp(
 
 
 class AccountUpdateParamsConfigurationRecipientCapabilitiesBankAccountsSepa(
+    TypedDict,
+):
+    requested: NotRequired[bool]
+    """
+    To request a new Capability for an account, pass true. There can be a delay before the requested Capability becomes active.
+    """
+
+
+class AccountUpdateParamsConfigurationRecipientCapabilitiesBankAccountsSepaInstant(
     TypedDict,
 ):
     requested: NotRequired[bool]
@@ -2242,15 +2272,15 @@ class AccountUpdateParamsIdentityAttestationsOwnershipDeclaration(TypedDict):
 class AccountUpdateParamsIdentityAttestationsPersonsProvided(TypedDict):
     directors: NotRequired[bool]
     """
-    Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+    Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
     """
     executives: NotRequired[bool]
     """
-    Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+    Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
     """
     owners: NotRequired[bool]
     """
-    Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+    Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
     """
     ownership_exemption_reason: NotRequired[
         Literal[
@@ -3080,7 +3110,10 @@ class AccountUpdateParamsIdentityIndividual(TypedDict):
     """
     phone: NotRequired[str]
     """
-    The individual's phone number.
+    The individual's phone number. You can include a country calling code prefixed with `+`,
+    for example `+12025550123`, or omit it, for example `2025550123`. Spaces, hyphens, periods,
+    and parentheses are optional and accepted. Numbers beginning with `+` are checked against
+    the numbering rules for their country calling code, including valid prefixes and number lengths.
     """
     political_exposure: NotRequired["Literal['existing', 'none']|str"]
     """
@@ -3394,6 +3427,7 @@ class AccountUpdateParamsIdentityIndividualIdNumber(TypedDict):
             "pl_pesel",
             "pt_nif",
             "ro_cnp",
+            "rs_jmbg",
             "sa_tin",
             "se_pin",
             "sg_fin",

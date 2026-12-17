@@ -353,6 +353,16 @@ OBJECT_CLASSES: Dict[str, Tuple[str, str]] = {
         "stripe.terminal._connection_token",
         "ConnectionToken",
     ),
+    "terminal.deploy_plan": ("stripe.terminal._deploy_plan", "DeployPlan"),
+    "terminal.device_asset": ("stripe.terminal._device_asset", "DeviceAsset"),
+    "terminal.device_asset_version": (
+        "stripe.terminal._device_asset_version",
+        "DeviceAssetVersion",
+    ),
+    "terminal.device_deploy_group": (
+        "stripe.terminal._device_deploy_group",
+        "DeviceDeployGroup",
+    ),
     "terminal.location": ("stripe.terminal._location", "Location"),
     "terminal.onboarding_link": (
         "stripe.terminal._onboarding_link",
@@ -427,21 +437,14 @@ V2_OBJECT_CLASSES: Dict[str, Tuple[str, str]] = {
     ),
     # V2 Object classes: The beginning of the section generated from our OpenAPI spec
     "list": ("stripe.v2._list_object", "ListObject"),
-    "v2.billing.bill_setting": (
-        "stripe.v2.billing._bill_setting",
-        "BillSetting",
+    "v2.billing.contract": ("stripe.v2.billing._contract", "Contract"),
+    "v2.billing.contract_term": (
+        "stripe.v2.billing._contract_term",
+        "ContractTerm",
     ),
-    "v2.billing.bill_setting_version": (
-        "stripe.v2.billing._bill_setting_version",
-        "BillSettingVersion",
-    ),
-    "v2.billing.collection_setting": (
-        "stripe.v2.billing._collection_setting",
-        "CollectionSetting",
-    ),
-    "v2.billing.collection_setting_version": (
-        "stripe.v2.billing._collection_setting_version",
-        "CollectionSettingVersion",
+    "v2.billing.contract_term_quantity_change": (
+        "stripe.v2.billing._contract_term_quantity_change",
+        "ContractTermQuantityChange",
     ),
     "v2.billing.meter_event": ("stripe.v2.billing._meter_event", "MeterEvent"),
     "v2.billing.meter_event_adjustment": (
@@ -452,7 +455,6 @@ V2_OBJECT_CLASSES: Dict[str, Tuple[str, str]] = {
         "stripe.v2.billing._meter_event_session",
         "MeterEventSession",
     ),
-    "v2.billing.profile": ("stripe.v2.billing._profile", "Profile"),
     "v2.commerce.product_catalog_import": (
         "stripe.v2.commerce._product_catalog_import",
         "ProductCatalogImport",
@@ -508,6 +510,10 @@ V2_OBJECT_CLASSES: Dict[str, Tuple[str, str]] = {
         "stripe.v2.money_management._adjustment",
         "Adjustment",
     ),
+    "v2.money_management.currency_conversion": (
+        "stripe.v2.money_management._currency_conversion",
+        "CurrencyConversion",
+    ),
     "v2.money_management.financial_account": (
         "stripe.v2.money_management._financial_account",
         "FinancialAccount",
@@ -519,6 +525,10 @@ V2_OBJECT_CLASSES: Dict[str, Tuple[str, str]] = {
     "v2.money_management.financial_address_credit_simulation": (
         "stripe.v2.money_management._financial_address_credit_simulation",
         "FinancialAddressCreditSimulation",
+    ),
+    "v2.money_management.financial_address_debit_simulation": (
+        "stripe.v2.money_management._financial_address_debit_simulation",
+        "FinancialAddressDebitSimulation",
     ),
     "v2.money_management.financial_address_generated_microdeposits": (
         "stripe.v2.money_management._financial_address_generated_microdeposits",
@@ -568,6 +578,10 @@ V2_OBJECT_CLASSES: Dict[str, Tuple[str, str]] = {
         "stripe.v2.money_management._recipient_verification",
         "RecipientVerification",
     ),
+    "v2.money_management.spending_mandate": (
+        "stripe.v2.money_management._spending_mandate",
+        "SpendingMandate",
+    ),
     "v2.money_management.transaction": (
         "stripe.v2.money_management._transaction",
         "Transaction",
@@ -583,6 +597,10 @@ V2_OBJECT_CLASSES: Dict[str, Tuple[str, str]] = {
     "v2.orchestrated_commerce.agreement": (
         "stripe.v2.orchestrated_commerce._agreement",
         "Agreement",
+    ),
+    "v2.payments.off_session_payment": (
+        "stripe.v2.payments._off_session_payment",
+        "OffSessionPayment",
     ),
     "v2.signals.account_activity": (
         "stripe.v2.signals._account_activity",

@@ -22,7 +22,7 @@ class SetupIntentListParams(RequestOptions):
     """
     customer_account: NotRequired[str]
     """
-    Only return SetupIntents for the account specified by this customer ID.
+    Only return SetupIntents for the account representing the customer that this ID specifies.
     """
     ending_before: NotRequired[str]
     """

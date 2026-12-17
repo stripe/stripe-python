@@ -420,6 +420,7 @@ class ConfirmationTokenCreateParamsPaymentMethodData(TypedDict):
             "twint",
             "upi",
             "us_bank_account",
+            "vipps",
             "wechat_pay",
             "wero",
             "zip",
@@ -438,6 +439,10 @@ class ConfirmationTokenCreateParamsPaymentMethodData(TypedDict):
     ]
     """
     If this is an `us_bank_account` PaymentMethod, this hash contains details about the US bank account payment method.
+    """
+    vipps: NotRequired["ConfirmationTokenCreateParamsPaymentMethodDataVipps"]
+    """
+    If this is a `vipps` PaymentMethod, this hash contains details about the Vipps payment method.
     """
     wechat_pay: NotRequired[
         "ConfirmationTokenCreateParamsPaymentMethodDataWechatPay"
@@ -970,6 +975,10 @@ class ConfirmationTokenCreateParamsPaymentMethodDataUsBankAccount(TypedDict):
     """
     Routing number of the bank account.
     """
+    token: NotRequired[str]
+    """
+    The ID of a bank account [Token](https://docs.stripe.com/api/tokens/object) to use as a payment method.
+    """
 
 
 class ConfirmationTokenCreateParamsPaymentMethodDataUsBankAccountExternalToken(
@@ -983,6 +992,10 @@ class ConfirmationTokenCreateParamsPaymentMethodDataUsBankAccountExternalToken(
     """
     The type of external token.
     """
+
+
+class ConfirmationTokenCreateParamsPaymentMethodDataVipps(TypedDict):
+    pass
 
 
 class ConfirmationTokenCreateParamsPaymentMethodDataWechatPay(TypedDict):

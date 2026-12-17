@@ -268,7 +268,7 @@ class PaymentMethodConfigurationModifyParams(RequestOptions):
     """
     shopeepay: NotRequired["PaymentMethodConfigurationModifyParamsShopeepay"]
     """
-    ShopeePay is a [single use](https://docs.stripe.com/payments/payment-methods#usage) digital wallet payment method popular in Indonesia. When paying with GoPay, customers authenticate and approve payments using the Shopee app. Desktop checkout is performed by scanning a QR code. When checking out on mobile, customers are redirected to the Shopee app to confirm payment.
+    The payment method displayed as ShopeePay / SPayLater supports [single use](https://docs.stripe.com/payments/payment-methods#usage) payments through the ShopeePay digital wallet popular in Indonesia. When paying with this payment method, customers authenticate and approve payments using the Shopee app. Desktop checkout is performed by scanning a QR code. When checking out on mobile, customers are redirected to the Shopee app to confirm payment.
     """
     sofort: NotRequired["PaymentMethodConfigurationModifyParamsSofort"]
     """
@@ -295,6 +295,10 @@ class PaymentMethodConfigurationModifyParams(RequestOptions):
     ]
     """
     Stripe users in the United States can accept ACH direct debit payments from customers with a US bank account using the Automated Clearing House (ACH) payments system operated by Nacha. Check this [page](https://docs.stripe.com/payments/ach-direct-debit) for more details.
+    """
+    vipps: NotRequired["PaymentMethodConfigurationModifyParamsVipps"]
+    """
+    Vipps is a [single-use](https://docs.stripe.com/payments/payment-methods#usage) card wallet payment method used in Norway. It allows customers to [authenticate and approve](https://docs.stripe.com/payments/payment-methods#customer-actions) payments using the Vipps app. Check this [page](https://docs.stripe.com/payments/vipps) for more details.
     """
     wechat_pay: NotRequired["PaymentMethodConfigurationModifyParamsWechatPay"]
     """
@@ -1390,6 +1394,22 @@ class PaymentMethodConfigurationModifyParamsUsBankAccount(TypedDict):
 class PaymentMethodConfigurationModifyParamsUsBankAccountDisplayPreference(
     TypedDict,
 ):
+    preference: NotRequired["Literal['none', 'off', 'on']|str"]
+    """
+    The account's preference for whether or not to display this payment method.
+    """
+
+
+class PaymentMethodConfigurationModifyParamsVipps(TypedDict):
+    display_preference: NotRequired[
+        "PaymentMethodConfigurationModifyParamsVippsDisplayPreference"
+    ]
+    """
+    Whether or not the payment method should be displayed.
+    """
+
+
+class PaymentMethodConfigurationModifyParamsVippsDisplayPreference(TypedDict):
     preference: NotRequired["Literal['none', 'off', 'on']|str"]
     """
     The account's preference for whether or not to display this payment method.

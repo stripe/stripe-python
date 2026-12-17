@@ -37,7 +37,7 @@ class CalculationCreateParams(RequestOptions):
     """
     tax_date: NotRequired[int]
     """
-    The calculation uses the tax rules and rates that are in effect at this timestamp. You can use a date up to 31 days in the past or up to 31 days in the future. If you use a future date, Stripe doesn't guarantee that the expected tax rules and rate being used match the actual rules and rate that will be in effect on that date. We deploy tax changes before their effective date, but not within a fixed window.
+    The calculation uses the tax rules and rates that are in effect at this timestamp, expressed in seconds since the Unix epoch (January 1, 1970, at 00:00 UTC). Stripe Tax interprets this timestamp in each taxing jurisdiction's timezone to determine the applicable rules and rates. You can use a date up to 31 days in the past or up to 31 days in the future. If you use a future date, Stripe doesn't guarantee that the expected tax rules and rate being used match the actual rules and rate that will be in effect on that date. We deploy tax changes before their effective date, but not within a fixed window.
     """
 
 
@@ -246,7 +246,7 @@ class CalculationCreateParamsCustomerDetailsTaxId(TypedDict):
 class CalculationCreateParamsLineItem(TypedDict):
     amount: int
     """
-    A positive integer representing the line item's total price in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).
+    A non-negative integer representing the line item's total price in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).
     If `tax_behavior=inclusive`, then this amount includes taxes. Otherwise, taxes are calculated on top of this amount.
     """
     metadata: NotRequired["Dict[str, str]|UntypedStripeObject[str]"]
@@ -255,7 +255,7 @@ class CalculationCreateParamsLineItem(TypedDict):
     """
     performance_location: NotRequired[str]
     """
-    A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-for-tickets/reference/tax-location-performance), this is required, optional, or not supported.
+    A tax location ID. Depending on the [tax code](https://docs.stripe.com/tax/tax-codes), this is required, optional, or not supported.
     """
     product: NotRequired[str]
     """
@@ -316,7 +316,7 @@ class CalculationCreateParamsShipFromDetailsAddress(TypedDict):
 class CalculationCreateParamsShippingCost(TypedDict):
     amount: NotRequired[int]
     """
-    A positive integer in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units) representing the shipping charge. If `tax_behavior=inclusive`, then this amount includes taxes. Otherwise, taxes are calculated on top of this amount.
+    A non-negative integer in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units) representing the shipping charge. If `tax_behavior=inclusive`, then this amount includes taxes. Otherwise, taxes are calculated on top of this amount.
     """
     shipping_rate: NotRequired[str]
     """

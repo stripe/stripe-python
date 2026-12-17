@@ -5,10 +5,7 @@ from importlib import import_module
 from typing_extensions import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from stripe.v2.billing._bill_setting_service import BillSettingService
-    from stripe.v2.billing._collection_setting_service import (
-        CollectionSettingService,
-    )
+    from stripe.v2.billing._contract_service import ContractService
     from stripe.v2.billing._meter_event_adjustment_service import (
         MeterEventAdjustmentService,
     )
@@ -19,17 +16,9 @@ if TYPE_CHECKING:
     from stripe.v2.billing._meter_event_stream_service import (
         MeterEventStreamService,
     )
-    from stripe.v2.billing._profile_service import ProfileService
 
 _subservices = {
-    "bill_settings": [
-        "stripe.v2.billing._bill_setting_service",
-        "BillSettingService",
-    ],
-    "collection_settings": [
-        "stripe.v2.billing._collection_setting_service",
-        "CollectionSettingService",
-    ],
+    "contracts": ["stripe.v2.billing._contract_service", "ContractService"],
     "meter_events": [
         "stripe.v2.billing._meter_event_service",
         "MeterEventService",
@@ -46,18 +35,15 @@ _subservices = {
         "stripe.v2.billing._meter_event_stream_service",
         "MeterEventStreamService",
     ],
-    "profiles": ["stripe.v2.billing._profile_service", "ProfileService"],
 }
 
 
 class BillingService(StripeService):
-    bill_settings: "BillSettingService"
-    collection_settings: "CollectionSettingService"
+    contracts: "ContractService"
     meter_events: "MeterEventService"
     meter_event_adjustments: "MeterEventAdjustmentService"
     meter_event_session: "MeterEventSessionService"
     meter_event_stream: "MeterEventStreamService"
-    profiles: "ProfileService"
 
     def __init__(self, requestor):
         super().__init__(requestor)

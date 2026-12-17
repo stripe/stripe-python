@@ -1,4 +1,6 @@
+import datetime
 import warnings
+from decimal import Decimal
 
 from stripe._stripe_object import StripeObject
 from stripe._encode import _api_encode
@@ -85,6 +87,48 @@ class TestApiEncode:
         """Test that boolean values are encoded as lowercase strings."""
         result = list(_api_encode({"active": True, "deleted": False}))
         assert result == [("active", "true"), ("deleted", "false")]
+
+    def test_encode_decimal_value_in_plain_notation(self):
+        result = list(
+            _api_encode(
+                {"small": Decimal("0.0000001"), "large": Decimal("1E+3")}
+            )
+        )
+        assert result == [("small", "0.0000001"), ("large", "1000")]
+
+    def test_encode_float_value_in_plain_notation(self):
+        result = list(
+            _api_encode({"small": 1e-7, "large": 1e16, "plain": 1.5})
+        )
+        assert result == [
+            ("small", "0.0000001"),
+            ("large", "10000000000000000"),
+            ("plain", "1.5"),
+        ]
+
+    def test_encode_non_finite_float_is_unchanged(self):
+        result = list(_api_encode({"value": float("inf")}))
+        assert result == [("value", "inf")]
+
+    def test_encode_list_with_decimal_and_float_values(self):
+        result = list(_api_encode({"amounts": [Decimal("0.0000001"), 1e-7]}))
+        assert result == [
+            ("amounts[0]", "0.0000001"),
+            ("amounts[1]", "0.0000001"),
+        ]
+
+    def test_encode_list_with_boolean_values(self):
+        """Booleans inside a list are encoded as lowercase strings, like top-level booleans."""
+        result = list(_api_encode({"flags": [True, False]}))
+        assert result == [("flags[0]", "true"), ("flags[1]", "false")]
+
+    def test_encode_list_with_datetime_values(self):
+        """Datetimes inside a list are encoded as unix timestamps, like top-level datetimes."""
+        dt = datetime.datetime(
+            2024, 1, 2, 3, 4, 5, tzinfo=datetime.timezone.utc
+        )
+        result = list(_api_encode({"created": [dt]}))
+        assert result == [("created[0]", 1704164645)]
 
     def test_encode_list_value(self):
         """Test that list values are encoded with indexed keys."""

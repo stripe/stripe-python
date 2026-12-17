@@ -37,6 +37,10 @@ class ReaderCollectPaymentMethodParamsCollectConfig(TypedDict):
     """
     Override showing a tipping selection screen on this transaction.
     """
+    surcharge_notice: NotRequired[str]
+    """
+    Surcharge notice that will be displayed to the customer on the reader screen
+    """
     tipping: NotRequired[
         "ReaderCollectPaymentMethodParamsCollectConfigTipping"
     ]
