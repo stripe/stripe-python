@@ -7,10 +7,12 @@ Instead, edit a corresponding `.change.md` file and run `hark build`.
 
 > This changelog only covers the **public preview** releases. Each release builds on the most recent GA release; see those notes in [the GA changelog](https://github.com/stripe/stripe-python/blob/master/CHANGELOG.md).
 
+## <a id="17-3-0b1"></a>17.3.0b1 - 2026-12-17
+
 ## <a id="17-2-0b1"></a>17.2.0b1 - 2026-11-18
 This release changes the pinned API version to `2026-11-18.preview`.
 
-* ⚠️ [#1964](https://github.com/stripe/stripe-python/pull/1964) Update generated code
+* ⚠️ [#1964](https://github.com/stripe/stripe-python/pull/1964) Update generated code <!-- .hark/changes/2026-11-19_stripe-openapi_031ed7f8.change.md -->
   * ⚠️ Remove support for resource `v2.billing.Cadence`
   * Add support for `create` and `refill` test helper methods on resource `capital.FinancingOffer`
   * ⚠️ Remove support for `cancel`, `create`, `list`, `modify`, and `retrieve` methods on resource `v2.billing.Cadence`
@@ -38,7 +40,7 @@ This release changes the pinned API version to `2026-11-18.preview`.
 ## <a id="16-2-0b1"></a>16.2.0b1 - 2026-10-29
 This release changes the pinned API version to `2026-10-28.preview`.
 
-* ⚠️ [#1938](https://github.com/stripe/stripe-python/pull/1938) Update generated code
+* ⚠️ [#1938](https://github.com/stripe/stripe-python/pull/1938) Update generated code <!-- .hark/changes/2026-10-29_stripe-openapi_a7b90ce7.change.md -->
   * Add support for new resources `PaymentPlan`, `v2.data.QueryRun`, `v2.data.ReportRun`, `v2.data.Report`, and `v2.data.Schema`
   * Add support for `create`, `list`, `modify`, and `retrieve` methods on resource `PaymentPlan`
   * Add support for `list` and `retrieve` methods on resources `v2.data.Report` and `v2.data.Schema`
@@ -121,7 +123,7 @@ This release changes the pinned API version to `2026-10-28.preview`.
 ## <a id="16-1-0b1"></a>16.1.0b1 - 2026-09-30
 This release changes the pinned API version to `2026-09-30.preview`.
 
-* ⚠️ [#1892](https://github.com/stripe/stripe-python/pull/1892) Update generated code
+* ⚠️ [#1892](https://github.com/stripe/stripe-python/pull/1892) Update generated code <!-- .hark/changes/2026-09-30_stripe-openapi_4e2adbf1.change.md -->
   * Add support for new resources `radar.BillingEvaluation`, `v2.money_management.FinancialAddressCreditSimulation`, and `v2.money_management.FinancialAddressGeneratedMicrodeposits`
   * ⚠️ Remove support for resources `v2.FinancialAddressCreditSimulation` and `v2.FinancialAddressGeneratedMicrodeposits`
   * Add support for `create` method on resource `radar.BillingEvaluation`
@@ -213,14 +215,14 @@ This release changes the pinned API version to `2026-09-30.preview`.
   * ⚠️ Remove support for error codes `invalid_payout_method_bank_account` and `invalid_payout_method_crypto_wallet` on `InvalidPayoutMethodError`
   * Add support for error code `limit_gb_bank_account` on `QuotaExceededError`
   * ⚠️ Remove support for error codes `limit_payout_method_bank_account`, `limit_payout_method_card`, and `limit_payout_method_crypto_wallet` on `QuotaExceededError`
-* [#1933](https://github.com/stripe/stripe-python/pull/1933) Update generated code
+* [#1933](https://github.com/stripe/stripe-python/pull/1933) Update generated code <!-- .hark/changes/2026-09-30_stripe-openapi_8ac09cea.change.md -->
   * Release specs are identical.
 
 ## <a id="15-7-0b1"></a>15.7.0b1 - 2026-08-26
 This release changes the pinned API version to `2026-08-26.preview`.
 
-* [#1878](https://github.com/stripe/stripe-python/pull/1878) Add non-verified methods to managed handlers
-* ⚠️ [#1858](https://github.com/stripe/stripe-python/pull/1858) Update generated code for beta
+* [#1878](https://github.com/stripe/stripe-python/pull/1878) Add non-verified methods to managed handlers <!-- .hark/changes/2026-08-19_xavdid_add-non-verified.change.md -->
+* ⚠️ [#1858](https://github.com/stripe/stripe-python/pull/1858) Update generated code for beta <!-- .hark/changes/2026-08-26_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `v2.core.ApprovalRequest`, `v2.signals.AccountActivity`, `v2.signals.AccountEvaluation`, and `v2.signals.AccountSignal`
   * Add support for `list` and `retrieve` methods on resource `v2.signals.AccountSignal`
   * Add support for `create` and `retrieve` methods on resource `v2.signals.AccountEvaluation`
@@ -248,7 +250,7 @@ This release changes the pinned API version to `2026-08-26.preview`.
 ## <a id="15-5-0b1"></a>15.5.0b1 - 2026-07-29
 This release changes the pinned API version to `2026-07-29.preview`.
 
-* ⚠️ [#1838](https://github.com/stripe/stripe-python/pull/1838) Update generated code for beta
+* ⚠️ [#1838](https://github.com/stripe/stripe-python/pull/1838) Update generated code for beta <!-- .hark/changes/2026-07-29_stripe-openapi_update-generated-code.change.md -->
   * Add support for `list` and `retrieve` methods on resource `product_catalog.TrialOffer`
   * Add support for `tax_items` on `ChargeCaptureParamsPaymentDetailCarRentalDatumTotalTax`, `ChargeCaptureParamsPaymentDetailFlightDatumTotalTax`, `ChargeCaptureParamsPaymentDetailLodgingDatumTotalTax`, `ChargeModifyParamsPaymentDetailCarRentalDatumTotalTax`, `ChargeModifyParamsPaymentDetailFlightDatumTotalTax`, `ChargeModifyParamsPaymentDetailLodgingDatumTotalTax`, `PaymentIntent.PaymentDetail.CarRentalDatum.Total.Tax`, `PaymentIntent.PaymentDetail.FlightDatum.Total.Tax`, `PaymentIntent.PaymentDetail.LodgingDatum.Total.Tax`, `PaymentIntentCaptureParamsPaymentDetailCarRentalDatumTotalTax`, `PaymentIntentCaptureParamsPaymentDetailFlightDatumTotalTax`, `PaymentIntentCaptureParamsPaymentDetailLodgingDatumTotalTax`, `PaymentIntentConfirmParamsPaymentDetailCarRentalDatumTotalTax`, `PaymentIntentConfirmParamsPaymentDetailFlightDatumTotalTax`, `PaymentIntentConfirmParamsPaymentDetailLodgingDatumTotalTax`, `PaymentIntentCreateParamsPaymentDetailCarRentalDatumTotalTax`, `PaymentIntentCreateParamsPaymentDetailFlightDatumTotalTax`, `PaymentIntentCreateParamsPaymentDetailLodgingDatumTotalTax`, `PaymentIntentModifyParamsPaymentDetailCarRentalDatumTotalTax`, `PaymentIntentModifyParamsPaymentDetailFlightDatumTotalTax`, and `PaymentIntentModifyParamsPaymentDetailLodgingDatumTotalTax`
   * ⚠️ Remove support for `taxes` on `ChargeCaptureParamsPaymentDetailCarRentalDatumTotalTax`, `ChargeCaptureParamsPaymentDetailFlightDatumTotalTax`, `ChargeCaptureParamsPaymentDetailLodgingDatumTotalTax`, `ChargeModifyParamsPaymentDetailCarRentalDatumTotalTax`, `ChargeModifyParamsPaymentDetailFlightDatumTotalTax`, `ChargeModifyParamsPaymentDetailLodgingDatumTotalTax`, `PaymentIntent.PaymentDetail.CarRentalDatum.Total.Tax`, `PaymentIntent.PaymentDetail.FlightDatum.Total.Tax`, `PaymentIntent.PaymentDetail.LodgingDatum.Total.Tax`, `PaymentIntentCaptureParamsPaymentDetailCarRentalDatumTotalTax`, `PaymentIntentCaptureParamsPaymentDetailFlightDatumTotalTax`, `PaymentIntentCaptureParamsPaymentDetailLodgingDatumTotalTax`, `PaymentIntentConfirmParamsPaymentDetailCarRentalDatumTotalTax`, `PaymentIntentConfirmParamsPaymentDetailFlightDatumTotalTax`, `PaymentIntentConfirmParamsPaymentDetailLodgingDatumTotalTax`, `PaymentIntentCreateParamsPaymentDetailCarRentalDatumTotalTax`, `PaymentIntentCreateParamsPaymentDetailFlightDatumTotalTax`, `PaymentIntentCreateParamsPaymentDetailLodgingDatumTotalTax`, `PaymentIntentModifyParamsPaymentDetailCarRentalDatumTotalTax`, `PaymentIntentModifyParamsPaymentDetailFlightDatumTotalTax`, and `PaymentIntentModifyParamsPaymentDetailLodgingDatumTotalTax`
@@ -278,7 +280,7 @@ This release changes the pinned API version to `2026-07-29.preview`.
 ## <a id="15-4-0b1"></a>15.4.0b1 - 2026-06-24
 This release changes the pinned API version to `2026-06-24.preview`.
 
-* ⚠️ [#1819](https://github.com/stripe/stripe-python/pull/1819) Update generated code for beta
+* ⚠️ [#1819](https://github.com/stripe/stripe-python/pull/1819) Update generated code for beta <!-- .hark/changes/2026-06-24_stripe-openapi_update-generated-code.change.md -->
   * Add support for `redaction` on `Card`, `Charge`, `Checkout.Session`, `Customer`, `Issuing.Authorization`, `Issuing.Card`, `Issuing.Cardholder`, `Issuing.Dispute`, `Issuing.Transaction`, `PaymentIntent`, `PaymentMethod`, `SetupIntent`, `Source`, and `Token`
   * Add support for `disclaimer_variant` on `Capital.FinancingOffer` and `Capital.FinancingSummary.Detail`
   * Add support for `active` on `FinancialConnections.Account.StatusDetail` and `FinancialConnections.Authorization.StatusDetail`
@@ -321,7 +323,7 @@ This release changes the pinned API version to `2026-06-24.preview`.
 ## <a id="15-3-0b1"></a>15.3.0b1 - 2026-05-27
 This release changes the pinned API version to `2026-05-27.preview`.
 
-* ⚠️ [#1801](https://github.com/stripe/stripe-python/pull/1801) Update generated code for beta
+* ⚠️ [#1801](https://github.com/stripe/stripe-python/pull/1801) Update generated code for beta <!-- .hark/changes/2026-05-27_stripe-openapi_update-generated-code.change.md -->
   * Add support for `pause` method on resource `Subscription`
   * Add support for `retrieve` method on resource `v2.iam.ActivityLog`
   * ⚠️ Add support for new value `mastercard` on enum `Issuing.Settlement.network`
@@ -342,7 +344,7 @@ This release changes the pinned API version to `2026-05-27.preview`.
   * Add support for error codes `payment_method_microdeposit_processing_error` and `siret_invalid` on `QuotePreviewInvoice.LastFinalizationError`
 
 ## <a id="15-2-0b2"></a>15.2.0b2 - 2026-04-24
-* ⚠️ [#1797](https://github.com/stripe/stripe-python/pull/1797) Update generated code for beta
+* ⚠️ [#1797](https://github.com/stripe/stripe-python/pull/1797) Update generated code for beta <!-- .hark/changes/2026-04-24_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `v2.commerce.ProductCatalogImport`, `v2.data.reporting.QueryRun`, `v2.extend.WorkflowRun`, `v2.extend.Workflow`, `v2.iam.ActivityLog`, `v2.network.BusinessProfile`, and `v2.orchestrated_commerce.Agreement`
   * Add support for `confirm`, `create`, `list`, `retrieve`, and `terminate` methods on resource `v2.orchestrated_commerce.Agreement`
   * Add support for `me` and `retrieve` methods on resource `v2.network.BusinessProfile`
@@ -373,7 +375,7 @@ This release changes the pinned API version to `2026-05-27.preview`.
 ## <a id="15-2-0b1"></a>15.2.0b1 - 2026-04-23
 This release changes the pinned API version to `2026-04-22.preview`.
 
-* ⚠️ [#1777](https://github.com/stripe/stripe-python/pull/1777) Update generated code for beta
+* ⚠️ [#1777](https://github.com/stripe/stripe-python/pull/1777) Update generated code for beta <!-- .hark/changes/2026-04-23_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `shared_payment.GrantedToken` and `shared_payment.IssuedToken`
   * Add support for `retrieve` method on resource `shared_payment.GrantedToken`
   * Add support for `create` and `revoke` test helper methods on resource `shared_payment.GrantedToken`
@@ -400,15 +402,15 @@ This release changes the pinned API version to `2026-04-22.preview`.
   * Add support for error codes `action_blocked` and `approval_required` on `QuotePreviewInvoice.LastFinalizationError`
 
 ## <a id="15-1-0b2"></a>15.1.0b2 - 2026-04-01
-* Please refer to the changelog for [v15.0.1](https://github.com/stripe/stripe-python/blob/v15.0.1/CHANGELOG.md#1501---2026-04-01)
+* Please refer to the changelog for [v15.0.1](https://github.com/stripe/stripe-python/blob/v15.0.1/CHANGELOG.md#1501---2026-04-01) <!-- .hark/changes/2026-04-01_unknown_please-refer-changelog.change.md -->
 
 ## <a id="15-1-0b1"></a>15.1.0b1 - 2026-03-25
 This release changes the pinned API version to `2026-03-25.preview`.
 
 It is built on top of SDK version 15.0.0 which contains breaking changes. Please review the [changelog for 15.0.0](https://github.com/stripe/stripe-python/blob/master/CHANGELOG.md#1500---2026-03-25) if upgrading from older SDK versions.
 
-* [#1713](https://github.com/stripe/stripe-python/pull/1713) Delete API_VERSION file as it is no longer needed
-* ⚠️ [#1742](https://github.com/stripe/stripe-python/pull/1742) Update generated code for beta
+* [#1713](https://github.com/stripe/stripe-python/pull/1713) Delete API_VERSION file as it is no longer needed <!-- .hark/changes/2026-02-25_ramya_delete-apiversion-file.change.md -->
+* ⚠️ [#1742](https://github.com/stripe/stripe-python/pull/1742) Update generated code for beta <!-- .hark/changes/2026-03-23_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `product_catalog.TrialOffer`, `tax.Location`, and `v2.core.BatchJob`
   * Add support for `create` method on resource `product_catalog.TrialOffer`
   * Add support for `create`, `list`, and `retrieve` methods on resource `tax.Location`
@@ -451,14 +453,14 @@ It is built on top of SDK version 15.0.0 which contains breaking changes. Please
   * ⚠️ Add support for new value `currency` on enum `InvalidPaymentMethodError.invalid_param`
   * Add support for event notifications `V2CoreBatchJobBatchFailedEvent`, `V2CoreBatchJobCanceledEvent`, `V2CoreBatchJobCompletedEvent`, `V2CoreBatchJobCreatedEvent`, `V2CoreBatchJobReadyForUploadEvent`, `V2CoreBatchJobTimeoutEvent`, `V2CoreBatchJobUpdatedEvent`, `V2CoreBatchJobUploadTimeoutEvent`, `V2CoreBatchJobValidatingEvent`, and `V2CoreBatchJobValidationFailedEvent` with related object `v2.core.BatchJob`
   * Add support for error code `service_period_coupon_with_metered_tiered_item_unsupported` on `QuotePreviewInvoice.LastFinalizationError`
-* [#1772](https://github.com/stripe/stripe-python/pull/1772) Update generated code for beta
+* [#1772](https://github.com/stripe/stripe-python/pull/1772) Update generated code for beta <!-- .hark/changes/2026-03-24_stripe-openapi_update-generated-code.change.md -->
   * Release specs are identical.
-* [#1774](https://github.com/stripe/stripe-python/pull/1774) Update generated code for beta
+* [#1774](https://github.com/stripe/stripe-python/pull/1774) Update generated code for beta <!-- .hark/changes/2026-03-25_stripe-openapi_update-generated-code.change.md -->
 
 ## <a id="14-5-0b1"></a>14.5.0b1 - 2026-02-25
 This release changes the pinned API version to `2026-02-25.preview`.
 
-* [#1727](https://github.com/stripe/stripe-python/pull/1727) Update generated code for beta
+* [#1727](https://github.com/stripe/stripe-python/pull/1727) Update generated code for beta <!-- .hark/changes/2026-02-23_stripe-openapi_update-generated-code.change.md -->
   * Add support for `smart_disputes` on `Account.Setting`, `AccountCreateParamsSetting`, `AccountModifyParamsSetting`, `V2.Core.Account.Configuration.Merchant`, `v2.core.AccountCreateParamsConfigurationMerchant`, and `v2.core.AccountModifyParamsConfigurationMerchant`
   * Add support for `email_customers_on_successful_payment` on `Account.Setting.Payment`, `AccountCreateParamsSettingPayment`, and `AccountModifyParamsSettingPayment`
   * Add support for `managed_payments` on `Checkout.Session`, `PaymentIntent`, `SetupIntent`, `Subscription`, and `checkout.SessionCreateParams`
@@ -474,8 +476,8 @@ This release changes the pinned API version to `2026-02-25.preview`.
 ## <a id="14-4-0b1"></a>14.4.0b1 - 2026-01-28
 This release changes the pinned API version to `2026-01-28.preview`.
 
-* [#1701](https://github.com/stripe/stripe-python/pull/1701) Add EventNotificationHandler example
-* [#1719](https://github.com/stripe/stripe-python/pull/1719) Update generated code for beta
+* [#1701](https://github.com/stripe/stripe-python/pull/1701) Add EventNotificationHandler example <!-- .hark/changes/2025-12-16_xavdid_add-eventnotific-example.change.md -->
+* [#1719](https://github.com/stripe/stripe-python/pull/1719) Update generated code for beta <!-- .hark/changes/2026-01-28_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resource `financial_connections.Authorization`
   * Add support for `retrieve` method on resource `financial_connections.Authorization`
   * Add support for `detach_payment` method on resource `Invoice`
@@ -510,9 +512,9 @@ This release changes the pinned API version to `2026-01-28.preview`.
 ## <a id="14-2-0b1"></a>14.2.0b1 - 2025-12-16
 This release changes the pinned API version to `2025-12-15.preview`.
 
-* [#1653](https://github.com/stripe/stripe-python/pull/1653) Add EventNotificationHandler
+* [#1653](https://github.com/stripe/stripe-python/pull/1653) Add EventNotificationHandler <!-- .hark/changes/2025-12-16_xavdid_add-eventnotific.change.md -->
   * This is a new, simplified way to handle event notifications (AKA thin event webhooks). Learn more in the docs: https://docs.stripe.com/webhooks/event-notification-handlers
-* [#1680](https://github.com/stripe/stripe-python/pull/1680) Update generated code for beta
+* [#1680](https://github.com/stripe/stripe-python/pull/1680) Update generated code for beta <!-- .hark/changes/2025-12-15_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `reserve.Hold`, `reserve.Plan`, and `reserve.Release`
   * Add support for `list` and `retrieve` methods on resources `reserve.Hold` and `reserve.Release`
   * Add support for `retrieve` method on resource `reserve.Plan`
@@ -556,7 +558,7 @@ This release changes the pinned API version to `2025-12-15.preview`.
 ## <a id="14-1-0b1"></a>14.1.0b1 - 2025-11-18
 This release changes the pinned API version to `2025-11-17.preview`.
 
-* [#1663](https://github.com/stripe/stripe-python/pull/1663) Update generated code for beta
+* [#1663](https://github.com/stripe/stripe-python/pull/1663) Update generated code for beta <!-- .hark/changes/2025-11-17_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `v2.core.AccountPersonToken` and `v2.core.AccountToken`
   * Remove support for resource `v2.payments.OffSessionPayment`
   * Add support for `create` and `retrieve` methods on resources `v2.core.AccountPersonToken` and `v2.core.AccountToken`
@@ -591,10 +593,10 @@ This release changes the pinned API version to `2025-11-17.preview`.
 ## <a id="13-2-0b1"></a>13.2.0b1 - 2025-10-29
 This release changes the pinned API version to `2025-10-29.preview`.
 
-* [#1617](https://github.com/stripe/stripe-python/pull/1617) Update generated code for beta
+* [#1617](https://github.com/stripe/stripe-python/pull/1617) Update generated code for beta <!-- .hark/changes/2025-10-02_stripe-openapi_update-generated-code.change.md -->
   * Add support for `last_seen_at` on `Terminal.Reader`
   * Add support for new value `2025-10-29.clover` on enum `WebhookEndpointCreateParams.api_version`
-* [#1624](https://github.com/stripe/stripe-python/pull/1624) Update generated code for beta
+* [#1624](https://github.com/stripe/stripe-python/pull/1624) Update generated code for beta <!-- .hark/changes/2025-10-27_stripe-openapi_update-generated-code.change.md -->
   * Add support for `modify` method on resource `v2.money_management.FinancialAccount`
   * Add support for `confirm_microdeposits`, `list`, and `send_microdeposits` methods on resource `v2.core.vault.UsBankAccount`
   * Add support for `list` method on resource `v2.core.vault.GbBankAccount`
@@ -620,11 +622,11 @@ This release changes the pinned API version to `2025-10-29.preview`.
   * Add support for error codes `blocked_payout_method_crypto_wallet` and `unsupported_payout_method_crypto_wallet` on `BlockedByStripeError`
   * Add support for error code `outbound_flow_from_closed_financial_account_unsupported` on `FeatureNotEnabledError`
   * Add support for error code `limit_payout_method_crypto_wallet` on `QuotaExceededError`
-* [#1655](https://github.com/stripe/stripe-python/pull/1655) Update generated code for beta
+* [#1655](https://github.com/stripe/stripe-python/pull/1655) Update generated code for beta <!-- .hark/changes/2025-10-28_stripe-openapi_update-generated-code.change.md -->
   * Add support for `crypto_storer` on `v2.core.AccountModifyParamsIdentityAttestationTermsOfService`
 
 ## <a id="13-1-1b1"></a>13.1.1b1 - 2025-10-03
-* [#1617](https://github.com/stripe/stripe-python/pull/1617) Update generated code for beta
+* [#1617](https://github.com/stripe/stripe-python/pull/1617) Update generated code for beta <!-- .hark/changes/2025-10-02_stripe-openapi_update-generated-code2.change.md -->
   * Add support for `last_seen_at` on `Terminal.Reader`
   * Add support for new value `2025-10-29.clover` on enum `WebhookEndpointCreateParams.api_version`
 
@@ -633,7 +635,7 @@ This release changes the pinned API version to `2025-09-30.preview`.
 
 It is built on top of SDK version 13.0.0 which contains breaking changes. Please review the [changelog for 13.0.0](https://github.com/stripe/stripe-go/blob/master/CHANGELOG.md#1300---2025-09-30) if upgrading from older SDK versions.
 
-* [#1555](https://github.com/stripe/stripe-python/pull/1555) Update generated code for beta
+* [#1555](https://github.com/stripe/stripe-python/pull/1555) Update generated code for beta <!-- .hark/changes/2025-09-23_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `billing.analytics.MeterUsageRow` and `billing.analytics.MeterUsage`
   * Remove support for resources `billing.MeterUsageRow` and `billing.MeterUsage`
   * Add support for `retrieve` method on resource `billing.analytics.MeterUsage`
@@ -659,7 +661,7 @@ It is built on top of SDK version 13.0.0 which contains breaking changes. Please
   * Add support for `flexible` on `QuotePreviewSubscriptionSchedule.BillingMode`
   * Add support for `billed_until` on `SubscriptionItem`
   * Add support for error codes `financial_connections_account_pending_account_numbers` and `financial_connections_account_unavailable_account_numbers` on `QuotePreviewInvoice.LastFinalizationError`
-* [#1584](https://github.com/stripe/stripe-python/pull/1584) Update generated code for beta
+* [#1584](https://github.com/stripe/stripe-python/pull/1584) Update generated code for beta <!-- .hark/changes/2025-09-24_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `v2.billing.BillSettingVersion`, `v2.billing.BillSetting`, `v2.billing.Cadence`, `v2.billing.CollectionSettingVersion`, `v2.billing.CollectionSetting`, and `v2.billing.Profile`
   * Add support for `create`, `list`, `modify`, and `retrieve` methods on resources `v2.billing.BillSetting`, `v2.billing.CollectionSetting`, and `v2.billing.Profile`
   * Add support for `list` and `retrieve` methods on resources `v2.billing.BillSettingVersion` and `v2.billing.CollectionSettingVersion`
@@ -689,7 +691,7 @@ It is built on top of SDK version 13.0.0 which contains breaking changes. Please
   * Add support for thin event `V2BillingBillSettingUpdatedEvent` with related object `v2.billing.BillSetting`
   * Add support for error type `RateLimitError`
   * Add support for error code `invalid_payout_method_crypto_wallet` on `InvalidPayoutMethodError`
-* [#1597](https://github.com/stripe/stripe-python/pull/1597) Update generated code for beta
+* [#1597](https://github.com/stripe/stripe-python/pull/1597) Update generated code for beta <!-- .hark/changes/2025-09-25_stripe-openapi_update-generated-code.change.md -->
   * Add support for `attach_cadence` method on resource `Subscription`
   * Add support for `billing_cadence` on `Invoice.CreatePreviewParams`, `Subscription.CreateParams`, `Subscription.ModifyParams`, and `Subscription`
   * Add support for `billing_cadence_details` on `Invoice.Parent` and `QuotePreviewInvoice.Parent`
@@ -698,7 +700,7 @@ It is built on top of SDK version 13.0.0 which contains breaking changes. Please
 ## <a id="12-6-0b1"></a>12.6.0b1 - 2025-08-27
 This release changes the pinned API version to `2025-08-27.preview`.
 
-* [#1542](https://github.com/stripe/stripe-python/pull/1542) Update generated code for beta
+* [#1542](https://github.com/stripe/stripe-python/pull/1542) Update generated code for beta <!-- .hark/changes/2025-08-27_stripe-openapi_update-generated-code.change.md -->
   * Add support for `list` and `retrieve` methods on resource `InvoicePayment`
   * Add support for `list` method on resource `Mandate`
   * Add support for `applied` on `V2.Core.Account.Configuration.Customer`, `V2.Core.Account.Configuration.Merchant`, `V2.Core.Account.Configuration.Recipient`, `V2.Core.Account.Configuration.Storer`, `v2.core.Account.ModifyParamsConfigurationCustomer`, `v2.core.Account.ModifyParamsConfigurationMerchant`, `v2.core.Account.ModifyParamsConfigurationRecipient`, and `v2.core.Account.ModifyParamsConfigurationStorer`
@@ -733,14 +735,14 @@ This release changes the pinned API version to `2025-08-27.preview`.
   * Add support for error codes `customer_session_expired` and `india_recurring_payment_mandate_canceled` on `QuotePreviewInvoice.LastFinalizationError`
 
 ## <a id="12-5-0b2"></a>12.5.0b2 - 2025-08-08
-* [#1545](https://github.com/stripe/stripe-python/pull/1545) Bring back invoice payments APIs that were missing in the public preview SDKs
+* [#1545](https://github.com/stripe/stripe-python/pull/1545) Bring back invoice payments APIs that were missing in the public preview SDKs <!-- .hark/changes/2025-08-08_ramya_bring-back-invoice.change.md -->
   * Add support for new resource `InvoicePayment`
   * Add support for `list` and `retrieve` methods on resource `InvoicePayment`
 
 ## <a id="12-5-0b1"></a>12.5.0b1 - 2025-07-30
 This release changes the pinned API version to `2025-07-30.preview`.
 
-* [#1535](https://github.com/stripe/stripe-python/pull/1535) Update generated code for beta
+* [#1535](https://github.com/stripe/stripe-python/pull/1535) Update generated code for beta <!-- .hark/changes/2025-07-30_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `billing.MeterUsageRow`, `billing.MeterUsage`, and `terminal.OnboardingLink`
   * Add support for `retrieve` method on resource `billing.MeterUsage`
   * Add support for `create` method on resource `terminal.OnboardingLink`
@@ -766,7 +768,7 @@ This release changes the pinned API version to `2025-07-30.preview`.
   * Remove support for thin event `V2OffSessionPaymentRequiresCaptureEvent` with related object `v2.payments.OffSessionPayment`
 
 ## <a id="12-4-0b2"></a>12.4.0b2 - 2025-07-09
-* [#1536](https://github.com/stripe/stripe-python/pull/1536) Pull in V2 FinancialAccount changes for June release
+* [#1536](https://github.com/stripe/stripe-python/pull/1536) Pull in V2 FinancialAccount changes for June release <!-- .hark/changes/2025-07-09_helenye_pull-v2-financialacc.change.md -->
   * Add support for `close` and `create` methods on resource `v2.money_management.FinancialAccount`
   * Add support for new value `storer` on enums `V2.Core.Account.applied_configurations` and `v2.core.Account.CloseParams.applied_configurations`
   * Add support for `storer` on `V2.Core.Account.Configuration`, `v2.core.Account.CreateParamsConfiguration`, and `v2.core.Account.ModifyParamsConfiguration`
@@ -781,7 +783,7 @@ This release changes the pinned API version to `2025-07-30.preview`.
 ## <a id="12-4-0b1"></a>12.4.0b1 - 2025-07-01
 This release changes the pinned API version to `2025-06-30.preview`.
 
-* [#1520](https://github.com/stripe/stripe-python/pull/1520) Update generated code for beta
+* [#1520](https://github.com/stripe/stripe-python/pull/1520) Update generated code for beta <!-- .hark/changes/2025-07-01_stripe-openapi_update-generated-code.change.md -->
   * Change type of `Invoice.CreatePreviewParamsScheduleDetail.billing_mode`, `Invoice.CreatePreviewParamsSubscriptionDetail.billing_mode`, `Quote.CreateParamsSubscriptionDatum.billing_mode`, `Quote.SubscriptionDatum.billing_mode`, `Subscription.CreateParams.billing_mode`, `SubscriptionSchedule.CreateParams.billing_mode`, and `checkout.Session.CreateParamsSubscriptionDatum.billing_mode` from `enum('classic'|'flexible')` to `billing_mode`
   * Add support for `submission_method` on `Dispute.EvidenceDetail`
   * Add support for `on_demand` and `subscriptions` on `Order.CreateParamsPaymentSettingPaymentMethodOptionKlarna` and `Order.ModifyParamsPaymentSettingPaymentMethodOptionKlarna`
@@ -818,12 +820,12 @@ This release changes the pinned API version to `2025-06-30.preview`.
   * Remove support for error code `outbound_payment_recipient_email_does_not_exist` on `RecipientNotNotifiableError`
 
 ## <a id="12-3-0b2"></a>12.3.0b2 - 2025-06-26
-* [#1531](https://github.com/stripe/stripe-python/pull/1531) Pull in OffSessionPayment changes for the May release
+* [#1531](https://github.com/stripe/stripe-python/pull/1531) Pull in OffSessionPayment changes for the May release <!-- .hark/changes/2025-06-26_ramya_pull-offsessionpa-changes.change.md -->
 
 ## <a id="12-3-0b1"></a>12.3.0b1 - 2025-05-29
 This release changes the pinned API version to `2025-05-28.preview`.
 
-* [#1509](https://github.com/stripe/stripe-python/pull/1509) Update generated code for beta
+* [#1509](https://github.com/stripe/stripe-python/pull/1509) Update generated code for beta <!-- .hark/changes/2025-05-27_stripe-openapi_update-generated-code.change.md -->
 
   ### Breaking changes
   * Remove support for deprecated previews
@@ -871,7 +873,7 @@ This release changes the pinned API version to `2025-05-28.preview`.
 ## <a id="12-2-0b1"></a>12.2.0b1 - 2025-04-30
 This release changes the pinned API version to `2025-04-30.preview`.
 
-* [#1498](https://github.com/stripe/stripe-python/pull/1498) Update generated code for beta
+* [#1498](https://github.com/stripe/stripe-python/pull/1498) Update generated code for beta <!-- .hark/changes/2025-04-21_stripe-openapi_update-generated-code.change.md -->
   * Add support for new values `aw_tin`, `az_tin`, `bd_bin`, `bf_ifu`, `bj_ifu`, `cm_niu`, `cv_nif`, `et_tin`, `kg_tin`, and `la_tin` on enums `Checkout.Session.CollectedInformation.TaxId.type`, `Checkout.Session.CustomerDetail.TaxId.type`, `Invoice.CustomerTaxId.type`, `Order.TaxDetail.TaxId.type`, `QuotePreviewInvoice.CustomerTaxId.type`, `Tax.Calculation.CustomerDetail.TaxId.type`, `Tax.Transaction.CustomerDetail.TaxId.type`, and `TaxId.type`
   * Change `Checkout.Session.AutomaticTax.provider`, `Invoice.AutomaticTax.provider`, `Quote.AutomaticTax.provider`, and `QuotePreviewInvoice.AutomaticTax.provider` to be required
   * Add support for `account_number` on `ConfirmationToken.PaymentMethodPreview.AcssDebit` and `PaymentMethod.AcssDebit`
@@ -880,13 +882,13 @@ This release changes the pinned API version to `2025-04-30.preview`.
   * Add support for `billing_mode` on `Quote.CreateParamsSubscriptionDatum`, `QuoteService.CreateParamsSubscriptionDatum`, `Subscription.CreateParams`, `SubscriptionSchedule.CreateParams`, `SubscriptionScheduleService.CreateParams`, and `SubscriptionService.CreateParams`
   * Add support for `bf`, `cm`, and `cv` on `Tax.Registration.CountryOption`, `tax.Registration.CreateParamsCountryOption`, and `tax.RegistrationService.CreateParamsCountryOption`
   * Add support for new value `2025-04-30.basil` on enums `WebhookEndpoint.CreateParams.api_version` and `WebhookEndpointService.CreateParams.api_version`
-* [#1501](https://github.com/stripe/stripe-python/pull/1501) Update generated code for beta
+* [#1501](https://github.com/stripe/stripe-python/pull/1501) Update generated code for beta <!-- .hark/changes/2025-04-24_stripe-openapi_update-generated-code.change.md -->
   * Add support for `billing_mode` on `Invoice.CreatePreviewParamsScheduleDetail`, `Invoice.CreatePreviewParamsSubscriptionDetail`, `InvoiceService.CreatePreviewParamsScheduleDetail`, `InvoiceService.CreatePreviewParamsSubscriptionDetail`, `Quote.SubscriptionDatum`, `QuotePreviewSubscriptionSchedule`, `SubscriptionSchedule`, `Subscription`, `checkout.Session.CreateParamsSubscriptionDatum`, and `checkout.SessionService.CreateParamsSubscriptionDatum`
   * Add support for new value `balance_settings.updated` on enum `Event.type`
   * Add support for new value `balance_settings.updated` on enums `WebhookEndpoint.ModifyParams.enabled_events` and `WebhookEndpointService.UpdateParams.enabled_events`
 
 ## <a id="12-1-0b3"></a>12.1.0b3 - 2025-04-17
-* [#1495](https://github.com/stripe/stripe-python/pull/1495) Update generated code for beta
+* [#1495](https://github.com/stripe/stripe-python/pull/1495) Update generated code for beta <!-- .hark/changes/2025-04-17_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `FxQuote` and `PaymentIntentAmountDetailsLineItem`
   * Add support for `create`, `list`, and `retrieve` methods on resource `FxQuote`
   * Remove support for `attach_payment_intent` method on resource `Invoice`
@@ -909,9 +911,9 @@ This release changes the pinned API version to `2025-04-30.preview`.
   * Add support for snapshot event `fx_quote.expired` with resource `FxQuote`
 
 ## <a id="12-1-0b2"></a>12.1.0b2 - 2025-04-10
-* [#1490](https://github.com/stripe/stripe-python/pull/1490) Handle external account
+* [#1490](https://github.com/stripe/stripe-python/pull/1490) Handle external account <!-- .hark/changes/2025-04-08_mbroshi_handle-external-account.change.md -->
   - Changes `external_account` field in `external_account_service.create` from `string` to a union type.
-* [#1489](https://github.com/stripe/stripe-python/pull/1489) Update generated code for beta
+* [#1489](https://github.com/stripe/stripe-python/pull/1489) Update generated code for beta <!-- .hark/changes/2025-04-10_stripe-openapi_update-generated-code.change.md -->
 
   ### Breaking changes
   * Change type of `V2MoneyManagementReceivedDebit.status_transitions` from `an object` to `nullable(an object)`
@@ -940,98 +942,98 @@ This release changes the pinned API version to `2025-03-31.preview`.
 
 See [SaaS platform payments with subscription billing using Accounts v2](https://docs.stripe.com/connect/accounts-v2/saas-platform-payments-billing)
 
-* [#1455](https://github.com/stripe/stripe-python/pull/1455) , [#1477](https://github.com/stripe/stripe-python/pull/1477), [#1482](https://github.com/stripe/stripe-python/pull/1482) Update generated code for beta
+* [#1455](https://github.com/stripe/stripe-python/pull/1455) , [#1477](https://github.com/stripe/stripe-python/pull/1477), [#1482](https://github.com/stripe/stripe-python/pull/1482) Update generated code for beta <!-- .hark/changes/2025-03-27_stripe-openapi_1477-1482-update.change.md -->
 
 ### Breaking changes:
-* ⚠️ Change `CheckoutSession.Permission.update` to be optional
-* ⚠️ Change `PaymentAttemptRecord.PaymentMethodDetail.custom` and `PaymentRecord.PaymentMethodDetail.custom` to be optional
-* ⚠️ Change type of `Order.CreateParamsPaymentSettingPaymentMethodOptionWechatPay.client` and `Order.UpdateParamsPaymentSettingPaymentMethodOptionWechatPay.client` to be optional
-* ⚠️ Change type of `PaymentAttemptRecord.PaymentMethodDetail.type` and `PaymentRecord.PaymentMethodDetail.type` from `literal('custom')` to `string`
-* ⚠️ Change type of `PaymentAttemptRecord.payment_record` from `string` to `nullable(string)`
-* ⚠️ Change type of `PaymentRecord.latest_payment_attempt_record` from `string` to `nullable(string)`
-* ⚠️ Change type of `QuotePreviewInvoice.Parent.SubscriptionDetail.subscription` from `string` to `expandable($Subscription)`
-* ⚠️ Remove support for `AmountOverpaid` on `InvoicePayment`
-* ⚠️ Remove support for `ApplicationFeeAmount`, `PaidOutOfBand`, and `Paid` on `QuotePreviewInvoice`
-* ⚠️ Remove support for `billing_thresholds` on `QuotePreviewSubscriptionSchedule.DefaultSetting`, `QuotePreviewSubscriptionSchedule.Phase.Item`, and `QuotePreviewSubscriptionSchedule.Phase`
-* ⚠️ Remove support for `coupon` on `QuotePreviewSubscriptionSchedule.Phase`
-* ⚠️ Remove support for `RateCardSubscriptionDetails` on `InvoiceItemParent`
-* ⚠️ Remove support for values `out_of_band_payment` and `payment_record` from enum `InvoicePayment.Payment.type`
+* ⚠️ Change `CheckoutSession.Permission.update` to be optional <!-- .hark/changes/2025-04-02_unknown_change-checkoutsess-permission.change.md -->
+* ⚠️ Change `PaymentAttemptRecord.PaymentMethodDetail.custom` and `PaymentRecord.PaymentMethodDetail.custom` to be optional <!-- .hark/changes/2025-04-02_unknown_change-paymentattem-paymentmetho.change.md -->
+* ⚠️ Change type of `Order.CreateParamsPaymentSettingPaymentMethodOptionWechatPay.client` and `Order.UpdateParamsPaymentSettingPaymentMethodOptionWechatPay.client` to be optional <!-- .hark/changes/2025-04-02_unknown_change-type-order.change.md -->
+* ⚠️ Change type of `PaymentAttemptRecord.PaymentMethodDetail.type` and `PaymentRecord.PaymentMethodDetail.type` from `literal('custom')` to `string` <!-- .hark/changes/2025-04-02_unknown_change-type-paymentattem.change.md -->
+* ⚠️ Change type of `PaymentAttemptRecord.payment_record` from `string` to `nullable(string)` <!-- .hark/changes/2025-04-02_unknown_change-type-paymentattem2.change.md -->
+* ⚠️ Change type of `PaymentRecord.latest_payment_attempt_record` from `string` to `nullable(string)` <!-- .hark/changes/2025-04-02_unknown_change-type-paymentrecor.change.md -->
+* ⚠️ Change type of `QuotePreviewInvoice.Parent.SubscriptionDetail.subscription` from `string` to `expandable($Subscription)` <!-- .hark/changes/2025-04-02_unknown_change-type-quotepreview.change.md -->
+* ⚠️ Remove support for `AmountOverpaid` on `InvoicePayment` <!-- .hark/changes/2025-04-02_unknown_remove-support-amountoverpa.change.md -->
+* ⚠️ Remove support for `ApplicationFeeAmount`, `PaidOutOfBand`, and `Paid` on `QuotePreviewInvoice` <!-- .hark/changes/2025-04-02_unknown_remove-support-applicationf.change.md -->
+* ⚠️ Remove support for `billing_thresholds` on `QuotePreviewSubscriptionSchedule.DefaultSetting`, `QuotePreviewSubscriptionSchedule.Phase.Item`, and `QuotePreviewSubscriptionSchedule.Phase` <!-- .hark/changes/2025-04-02_unknown_remove-support-billingthres.change.md -->
+* ⚠️ Remove support for `coupon` on `QuotePreviewSubscriptionSchedule.Phase` <!-- .hark/changes/2025-04-02_unknown_remove-support-coupon.change.md -->
+* ⚠️ Remove support for `RateCardSubscriptionDetails` on `InvoiceItemParent` <!-- .hark/changes/2025-04-02_unknown_remove-support-ratecardsubs.change.md -->
+* ⚠️ Remove support for values `out_of_band_payment` and `payment_record` from enum `InvoicePayment.Payment.type` <!-- .hark/changes/2025-04-02_unknown_remove-support-values.change.md -->
 
 ### Additions
-* Add support for `billie` on `PaymentIntent.ConfirmParamsPaymentMethodOption`, `PaymentIntent.CreateParamsPaymentMethodOption`, `PaymentIntent.PaymentMethodOption`, and `PaymentIntent.UpdateParamsPaymentMethodOption`
-* Add support for `confirmation_secret`, `parent`, and `total_taxes` on `QuotePreviewInvoice`
-* Add support for `context` on `Event`
-* Add support for `create`, `delete`, `list`, `modify`, and `retrieve` methods on a new `ExternalAccountService` to access cards and bank accounts made available in the new path `v1/external_accounts`
-* Add support for `customer_account` on `BillingCreditBalanceSummary`, `BillingCreditGrant`, `BillingPortalSession`, `CheckoutSession`, `ConfirmationToken.PaymentMethodPreview`, `CreditNote.ListParams`, `CreditNote`, `CustomerBalanceTransaction`, `CustomerCashBalanceTransaction`, `CustomerCashBalance`, `CustomerPaymentMethod`, `CustomerSession.CreateParams`, `CustomerSession`, `CustomerTaxId.Owner`, `CustomerTaxId`, `Customer`, `Discount`, `FinancialConnectionsAccount.AccountHolder`, `FinancialConnectionsSession.AccountHolder`, `Invoice.CreateParams`, `Invoice.CreatePreviewParams`, `Invoice.ListParams`, `InvoiceItem.CreateParams`, `InvoiceItem.ListParams`, `InvoiceItem`, `Invoice`, `PaymentIntent.CreateParams`, `PaymentIntent.ListParams`, `PaymentIntent.UpdateParams`, `PaymentIntent`, `PaymentMethod.AttachParams`, `PaymentMethod`, `PromotionCode.CreateParams`, `PromotionCode.ListParams`, `PromotionCode`, `Quote.CreateParams`, `Quote.ListParams`, `Quote.UpdateParams`, `QuotePreviewInvoice`, `QuotePreviewSubscriptionSchedule`, `Quote`, `SetupAttempt`, `SetupIntent.CreateParams`, `SetupIntent.ListParams`, `SetupIntent.UpdateParams`, `SetupIntent`, `Subscription.CreateParams`, `Subscription.ListParams`, `SubscriptionSchedule.CreateParams`, `SubscriptionSchedule.ListParams`, `SubscriptionSchedule`, `Subscription`, `TaxId.CreateParamsOwner`, `TaxId.ListParamsOwner`, `TaxId.Owner`, `TaxId`, `billing.CreditBalanceSummary.RetrieveParams`, `billing.CreditBalanceTransaction.ListParams`, `billing.CreditGrant.CreateParams`, `billing.CreditGrant.ListParams`, `billingportal.Session.CreateParams`, `checkout.Session.CreateParams`, `checkout.Session.ListParams`, `financialconnections.Account.ListParamsAccountHolder`, and `financialconnections.Session.CreateParamsAccountHolder`
-* Add support for `id` and `text` on `TerminalReader.Action.CollectInput.Input.Selection.Choice`, `TerminalReader.Action.CollectInput.Input.Selection`, and `terminal.Reader.CollectInputsParamsInputSelectionChoice`
-* Add support for `installments` on `ConfirmationToken.PaymentMethodOption.Card`
-* Add support for `interchange_fees_amount`, `net_total_amount`, `network_fees_amount`, `other_fees_amount`, `other_fees_count`, and `transaction_amount` on `IssuingSettlement`
-* Add support for `modify` and `retrieve` methods on resource `BalanceSettings`
-* Add support for `network_data` on `IssuingDisputeSettlementDetail`
-* Add support for `new resources` BalanceSettings
-* Add support for new values `stripe_balance_payment_debit_reversal` and `stripe_balance_payment_debit` on enum `BalanceTransaction.type`
-* Add support for new values `forwarding_api_retryable_upstream_error`, `setup_intent_mobile_wallet_unsupported`, `v2_account_disconnection_unsupported`, and `v2_account_missing_configuration` on enum `QuotePreviewInvoice.LastFinalizationError.code`
-* Add support for new values `klarna`, `nz_bank_account`, and `stripe_balance` on enum `QuotePreviewInvoice.PaymentSetting.payment_method_types`
-* Add support for `payment_method_options` on `ConfirmationToken.CreateParams`
-* Add support for `payout_method` on `Payout.CreateParams` and `Payout`
-* Add support for `provider` on `CheckoutSession.AutomaticTax`, `Invoice.AutomaticTax`, `Quote.AutomaticTax`, and `QuotePreviewInvoice.AutomaticTax`
-* Add support for `related_customer_account` on `IdentityVerificationSession`, `identity.VerificationSession.CreateParams`, and `identity.VerificationSession.ListParams`
-* Add support for `reported_by` on `PaymentAttemptRecord`
-* Add support for `stripe_balance_payments` on `Account.Capability`, `Account.CreateParamsCapability`, and `Account.UpdateParamsCapability`
-* Add support for `stripe_balance` on `Charge.PaymentMethodDetail`, `ConfirmationToken.CreateParamsPaymentMethodDatum`, `ConfirmationToken.PaymentMethodPreview`, `CustomerPaymentMethod`, `PaymentAttemptRecord.PaymentMethodDetail`, `PaymentIntent.ConfirmParamsPaymentMethodDatum`, `PaymentIntent.ConfirmParamsPaymentMethodOption`, `PaymentIntent.CreateParamsPaymentMethodDatum`, `PaymentIntent.CreateParamsPaymentMethodOption`, `PaymentIntent.PaymentMethodOption`, `PaymentIntent.UpdateParamsPaymentMethodDatum`, `PaymentIntent.UpdateParamsPaymentMethodOption`, `PaymentMethod.CreateParams`, `PaymentMethod`, `PaymentRecord.PaymentMethodDetail`, `SetupAttempt.PaymentMethodDetail`, `SetupIntent.ConfirmParamsPaymentMethodDatum`, `SetupIntent.CreateParamsPaymentMethodDatum`, and `SetupIntent.UpdateParamsPaymentMethodDatum`
-* Add support for `tax_calculation_reference` on `CreditNoteLineItem`, `CreditNotePreviewLines`, `InvoiceLineItem`, `LineItem`, `PaymentLinkLineItem`, `QuoteComputedUpfrontLineItems`, `QuoteLineItem`, and `SessionLineItem`
-* Add support for `update_line_items` on `CheckoutSession.Permission` and `checkout.Session.CreateParamsPermission`
-* Add support for `update_shipping_details` on `CheckoutSession.Permission` and `checkout.Session.CreateParamsPermission`
+* Add support for `billie` on `PaymentIntent.ConfirmParamsPaymentMethodOption`, `PaymentIntent.CreateParamsPaymentMethodOption`, `PaymentIntent.PaymentMethodOption`, and `PaymentIntent.UpdateParamsPaymentMethodOption` <!-- .hark/changes/2025-04-02_unknown_add-support-billie.change.md -->
+* Add support for `confirmation_secret`, `parent`, and `total_taxes` on `QuotePreviewInvoice` <!-- .hark/changes/2025-04-02_unknown_add-support-confirmation.change.md -->
+* Add support for `context` on `Event` <!-- .hark/changes/2025-04-02_unknown_add-support-context.change.md -->
+* Add support for `create`, `delete`, `list`, `modify`, and `retrieve` methods on a new `ExternalAccountService` to access cards and bank accounts made available in the new path `v1/external_accounts` <!-- .hark/changes/2025-04-02_unknown_add-support-create.change.md -->
+* Add support for `customer_account` on `BillingCreditBalanceSummary`, `BillingCreditGrant`, `BillingPortalSession`, `CheckoutSession`, `ConfirmationToken.PaymentMethodPreview`, `CreditNote.ListParams`, `CreditNote`, `CustomerBalanceTransaction`, `CustomerCashBalanceTransaction`, `CustomerCashBalance`, `CustomerPaymentMethod`, `CustomerSession.CreateParams`, `CustomerSession`, `CustomerTaxId.Owner`, `CustomerTaxId`, `Customer`, `Discount`, `FinancialConnectionsAccount.AccountHolder`, `FinancialConnectionsSession.AccountHolder`, `Invoice.CreateParams`, `Invoice.CreatePreviewParams`, `Invoice.ListParams`, `InvoiceItem.CreateParams`, `InvoiceItem.ListParams`, `InvoiceItem`, `Invoice`, `PaymentIntent.CreateParams`, `PaymentIntent.ListParams`, `PaymentIntent.UpdateParams`, `PaymentIntent`, `PaymentMethod.AttachParams`, `PaymentMethod`, `PromotionCode.CreateParams`, `PromotionCode.ListParams`, `PromotionCode`, `Quote.CreateParams`, `Quote.ListParams`, `Quote.UpdateParams`, `QuotePreviewInvoice`, `QuotePreviewSubscriptionSchedule`, `Quote`, `SetupAttempt`, `SetupIntent.CreateParams`, `SetupIntent.ListParams`, `SetupIntent.UpdateParams`, `SetupIntent`, `Subscription.CreateParams`, `Subscription.ListParams`, `SubscriptionSchedule.CreateParams`, `SubscriptionSchedule.ListParams`, `SubscriptionSchedule`, `Subscription`, `TaxId.CreateParamsOwner`, `TaxId.ListParamsOwner`, `TaxId.Owner`, `TaxId`, `billing.CreditBalanceSummary.RetrieveParams`, `billing.CreditBalanceTransaction.ListParams`, `billing.CreditGrant.CreateParams`, `billing.CreditGrant.ListParams`, `billingportal.Session.CreateParams`, `checkout.Session.CreateParams`, `checkout.Session.ListParams`, `financialconnections.Account.ListParamsAccountHolder`, and `financialconnections.Session.CreateParamsAccountHolder` <!-- .hark/changes/2025-04-02_unknown_add-support-customeracco.change.md -->
+* Add support for `id` and `text` on `TerminalReader.Action.CollectInput.Input.Selection.Choice`, `TerminalReader.Action.CollectInput.Input.Selection`, and `terminal.Reader.CollectInputsParamsInputSelectionChoice` <!-- .hark/changes/2025-04-02_unknown_add-support-id.change.md -->
+* Add support for `installments` on `ConfirmationToken.PaymentMethodOption.Card` <!-- .hark/changes/2025-04-02_unknown_add-support-installments.change.md -->
+* Add support for `interchange_fees_amount`, `net_total_amount`, `network_fees_amount`, `other_fees_amount`, `other_fees_count`, and `transaction_amount` on `IssuingSettlement` <!-- .hark/changes/2025-04-02_unknown_add-support-interchangef.change.md -->
+* Add support for `modify` and `retrieve` methods on resource `BalanceSettings` <!-- .hark/changes/2025-04-02_unknown_add-support-modify.change.md -->
+* Add support for `network_data` on `IssuingDisputeSettlementDetail` <!-- .hark/changes/2025-04-02_unknown_add-support-networkdata.change.md -->
+* Add support for `new resources` BalanceSettings <!-- .hark/changes/2025-04-02_unknown_add-support-new.change.md -->
+* Add support for new values `stripe_balance_payment_debit_reversal` and `stripe_balance_payment_debit` on enum `BalanceTransaction.type` <!-- .hark/changes/2025-04-02_unknown_add-support-new2.change.md -->
+* Add support for new values `forwarding_api_retryable_upstream_error`, `setup_intent_mobile_wallet_unsupported`, `v2_account_disconnection_unsupported`, and `v2_account_missing_configuration` on enum `QuotePreviewInvoice.LastFinalizationError.code` <!-- .hark/changes/2025-04-02_unknown_add-support-new3.change.md -->
+* Add support for new values `klarna`, `nz_bank_account`, and `stripe_balance` on enum `QuotePreviewInvoice.PaymentSetting.payment_method_types` <!-- .hark/changes/2025-04-02_unknown_add-support-new4.change.md -->
+* Add support for `payment_method_options` on `ConfirmationToken.CreateParams` <!-- .hark/changes/2025-04-02_unknown_add-support-paymentmetho.change.md -->
+* Add support for `payout_method` on `Payout.CreateParams` and `Payout` <!-- .hark/changes/2025-04-02_unknown_add-support-payoutmethod.change.md -->
+* Add support for `provider` on `CheckoutSession.AutomaticTax`, `Invoice.AutomaticTax`, `Quote.AutomaticTax`, and `QuotePreviewInvoice.AutomaticTax` <!-- .hark/changes/2025-04-02_unknown_add-support-provider.change.md -->
+* Add support for `related_customer_account` on `IdentityVerificationSession`, `identity.VerificationSession.CreateParams`, and `identity.VerificationSession.ListParams` <!-- .hark/changes/2025-04-02_unknown_add-support-relatedcusto.change.md -->
+* Add support for `reported_by` on `PaymentAttemptRecord` <!-- .hark/changes/2025-04-02_unknown_add-support-reportedby.change.md -->
+* Add support for `stripe_balance_payments` on `Account.Capability`, `Account.CreateParamsCapability`, and `Account.UpdateParamsCapability` <!-- .hark/changes/2025-04-02_unknown_add-support-stripebalanc.change.md -->
+* Add support for `stripe_balance` on `Charge.PaymentMethodDetail`, `ConfirmationToken.CreateParamsPaymentMethodDatum`, `ConfirmationToken.PaymentMethodPreview`, `CustomerPaymentMethod`, `PaymentAttemptRecord.PaymentMethodDetail`, `PaymentIntent.ConfirmParamsPaymentMethodDatum`, `PaymentIntent.ConfirmParamsPaymentMethodOption`, `PaymentIntent.CreateParamsPaymentMethodDatum`, `PaymentIntent.CreateParamsPaymentMethodOption`, `PaymentIntent.PaymentMethodOption`, `PaymentIntent.UpdateParamsPaymentMethodDatum`, `PaymentIntent.UpdateParamsPaymentMethodOption`, `PaymentMethod.CreateParams`, `PaymentMethod`, `PaymentRecord.PaymentMethodDetail`, `SetupAttempt.PaymentMethodDetail`, `SetupIntent.ConfirmParamsPaymentMethodDatum`, `SetupIntent.CreateParamsPaymentMethodDatum`, and `SetupIntent.UpdateParamsPaymentMethodDatum` <!-- .hark/changes/2025-04-02_unknown_add-support-stripebalanc2.change.md -->
+* Add support for `tax_calculation_reference` on `CreditNoteLineItem`, `CreditNotePreviewLines`, `InvoiceLineItem`, `LineItem`, `PaymentLinkLineItem`, `QuoteComputedUpfrontLineItems`, `QuoteLineItem`, and `SessionLineItem` <!-- .hark/changes/2025-04-02_unknown_add-support-taxcalculati.change.md -->
+* Add support for `update_line_items` on `CheckoutSession.Permission` and `checkout.Session.CreateParamsPermission` <!-- .hark/changes/2025-04-02_unknown_add-support-updatelineit.change.md -->
+* Add support for `update_shipping_details` on `CheckoutSession.Permission` and `checkout.Session.CreateParamsPermission` <!-- .hark/changes/2025-04-02_unknown_add-support-updateshippi.change.md -->
 
 ### Changes
-* ⚠️ [#1476](https://github.com/stripe/stripe-python/pull/1476) Update add_beta_version logic
+* ⚠️ [#1476](https://github.com/stripe/stripe-python/pull/1476) Update add_beta_version logic <!-- .hark/changes/2025-03-28_mbroshi_update-addbetaversi-logic.change.md -->
   * ⚠️ stripe.add_beta_version` will use the highest version number used for a beta feature instead of raising an `Exception` on a conflict as it had done previously.
-* Change `CreditNote.refunds` to be required
-* Change `CustomerSession.CreateParams.customer`, `InvoiceItem.CreateParams.customer`, `PaymentMethod.AttachParams.customer`, `Subscription.CreateParams.customer`, `billing.CreditBalanceSummary.RetrieveParams.customer`, `billing.CreditBalanceTransaction.ListParams.customer`, `billing.CreditGrant.CreateParams.customer`, and `billingportal.Session.CreateParams.customer` to be optional
-* Change `Invoice.amount_overpaid` and `QuotePreviewInvoice.amount_overpaid` to be required
-* Change `PaymentRecord.ReportPaymentParams.payment_reference` to be optional
-* Change type of `Invoice.Parent.SubscriptionDetail.PauseCollection.behavior` and `QuotePreviewInvoice.Parent.SubscriptionDetail.PauseCollection.behavior` from `string` to `enum('keep_as_draft'|'mark_uncollectible'|'void')`
-* Change type of `InvoicePayment.is_default` from `nullable(boolean)` to `boolean`
-* Change type of `PaymentAttemptRecord.PaymentMethodDetail.custom` and `PaymentRecord.PaymentMethodDetail.custom` from `nullable(PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCustomDetails)` to `PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCustomDetails`
+* Change `CreditNote.refunds` to be required <!-- .hark/changes/2025-04-02_unknown_change-creditnote-refunds.change.md -->
+* Change `CustomerSession.CreateParams.customer`, `InvoiceItem.CreateParams.customer`, `PaymentMethod.AttachParams.customer`, `Subscription.CreateParams.customer`, `billing.CreditBalanceSummary.RetrieveParams.customer`, `billing.CreditBalanceTransaction.ListParams.customer`, `billing.CreditGrant.CreateParams.customer`, and `billingportal.Session.CreateParams.customer` to be optional <!-- .hark/changes/2025-04-02_unknown_change-customersess-createparams.change.md -->
+* Change `Invoice.amount_overpaid` and `QuotePreviewInvoice.amount_overpaid` to be required <!-- .hark/changes/2025-04-02_unknown_change-invoice-amountoverpa.change.md -->
+* Change `PaymentRecord.ReportPaymentParams.payment_reference` to be optional <!-- .hark/changes/2025-04-02_unknown_change-paymentrecor-reportpaymen.change.md -->
+* Change type of `Invoice.Parent.SubscriptionDetail.PauseCollection.behavior` and `QuotePreviewInvoice.Parent.SubscriptionDetail.PauseCollection.behavior` from `string` to `enum('keep_as_draft'|'mark_uncollectible'|'void')` <!-- .hark/changes/2025-04-02_unknown_change-type-invoice.change.md -->
+* Change type of `InvoicePayment.is_default` from `nullable(boolean)` to `boolean` <!-- .hark/changes/2025-04-02_unknown_change-type-invoicepayme.change.md -->
+* Change type of `PaymentAttemptRecord.PaymentMethodDetail.custom` and `PaymentRecord.PaymentMethodDetail.custom` from `nullable(PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCustomDetails)` to `PaymentsPrimitivesPaymentRecordsResourcePaymentMethodCustomDetails` <!-- .hark/changes/2025-04-02_unknown_change-type-paymentattem3.change.md -->
 
 ### New APIs for Accounts v2 in private preview
-* Add support for `close`, `create`, `list`, `modify`, and `retrieve` methods on resource `V2.Core.Account`
-* Add support for `create` method on resource `V2.Core.AccountLink`
-* Add support for new resources `V2.Core.AccountLink`, `V2.Core.Account`, `V2.Core.Person`, `V2.Core.Vault.GbBankAccount`, `V2.Core.Vault.UsBankAccount`
-* Add support for new thin events `V2CoreAccountIncludingConfigurationCustomerCapabilityStatusUpdatedEvent`, `V2CoreAccountIncludingConfigurationCustomerUpdatedEvent`, `V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEvent`, `V2CoreAccountIncludingConfigurationMerchantUpdatedEvent`, `V2CoreAccountIncludingConfigurationRecipientCapabilityStatusUpdatedEvent`, `V2CoreAccountIncludingConfigurationRecipientUpdatedEvent`, `V2CoreAccountIncludingIdentityUpdatedEvent`, and `V2CoreAccountIncludingRequirementsUpdatedEvent`
-* Add support for new thin event `V2CoreAccountLinkCompletedEvent` with related object `V2.Core.AccountLink`
-* Add support for new thin events `V2CoreAccountPersonCreatedEvent`, `V2CoreAccountPersonDeletedEvent`, and `V2CoreAccountPersonUpdatedEvent` with related object `V2.Core.Person`
+* Add support for `close`, `create`, `list`, `modify`, and `retrieve` methods on resource `V2.Core.Account` <!-- .hark/changes/2025-04-02_unknown_add-support-close.change.md -->
+* Add support for `create` method on resource `V2.Core.AccountLink` <!-- .hark/changes/2025-04-02_unknown_add-support-create4.change.md -->
+* Add support for new resources `V2.Core.AccountLink`, `V2.Core.Account`, `V2.Core.Person`, `V2.Core.Vault.GbBankAccount`, `V2.Core.Vault.UsBankAccount` <!-- .hark/changes/2025-04-02_unknown_add-support-new15.change.md -->
+* Add support for new thin events `V2CoreAccountIncludingConfigurationCustomerCapabilityStatusUpdatedEvent`, `V2CoreAccountIncludingConfigurationCustomerUpdatedEvent`, `V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEvent`, `V2CoreAccountIncludingConfigurationMerchantUpdatedEvent`, `V2CoreAccountIncludingConfigurationRecipientCapabilityStatusUpdatedEvent`, `V2CoreAccountIncludingConfigurationRecipientUpdatedEvent`, `V2CoreAccountIncludingIdentityUpdatedEvent`, and `V2CoreAccountIncludingRequirementsUpdatedEvent` <!-- .hark/changes/2025-04-02_unknown_add-support-new16.change.md -->
+* Add support for new thin event `V2CoreAccountLinkCompletedEvent` with related object `V2.Core.AccountLink` <!-- .hark/changes/2025-04-02_unknown_add-support-new17.change.md -->
+* Add support for new thin events `V2CoreAccountPersonCreatedEvent`, `V2CoreAccountPersonDeletedEvent`, and `V2CoreAccountPersonUpdatedEvent` with related object `V2.Core.Person` <!-- .hark/changes/2025-04-02_unknown_add-support-new18.change.md -->
 
 ### New APIs for Money CardManagement
-* Add support for `acknowledge_confirmation_of_payee`, `archive`, `create`, `initiate_confirmation_of_payee`, and `retrieve` methods on resource `V2.Core.Vault.GbBankAccount`
-* Add support for `archive`, `list`, `retrieve`, and `unarchive` methods on resource `V2.MoneyManagement.PayoutMethod`
-* Add support for `archive`, `create`, `modify`, and `retrieve` methods on resource `V2.Core.Vault.UsBankAccount`
-* Add support for `cancel`, `create`, `list`, and `retrieve` methods on resources `V2.MoneyManagement.OutboundPayment` and `V2.MoneyManagement.OutboundTransfer`
-* Add support for `cancel`, `create`, `list`, `modify`, and `retrieve` methods on resource `V2.MoneyManagement.OutboundSetupIntent`
-* Add support for `create` method on resource `V2.MoneyManagement.OutboundPaymentQuote`
-* Add support for `create`, `list`, and `retrieve` methods on resources `V2.MoneyManagement.FinancialAddress` and `V2.MoneyManagement.InboundTransfer`
-* Add support for `list` and `retrieve` methods on resources `V2.MoneyManagement.Adjustment`, `V2.MoneyManagement.FinancialAccount`, `V2.MoneyManagement.ReceivedCredit`, `V2.MoneyManagement.ReceivedDebit`, `V2.MoneyManagement.TransactionEntry`, and `V2.MoneyManagement.Transaction`
-* Add support for new thin events `V2MoneyManagementOutboundPaymentCanceledEvent`, `V2MoneyManagementOutboundPaymentCreatedEvent`, `V2MoneyManagementOutboundPaymentFailedEvent`, `V2MoneyManagementOutboundPaymentPostedEvent`, and `V2MoneyManagementOutboundPaymentReturnedEvent` with related object `V2.MoneyManagement.OutboundPayment`
-* Add support for new thin events `V2MoneyManagementOutboundTransferCanceledEvent`, `V2MoneyManagementOutboundTransferCreatedEvent`, `V2MoneyManagementOutboundTransferFailedEvent`, `V2MoneyManagementOutboundTransferPostedEvent`, and `V2MoneyManagementOutboundTransferReturnedEvent` with related object `V2.MoneyManagement.OutboundTransfer`
-* Add support for new thin events `V2MoneyManagementReceivedCreditAvailableEvent`, `V2MoneyManagementReceivedCreditFailedEvent`, `V2MoneyManagementReceivedCreditReturnedEvent`, and `V2MoneyManagementReceivedCreditSucceededEvent` with related object `V2.MoneyManagement.ReceivedCredit`
-* Add support for new thin events `V2MoneyManagementReceivedDebitCanceledEvent`, `V2MoneyManagementReceivedDebitFailedEvent`, `V2MoneyManagementReceivedDebitPendingEvent`, `V2MoneyManagementReceivedDebitSucceededEvent`, and `V2MoneyManagementReceivedDebitUpdatedEvent` with related object `V2.MoneyManagement.ReceivedDebit`
-* Add support for new error types `AlreadyCanceledError`, `BlockedByStripeError`, `ControlledByDashboardError`, `FeatureNotEnabledError`, `FinancialAccountNotOpenError`, `InsufficientFundsError`, `InvalidPayoutMethodError`, `NotCancelableError`, and `RecipientNotNotifiableError`
-* Add support for new resources `V2.FinancialAddressCreditSimulation`, `V2.FinancialAddressGeneratedMicrodeposits`, `V2.MoneyManagement.Adjustment`, `V2.MoneyManagement.FinancialAccount`, `V2.MoneyManagement.FinancialAddress`, `V2.MoneyManagement.InboundTransfer`, `V2.MoneyManagement.OutboundPaymentQuote`, `V2.MoneyManagement.OutboundPayment`, `V2.MoneyManagement.OutboundSetupIntent`, `V2.MoneyManagement.OutboundTransfer`, `V2.MoneyManagement.PayoutMethod`, `V2.MoneyManagement.PayoutMethodsBankAccountSpec`, `V2.MoneyManagement.ReceivedCredit`, `V2.MoneyManagement.ReceivedDebit`, `V2.MoneyManagement.TransactionEntry`, and `V2.MoneyManagement.Transaction`
-* Add support for new values `account_number`, `fedwire_routing_number`, and `routing_number` on enum `InvalidPaymentMethod.invalid_param`
-* Add support for new thin event `V2MoneyManagementFinancialAccountCreatedEvent` with related object `V2.MoneyManagement.FinancialAccount`
-* Add support for new thin events `V2MoneyManagementFinancialAddressActivatedEvent` and `V2MoneyManagementFinancialAddressFailedEvent` with related object `V2.MoneyManagement.FinancialAddress`
-* Add support for new thin events `V2MoneyManagementInboundTransferAvailableEvent`, `V2MoneyManagementInboundTransferBankDebitFailedEvent`, `V2MoneyManagementInboundTransferBankDebitProcessingEvent`, `V2MoneyManagementInboundTransferBankDebitQueuedEvent`, `V2MoneyManagementInboundTransferBankDebitReturnedEvent`, and `V2MoneyManagementInboundTransferBankDebitSucceededEvent` with related object `V2.MoneyManagement.InboundTransfer`
-* Add support for `retrieve` method on resource `V2.MoneyManagement.PayoutMethodsBankAccountSpec`
+* Add support for `acknowledge_confirmation_of_payee`, `archive`, `create`, `initiate_confirmation_of_payee`, and `retrieve` methods on resource `V2.Core.Vault.GbBankAccount` <!-- .hark/changes/2025-04-02_unknown_add-support-acknowledgec.change.md -->
+* Add support for `archive`, `list`, `retrieve`, and `unarchive` methods on resource `V2.MoneyManagement.PayoutMethod` <!-- .hark/changes/2025-04-02_unknown_add-support-archive.change.md -->
+* Add support for `archive`, `create`, `modify`, and `retrieve` methods on resource `V2.Core.Vault.UsBankAccount` <!-- .hark/changes/2025-04-02_unknown_add-support-archive2.change.md -->
+* Add support for `cancel`, `create`, `list`, and `retrieve` methods on resources `V2.MoneyManagement.OutboundPayment` and `V2.MoneyManagement.OutboundTransfer` <!-- .hark/changes/2025-04-02_unknown_add-support-cancel.change.md -->
+* Add support for `cancel`, `create`, `list`, `modify`, and `retrieve` methods on resource `V2.MoneyManagement.OutboundSetupIntent` <!-- .hark/changes/2025-04-02_unknown_add-support-cancel2.change.md -->
+* Add support for `create` method on resource `V2.MoneyManagement.OutboundPaymentQuote` <!-- .hark/changes/2025-04-02_unknown_add-support-create2.change.md -->
+* Add support for `create`, `list`, and `retrieve` methods on resources `V2.MoneyManagement.FinancialAddress` and `V2.MoneyManagement.InboundTransfer` <!-- .hark/changes/2025-04-02_unknown_add-support-create3.change.md -->
+* Add support for `list` and `retrieve` methods on resources `V2.MoneyManagement.Adjustment`, `V2.MoneyManagement.FinancialAccount`, `V2.MoneyManagement.ReceivedCredit`, `V2.MoneyManagement.ReceivedDebit`, `V2.MoneyManagement.TransactionEntry`, and `V2.MoneyManagement.Transaction` <!-- .hark/changes/2025-04-02_unknown_add-support-list.change.md -->
+* Add support for new thin events `V2MoneyManagementOutboundPaymentCanceledEvent`, `V2MoneyManagementOutboundPaymentCreatedEvent`, `V2MoneyManagementOutboundPaymentFailedEvent`, `V2MoneyManagementOutboundPaymentPostedEvent`, and `V2MoneyManagementOutboundPaymentReturnedEvent` with related object `V2.MoneyManagement.OutboundPayment` <!-- .hark/changes/2025-04-02_unknown_add-support-new10.change.md -->
+* Add support for new thin events `V2MoneyManagementOutboundTransferCanceledEvent`, `V2MoneyManagementOutboundTransferCreatedEvent`, `V2MoneyManagementOutboundTransferFailedEvent`, `V2MoneyManagementOutboundTransferPostedEvent`, and `V2MoneyManagementOutboundTransferReturnedEvent` with related object `V2.MoneyManagement.OutboundTransfer` <!-- .hark/changes/2025-04-02_unknown_add-support-new11.change.md -->
+* Add support for new thin events `V2MoneyManagementReceivedCreditAvailableEvent`, `V2MoneyManagementReceivedCreditFailedEvent`, `V2MoneyManagementReceivedCreditReturnedEvent`, and `V2MoneyManagementReceivedCreditSucceededEvent` with related object `V2.MoneyManagement.ReceivedCredit` <!-- .hark/changes/2025-04-02_unknown_add-support-new12.change.md -->
+* Add support for new thin events `V2MoneyManagementReceivedDebitCanceledEvent`, `V2MoneyManagementReceivedDebitFailedEvent`, `V2MoneyManagementReceivedDebitPendingEvent`, `V2MoneyManagementReceivedDebitSucceededEvent`, and `V2MoneyManagementReceivedDebitUpdatedEvent` with related object `V2.MoneyManagement.ReceivedDebit` <!-- .hark/changes/2025-04-02_unknown_add-support-new13.change.md -->
+* Add support for new error types `AlreadyCanceledError`, `BlockedByStripeError`, `ControlledByDashboardError`, `FeatureNotEnabledError`, `FinancialAccountNotOpenError`, `InsufficientFundsError`, `InvalidPayoutMethodError`, `NotCancelableError`, and `RecipientNotNotifiableError` <!-- .hark/changes/2025-04-02_unknown_add-support-new14.change.md -->
+* Add support for new resources `V2.FinancialAddressCreditSimulation`, `V2.FinancialAddressGeneratedMicrodeposits`, `V2.MoneyManagement.Adjustment`, `V2.MoneyManagement.FinancialAccount`, `V2.MoneyManagement.FinancialAddress`, `V2.MoneyManagement.InboundTransfer`, `V2.MoneyManagement.OutboundPaymentQuote`, `V2.MoneyManagement.OutboundPayment`, `V2.MoneyManagement.OutboundSetupIntent`, `V2.MoneyManagement.OutboundTransfer`, `V2.MoneyManagement.PayoutMethod`, `V2.MoneyManagement.PayoutMethodsBankAccountSpec`, `V2.MoneyManagement.ReceivedCredit`, `V2.MoneyManagement.ReceivedDebit`, `V2.MoneyManagement.TransactionEntry`, and `V2.MoneyManagement.Transaction` <!-- .hark/changes/2025-04-02_unknown_add-support-new5.change.md -->
+* Add support for new values `account_number`, `fedwire_routing_number`, and `routing_number` on enum `InvalidPaymentMethod.invalid_param` <!-- .hark/changes/2025-04-02_unknown_add-support-new6.change.md -->
+* Add support for new thin event `V2MoneyManagementFinancialAccountCreatedEvent` with related object `V2.MoneyManagement.FinancialAccount` <!-- .hark/changes/2025-04-02_unknown_add-support-new7.change.md -->
+* Add support for new thin events `V2MoneyManagementFinancialAddressActivatedEvent` and `V2MoneyManagementFinancialAddressFailedEvent` with related object `V2.MoneyManagement.FinancialAddress` <!-- .hark/changes/2025-04-02_unknown_add-support-new8.change.md -->
+* Add support for new thin events `V2MoneyManagementInboundTransferAvailableEvent`, `V2MoneyManagementInboundTransferBankDebitFailedEvent`, `V2MoneyManagementInboundTransferBankDebitProcessingEvent`, `V2MoneyManagementInboundTransferBankDebitQueuedEvent`, `V2MoneyManagementInboundTransferBankDebitReturnedEvent`, and `V2MoneyManagementInboundTransferBankDebitSucceededEvent` with related object `V2.MoneyManagement.InboundTransfer` <!-- .hark/changes/2025-04-02_unknown_add-support-new9.change.md -->
+* Add support for `retrieve` method on resource `V2.MoneyManagement.PayoutMethodsBankAccountSpec` <!-- .hark/changes/2025-04-02_unknown_add-support-retrieve.change.md -->
 
 ## <a id="11-7-0b1"></a>11.7.0b1 - 2025-03-18
 This release changes the pinned API version to `2025-02-24.acacia`.
 
-* [#1469](https://github.com/stripe/stripe-python/pull/1469) Beta SDK updates between Open API versions 1473 and 1505
+* [#1469](https://github.com/stripe/stripe-python/pull/1469) Beta SDK updates between Open API versions 1473 and 1505 <!-- .hark/changes/2025-03-17_ramya_beta-sdk-updates.change.md -->
   * Add support for `target_date` on parameter classes `stripe.Order.CreateParamsPaymentSettingsPaymentMethodOptionsAcssDebit`, `stripe.Order.CreateParamsPaymentSettingsPaymentMethodOptionsSepaDebit`, `stripe.Order.ModifyParamsPaymentSettingsPaymentMethodOptionsAcssDebit`, and `stripe.Order.ModifyParamsPaymentSettingsPaymentMethodOptionsSepaDebit` and resource classes `stripe.Order.Payment.Settings.PaymentMethodOptions.AcssDebit` and `stripe.Order.Payment.Settings.PaymentMethodOptions.SepaDebit`
   * Add support for `succeed_input_collection` and `timeout_input_collection` on resource `stripe.terminal.Reader`
 
 ## <a id="11-6-0b1"></a>11.6.0b1 - 2025-02-07
-* [#1449](https://github.com/stripe/stripe-python/pull/1449) Update generated code for beta
+* [#1449](https://github.com/stripe/stripe-python/pull/1449) Update generated code for beta <!-- .hark/changes/2025-02-07_stripe-openapi_update-generated-code.change.md -->
   * Add support for `rejected_reason` on resource class `stripe.Account.RiskControls`
   * Add support for `product_tax_code_selector` on parameter class `stripe.AccountSession.CreateParamsComponents`
   * Add support for `brand_product` on resource classes `stripe.Charge.PaymentMethodDetails.AmazonPay.Funding.Card` and `stripe.Charge.PaymentMethodDetails.RevolutPay.Funding.Card`
@@ -1041,13 +1043,13 @@ This release changes the pinned API version to `2025-02-24.acacia`.
   * Change type of `price_type` on  `stripe.billing.CreditGrant.ApplicabilityConfig.Scope` from `Literal['metered']` to `Optional[Literal['metered']]`
 
 ## <a id="11-5-0b3"></a>11.5.0b3 - 2025-01-23
-* [#1447](https://github.com/stripe/stripe-python/pull/1447) Update generated code for beta
+* [#1447](https://github.com/stripe/stripe-python/pull/1447) Update generated code for beta <!-- .hark/changes/2025-01-23_prathmesh_update-generated-code.change.md -->
   * Remove support for `stripe_account` on resource classes `stripe.terminal.Reader.Action.CollectPaymentMethod`, `stripe.terminal.Reader.Action.ConfirmPaymentIntent`, `stripe.terminal.Reader.Action.ProcessPaymentIntent`, and `stripe.terminal.Reader.Action.RefundPayment`
 
 ## <a id="11-5-0b2"></a>11.5.0b2 - 2025-01-17
 This release changes the pinned API version to `2025-01-27.acacia`.
 
-* [#1439](https://github.com/stripe/stripe-python/pull/1439) Update generated code for beta
+* [#1439](https://github.com/stripe/stripe-python/pull/1439) Update generated code for beta <!-- .hark/changes/2025-01-18_stripe-openapi_update-generated-code.change.md -->
   * Add support for `pay_by_bank_payments` on resource class `stripe.Account.Capabilities` and parameter class `stripe.Account.CreateParamsCapabilities`
   * Add support for `directorship_declaration` on parameter classes `stripe.Account.CreateParamsCompany` and `stripe.Token.CreateParamsAccountCompany`
   * Add support for `proof_of_ultimate_beneficial_ownership` on parameter class `stripe.Account.CreateParamsDocuments`
@@ -1063,7 +1065,7 @@ This release changes the pinned API version to `2025-01-27.acacia`.
   * Add support for `2025-01-27.acacia` on enum `stripe.WebhookEndpoint.CreateParams.api_version`
 
 ## <a id="11-5-0b1"></a>11.5.0b1 - 2025-01-09
-* [#1433](https://github.com/stripe/stripe-python/pull/1433) Update generated code for beta
+* [#1433](https://github.com/stripe/stripe-python/pull/1433) Update generated code for beta <!-- .hark/changes/2025-01-09_stripe-openapi_update-generated-code.change.md -->
   * Add support for `directorship_declaration` on resource class `stripe.Account.Company`
   * Add support for `ownership_exemption_reason` on resource class `stripe.Account.Company` and parameter classes `stripe.Account.CreateParamsCompany` and `stripe.Token.CreateParamsAccountCompany`
   * Add support for `brand_product` on resource `stripe.Card` and resource classes `stripe.Source.Card`, `stripe.Source.CardPresent`, and `stripe.Source.ThreeDSecure`
@@ -1087,7 +1089,7 @@ This release changes the pinned API version to `2025-01-27.acacia`.
 ## <a id="11-4-0b3"></a>11.4.0b3 - 2024-12-12
 This release changes the pinned API version to `2024-12-18.acacia`.
 
-* [#1429](https://github.com/stripe/stripe-python/pull/1429) Update generated code for beta
+* [#1429](https://github.com/stripe/stripe-python/pull/1429) Update generated code for beta <!-- .hark/changes/2024-12-12_stripe-openapi_update-generated-code.change.md -->
   * Add support for `allow_redisplay` on resources `stripe.Card` and `stripe.Source`
   * Add support for `account` on resource classes `stripe.terminal.Reader.Action.CollectPaymentMethod`, `stripe.terminal.Reader.Action.ConfirmPaymentIntent`, `stripe.terminal.Reader.Action.ProcessPaymentIntent`, and `stripe.terminal.Reader.Action.RefundPayment`
   * Remove support for `amount_refunded` on resource `stripe.PaymentRecord`
@@ -1112,7 +1114,7 @@ This release changes the pinned API version to `2024-12-18.acacia`.
   * Add support for `network_fallback` on enum `stripe.issuing.Authorization.RequestHistory.reason`
 
 ## <a id="11-4-0b2"></a>11.4.0b2 - 2024-12-05
-* [#1426](https://github.com/stripe/stripe-python/pull/1426) Update generated code for beta
+* [#1426](https://github.com/stripe/stripe-python/pull/1426) Update generated code for beta <!-- .hark/changes/2024-12-05_stripe-openapi_update-generated-code.change.md -->
   * Add support for `automatic_indirect_tax` on resource class `stripe.Account.Capabilities` and parameter class `stripe.Account.CreateParamsCapabilities`
   * Add support for `disabled_reason` on resource classes `stripe.Invoice.AutomaticTax`, `stripe.QuotePreviewInvoice.AutomaticTax`, `stripe.QuotePreviewSubscriptionSchedule.DefaultSettings.AutomaticTax`, `stripe.QuotePreviewSubscriptionSchedule.Phase.AutomaticTax`, `stripe.Subscription.AutomaticTax`, `stripe.SubscriptionSchedule.DefaultSettings.AutomaticTax`, and `stripe.SubscriptionSchedule.Phase.AutomaticTax`
   * Add support for `reference_prefix` on parameter classes `stripe.Order.CreateParamsPaymentSettingsPaymentMethodOptionsSepaDebitMandateOptions`, `stripe.Order.ModifyParamsPaymentSettingsPaymentMethodOptionsSepaDebitMandateOptions`, `stripe.PaymentIntent.ConfirmParamsPaymentMethodOptionsBacsDebitMandateOptions`, `stripe.PaymentIntent.ConfirmParamsPaymentMethodOptionsSepaDebitMandateOptions`, `stripe.PaymentIntent.CreateParamsPaymentMethodOptionsBacsDebitMandateOptions`, `stripe.PaymentIntent.CreateParamsPaymentMethodOptionsSepaDebitMandateOptions`, `stripe.PaymentIntent.ModifyParamsPaymentMethodOptionsBacsDebitMandateOptions`, `stripe.PaymentIntent.ModifyParamsPaymentMethodOptionsSepaDebitMandateOptions`, `stripe.SetupIntent.ConfirmParamsPaymentMethodOptionsBacsDebitMandateOptions`, `stripe.SetupIntent.ConfirmParamsPaymentMethodOptionsSepaDebitMandateOptions`, `stripe.SetupIntent.CreateParamsPaymentMethodOptionsBacsDebitMandateOptions`, `stripe.SetupIntent.CreateParamsPaymentMethodOptionsSepaDebitMandateOptions`, `stripe.SetupIntent.ModifyParamsPaymentMethodOptionsBacsDebitMandateOptions`, `stripe.SetupIntent.ModifyParamsPaymentMethodOptionsSepaDebitMandateOptions`, `stripe.checkout.Session.CreateParamsPaymentMethodOptionsBacsDebitMandateOptions`, and `stripe.checkout.Session.CreateParamsPaymentMethodOptionsSepaDebitMandateOptions` and resource classes `stripe.Order.Payment.Settings.PaymentMethodOptions.SepaDebit.MandateOptions`, `stripe.PaymentIntent.PaymentMethodOptions.BacsDebit.MandateOptions`, `stripe.PaymentIntent.PaymentMethodOptions.SepaDebit.MandateOptions`, `stripe.SetupIntent.PaymentMethodOptions.BacsDebit.MandateOptions`, `stripe.SetupIntent.PaymentMethodOptions.SepaDebit.MandateOptions`, `stripe.checkout.Session.PaymentMethodOptions.BacsDebit.MandateOptions`, and `stripe.checkout.Session.PaymentMethodOptions.SepaDebit.MandateOptions`
@@ -1121,7 +1123,7 @@ This release changes the pinned API version to `2024-12-18.acacia`.
   * Add support for `payout_minimum_balance_release` on enum `stripe.BalanceTransaction.type`
 
 ## <a id="11-4-0b1"></a>11.4.0b1 - 2024-11-21
-* [#1425](https://github.com/stripe/stripe-python/pull/1425) Update generated code for beta
+* [#1425](https://github.com/stripe/stripe-python/pull/1425) Update generated code for beta <!-- .hark/changes/2024-11-21_stripe-openapi_update-generated-code.change.md -->
   * Add support for `network_advice_code` on resource classes `stripe.Charge.Outcome`, `stripe.Invoice.LastFinalizationError`, `stripe.PaymentIntent.LastPaymentError`, `stripe.QuotePreviewInvoice.LastFinalizationError`, `stripe.SetupAttempt.SetupError`, and `stripe.SetupIntent.LastSetupError`
   * Add support for `network_decline_code` on resource classes `stripe.Charge.Outcome`, `stripe.Invoice.LastFinalizationError`, `stripe.PaymentIntent.LastPaymentError`, `stripe.QuotePreviewInvoice.LastFinalizationError`, `stripe.SetupAttempt.SetupError`, and `stripe.SetupIntent.LastSetupError`
   * Add support for `funding` on resource classes `stripe.Charge.PaymentMethodDetails.AmazonPay` and `stripe.Charge.PaymentMethodDetails.RevolutPay`
@@ -1139,14 +1141,14 @@ This release changes the pinned API version to `2024-12-18.acacia`.
 ## <a id="11-3-0b3"></a>11.3.0b3 - 2024-11-14
 This release changes the pinned API version to `2024-11-20.acacia`.
 
-* [#1422](https://github.com/stripe/stripe-python/pull/1422) Update generated code for beta
+* [#1422](https://github.com/stripe/stripe-python/pull/1422) Update generated code for beta <!-- .hark/changes/2024-11-14_stripe-openapi_update-generated-code.change.md -->
   * Add support for `account_holder_address` on resource classes `stripe.FundingInstructions.BankTransfer.FinancialAddress.Iban`, `stripe.FundingInstructions.BankTransfer.FinancialAddress.SortCode`, `stripe.FundingInstructions.BankTransfer.FinancialAddress.Spei`, `stripe.FundingInstructions.BankTransfer.FinancialAddress.Zengin`, `stripe.PaymentIntent.NextAction.DisplayBankTransferInstructions.FinancialAddress.Iban`, `stripe.PaymentIntent.NextAction.DisplayBankTransferInstructions.FinancialAddress.SortCode`, `stripe.PaymentIntent.NextAction.DisplayBankTransferInstructions.FinancialAddress.Spei`, and `stripe.PaymentIntent.NextAction.DisplayBankTransferInstructions.FinancialAddress.Zengin`
   * Add support for `bank_address` on resource classes `stripe.FundingInstructions.BankTransfer.FinancialAddress.Iban`, `stripe.FundingInstructions.BankTransfer.FinancialAddress.SortCode`, `stripe.FundingInstructions.BankTransfer.FinancialAddress.Spei`, `stripe.FundingInstructions.BankTransfer.FinancialAddress.Zengin`, `stripe.PaymentIntent.NextAction.DisplayBankTransferInstructions.FinancialAddress.Iban`, `stripe.PaymentIntent.NextAction.DisplayBankTransferInstructions.FinancialAddress.SortCode`, `stripe.PaymentIntent.NextAction.DisplayBankTransferInstructions.FinancialAddress.Spei`, and `stripe.PaymentIntent.NextAction.DisplayBankTransferInstructions.FinancialAddress.Zengin`
   * Add support for `account_holder_name` on resource classes `stripe.FundingInstructions.BankTransfer.FinancialAddress.Spei` and `stripe.PaymentIntent.NextAction.DisplayBankTransferInstructions.FinancialAddress.Spei`
   * Add support for `subscribe` on enum `stripe.PaymentLink.ModifyParams.submit_type`
 
 ## <a id="11-3-0b2"></a>11.3.0b2 - 2024-11-07
-* [#1421](https://github.com/stripe/stripe-python/pull/1421) Update generated code for beta
+* [#1421](https://github.com/stripe/stripe-python/pull/1421) Update generated code for beta <!-- .hark/changes/2024-11-07_stripe-openapi_update-generated-code.change.md -->
   * Add support for `card_management` on parameter class `stripe.AccountSession.CreateParamsComponentsIssuingCardFeatures`
   * Add support for `card_spend_dispute_management` on parameter class `stripe.AccountSession.CreateParamsComponentsIssuingCardFeatures`
   * Add support for `cardholder_management` on parameter class `stripe.AccountSession.CreateParamsComponentsIssuingCardFeatures`
@@ -1189,7 +1191,7 @@ This release changes the pinned API version to `2024-11-20.acacia`.
 ## <a id="11-3-0b1"></a>11.3.0b1 - 2024-10-29
 This release changes the pinned API version to `2024-10-28.acacia`.
 
-* [#1417](https://github.com/stripe/stripe-python/pull/1417) Update generated code for beta
+* [#1417](https://github.com/stripe/stripe-python/pull/1417) Update generated code for beta <!-- .hark/changes/2024-10-29_stripe-openapi_update-generated-code.change.md -->
   * Add support for `id_bank_transfer_payments` on resource class `stripe.Account.Capabilities` and parameter class `stripe.Account.CreateParamsCapabilities`
   * Add support for `bank_bca_onboarding` on parameter class `stripe.Account.CreateParamsSettings` and resource class `stripe.Account.Settings`
   * Add support for `send_money` on parameter class `stripe.AccountSession.CreateParamsComponentsRecipientsFeatures`
@@ -1206,7 +1208,7 @@ This release changes the pinned API version to `2024-10-28.acacia`.
   * Remove support for `payout_statement_descriptor_profanity` on enums `stripe.Invoice.LastFinalizationError.code`, `stripe.PaymentIntent.LastPaymentError.code`, `stripe.QuotePreviewInvoice.LastFinalizationError.code`, `stripe.SetupAttempt.SetupError.code`, and `stripe.SetupIntent.LastSetupError.code`
 
 ## <a id="11-2-0b3"></a>11.2.0b3 - 2024-10-18
-* [#1413](https://github.com/stripe/stripe-python/pull/1413) Update generated code for beta
+* [#1413](https://github.com/stripe/stripe-python/pull/1413) Update generated code for beta <!-- .hark/changes/2024-10-18_stripe-openapi_update-generated-code.change.md -->
   * Add support for `alma_payments` on resource class `stripe.Account.Capabilities` and parameter class `stripe.Account.CreateParamsCapabilities`
   * Add support for `gopay_payments` on resource class `stripe.Account.Capabilities` and parameter class `stripe.Account.CreateParamsCapabilities`
   * Add support for `kakao_pay_payments` on resource class `stripe.Account.Capabilities` and parameter class `stripe.Account.CreateParamsCapabilities`
@@ -1254,7 +1256,7 @@ This release changes the pinned API version to `2024-10-28.acacia`.
   * Remove support for `expired` on enums `stripe.issuing.Authorization.status` and `stripe.issuing.Authorization.ListParams.status`
 
 ## <a id="11-2-0b2"></a>11.2.0b2 - 2024-10-08
-* [#1396](https://github.com/stripe/stripe-python/pull/1396) Update generated code for beta
+* [#1396](https://github.com/stripe/stripe-python/pull/1396) Update generated code for beta <!-- .hark/changes/2024-10-08_stripe-openapi_update-generated-code.change.md -->
   * Add support for `groups` on parameter class `stripe.Account.CreateParams` and resource `stripe.Account`
   * Add support for `disable_stripe_user_authentication` on resource classes `stripe.AccountSession.Components.AccountManagement.Features`, `stripe.AccountSession.Components.AccountOnboarding.Features`, `stripe.AccountSession.Components.Balances.Features`, `stripe.AccountSession.Components.NotificationBanner.Features`, and `stripe.AccountSession.Components.Payouts.Features` and parameter classes `stripe.AccountSession.CreateParamsComponentsAccountManagementFeatures`, `stripe.AccountSession.CreateParamsComponentsAccountOnboardingFeatures`, `stripe.AccountSession.CreateParamsComponentsBalancesFeatures`, `stripe.AccountSession.CreateParamsComponentsFinancialAccountFeatures`, `stripe.AccountSession.CreateParamsComponentsNotificationBannerFeatures`, and `stripe.AccountSession.CreateParamsComponentsPayoutsFeatures`
   * Add support for `card_spend_dispute_management` on parameter class `stripe.AccountSession.CreateParamsComponentsIssuingCardsListFeatures`
@@ -1280,7 +1282,7 @@ This release changes the pinned API version to `2024-10-28.acacia`.
 ## <a id="11-2-0b1"></a>11.2.0b1 - 2024-10-03
 This release changes the pinned API version to `2024-09-30.acacia`.
 
-* [#1407](https://github.com/stripe/stripe-python/pull/1407) Updates beta branch with changes in master & update generated code
+* [#1407](https://github.com/stripe/stripe-python/pull/1407) Updates beta branch with changes in master & update generated code <!-- .hark/changes/2024-10-02_jar_updates-beta-branch.change.md -->
   * Add support for `reporting_chart` on parameter class `stripe.AccountSession.CreateParamsComponents`
   * Add support for `total_pretax_credit_amounts` on resource `stripe.QuotePreviewInvoice`
   * Add support for `allow_redisplay` on parameter class `stripe.terminal.Reader.CollectPaymentMethodParamsCollectConfig`
@@ -1289,7 +1291,7 @@ This release changes the pinned API version to `2024-09-30.acacia`.
   * Remove `_preview` module; use raw request methods in the `StripeClient` class instead
 
 ## <a id="10-13-0b1"></a>10.13.0b1 - 2024-09-18
-* [#1395](https://github.com/stripe/stripe-python/pull/1395) Update generated code for beta
+* [#1395](https://github.com/stripe/stripe-python/pull/1395) Update generated code for beta <!-- .hark/changes/2024-09-18_stripe-openapi_update-generated-code.change.md -->
   * Add support for `send_money` on parameter class `stripe.AccountSession.CreateParamsComponentsFinancialAccountFeatures`
   * Add support for `transfer_balance` on parameter class `stripe.AccountSession.CreateParamsComponentsFinancialAccountFeatures`
   * Add support for `automatically_finalizes_at` on resource `stripe.QuotePreviewInvoice`
@@ -1298,7 +1300,7 @@ This release changes the pinned API version to `2024-09-30.acacia`.
   * Add support for `terminal_reader_invalid_location_for_activation` on enum `stripe.QuotePreviewInvoice.LastFinalizationError.code`
 
 ## <a id="10-12-0b1"></a>10.12.0b1 - 2024-09-13
-* [#1389](https://github.com/stripe/stripe-python/pull/1389) Update generated code for beta
+* [#1389](https://github.com/stripe/stripe-python/pull/1389) Update generated code for beta <!-- .hark/changes/2024-09-13_stripe-openapi_update-generated-code.change.md -->
   * Add support for `template` on resource class `stripe.QuotePreviewInvoice.Rendering`
   * Add support for resource `stripe.issuing.DisputeSettlementDetail`
   * Add support for resource `stripe.issuing.Settlement`
@@ -1311,7 +1313,7 @@ This release changes the pinned API version to `2024-09-30.acacia`.
   * Add support for `issuing_settlement.updated` on enums `stripe.Event.type`, `stripe.WebhookEndpoint.CreateParams.enabled_events`, and `stripe.WebhookEndpoint.ModifyParams.enabled_events`
 
 ## <a id="10-11-0b1"></a>10.11.0b1 - 2024-09-05
-* [#1380](https://github.com/stripe/stripe-python/pull/1380) Update generated code for beta
+* [#1380](https://github.com/stripe/stripe-python/pull/1380) Update generated code for beta <!-- .hark/changes/2024-08-28_stripe-openapi_update-generated-code.change.md -->
   * Add support for `email` on resource class `stripe.checkout.Session.CollectedInformation`
   * Add support for `phone` on resource class `stripe.checkout.Session.CollectedInformation`
   * Add support for `regulatory_reporting_file` on parameter classes `stripe.issuing.CreditUnderwritingRecord.CorrectParams`, `stripe.issuing.CreditUnderwritingRecord.CreateFromProactiveReviewParams`, and `stripe.issuing.CreditUnderwritingRecord.ReportDecisionParams` and resource `stripe.issuing.CreditUnderwritingRecord`
@@ -1319,7 +1321,7 @@ This release changes the pinned API version to `2024-09-30.acacia`.
   * Remove support for `rechnung` on parameter class `stripe.PaymentMethod.ModifyParams`
   * Add support for `mb_way` on enum `stripe.checkout.Session.CreateParams.payment_method_types`
   * Add support for `terminal_reader_collected_data_invalid` on enums `stripe.Invoice.LastFinalizationError.code`, `stripe.PaymentIntent.LastPaymentError.code`, `stripe.QuotePreviewInvoice.LastFinalizationError.code`, `stripe.SetupAttempt.SetupError.code`, and `stripe.SetupIntent.LastSetupError.code`
-* [#1387](https://github.com/stripe/stripe-python/pull/1387) Update generated code for beta
+* [#1387](https://github.com/stripe/stripe-python/pull/1387) Update generated code for beta <!-- .hark/changes/2024-09-05_stripe-openapi_update-generated-code.change.md -->
   * Add support for `recipients` on parameter class `stripe.AccountSession.CreateParamsComponents`
   * Add support for resource `stripe.billing.MeterErrorReport`
   * Add support for `business_name` on resource class `stripe.checkout.Session.CollectedInformation`
@@ -1328,7 +1330,7 @@ This release changes the pinned API version to `2024-09-30.acacia`.
   * Add support for `mb_way` on enums `stripe.PaymentLink.payment_method_types`, `stripe.PaymentLink.CreateParams.payment_method_types`, and `stripe.PaymentLink.ModifyParams.payment_method_types`
 
 ## <a id="10-9-0b2"></a>10.9.0b2 - 2024-08-22
-* [#1377](https://github.com/stripe/stripe-python/pull/1377) Update generated code for beta
+* [#1377](https://github.com/stripe/stripe-python/pull/1377) Update generated code for beta <!-- .hark/changes/2024-08-22_xavdid_update-generated-code.change.md -->
   * Add support for `mb_way_payments` on resource class `stripe.Account.Capabilities` and parameter class `stripe.Account.CreateParamsCapabilities`
   * Add support for `mb_way` on resource classes `stripe.Charge.PaymentMethodDetails`, `stripe.ConfirmationToken.PaymentMethodPreview`, and `stripe.PaymentIntent.PaymentMethodOptions`, parameter classes `stripe.ConfirmationToken.CreateParamsPaymentMethodData`, `stripe.PaymentIntent.ConfirmParamsPaymentMethodData`, `stripe.PaymentIntent.ConfirmParamsPaymentMethodOptions`, `stripe.PaymentIntent.CreateParamsPaymentMethodData`, `stripe.PaymentIntent.CreateParamsPaymentMethodOptions`, `stripe.PaymentIntent.ModifyParamsPaymentMethodData`, `stripe.PaymentIntent.ModifyParamsPaymentMethodOptions`, `stripe.PaymentMethod.CreateParams`, `stripe.SetupIntent.ConfirmParamsPaymentMethodData`, `stripe.SetupIntent.CreateParamsPaymentMethodData`, and `stripe.SetupIntent.ModifyParamsPaymentMethodData`, and resource `stripe.PaymentMethod`
   * Remove support for `phases` on parameter classes `stripe.Quote.CreateParams` and `stripe.Quote.ModifyParams`
@@ -1340,14 +1342,14 @@ This release changes the pinned API version to `2024-09-30.acacia`.
   * Remove support for `submitted` on enum `stripe.Dispute.EvidenceDetails.EnhancedEligibility.VisaCompellingEvidence3.status`
 
 ## <a id="10-9-0b1"></a>10.9.0b1 - 2024-08-15
-* [#1375](https://github.com/stripe/stripe-python/pull/1375) Update generated code for beta
+* [#1375](https://github.com/stripe/stripe-python/pull/1375) Update generated code for beta <!-- .hark/changes/2024-08-15_stripe-openapi_update-generated-code.change.md -->
   * Add support for `capital_financing` on parameter class `stripe.AccountSession.CreateParamsComponents`
   * Add support for `permissions` on parameter class `stripe.checkout.Session.CreateParams` and resource `stripe.checkout.Session`
   * Add support for `collected_information` on parameter class `stripe.checkout.Session.ModifyParams` and resource `stripe.checkout.Session`
   * Add support for `shipping_options` on parameter class `stripe.checkout.Session.ModifyParams`
 
 ## <a id="10-8-0b1"></a>10.8.0b1 - 2024-08-12
-* ⚠️ [#1372](https://github.com/stripe/stripe-python/pull/1372) Update generated code for beta
+* ⚠️ [#1372](https://github.com/stripe/stripe-python/pull/1372) Update generated code for beta <!-- .hark/changes/2024-08-12_stripe-openapi_update-generated-code.change.md -->
   * Add support for `capital_financing` on resource class `stripe.AccountSession.Components`
   * Add support for `payto` on parameter class `stripe.checkout.Session.CreateParamsPaymentMethodOptions` and resource class `stripe.checkout.Session.PaymentMethodOptions`
   * ⚠️  Remove support for `risk_correlation_id` on parameter classes `stripe.PaymentIntent.ConfirmParamsPaymentMethodOptionsRechnung`, `stripe.PaymentIntent.CreateParamsPaymentMethodOptionsRechnung`, and `stripe.PaymentIntent.ModifyParamsPaymentMethodOptionsRechnung` and resource class `stripe.PaymentIntent.PaymentMethodOptions.Rechnung`
@@ -1356,7 +1358,7 @@ This release changes the pinned API version to `2024-09-30.acacia`.
   * Add support for `invalid_mandate_reference_prefix_format` on enum `stripe.QuotePreviewInvoice.LastFinalizationError.code`
 
 ## <a id="10-7-0b1"></a>10.7.0b1 - 2024-08-01
-* [#1370](https://github.com/stripe/stripe-python/pull/1370) Update generated code for beta
+* [#1370](https://github.com/stripe/stripe-python/pull/1370) Update generated code for beta <!-- .hark/changes/2024-08-01_stripe-openapi_update-generated-code.change.md -->
   * Add support for `app_install` on parameter class `stripe.AccountSession.CreateParamsComponents`
   * Add support for `app_viewport` on parameter class `stripe.AccountSession.CreateParamsComponents`
   * Add support for `_cls_attach_payment` on resource `stripe.Invoice`
@@ -1370,7 +1372,7 @@ This release changes the pinned API version to `2024-09-30.acacia`.
   * Add support for `charge_exceeds_transaction_limit` on enum `stripe.QuotePreviewInvoice.LastFinalizationError.code`
 
 ## <a id="10-6-0b1"></a>10.6.0b1 - 2024-07-25
-* [#1361](https://github.com/stripe/stripe-python/pull/1361) Update generated code for beta
+* [#1361](https://github.com/stripe/stripe-python/pull/1361) Update generated code for beta <!-- .hark/changes/2024-07-25_stripe-openapi_update-generated-code.change.md -->
   * Add support for `capital` on parameter class `stripe.Account.CreateParamsSettings` and resource class `stripe.Account.Settings`
   * Add support for `payment` on resource `stripe.InvoicePayment`
   * Add support for `async_workflows` on parameter classes `stripe.PaymentIntent.CaptureParams`, `stripe.PaymentIntent.ConfirmParams`, `stripe.PaymentIntent.CreateParams`, `stripe.PaymentIntent.DecrementAuthorizationParams`, `stripe.PaymentIntent.IncrementAuthorizationParams`, and `stripe.PaymentIntent.ModifyParams` and resource `stripe.PaymentIntent`
@@ -1387,7 +1389,7 @@ This release changes the pinned API version to `2024-09-30.acacia`.
   * Add support for `multibanco` on enum `stripe.QuotePreviewInvoice.PaymentSettings.payment_method_types`
 
 ## <a id="10-4-0b1"></a>10.4.0b1 - 2024-07-11
-* [#1356](https://github.com/stripe/stripe-python/pull/1356) Update generated code for beta
+* [#1356](https://github.com/stripe/stripe-python/pull/1356) Update generated code for beta <!-- .hark/changes/2024-07-11_stripe-openapi_update-generated-code.change.md -->
   * Change type of `payment_element` on  `stripe.CustomerSession.Components` from `Optional[PaymentElement]` to `PaymentElement`
   * Add support for `not_qualified` on enum `stripe.Dispute.EvidenceDetails.EnhancedEligibility.VisaCompellingEvidence3.status`
   * Remove support for `billing_policy_remote_function_response_invalid` on enum `stripe.QuotePreviewInvoice.LastFinalizationError.code`
@@ -1397,7 +1399,7 @@ This release changes the pinned API version to `2024-09-30.acacia`.
   * Remove support for `payment_intent_fx_quote_invalid` on enum `stripe.QuotePreviewInvoice.LastFinalizationError.code`
 
 ## <a id="10-3-0b1"></a>10.3.0b1 - 2024-07-05
-* ⚠️ [#1355](https://github.com/stripe/stripe-python/pull/1355) Update generated code for beta
+* ⚠️ [#1355](https://github.com/stripe/stripe-python/pull/1355) Update generated code for beta <!-- .hark/changes/2024-07-05_stripe-openapi_update-generated-code.change.md -->
   * ⚠️ Remove support for `payment_method_update` on resource class `stripe.CustomerSession.Components.PaymentElement.Features` and parameter class `stripe.CustomerSession.CreateParamsComponentsPaymentElementFeatures`. Users are expected to completely migrate from using payment_method_update.
   * Add support for `payment_method_allow_redisplay_filters`, `payment_method_redisplay`, `payment_method_save_usage` on resource class `stripe.CustomerSession.Components.PaymentElement.Features` and parameter class `stripe.CustomerSession.CreateParamsComponentsPaymentElementFeatures`
   * Add support for `institution` on parameter classes `stripe.Invoice.CreateParamsPaymentSettingsPaymentMethodOptionsUsBankAccountFinancialConnectionsFilters`, `stripe.Invoice.ModifyParamsPaymentSettingsPaymentMethodOptionsUsBankAccountFinancialConnectionsFilters`, `stripe.PaymentIntent.ConfirmParamsPaymentMethodOptionsUsBankAccountFinancialConnectionsFilters`, `stripe.PaymentIntent.CreateParamsPaymentMethodOptionsUsBankAccountFinancialConnectionsFilters`, `stripe.PaymentIntent.ModifyParamsPaymentMethodOptionsUsBankAccountFinancialConnectionsFilters`, `stripe.SetupIntent.ConfirmParamsPaymentMethodOptionsUsBankAccountFinancialConnectionsFilters`, `stripe.SetupIntent.CreateParamsPaymentMethodOptionsUsBankAccountFinancialConnectionsFilters`, `stripe.SetupIntent.ModifyParamsPaymentMethodOptionsUsBankAccountFinancialConnectionsFilters`, `stripe.Subscription.CreateParamsPaymentSettingsPaymentMethodOptionsUsBankAccountFinancialConnectionsFilters`, `stripe.Subscription.ModifyParamsPaymentSettingsPaymentMethodOptionsUsBankAccountFinancialConnectionsFilters`, and `stripe.financial_connections.Session.CreateParamsFilters` and resource classes `stripe.Invoice.PaymentSettings.PaymentMethodOptions.UsBankAccount.FinancialConnections.Filters`, `stripe.PaymentIntent.PaymentMethodOptions.UsBankAccount.FinancialConnections.Filters`, `stripe.QuotePreviewInvoice.PaymentSettings.PaymentMethodOptions.UsBankAccount.FinancialConnections.Filters`, `stripe.SetupIntent.PaymentMethodOptions.UsBankAccount.FinancialConnections.Filters`, `stripe.Subscription.PaymentSettings.PaymentMethodOptions.UsBankAccount.FinancialConnections.Filters`, `stripe.checkout.Session.PaymentMethodOptions.UsBankAccount.FinancialConnections.Filters`, and `stripe.financial_connections.Session.Filters`
@@ -1409,40 +1411,40 @@ This release changes the pinned API version to `2024-09-30.acacia`.
 ## <a id="10-2-0b1"></a>10.2.0b1 - 2024-06-27
 This release changes the pinned API version to `2024-06-20`.
 
-* [#1349](https://github.com/stripe/stripe-python/pull/1349) Update generated code for beta
+* [#1349](https://github.com/stripe/stripe-python/pull/1349) Update generated code for beta <!-- .hark/changes/2024-06-27_stripe-openapi_update-generated-code.change.md -->
   * Add support for `filters` on resource class `stripe.QuotePreviewInvoice.PaymentSettings.PaymentMethodOptions.UsBankAccount.FinancialConnections`
   * Remove support for `payment_method_set_as_default` on resource class `stripe.CustomerSession.Components.PaymentElement.Features` and parameter class `stripe.CustomerSession.CreateParamsComponentsPaymentElementFeatures`
   * Add support for `ch_uid` on enums `stripe.Order.TaxDetails.TaxId.type`, `stripe.Order.CreateParamsTaxDetailsTaxId.type`, `stripe.Order.ModifyParamsTaxDetailsTaxId.type`, and `stripe.QuotePreviewInvoice.CustomerTaxId.type`
 
 ## <a id="9-12-0b1"></a>9.12.0b1 - 2024-06-13
-* [#1343](https://github.com/stripe/stripe-python/pull/1343) Update generated code for beta
+* [#1343](https://github.com/stripe/stripe-python/pull/1343) Update generated code for beta <!-- .hark/changes/2024-06-13_stripe-openapi_update-generated-code.change.md -->
   * Add support for `de_stn` on enums `stripe.Order.TaxDetails.TaxId.type`, `stripe.Order.CreateParamsTaxDetailsTaxId.type`, `stripe.Order.ModifyParamsTaxDetailsTaxId.type`, and `stripe.QuotePreviewInvoice.CustomerTaxId.type`
 
 ## <a id="9-11-0b1"></a>9.11.0b1 - 2024-06-06
-* [#1339](https://github.com/stripe/stripe-python/pull/1339) Update generated code for beta
+* [#1339](https://github.com/stripe/stripe-python/pull/1339) Update generated code for beta <!-- .hark/changes/2024-06-06_stripe-openapi_update-generated-code.change.md -->
   * Add support for `twint` on parameter classes `stripe.PaymentIntent.ConfirmParamsPaymentMethodOptions`, `stripe.PaymentIntent.CreateParamsPaymentMethodOptions`, and `stripe.PaymentIntent.ModifyParamsPaymentMethodOptions` and resource class `stripe.PaymentIntent.PaymentMethodOptions`
   * Add support for `swish` on enum `stripe.QuotePreviewInvoice.PaymentSettings.payment_method_types`
 
 ## <a id="9-10-0b1"></a>9.10.0b1 - 2024-05-30
-* [#1334](https://github.com/stripe/stripe-python/pull/1334) Update generated code for beta
+* [#1334](https://github.com/stripe/stripe-python/pull/1334) Update generated code for beta <!-- .hark/changes/2024-05-30_stripe-openapi_update-generated-code.change.md -->
   * Add support for `en-RO` on enums `stripe.Order.CreateParamsPaymentSettingsPaymentMethodOptionsKlarna.preferred_locale` and `stripe.Order.ModifyParamsPaymentSettingsPaymentMethodOptionsKlarna.preferred_locale`
   * Add support for `ro-RO` on enums `stripe.Order.CreateParamsPaymentSettingsPaymentMethodOptionsKlarna.preferred_locale` and `stripe.Order.ModifyParamsPaymentSettingsPaymentMethodOptionsKlarna.preferred_locale`
 
 ## <a id="9-9-0b1"></a>9.9.0b1 - 2024-05-23
-* [#1331](https://github.com/stripe/stripe-python/pull/1331) Update generated code for beta
+* [#1331](https://github.com/stripe/stripe-python/pull/1331) Update generated code for beta <!-- .hark/changes/2024-05-23_stripe-openapi_update-generated-code.change.md -->
   * Change type of `refund` on  `stripe.CreditNote.CreateParamsRefund`, `stripe.CreditNote.PreviewParamsRefund`, and `stripe.CreditNote.PreviewLinesParamsRefund` from `str` to `NotRequired[str]`
   * Add support for `terminal_reader_invalid_location_for_payment` on enum `stripe.QuotePreviewInvoice.LastFinalizationError.code`
 
 ## <a id="9-8-0b1"></a>9.8.0b1 - 2024-05-16
-* [#1330](https://github.com/stripe/stripe-python/pull/1330) (beta) swap from `black` to `ruff` for formatting
-* [#1327](https://github.com/stripe/stripe-python/pull/1327) Update generated code for beta
+* [#1330](https://github.com/stripe/stripe-python/pull/1330) (beta) swap from `black` to `ruff` for formatting <!-- .hark/changes/2024-05-13_xavdid_beta-swap-black.change.md -->
+* [#1327](https://github.com/stripe/stripe-python/pull/1327) Update generated code for beta <!-- .hark/changes/2024-05-16_stripe-openapi_update-generated-code.change.md -->
 
 ## <a id="9-7-0b1"></a>9.7.0b1 - 2024-05-09
-* [#1321](https://github.com/stripe/stripe-python/pull/1321) Update generated code for beta
+* [#1321](https://github.com/stripe/stripe-python/pull/1321) Update generated code for beta <!-- .hark/changes/2024-05-09_stripe-openapi_update-generated-code.change.md -->
   * No new beta features. Merging changes from the main branch.
 
 ## <a id="9-6-0b1"></a>9.6.0b1 - 2024-05-02
-* [#1318](https://github.com/stripe/stripe-python/pull/1318) Update generated code for beta
+* [#1318](https://github.com/stripe/stripe-python/pull/1318) Update generated code for beta <!-- .hark/changes/2024-05-02_stripe-openapi_update-generated-code.change.md -->
   * Add support for `rechnung_payments` on resource class `stripe.Account.Capabilities` and parameter class `stripe.Account.CreateParamsCapabilities`
   * Add support for `rechnung` on resource classes `stripe.Charge.PaymentMethodDetails`, `stripe.ConfirmationToken.PaymentMethodPreview`, and `stripe.PaymentIntent.PaymentMethodOptions`, parameter classes `stripe.ConfirmationToken.CreateParamsPaymentMethodData`, `stripe.PaymentIntent.ConfirmParamsPaymentMethodData`, `stripe.PaymentIntent.ConfirmParamsPaymentMethodOptions`, `stripe.PaymentIntent.CreateParamsPaymentMethodData`, `stripe.PaymentIntent.CreateParamsPaymentMethodOptions`, `stripe.PaymentIntent.ModifyParamsPaymentMethodData`, `stripe.PaymentIntent.ModifyParamsPaymentMethodOptions`, `stripe.PaymentMethod.CreateParams`, `stripe.PaymentMethod.ModifyParams`, `stripe.SetupIntent.ConfirmParamsPaymentMethodData`, `stripe.SetupIntent.CreateParamsPaymentMethodData`, and `stripe.SetupIntent.ModifyParamsPaymentMethodData`, and resource `stripe.PaymentMethod`
   * Add support for `multibanco` on parameter class `stripe.checkout.Session.CreateParamsPaymentMethodOptions` and resource class `stripe.checkout.Session.PaymentMethodOptions`
@@ -1451,14 +1453,14 @@ This release changes the pinned API version to `2024-06-20`.
   * Change type of `transactions` on  `stripe.gift_cards.Card` from `ListObject[Transaction]` to `Optional[ListObject[Transaction]]`
 
 ## <a id="9-5-0b1"></a>9.5.0b1 - 2024-04-25
-* [#1308](https://github.com/stripe/stripe-python/pull/1308) Update generated code for beta
+* [#1308](https://github.com/stripe/stripe-python/pull/1308) Update generated code for beta <!-- .hark/changes/2024-04-25_stripe-openapi_update-generated-code.change.md -->
   * Add support for `payment_method_settings` on parameter class `stripe.AccountSession.CreateParamsComponents`
   * Add support for `cancel_subscription_schedule` on parameter classes `stripe.Quote.CreateParamsLine` and `stripe.Quote.ModifyParamsLine` and resource `stripe.QuoteLine`
   * Add support for `amazon_pay` on enum `stripe.QuotePreviewInvoice.PaymentSettings.payment_method_types`
   * Add support for `revolut_pay` on enum `stripe.QuotePreviewInvoice.PaymentSettings.payment_method_types`
 
 ## <a id="9-4-0b1"></a>9.4.0b1 - 2024-04-18
-* [#1302](https://github.com/stripe/stripe-python/pull/1302) Update generated code for beta
+* [#1302](https://github.com/stripe/stripe-python/pull/1302) Update generated code for beta <!-- .hark/changes/2024-04-18_stripe-openapi_update-generated-code.change.md -->
   * Add support for `balances` on resource class `stripe.AccountSession.Components` and parameter class `stripe.AccountSession.CreateParamsComponents`
   * Add support for `payouts_list` on resource class `stripe.AccountSession.Components` and parameter class `stripe.AccountSession.CreateParamsComponents`
   * Add support for `capital_overview` on parameter class `stripe.AccountSession.CreateParamsComponents`
@@ -1480,7 +1482,7 @@ This release changes the pinned API version to `2024-06-20`.
 ## <a id="9-2-0b1"></a>9.2.0b1 - 2024-04-11
 This release changes the pinned API version to `2024-04-10`.
 
-* [#1296](https://github.com/stripe/stripe-python/pull/1296) Update generated code for beta
+* [#1296](https://github.com/stripe/stripe-python/pull/1296) Update generated code for beta <!-- .hark/changes/2024-04-11_stripe-openapi_update-generated-code.change.md -->
   * Add support for `external_account_collection` on resource class `stripe.AccountSession.Components.AccountOnboarding.Features` and parameter class `stripe.AccountSession.CreateParamsComponentsAccountOnboardingFeatures`
   * Add support for `account_management` on resource class `stripe.AccountSession.Components` and parameter class `stripe.AccountSession.CreateParamsComponents`
   * Add support for `notification_banner` on resource class `stripe.AccountSession.Components` and parameter class `stripe.AccountSession.CreateParamsComponents`
@@ -1502,7 +1504,7 @@ This release changes the pinned API version to `2024-04-10`.
   * Add support for `billing_policy_remote_function_unreachable` on enums `stripe.Invoice.LastFinalizationError.code`, `stripe.PaymentIntent.LastPaymentError.code`, `stripe.QuotePreviewInvoice.LastFinalizationError.code`, `stripe.SetupAttempt.SetupError.code`, and `stripe.SetupIntent.LastSetupError.code`
 
 ## <a id="8-11-0b1"></a>8.11.0b1 - 2024-04-04
-* [#1293](https://github.com/stripe/stripe-python/pull/1293) Update generated code for beta
+* [#1293](https://github.com/stripe/stripe-python/pull/1293) Update generated code for beta <!-- .hark/changes/2024-04-05_stripe-openapi_update-generated-code.change.md -->
   * Add support for `risk_controls` on parameter class `stripe.Account.CreateParams` and resource `stripe.Account`
   * Add support for `promotion_code` on parameter classes `stripe.Invoice.AddLinesParamsLineDiscount`, `stripe.Invoice.CreateParamsDiscount`, `stripe.Invoice.ModifyParamsDiscount`, `stripe.Invoice.UpdateLinesParamsLineDiscount`, `stripe.InvoiceItem.CreateParamsDiscount`, `stripe.InvoiceItem.ModifyParamsDiscount`, `stripe.InvoiceLineItem.ModifyParamsDiscount`, `stripe.Quote.CreateParamsDiscount`, `stripe.Quote.CreateParamsLineActionAddDiscount`, `stripe.Quote.CreateParamsLineItemDiscount`, `stripe.Quote.CreateParamsPhaseLineItemDiscount`, `stripe.Quote.ModifyParamsDiscount`, `stripe.Quote.ModifyParamsLineActionAddDiscount`, `stripe.Quote.ModifyParamsLineItemDiscount`, and `stripe.Quote.ModifyParamsPhaseLineItemDiscount`
   * Add support for `zip` on parameter classes `stripe.PaymentMethodConfiguration.CreateParams` and `stripe.PaymentMethodConfiguration.ModifyParams` and resource `stripe.PaymentMethodConfiguration`
@@ -1533,20 +1535,20 @@ This release changes the pinned API version to `2024-04-10`.
   * Change type of fields `stripe.QuoteLine.Action.AddItem`, `stripe.QuoteLine.Action.SetItem`, `stripe.QuotePreviewSubscriptionSchedule.Phase.AddInvoiceItem`, `stripe.QuotePreviewSubscriptionSchedule.Phase.Item`, `stripe.QuotePreviewSubscriptionSchedule.Phase`, `stripe.SubscriptionSchedule.Phase.AddInvoiceItem`, `stripe.SubscriptionSchedule.Phase.Item`, and `stripe.SubscriptionSchedule.Phase` from `Optional[List[Discount]]` to `List[Discount]` of `discounts`
 
 ## <a id="8-10-0b1"></a>8.10.0b1 - 2024-03-28
-* [#1283](https://github.com/stripe/stripe-python/pull/1283) Fix unneccessary quotes
-* [#1277](https://github.com/stripe/stripe-python/pull/1277) Update generated code for beta
+* [#1283](https://github.com/stripe/stripe-python/pull/1283) Fix unneccessary quotes <!-- .hark/changes/2024-03-28_ramya_fix-unneccessary-quotes.change.md -->
+* [#1277](https://github.com/stripe/stripe-python/pull/1277) Update generated code for beta <!-- .hark/changes/2024-03-28_stripe-openapi_update-generated-code.change.md -->
   * Add support for `financial_account_transactions`, `financial_account`, `issuing_card`, and `issuing_cards_list` on `AccountSession.CreateParamsComponents` and `AccountSessionService.CreateParamsComponents`
   * Remove support for `subscription_billing_cycle_anchor`, `subscription_cancel_at_period_end`, `subscription_cancel_at`, `subscription_cancel_now`, `subscription_default_tax_rates`, `subscription_items`, `subscription_prebilling`, `subscription_proration_behavior`, `subscription_proration_date`, `subscription_resume_at`, `subscription_start_date`, and `subscription_trial_end` on `Invoice.CreatePreviewParams` and `InvoiceService.CreatePreviewParams`
 
 ## <a id="8-9-0b1"></a>8.9.0b1 - 2024-03-21
-* [#1271](https://github.com/stripe/stripe-python/pull/1271) Support AIOHTTPClient init without running event loop
-* [#1272](https://github.com/stripe/stripe-python/pull/1272) Update generated code for beta
+* [#1271](https://github.com/stripe/stripe-python/pull/1271) Support AIOHTTPClient init without running event loop <!-- .hark/changes/2024-03-20_richardm_support-aiohttpclien-init.change.md -->
+* [#1272](https://github.com/stripe/stripe-python/pull/1272) Update generated code for beta <!-- .hark/changes/2024-03-21_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `Entitlements.ActiveEntitlementSummary` and `Entitlements.ActiveEntitlement`
   * Add support for `list` method on resource `ActiveEntitlement`
 
 ## <a id="8-8-0b1"></a>8.8.0b1 - 2024-03-14
-* [#1266](https://github.com/stripe/stripe-python/pull/1266) Beta: record usage of async interface
-* [#1270](https://github.com/stripe/stripe-python/pull/1270) Update generated code for beta
+* [#1266](https://github.com/stripe/stripe-python/pull/1266) Beta: record usage of async interface <!-- .hark/changes/2024-03-13_richardm_beta-record-usage.change.md -->
+* [#1270](https://github.com/stripe/stripe-python/pull/1270) Update generated code for beta <!-- .hark/changes/2024-03-14_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `Billing.MeterEventAdjustment`, `Billing.MeterEvent`, and `Billing.Meter`
   * Add support for `create`, `deactivate`, `list`, `modify`, `reactivate`, and `retrieve` methods on resource `Meter`
   * Add support for `create` method on resources `MeterEventAdjustment` and `MeterEvent`
@@ -1554,97 +1556,97 @@ This release changes the pinned API version to `2024-04-10`.
   * Add support for `add_lines`, `remove_lines`, and `update_lines` methods on resource `Invoice`
 
 ## <a id="8-7-0b1"></a>8.7.0b1 - 2024-03-07
-* [#1265](https://github.com/stripe/stripe-python/pull/1265) Update generated code for beta
+* [#1265](https://github.com/stripe/stripe-python/pull/1265) Update generated code for beta <!-- .hark/changes/2024-03-07_stripe-openapi_update-generated-code.change.md -->
   * Add support for new value `billing_period_end` on enums `Quote.CreateParamsLineEndsAt.type`, `QuoteLine.EndsAt.type`, and `Quote.ModifyParamsLineEndsAt.type`
 
 ## <a id="8-6-0b1"></a>8.6.0b1 - 2024-02-29
-* [#1259](https://github.com/stripe/stripe-python/pull/1259) Add helper to add beta version
-* [#1264](https://github.com/stripe/stripe-python/pull/1264) Remove unconditional import of TCPConnector from aiohttp in _http_client
-* [#1251](https://github.com/stripe/stripe-python/pull/1251) Update generated code for beta
+* [#1259](https://github.com/stripe/stripe-python/pull/1259) Add helper to add beta version <!-- .hark/changes/2024-02-28_helenye_add-helper-add.change.md -->
+* [#1264](https://github.com/stripe/stripe-python/pull/1264) Remove unconditional import of TCPConnector from aiohttp in _http_client <!-- .hark/changes/2024-02-29_richardm_remove-unconditiona-import.change.md -->
+* [#1251](https://github.com/stripe/stripe-python/pull/1251) Update generated code for beta <!-- .hark/changes/2024-02-29_stripe-openapi_update-generated-code.change.md -->
   * Remove support for resource `Entitlements.Event`
 
 ## <a id="8-5-0b3"></a>8.5.0b3 - 2024-02-27
-* [#1262](https://github.com/stripe/stripe-python/pull/1262) Beta: fix ssl for AIOHTTP client
+* [#1262](https://github.com/stripe/stripe-python/pull/1262) Beta: fix ssl for AIOHTTP client <!-- .hark/changes/2024-02-28_richardm_beta-fix-ssl.change.md -->
 
 ## <a id="8-5-0b2"></a>8.5.0b2 - 2024-02-27
-* **Python async** - In this beta release, async support is now "feature complete". If you notice missing async support for something, it's probably a bug! Usage instructions for the async interface are available in the [README.md](https://github.com/stripe/stripe-python/blob/beta/README.md#async).
+* **Python async** - In this beta release, async support is now "feature complete". If you notice missing async support for something, it's probably a bug! Usage instructions for the async interface are available in the [README.md](https://github.com/stripe/stripe-python/blob/beta/README.md#async). <!-- .hark/changes/2024-02-27_unknown_python-async-beta.change.md -->
   * [#1253](https://github.com/stripe/stripe-python/pull/1253) Beta: Support 'allow_sync_methods=False' in HTTPXClient
   * [#1254](https://github.com/stripe/stripe-python/pull/1254) Beta: add AIOHTTP http client
   * [#1247](https://github.com/stripe/stripe-python/pull/1247) Make `ListObject.auto_paging_iter()` implement `AsyncIterator`
 
 ## <a id="8-5-0b1"></a>8.5.0b1 - 2024-02-22
-* ⚠️ [#1239](https://github.com/stripe/stripe-python/pull/1239) Beta: Collapse HTTPClientAsync into HTTPClient
+* ⚠️ [#1239](https://github.com/stripe/stripe-python/pull/1239) Beta: Collapse HTTPClientAsync into HTTPClient <!-- .hark/changes/2024-02-17_richardm_beta-collapse-httpclientas.change.md -->
   * ⚠️ Removes the `stripe.default_http_client_async` global and the `stripe.HTTPClientAsync` class.
     * To set your own async-enabled http client, set `stripe.default_http_client` to a subclass of `stripe.HTTPClient` such as `stripe.HTTPXClient` that implements `.request_async`, `.sleep_async`, `.request_stream_async`, and `.close_async`.
     * The default http client of the library is still `RequestsClient` for synchronous methods, that "falls back" to a `HTTPXClient` when asynchronous methods are called.
-* [#1246](https://github.com/stripe/stripe-python/pull/1246) Update generated code for beta
+* [#1246](https://github.com/stripe/stripe-python/pull/1246) Update generated code for beta <!-- .hark/changes/2024-02-22_stripe-openapi_update-generated-code.change.md -->
 
 ## <a id="8-4-0b1"></a>8.4.0b1 - 2024-02-16
-* [#1233](https://github.com/stripe/stripe-python/pull/1233) Beta: async streaming
-* [#1236](https://github.com/stripe/stripe-python/pull/1236) Beta: StripeStreamResponseAsync.read helper
-* [#1235](https://github.com/stripe/stripe-python/pull/1235) Update generated code for beta
+* [#1233](https://github.com/stripe/stripe-python/pull/1233) Beta: async streaming <!-- .hark/changes/2024-02-14_richardm_beta-async-streaming.change.md -->
+* [#1236](https://github.com/stripe/stripe-python/pull/1236) Beta: StripeStreamResponseAsync.read helper <!-- .hark/changes/2024-02-14_richardm_beta-stripestream-read.change.md -->
+* [#1235](https://github.com/stripe/stripe-python/pull/1235) Update generated code for beta <!-- .hark/changes/2024-02-16_stripe-openapi_update-generated-code.change.md -->
   * Add support for `payto` and `twint` payment methods throughout the API
   * Add support for `decrement_authorization` method on resource `PaymentIntent`
 
 ## <a id="8-3-0b1"></a>8.3.0b1 - 2024-02-08
-* [#1228](https://github.com/stripe/stripe-python/pull/1228) Beta: add `_async` methods for StripeClient
-* [#1226](https://github.com/stripe/stripe-python/pull/1226) Update generated code for beta
+* [#1228](https://github.com/stripe/stripe-python/pull/1228) Beta: add `_async` methods for StripeClient <!-- .hark/changes/2024-02-08_richardm_beta-add-async.change.md -->
+* [#1226](https://github.com/stripe/stripe-python/pull/1226) Update generated code for beta <!-- .hark/changes/2024-02-08_stripe-openapi_update-generated-code.change.md -->
   * Add support for `payment_method_options` on `ConfirmationToken`
 
 ## <a id="8-2-0b1"></a>8.2.0b1 - 2024-02-05
-* [#1210](https://github.com/stripe/stripe-python/pull/1210) Beta: better support for trio in HTTPClientAsync
+* [#1210](https://github.com/stripe/stripe-python/pull/1210) Beta: better support for trio in HTTPClientAsync <!-- .hark/changes/2024-01-26_richardm_beta-better-support.change.md -->
   * Fixes support for `trio` on HttpClientAsync.
-* [#1209](https://github.com/stripe/stripe-python/pull/1209) Beta: Fix HTTPXClient retries
-* [#1171](https://github.com/stripe/stripe-python/pull/1171) Beta: codegenned async methods on resources
-* [#1219](https://github.com/stripe/stripe-python/pull/1219) Beta: more async infrastructure
-* [#1218](https://github.com/stripe/stripe-python/pull/1218) Update generated code for beta
+* [#1209](https://github.com/stripe/stripe-python/pull/1209) Beta: Fix HTTPXClient retries <!-- .hark/changes/2024-01-26_richardm_beta-fix-httpxclient.change.md -->
+* [#1171](https://github.com/stripe/stripe-python/pull/1171) Beta: codegenned async methods on resources <!-- .hark/changes/2024-02-05_richardm_beta-codegenned-async.change.md -->
+* [#1219](https://github.com/stripe/stripe-python/pull/1219) Beta: more async infrastructure <!-- .hark/changes/2024-02-05_richardm_beta-more-async.change.md -->
+* [#1218](https://github.com/stripe/stripe-python/pull/1218) Update generated code for beta <!-- .hark/changes/2024-02-02_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `Entitlements.Event` and `Entitlements.Feature`
   * Add support for `create` method on resource `Event`
   * Add support for `create` and `list` methods on resource `Feature`
 
 ## <a id="8-1-0b1"></a>8.1.0b1 - 2024-01-25
-* [#1198](https://github.com/stripe/stripe-python/pull/1198) Update generated code for beta
+* [#1198](https://github.com/stripe/stripe-python/pull/1198) Update generated code for beta <!-- .hark/changes/2024-01-25_stripe-openapi_update-generated-code.change.md -->
   * Add support for `create_preview` method on resource `Invoice`
 
 ## <a id="7-14-0b1"></a>7.14.0b1 - 2024-01-18
-* [#1197](https://github.com/stripe/stripe-python/pull/1197) Update generated code for beta
+* [#1197](https://github.com/stripe/stripe-python/pull/1197) Update generated code for beta <!-- .hark/changes/2024-01-18_stripe-openapi_update-generated-code.change.md -->
 
   Release specs are identical.
-* [#1192](https://github.com/stripe/stripe-python/pull/1192) Update generated code for beta
+* [#1192](https://github.com/stripe/stripe-python/pull/1192) Update generated code for beta <!-- .hark/changes/2024-01-18_stripe-openapi_update-generated-code2.change.md -->
   * Add support for new value `nn` on enum `ConfirmationToken.PaymentMethodPreview.Ideal.bank`
   * Add support for new value `NNBANL2G` on enum `ConfirmationToken.PaymentMethodPreview.Ideal.bic`
   * Change `Invoice.AutomaticTax.liability`, `Invoice.issuer`, and `Subscription.AutomaticTax.liability` to be required
 
 ## <a id="7-13-0b1"></a>7.13.0b1 - 2024-01-12
-* [#1165](https://github.com/stripe/stripe-python/pull/1165) Beta: raw_request_async with HTTPX
-* [#1191](https://github.com/stripe/stripe-python/pull/1191) Beta: report `raw_request` usage
-* [#1189](https://github.com/stripe/stripe-python/pull/1189) Update generated code for beta
+* [#1165](https://github.com/stripe/stripe-python/pull/1165) Beta: raw_request_async with HTTPX <!-- .hark/changes/2024-01-04_richardm_beta-rawrequestas-httpx.change.md -->
+* [#1191](https://github.com/stripe/stripe-python/pull/1191) Beta: report `raw_request` usage <!-- .hark/changes/2024-01-10_richardm_beta-report-rawrequest.change.md -->
+* [#1189](https://github.com/stripe/stripe-python/pull/1189) Update generated code for beta <!-- .hark/changes/2024-01-12_stripe-openapi_update-generated-code.change.md -->
 
 ## <a id="7-12-0b1"></a>7.12.0b1 - 2024-01-04
-* [#1187](https://github.com/stripe/stripe-python/pull/1187) Update generated code for beta
+* [#1187](https://github.com/stripe/stripe-python/pull/1187) Update generated code for beta <!-- .hark/changes/2024-01-04_stripe-openapi_update-generated-code.change.md -->
   * Updated stable APIs to the latest version
 
 ## <a id="7-11-0b1"></a>7.11.0b1 - 2023-12-22
-* [#1177](https://github.com/stripe/stripe-python/pull/1177) Update generated code for beta
+* [#1177](https://github.com/stripe/stripe-python/pull/1177) Update generated code for beta <!-- .hark/changes/2023-12-22_stripe-openapi_update-generated-code.change.md -->
 
 ## <a id="7-10-0b1"></a>7.10.0b1 - 2023-12-14
-* [#1164](https://github.com/stripe/stripe-python/pull/1164) Beta: revert broken logger
-* [#1166](https://github.com/stripe/stripe-python/pull/1166) Update generated code for beta
+* [#1164](https://github.com/stripe/stripe-python/pull/1164) Beta: revert broken logger <!-- .hark/changes/2023-12-08_richardm_beta-revert-broken.change.md -->
+* [#1166](https://github.com/stripe/stripe-python/pull/1166) Update generated code for beta <!-- .hark/changes/2023-12-15_stripe-openapi_update-generated-code.change.md -->
 
 ## <a id="7-9-0b1"></a>7.9.0b1 - 2023-12-08
-* [#1163](https://github.com/stripe/stripe-python/pull/1163) Update generated code for beta
+* [#1163](https://github.com/stripe/stripe-python/pull/1163) Update generated code for beta <!-- .hark/changes/2023-12-08_stripe-openapi_update-generated-code.change.md -->
   * Add support for `retrieve` method on resource `FinancialConnections.Transaction`
 
 ## <a id="7-8-0b1"></a>7.8.0b1 - 2023-11-30
-* [#1148](https://github.com/stripe/stripe-python/pull/1148) Update generated code for beta
+* [#1148](https://github.com/stripe/stripe-python/pull/1148) Update generated code for beta <!-- .hark/changes/2023-11-30_stripe-openapi_update-generated-code.change.md -->
 
 ## <a id="7-7-0b1"></a>7.7.0b1 - 2023-11-21
-* Add support for `components` on parameter class `CustomerSession.CreateParams` and resource `CustomerSession`
-* Rename `receipient` to `recipient` beneath `PaymentDetails` on `Charge` and `PaymentIntent` APIs.* Add support for `electronic_commerce_indicator` on resource classes `Charge.PaymentMethodDetails.Card.ThreeDSecure` and `SetupAttempt.PaymentMethodDetails.Card.ThreeDSecure`
-* [#1141](https://github.com/stripe/stripe-python/pull/1141) Update generated code for beta
+* Add support for `components` on parameter class `CustomerSession.CreateParams` and resource `CustomerSession` <!-- .hark/changes/2023-11-21_unknown_add-support-components.change.md -->
+* Rename `receipient` to `recipient` beneath `PaymentDetails` on `Charge` and `PaymentIntent` APIs.* Add support for `electronic_commerce_indicator` on resource classes `Charge.PaymentMethodDetails.Card.ThreeDSecure` and `SetupAttempt.PaymentMethodDetails.Card.ThreeDSecure` <!-- .hark/changes/2023-11-21_unknown_rename-receipient-recipient.change.md -->
+* [#1141](https://github.com/stripe/stripe-python/pull/1141) Update generated code for beta <!-- .hark/changes/2023-11-21_stripe-openapi_update-generated-code.change.md -->
 
 ## <a id="7-6-0b1"></a>7.6.0b1 - 2023-11-16
-* [#1128](https://github.com/stripe/stripe-python/pull/1128) Update generated code for beta
+* [#1128](https://github.com/stripe/stripe-python/pull/1128) Update generated code for beta <!-- .hark/changes/2023-11-17_stripe-openapi_update-generated-code.change.md -->
   * Add support for `issuing_card` and `issuing_cards_list` on `AccountSession.CreateParamsComponents`
   * Add support for `event_details` and `subscription` on `payment_details` types
   * Add support for `affiliate` and `delivery` on `payment_details.flight`, `payment_details.lodging`, and `payment_details.car_rental` types
@@ -1653,186 +1655,186 @@ This release changes the pinned API version to `2024-04-10`.
   * Add support for `created` on `CustomerSession`
 
 ## <a id="7-5-0b1"></a>7.5.0b1 - 2023-11-10
-* [#1120](https://github.com/stripe/stripe-python/pull/1120) Update generated code for beta
+* [#1120](https://github.com/stripe/stripe-python/pull/1120) Update generated code for beta <!-- .hark/changes/2023-11-10_stripe-openapi_update-generated-code.change.md -->
 
 ## <a id="7-4-0b1"></a>7.4.0b1 - 2023-11-02
-* [#1110](https://github.com/stripe/stripe-python/pull/1110) Update generated code for beta
+* [#1110](https://github.com/stripe/stripe-python/pull/1110) Update generated code for beta <!-- .hark/changes/2023-11-02_stripe-openapi_update-generated-code.change.md -->
   * Add support for `attach_payment_intent` method on resource `Invoice`
 
 ## <a id="7-2-0b1"></a>7.2.0b1 - 2023-10-26
-* [#1107](https://github.com/stripe/stripe-python/pull/1107) Update generated code for beta
+* [#1107](https://github.com/stripe/stripe-python/pull/1107) Update generated code for beta <!-- .hark/changes/2023-10-26_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resource `Margin`
   * Add support for `create`, `list`, `modify`, and `retrieve` methods on resource `Margin`
 
 ## <a id="7-1-0b1"></a>7.1.0b1 - 2023-10-17
 This release changes the pinned API version to `2023-10-16`.
 
-* [#1083](https://github.com/stripe/stripe-python/pull/1083) Update generated code for beta
-* [#1084](https://github.com/stripe/stripe-python/pull/1084) Update generated code for beta
+* [#1083](https://github.com/stripe/stripe-python/pull/1083) Update generated code for beta <!-- .hark/changes/2023-10-16_stripe-openapi_update-generated-code.change.md -->
+* [#1084](https://github.com/stripe/stripe-python/pull/1084) Update generated code for beta <!-- .hark/changes/2023-10-17_stripe-openapi_update-generated-code.change.md -->
   - Update pinned API version to `2023-10-16`
 
 ## <a id="6-8-0b3"></a>6.8.0b3 - 2023-10-13
 
 ## <a id="6-8-0b2"></a>6.8.0b2 - 2023-10-11
-* [#1061](https://github.com/stripe/stripe-python/pull/1061) Types: inner resource classes
-* [#1073](https://github.com/stripe/stripe-python/pull/1073) Update generated code for beta
+* [#1061](https://github.com/stripe/stripe-python/pull/1061) Types: inner resource classes <!-- .hark/changes/2023-10-11_richardm_types-inner-resource.change.md -->
+* [#1073](https://github.com/stripe/stripe-python/pull/1073) Update generated code for beta <!-- .hark/changes/2023-10-11_stripe-openapi_update-generated-code.change.md -->
 
   Release specs are identical.
 
 ## <a id="6-8-0b1"></a>6.8.0b1 - 2023-10-05
-* [#1059](https://github.com/stripe/stripe-python/pull/1059) Update generated code for beta
+* [#1059](https://github.com/stripe/stripe-python/pull/1059) Update generated code for beta <!-- .hark/changes/2023-09-29_stripe-openapi_update-generated-code.change.md -->
   * Rename resources `Issuing.CardDesign` and `Issuing.CardBundle` to `Issuing.PersonalizationDesign` and `Issuing.PhysicalBundle`
-* [#1066](https://github.com/stripe/stripe-python/pull/1066) Update generated code for beta
+* [#1066](https://github.com/stripe/stripe-python/pull/1066) Update generated code for beta <!-- .hark/changes/2023-10-05_stripe-openapi_update-generated-code.change.md -->
   * Add support for `mark_draft` and `mark_stale` methods on resource `Quote`
   * Remove support for `draft_quote` and `mark_stale_quote` methods on resource `Quote`
   * Rename `preview_invoice_lines` to `list_preview_invoice_lines` on resource `Quote`
 
 ## <a id="6-7-0b2"></a>6.7.0b2 - 2023-09-28
-* [#997](https://github.com/stripe/stripe-python/pull/997) Remove developer_message support
-* [#1059](https://github.com/stripe/stripe-python/pull/1059) Update generated code for beta
+* [#997](https://github.com/stripe/stripe-python/pull/997) Remove developer_message support <!-- .hark/changes/2023-07-31_pakrym_remove-developermes-support.change.md -->
+* [#1059](https://github.com/stripe/stripe-python/pull/1059) Update generated code for beta <!-- .hark/changes/2023-09-29_stripe-openapi_update-generated-code2.change.md -->
   * Rename resources `Issuing.CardDesign` and `Issuing.CardBundle` to `Issuing.PersonalizationDesign` and `Issuing.PhysicalBundle`
 
 ## <a id="6-7-0b1"></a>6.7.0b1 - 2023-09-21
-* [#1053](https://github.com/stripe/stripe-python/pull/1053) Update generated code for beta
+* [#1053](https://github.com/stripe/stripe-python/pull/1053) Update generated code for beta <!-- .hark/changes/2023-09-21_stripe-openapi_update-generated-code.change.md -->
 
 ## <a id="6-6-0b1"></a>6.6.0b1 - 2023-09-14
-* [#1048](https://github.com/stripe/stripe-python/pull/1048) Update generated code for beta
+* [#1048](https://github.com/stripe/stripe-python/pull/1048) Update generated code for beta <!-- .hark/changes/2023-09-15_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resource `ConfirmationToken`
   * Add support for `retrieve` method on resource `ConfirmationToken`
   * Add support for `create` method on resource `Issuing.CardDesign`
   * Add support for `reject_testmode` test helper method on resource `Issuing.CardDesign`
 
 ## <a id="6-5-0b1"></a>6.5.0b1 - 2023-09-07
-* [#1045](https://github.com/stripe/stripe-python/pull/1045) Update generated code for beta
+* [#1045](https://github.com/stripe/stripe-python/pull/1045) Update generated code for beta <!-- .hark/changes/2023-09-07_stripe-openapi_update-generated-code.change.md -->
   * Release specs are identical.
-* [#1034](https://github.com/stripe/stripe-python/pull/1034) Update generated code for beta
+* [#1034](https://github.com/stripe/stripe-python/pull/1034) Update generated code for beta <!-- .hark/changes/2023-09-07_stripe-openapi_update-generated-code2.change.md -->
   * Remove support for `submit_card` test helper method on resource `Issuing.Card`
 
 ## <a id="6-3-0b1"></a>6.3.0b1 - 2023-08-31
-* [#1029](https://github.com/stripe/stripe-python/pull/1029) Update generated code for beta
+* [#1029](https://github.com/stripe/stripe-python/pull/1029) Update generated code for beta <!-- .hark/changes/2023-09-01_stripe-openapi_update-generated-code.change.md -->
   * Rename `Quote.preview_invoices` and `Quote.preview_subscription_schedules` to `Quote.list_preview_invoices` and `Quote.list_preview_schedules`.
 
 ## <a id="6-1-0b2"></a>6.1.0b2 - 2023-08-23
 This release changes the pinned API version to `2023-08-16`.
 
-* [#1020](https://github.com/stripe/stripe-python/pull/1020) Adds type_annotations, and dependency on `typing_extensions`.
-* [#1006](https://github.com/stripe/stripe-python/pull/1006) [#1017](https://github.com/stripe/stripe-python/pull/1017) Update generated code for beta
+* [#1020](https://github.com/stripe/stripe-python/pull/1020) Adds type_annotations, and dependency on `typing_extensions`. <!-- .hark/changes/2023-08-23_richardm_adds-typeannotati-dependency.change.md -->
+* [#1006](https://github.com/stripe/stripe-python/pull/1006) [#1017](https://github.com/stripe/stripe-python/pull/1017) Update generated code for beta <!-- .hark/changes/2023-08-24_stripe-openapi_1017-update-generated.change.md -->
 
 ## <a id="6-1-0b1"></a>6.1.0b1 - 2023-08-23
 * Updated stable APIs to the latest version
 
 ## <a id="5-6-0b3"></a>5.6.0b3 - 2023-08-03
-* [#997](https://github.com/stripe/stripe-python/pull/997) Remove developer_message support
-* [#999](https://github.com/stripe/stripe-python/pull/999) Update generated code for beta
-* [#1004](https://github.com/stripe/stripe-python/pull/1004) Update generated code for beta
+* [#997](https://github.com/stripe/stripe-python/pull/997) Remove developer_message support <!-- .hark/changes/2023-07-31_pakrym_remove-developermes-support2.change.md -->
+* [#999](https://github.com/stripe/stripe-python/pull/999) Update generated code for beta <!-- .hark/changes/2023-08-02_stripe-openapi_update-generated-code.change.md -->
+* [#1004](https://github.com/stripe/stripe-python/pull/1004) Update generated code for beta <!-- .hark/changes/2023-08-03_stripe-openapi_update-generated-code.change.md -->
   * Add support for `submit_card` test helper method on resource `Issuing.Card`
 
 ## <a id="5-6-0b2"></a>5.6.0b2 - 2023-07-28
-* [#992](https://github.com/stripe/stripe-python/pull/992) Update generated code for beta
-* [#995](https://github.com/stripe/stripe-python/pull/995) Update generated code for beta
+* [#992](https://github.com/stripe/stripe-python/pull/992) Update generated code for beta <!-- .hark/changes/2023-07-20_stripe-openapi_update-generated-code.change.md -->
+* [#995](https://github.com/stripe/stripe-python/pull/995) Update generated code for beta <!-- .hark/changes/2023-07-25_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resource `Tax.Form`
   * Add support for `list`, `pdf`, and `retrieve` methods on resource `Form`
 
 ## <a id="5-6-0b1"></a>5.6.0b1 - 2023-07-13
-* [#986](https://github.com/stripe/stripe-python/pull/986) Consolidate beta SDKs section
-* [#985](https://github.com/stripe/stripe-python/pull/985) Update generated code for beta
-* [#991](https://github.com/stripe/stripe-python/pull/991) Update generated code for beta
+* [#986](https://github.com/stripe/stripe-python/pull/986) Consolidate beta SDKs section <!-- .hark/changes/2023-06-28_anniel_consolidate-beta-sdks.change.md -->
+* [#985](https://github.com/stripe/stripe-python/pull/985) Update generated code for beta <!-- .hark/changes/2023-07-06_stripe-openapi_update-generated-code.change.md -->
+* [#991](https://github.com/stripe/stripe-python/pull/991) Update generated code for beta <!-- .hark/changes/2023-07-13_stripe-openapi_update-generated-code.change.md -->
 
   Release specs are identical.
-* [#989](https://github.com/stripe/stripe-python/pull/989) Update generated code for beta
+* [#989](https://github.com/stripe/stripe-python/pull/989) Update generated code for beta <!-- .hark/changes/2023-07-13_stripe-openapi_update-generated-code2.change.md -->
   * Add support for new resource `PaymentMethodConfiguration`
   * Add support for `create`, `list`, `modify`, and `retrieve` methods on resource `PaymentMethodConfiguration`
 
 ## <a id="5-5-0b5"></a>5.5.0b5 - 2023-06-22
-* [#976](https://github.com/stripe/stripe-python/pull/976) Update generated code for beta
-* [#979](https://github.com/stripe/stripe-python/pull/979) Update generated code for beta
-* [#982](https://github.com/stripe/stripe-python/pull/982) Update generated code for beta
+* [#976](https://github.com/stripe/stripe-python/pull/976) Update generated code for beta <!-- .hark/changes/2023-06-13_stripe-openapi_update-generated-code.change.md -->
+* [#979](https://github.com/stripe/stripe-python/pull/979) Update generated code for beta <!-- .hark/changes/2023-06-15_stripe-openapi_update-generated-code.change.md -->
+* [#982](https://github.com/stripe/stripe-python/pull/982) Update generated code for beta <!-- .hark/changes/2023-06-22_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resource `CustomerSession`
   * Add support for `create` method on resource `CustomerSession`
 
 ## <a id="5-5-0b4"></a>5.5.0b4 - 2023-06-02
-* [#971](https://github.com/stripe/stripe-python/pull/971) Handle developer message in preview error responses
-* [#969](https://github.com/stripe/stripe-python/pull/969) Update generated code for beta
-* [#973](https://github.com/stripe/stripe-python/pull/973) Update generated code for beta
+* [#971](https://github.com/stripe/stripe-python/pull/971) Handle developer message in preview error responses <!-- .hark/changes/2023-05-25_anniel_handle-developer-message.change.md -->
+* [#969](https://github.com/stripe/stripe-python/pull/969) Update generated code for beta <!-- .hark/changes/2023-05-25_stripe-openapi_update-generated-code.change.md -->
+* [#973](https://github.com/stripe/stripe-python/pull/973) Update generated code for beta <!-- .hark/changes/2023-06-01_stripe-openapi_update-generated-code.change.md -->
 
 ## <a id="5-5-0b3"></a>5.5.0b3 - 2023-05-19
-* [#965](https://github.com/stripe/stripe-python/pull/965) Add raw_request
-* [#961](https://github.com/stripe/stripe-python/pull/961) Update generated code for beta
-* [#964](https://github.com/stripe/stripe-python/pull/964) Update generated code for beta
-* [#966](https://github.com/stripe/stripe-python/pull/966) Update generated code for beta
+* [#965](https://github.com/stripe/stripe-python/pull/965) Add raw_request <!-- .hark/changes/2023-05-19_anniel_add-rawrequest.change.md -->
+* [#961](https://github.com/stripe/stripe-python/pull/961) Update generated code for beta <!-- .hark/changes/2023-04-20_stripe-openapi_update-generated-code.change.md -->
+* [#964](https://github.com/stripe/stripe-python/pull/964) Update generated code for beta <!-- .hark/changes/2023-04-27_stripe-openapi_update-generated-code.change.md -->
+* [#966](https://github.com/stripe/stripe-python/pull/966) Update generated code for beta <!-- .hark/changes/2023-05-19_stripe-openapi_update-generated-code.change.md -->
   * Add support for `subscribe` and `unsubscribe` methods on resource `FinancialConnections.Account`
 
 ## <a id="5-5-0b2"></a>5.5.0b2 - 2023-04-13
-* [#953](https://github.com/stripe/stripe-python/pull/953) Update generated code for beta
-* [#954](https://github.com/stripe/stripe-python/pull/954) Update generated code for beta
+* [#953](https://github.com/stripe/stripe-python/pull/953) Update generated code for beta <!-- .hark/changes/2023-04-06_richardm_update-generated-code.change.md -->
+* [#954](https://github.com/stripe/stripe-python/pull/954) Update generated code for beta <!-- .hark/changes/2023-04-13_stripe-openapi_update-generated-code.change.md -->
   * Add support for `collect_payment_method` and `confirm_payment_intent` methods on resource `Terminal.Reader`
 
 ## <a id="5-5-0b1"></a>5.5.0b1 - 2023-03-30
-* [#950](https://github.com/stripe/stripe-python/pull/950) Update generated code for beta
+* [#950](https://github.com/stripe/stripe-python/pull/950) Update generated code for beta <!-- .hark/changes/2023-03-30_anniel_update-generated-code.change.md -->
 
 ## <a id="5-4-0b1"></a>5.4.0b1 - 2023-03-23
-* [#941](https://github.com/stripe/stripe-python/pull/941) Update generated code for beta (new)
+* [#941](https://github.com/stripe/stripe-python/pull/941) Update generated code for beta (new) <!-- .hark/changes/2023-03-23_pakrym_update-generated-code.change.md -->
   * Add support for new resources `Tax.CalculationLineItem` and `Tax.TransactionLineItem`
   * Add support for `collect_inputs` method on resource `Terminal.Reader`
 
 ## <a id="5-3-0b4"></a>5.3.0b4 - 2023-03-16
-* [#938](https://github.com/stripe/stripe-python/pull/938) Update generated code for beta (new)
+* [#938](https://github.com/stripe/stripe-python/pull/938) Update generated code for beta (new) <!-- .hark/changes/2023-03-15_stripe-openapi_update-generated-code.change.md -->
   * Remove support for resources `Capital.FinancingOffer` and `Capital.FinancingSummary`
   * Remove support for `list`, `mark_delivered`, and `retrieve` methods on resource `FinancingOffer`
   * Remove support for `retrieve` method on resource `FinancingSummary`
-* [#940](https://github.com/stripe/stripe-python/pull/940) Update generated code for beta (new)
+* [#940](https://github.com/stripe/stripe-python/pull/940) Update generated code for beta (new) <!-- .hark/changes/2023-03-17_richardm_update-generated-code.change.md -->
   * Add support for `create_from_calculation` method on resource `Tax.Transaction`
 
 ## <a id="5-3-0b3"></a>5.3.0b3 - 2023-03-09
-* [#936](https://github.com/stripe/stripe-python/pull/936) API Updates for beta branch
+* [#936](https://github.com/stripe/stripe-python/pull/936) API Updates for beta branch <!-- .hark/changes/2023-03-09_anniel_api-updates-beta.change.md -->
   * Updated stable APIs to the latest version
   * Remove support for `list_transactions` method on resource `Tax.Transaction`
 
 ## <a id="5-3-0b2"></a>5.3.0b2 - 2023-03-03
-* [#935](https://github.com/stripe/stripe-python/pull/935) API Updates for beta branch
+* [#935](https://github.com/stripe/stripe-python/pull/935) API Updates for beta branch <!-- .hark/changes/2023-03-03_pakrym_api-updates-beta.change.md -->
   * Updated stable APIs to the latest version
   * Add support for new resources `Issuing.CardBundle` and `Issuing.CardDesign`
   * Add support for `list` and `retrieve` methods on resource `CardBundle`
   * Add support for `list`, `modify`, and `retrieve` methods on resource `CardDesign`
 
 ## <a id="5-3-0b1"></a>5.3.0b1 - 2023-02-23
-* [#931](https://github.com/stripe/stripe-python/pull/931) API Updates for beta branch
+* [#931](https://github.com/stripe/stripe-python/pull/931) API Updates for beta branch <!-- .hark/changes/2023-02-24_richardm_api-updates-beta.change.md -->
   * Updated stable APIs to the latest version
 
 ## <a id="5-2-0b1"></a>5.2.0b1 - 2023-02-02
-* [#921](https://github.com/stripe/stripe-python/pull/921) API Updates for beta branch
+* [#921](https://github.com/stripe/stripe-python/pull/921) API Updates for beta branch <!-- .hark/changes/2023-02-02_richardm_api-updates-beta.change.md -->
   * Updated stable APIs to the latest version
   * Add support for new resource `FinancialConnections.Transaction`
   * Add support for `list` method on resource `Transaction`
 
 ## <a id="5-1-0b7"></a>5.1.0b7 - 2023-01-26
-* [#917](https://github.com/stripe/stripe-python/pull/917) API Updates for beta branch
+* [#917](https://github.com/stripe/stripe-python/pull/917) API Updates for beta branch <!-- .hark/changes/2023-01-27_anniel_api-updates-beta.change.md -->
   * Updated stable APIs to the latest version
   * Add support for `list_transactions` method on resource `Tax.Transaction`
 
 ## <a id="5-1-0b6"></a>5.1.0b6 - 2023-01-19
-* [#915](https://github.com/stripe/stripe-python/pull/915) API Updates for beta branch
+* [#915](https://github.com/stripe/stripe-python/pull/915) API Updates for beta branch <!-- .hark/changes/2023-01-19_pakrym_api-updates-beta.change.md -->
   * Updated stable APIs to the latest version
   * Add support for `Tax.Settings` resource.
 
 ## <a id="5-1-0b5"></a>5.1.0b5 - 2023-01-12
-* [#914](https://github.com/stripe/stripe-python/pull/914) API Updates for beta branch
+* [#914](https://github.com/stripe/stripe-python/pull/914) API Updates for beta branch <!-- .hark/changes/2023-01-12_richardm_api-updates-beta.change.md -->
   * Updated stable APIs to the latest version
   * Change `quote.draft_quote` implementation to from calling `POST /v1/quotes/{quote}/draft` to `POST /v1/quotes/{quote}/mark_draft`
   * Add support for `tax.Registration` resource
 
 ## <a id="5-1-0b4"></a>5.1.0b4 - 2023-01-05
-* [#912](https://github.com/stripe/stripe-python/pull/912) API Updates for beta branch
+* [#912](https://github.com/stripe/stripe-python/pull/912) API Updates for beta branch <!-- .hark/changes/2023-01-05_anniel_api-updates-beta.change.md -->
   * Updated stable APIs to the latest version
   * Add support for `mark_stale_quote` method on resource `Quote`
 
 ## <a id="5-1-0b3"></a>5.1.0b3 - 2022-12-22
-* [#910](https://github.com/stripe/stripe-python/pull/910) API Updates for beta branch
+* [#910](https://github.com/stripe/stripe-python/pull/910) API Updates for beta branch <!-- .hark/changes/2022-12-22_richardm_api-updates-beta.change.md -->
   * Updated stable APIs to the latest version
   * Move `stripe.TaxCalculation` and `stripe.TaxTranscation` to `stripe.tax.Calculation` and `stripe.tax.Transaction`.
 
 ## <a id="5-1-0b2"></a>5.1.0b2 - 2022-12-15
-* [#906](https://github.com/stripe/stripe-python/pull/906) API Updates for beta branch
+* [#906](https://github.com/stripe/stripe-python/pull/906) API Updates for beta branch <!-- .hark/changes/2022-12-15_anniel_api-updates-beta.change.md -->
   * Updated stable APIs to the latest version
   * Add support for new resources `QuoteLine`, `TaxCalculation`, and `TaxTransaction`
   * Add support for `create` and `list_line_items` methods on resource `TaxCalculation`
@@ -1841,55 +1843,55 @@ This release changes the pinned API version to `2023-08-16`.
 ## <a id="5-1-0b1"></a>5.1.0b1 - 2022-12-08
 This release changes the pinned API version to `2022-11-15`.
 
-* [#898](https://github.com/stripe/stripe-python/pull/898) API Updates for beta branch
+* [#898](https://github.com/stripe/stripe-python/pull/898) API Updates for beta branch <!-- .hark/changes/2022-11-10_anniel_api-updates-beta.change.md -->
   * Updated stable APIs to the latest version
-* [#902](https://github.com/stripe/stripe-python/pull/902) API Updates for beta branch
+* [#902](https://github.com/stripe/stripe-python/pull/902) API Updates for beta branch <!-- .hark/changes/2022-12-08_pakrym_api-updates-beta.change.md -->
   * Updated stable APIs to the latest version
 
 ## <a id="4-3-0b3"></a>4.3.0b3 - 2022-11-02
-* [#885](https://github.com/stripe/stripe-python/pull/885) Update changelog for the Gift Card API
-* [#884](https://github.com/stripe/stripe-python/pull/884) API Updates for beta branch
+* [#885](https://github.com/stripe/stripe-python/pull/885) Update changelog for the Gift Card API <!-- .hark/changes/2022-10-14_ramya_update-changelog-gift.change.md -->
+* [#884](https://github.com/stripe/stripe-python/pull/884) API Updates for beta branch <!-- .hark/changes/2022-10-14_richardm_api-updates-beta.change.md -->
   * Updated stable APIs to the latest version
-* [#890](https://github.com/stripe/stripe-python/pull/890) API Updates for beta branch
+* [#890](https://github.com/stripe/stripe-python/pull/890) API Updates for beta branch <!-- .hark/changes/2022-11-02_kamil_api-updates-beta.change.md -->
   * Updated beta APIs to the latest stable version
 
 ## <a id="4-3-0b2"></a>4.3.0b2 - 2022-10-07
 
 ## <a id="4-3-0b1"></a>4.3.0b1 - 2022-09-26
-* [#878](https://github.com/stripe/stripe-python/pull/878) API Updates for beta branch
+* [#878](https://github.com/stripe/stripe-python/pull/878) API Updates for beta branch <!-- .hark/changes/2022-09-26_pakrym_api-updates-beta.change.md -->
   * Updated stable APIs to the latest version
   * Add `FinancingOffer`, `FinancingSummary` and `FinancingTransaction` resources.
 
 ## <a id="4-2-0b2"></a>4.2.0b2 - 2022-08-26
-* [#869](https://github.com/stripe/stripe-python/pull/869) API Updates for beta branch
+* [#869](https://github.com/stripe/stripe-python/pull/869) API Updates for beta branch <!-- .hark/changes/2022-08-25_dcr_api-updates-beta.change.md -->
   * Updated stable APIs to the latest version
   * Add support for the beta [Gift Card API](https://stripe.com/docs/gift-cards).
 
 ## <a id="4-2-0b1"></a>4.2.0b1 - 2022-08-23
-* [#866](https://github.com/stripe/stripe-python/pull/866) API Updates for beta branch
+* [#866](https://github.com/stripe/stripe-python/pull/866) API Updates for beta branch <!-- .hark/changes/2022-08-23_pakrym_api-updates-beta.change.md -->
   - Updated stable APIs to the latest version
   - `Stripe-Version` beta headers are not pinned by-default and need to be manually specified, please refer to [beta SDKs README section](https://github.com/stripe/stripe-dotnet/blob/master/README.md#beta-sdks)
 
 ## <a id="4-1-0b2"></a>4.1.0b2 - 2022-08-11
-* [#859](https://github.com/stripe/stripe-python/pull/859) API Updates for beta branch
+* [#859](https://github.com/stripe/stripe-python/pull/859) API Updates for beta branch <!-- .hark/changes/2022-08-11_pakrym_api-updates-beta.change.md -->
   - Updated stable APIs to the latest version
   - Add `refund_payment` method to Terminal resource
 
 ## <a id="4-1-0b1"></a>4.1.0b1 - 2022-08-03
-* [#848](https://github.com/stripe/stripe-python/pull/848) API Updates for beta branch
+* [#848](https://github.com/stripe/stripe-python/pull/848) API Updates for beta branch <!-- .hark/changes/2022-08-03_pakrym_api-updates-beta.change.md -->
   - Updated stable APIs to the latest version
   - Added the `Order` resource support
 
 ## <a id="3-6-0b1"></a>3.6.0b1 - 2022-07-22
-* [#826](https://github.com/stripe/stripe-python/pull/826) Use the generated API version
-* [#834](https://github.com/stripe/stripe-python/pull/834) API Updates for beta branch
+* [#826](https://github.com/stripe/stripe-python/pull/826) Use the generated API version <!-- .hark/changes/2022-06-21_pakrym_use-generated-api.change.md -->
+* [#834](https://github.com/stripe/stripe-python/pull/834) API Updates for beta branch <!-- .hark/changes/2022-06-30_dcr_api-updates-beta.change.md -->
   - Updated stable APIs to the latest version
-* [#837](https://github.com/stripe/stripe-python/pull/837) API Updates for beta branch
+* [#837](https://github.com/stripe/stripe-python/pull/837) API Updates for beta branch <!-- .hark/changes/2022-07-07_pakrym_api-updates-beta.change.md -->
   - Include `server_side_confirmation_beta=v1` beta
   - Add `secretKeyConfirmation` to `PaymentIntent`
-* [#840](https://github.com/stripe/stripe-python/pull/840) API Updates for beta branch
+* [#840](https://github.com/stripe/stripe-python/pull/840) API Updates for beta branch <!-- .hark/changes/2022-07-19_pakrym_api-updates-beta.change.md -->
   - Updated stable APIs to the latest version
   - Add `SubscriptionSchedule.amend` method.
-* [#843](https://github.com/stripe/stripe-python/pull/843) API Updates for beta branch
+* [#843](https://github.com/stripe/stripe-python/pull/843) API Updates for beta branch <!-- .hark/changes/2022-07-21_dcr_api-updates-beta.change.md -->
   - Updated stable APIs to the latest version
   - Add `QuotePhase` resource
