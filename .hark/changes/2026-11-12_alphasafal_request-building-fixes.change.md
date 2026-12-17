@@ -1,6 +1,7 @@
 ---
-title: "Fix request-building edge cases in raw requests, decimal encoding, JSON serialization, OAuth base URLs, and parameter mutation"
+title: Fix request-building edge cases in raw requests, decimal encoding, JSON serialization, OAuth base URLs, and parameter mutation
 semver_level: patch
+released_in_version: 17.2.0
 ---
 
 - Allow `raw_request` to accept upper-case HTTP methods
