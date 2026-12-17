@@ -79,7 +79,7 @@ class Account(StripeObject):
 
                     custom_fields: List[CustomField]
                     """
-                    The list of up to 4 default custom fields to be displayed on invoices for this customer. When updating, pass an empty string to remove previously-defined fields.
+                    The list of up to 4 default custom fields to be displayed on invoices for this customer. When updating, pass an empty array to remove previously-defined fields.
                     """
                     footer: Optional[str]
                     """
@@ -2662,6 +2662,51 @@ class Account(StripeObject):
                     """
                     _inner_class_types = {"status_details": StatusDetail}
 
+                class WeroPayments(StripeObject):
+                    class StatusDetail(StripeObject):
+                        code: Literal[
+                            "determining_status",
+                            "rejected_fraud",
+                            "rejected_incomplete_verification",
+                            "rejected_listed",
+                            "rejected_other",
+                            "rejected_platform_fraud",
+                            "rejected_platform_other",
+                            "rejected_platform_terms_of_service",
+                            "rejected_terms_of_service",
+                            "requirements_past_due",
+                            "requirements_pending_verification",
+                            "restricted_other",
+                            "unsupported_business",
+                            "unsupported_country",
+                            "unsupported_entity_type",
+                        ]
+                        """
+                        Machine-readable code explaining the reason for the Capability to be in its current status.
+                        """
+                        resolution: Literal[
+                            "contact_stripe", "no_resolution", "provide_info"
+                        ]
+                        """
+                        Machine-readable code explaining how to make the Capability active.
+                        """
+
+                    status: Literal[
+                        "active",
+                        "pending",
+                        "rejected",
+                        "restricted",
+                        "unsupported",
+                    ]
+                    """
+                    The status of the Capability.
+                    """
+                    status_details: List[StatusDetail]
+                    """
+                    Additional details about the capability's status. This value is empty when `status` is `active`.
+                    """
+                    _inner_class_types = {"status_details": StatusDetail}
+
                 class ZipPayments(StripeObject):
                     class StatusDetail(StripeObject):
                         code: Literal[
@@ -2921,6 +2966,10 @@ class Account(StripeObject):
                 """
                 Allow the merchant to process US bank transfer payments.
                 """
+                wero_payments: Optional[WeroPayments]
+                """
+                Allow the merchant to process Wero payments.
+                """
                 zip_payments: Optional[ZipPayments]
                 """
                 Allow the merchant to process Zip payments.
@@ -2979,6 +3028,7 @@ class Account(StripeObject):
                     "swish_payments": SwishPayments,
                     "twint_payments": TwintPayments,
                     "us_bank_transfer_payments": UsBankTransferPayments,
+                    "wero_payments": WeroPayments,
                     "zip_payments": ZipPayments,
                 }
 
@@ -3540,6 +3590,53 @@ class Account(StripeObject):
                         """
                         _inner_class_types = {"status_details": StatusDetail}
 
+                    class SepaInstant(StripeObject):
+                        class StatusDetail(StripeObject):
+                            code: Literal[
+                                "determining_status",
+                                "rejected_fraud",
+                                "rejected_incomplete_verification",
+                                "rejected_listed",
+                                "rejected_other",
+                                "rejected_platform_fraud",
+                                "rejected_platform_other",
+                                "rejected_platform_terms_of_service",
+                                "rejected_terms_of_service",
+                                "requirements_past_due",
+                                "requirements_pending_verification",
+                                "restricted_other",
+                                "unsupported_business",
+                                "unsupported_country",
+                                "unsupported_entity_type",
+                            ]
+                            """
+                            Machine-readable code explaining the reason for the Capability to be in its current status.
+                            """
+                            resolution: Literal[
+                                "contact_stripe",
+                                "no_resolution",
+                                "provide_info",
+                            ]
+                            """
+                            Machine-readable code explaining how to make the Capability active.
+                            """
+
+                        status: Literal[
+                            "active",
+                            "pending",
+                            "rejected",
+                            "restricted",
+                            "unsupported",
+                        ]
+                        """
+                        The status of the Capability.
+                        """
+                        status_details: List[StatusDetail]
+                        """
+                        Additional details about the capability's status. This value is empty when `status` is `active`.
+                        """
+                        _inner_class_types = {"status_details": StatusDetail}
+
                     class Swift(StripeObject):
                         class StatusDetail(StripeObject):
                             code: Literal[
@@ -3611,6 +3708,10 @@ class Account(StripeObject):
                     """
                     Enables this Account to receive OutboundPayments to linked bank accounts over SEPA rails.
                     """
+                    sepa_instant: Optional[SepaInstant]
+                    """
+                    Enables this Account to receive OutboundPayments to linked bank accounts over SEPA instant (real time) rails.
+                    """
                     swift: Optional[Swift]
                     """
                     Enables this Account to receive OutboundPayments to linked bank accounts over SWIFT.
@@ -3622,6 +3723,7 @@ class Account(StripeObject):
                         "local": Local,
                         "rtp": Rtp,
                         "sepa": Sepa,
+                        "sepa_instant": SepaInstant,
                         "swift": Swift,
                     }
 
@@ -3840,6 +3942,10 @@ class Account(StripeObject):
             """
 
         class Responsibilities(StripeObject):
+            application_controller: Optional[Literal["other", "self"]]
+            """
+            The application that controls this account, relative to the caller. Null when no application controls the account.
+            """
             fees_collector: Optional[
                 Literal[
                     "application",
@@ -4100,7 +4206,7 @@ class Account(StripeObject):
                         """
                         resource: Optional[str]
                         """
-                        If `resource` is the type, the resource token.
+                        If the type is an API resource, such as `person` or `payment_method`, the ID of that resource.
                         """
                         type: Union[
                             Literal["inquiry", "payment_method", "person"], str
@@ -4145,7 +4251,7 @@ class Account(StripeObject):
                     """
                     resource: Optional[str]
                     """
-                    If `resource` is the type, the resource token.
+                    If the type is an API resource, such as `person` or `payment_method`, the ID of that resource.
                     """
                     type: Union[
                         Literal["inquiry", "payment_method", "person"], str
@@ -4319,6 +4425,7 @@ class Account(StripeObject):
                             "bank_accounts.local",
                             "bank_accounts.rtp",
                             "bank_accounts.sepa",
+                            "bank_accounts.sepa_instant",
                             "bank_accounts.swift",
                             "bank_accounts.wire",
                             "billie_payments",
@@ -4365,6 +4472,7 @@ class Account(StripeObject):
                             "swish_payments",
                             "twint_payments",
                             "us_bank_transfer_payments",
+                            "wero_payments",
                             "zip_payments",
                         ],
                         str,
@@ -4405,7 +4513,7 @@ class Account(StripeObject):
                 """
                 resource: Optional[str]
                 """
-                If `resource` is the type, the resource token.
+                If the type is an API resource, such as `person` or `payment_method`, the ID of that resource.
                 """
                 type: Union[
                     Literal["inquiry", "payment_method", "person"], str
@@ -4470,7 +4578,7 @@ class Account(StripeObject):
 
             minimum_deadline: Optional[MinimumDeadline]
             """
-            The soonest date and time a requirement on the Account will become `past due`. Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: `2022-09-18T13:22:18.123Z`.
+            The soonest deadline across the Account's requirements: `status` is the strictest current status of all requirements, and `time` is the soonest time a requirement can impact the Account.
             """
             _inner_class_types = {"minimum_deadline": MinimumDeadline}
 
@@ -4529,15 +4637,15 @@ class Account(StripeObject):
             class PersonsProvided(StripeObject):
                 directors: Optional[bool]
                 """
-                Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+                Whether the company's directors have been provided. Set this Boolean to true after creating all the company's directors with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
                 """
                 executives: Optional[bool]
                 """
-                Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+                Whether the company's executives have been provided. Set this Boolean to true after creating all the company's executives with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
                 """
                 owners: Optional[bool]
                 """
-                Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).
+                Whether the company's owners have been provided. Set this Boolean to true after creating all the company's owners with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).
                 """
                 ownership_exemption_reason: Optional[
                     Literal[
@@ -5509,6 +5617,7 @@ class Account(StripeObject):
                         "pl_pesel",
                         "pt_nif",
                         "ro_cnp",
+                        "rs_jmbg",
                         "sa_tin",
                         "se_pin",
                         "sg_fin",
@@ -5807,6 +5916,31 @@ class Account(StripeObject):
             "individual": Individual,
         }
 
+    class Rejection(StripeObject):
+        class PlatformRejection(StripeObject):
+            reason: Union[
+                Literal[
+                    "credit",
+                    "fraud",
+                    "fraud_no_intent_to_fulfill",
+                    "fraud_other",
+                    "fraud_payment_method_casher",
+                    "fraud_payment_method_tester",
+                    "other",
+                    "terms_of_service",
+                ],
+                str,
+            ]
+            """
+            The reason the platform rejected the Account.
+            """
+
+        platform_rejection: Optional[PlatformRejection]
+        """
+        Details about the platform's rejection of the Account. Null if the platform hasn't rejected the Account.
+        """
+        _inner_class_types = {"platform_rejection": PlatformRejection}
+
     class Requirements(StripeObject):
         class Alternative(StripeObject):
             class Option(StripeObject):
@@ -5930,7 +6064,7 @@ class Account(StripeObject):
                         """
                         resource: Optional[str]
                         """
-                        If `resource` is the type, the resource token.
+                        If the type is an API resource, such as `person` or `payment_method`, the ID of that resource.
                         """
                         type: Union[
                             Literal["inquiry", "payment_method", "person"], str
@@ -5975,7 +6109,7 @@ class Account(StripeObject):
                     """
                     resource: Optional[str]
                     """
-                    If `resource` is the type, the resource token.
+                    If the type is an API resource, such as `person` or `payment_method`, the ID of that resource.
                     """
                     type: Union[
                         Literal["inquiry", "payment_method", "person"], str
@@ -6149,6 +6283,7 @@ class Account(StripeObject):
                             "bank_accounts.local",
                             "bank_accounts.rtp",
                             "bank_accounts.sepa",
+                            "bank_accounts.sepa_instant",
                             "bank_accounts.swift",
                             "bank_accounts.wire",
                             "billie_payments",
@@ -6195,6 +6330,7 @@ class Account(StripeObject):
                             "swish_payments",
                             "twint_payments",
                             "us_bank_transfer_payments",
+                            "wero_payments",
                             "zip_payments",
                         ],
                         str,
@@ -6235,7 +6371,7 @@ class Account(StripeObject):
                 """
                 resource: Optional[str]
                 """
-                If `resource` is the type, the resource token.
+                If the type is an API resource, such as `person` or `payment_method`, the ID of that resource.
                 """
                 type: Union[
                     Literal["inquiry", "payment_method", "person"], str
@@ -6300,7 +6436,7 @@ class Account(StripeObject):
 
             minimum_deadline: Optional[MinimumDeadline]
             """
-            The soonest date and time a requirement on the Account will become `past due`. Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: `2022-09-18T13:22:18.123Z`.
+            The soonest deadline across the Account's requirements: `status` is the strictest current status of all requirements, and `time` is the soonest time a requirement can impact the Account.
             """
             _inner_class_types = {"minimum_deadline": MinimumDeadline}
 
@@ -6382,6 +6518,10 @@ class Account(StripeObject):
     """
     String representing the object's type. Objects of the same type share the same value of the object field.
     """
+    rejection: Optional[Rejection]
+    """
+    Information about the rejection of the Account. Null if the platform has not rejected the Account.
+    """
     requirements: Optional[Requirements]
     """
     Information about the active requirements for the Account, including what information needs to be collected, and by when.
@@ -6391,5 +6531,6 @@ class Account(StripeObject):
         "defaults": Defaults,
         "future_requirements": FutureRequirements,
         "identity": Identity,
+        "rejection": Rejection,
         "requirements": Requirements,
     }

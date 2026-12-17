@@ -232,6 +232,7 @@ class PaymentIntent(
                     "bank_account_unusable",
                     "bank_account_unverified",
                     "bank_account_verification_failed",
+                    "billing_cycle_anchor_invalid_timestamp",
                     "billing_invalid_mandate",
                     "bitcoin_upgrade_required",
                     "capability_not_active",
@@ -484,7 +485,7 @@ class PaymentIntent(
 
         Create a SetupIntent when you're ready to collect your customer's payment credentials.
         Don't maintain long-lived, unconfirmed SetupIntents because they might not be valid.
-        The SetupIntent transitions through multiple [statuses](https://docs.stripe.com/payments/intents#intent-statuses) as it guides
+        The SetupIntent transitions through multiple [statuses](https://docs.stripe.com/payments/paymentintents/lifecycle#lifecycle) as it guides
         you through the setup process.
 
         Successful SetupIntents result in payment credentials that are optimized for future payments.
@@ -1315,23 +1316,23 @@ class PaymentIntent(
             """
 
         class PixDisplayQrCode(StripeObject):
-            data: Optional[str]
+            data: str
             """
             The raw data string used to generate QR code, it should be used together with QR code library.
             """
-            expires_at: Optional[int]
+            expires_at: int
             """
             The date (unix timestamp) when the PIX expires.
             """
-            hosted_instructions_url: Optional[str]
+            hosted_instructions_url: str
             """
             The URL to the hosted pix instructions page, which allows customers to view the pix QR code.
             """
-            image_url_png: Optional[str]
+            image_url_png: str
             """
             The image_url_png string used to render png QR code
             """
-            image_url_svg: Optional[str]
+            image_url_svg: str
             """
             The image_url_svg string used to render svg QR code
             """
@@ -2688,7 +2689,7 @@ class PaymentIntent(
                 ]
             ]
             """
-            Selected network to process this payment intent on. Depends on the available networks of the card attached to the payment intent. Can be only set confirm-time.
+            Requested network to process this payment intent on. Depends on the available networks of the card attached to the payment intent. Can only be set at confirm-time. Adhered on a best-effort basis and doesn't guarantee that the payment will process on the requested network.
             """
             request_extended_authorization: Optional[
                 Union[Literal["if_available", "never"], str]
@@ -3665,6 +3666,18 @@ class PaymentIntent(
             When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
             """
 
+        class Wero(StripeObject):
+            setup_future_usage: Optional[Union[Literal["none"], str]]
+            """
+            Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+            If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](https://docs.stripe.com/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](https://docs.stripe.com/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+
+            If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+
+            When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
+            """
+
         class Zip(StripeObject):
             setup_future_usage: Optional[Literal["none"]]
             """
@@ -3734,6 +3747,7 @@ class PaymentIntent(
         upi: Optional[Upi]
         us_bank_account: Optional[UsBankAccount]
         wechat_pay: Optional[WechatPay]
+        wero: Optional[Wero]
         zip: Optional[Zip]
         _inner_class_types = {
             "acss_debit": AcssDebit,
@@ -3793,6 +3807,7 @@ class PaymentIntent(
             "upi": Upi,
             "us_bank_account": UsBankAccount,
             "wechat_pay": WechatPay,
+            "wero": Wero,
             "zip": Zip,
         }
 
@@ -4170,6 +4185,7 @@ class PaymentIntent(
                     "upi",
                     "us_bank_account",
                     "wechat_pay",
+                    "wero",
                     "zip",
                 ],
                 str,
@@ -4194,7 +4210,7 @@ class PaymentIntent(
     """
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     managed_payments: Optional[ManagedPayments]
     """
@@ -4300,7 +4316,7 @@ class PaymentIntent(
         str,
     ]
     """
-    Status of this PaymentIntent, one of `requires_payment_method`, `requires_confirmation`, `requires_action`, `processing`, `requires_capture`, `canceled`, or `succeeded`. Read more about each PaymentIntent [status](https://docs.stripe.com/payments/intents#intent-statuses).
+    Status of this PaymentIntent, one of `requires_payment_method`, `requires_confirmation`, `requires_action`, `processing`, `requires_capture`, `canceled`, or `succeeded`. Read more about each PaymentIntent [status](https://docs.stripe.com/payments/paymentintents/lifecycle#lifecycle).
     """
     transfer_data: Optional[TransferData]
     """

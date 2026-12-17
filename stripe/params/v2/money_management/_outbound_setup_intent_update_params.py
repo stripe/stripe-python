@@ -26,6 +26,10 @@ class OutboundSetupIntentUpdateParamsPayoutMethodData(TypedDict):
     """
     The type specific details of the bank account payout method.
     """
+    card: NotRequired["OutboundSetupIntentUpdateParamsPayoutMethodDataCard"]
+    """
+    The type specific details of the card payout method.
+    """
     type: Union[Literal["bank_account", "card"], str]
     """
     Open Enum. The type of payout method to be created/updated.
@@ -41,7 +45,7 @@ class OutboundSetupIntentUpdateParamsPayoutMethodDataBankAccount(TypedDict):
         Literal["checking", "futsu", "savings", "toza"]
     ]
     """
-    Closed Enum. The type of the bank account (checking or savings).
+    Closed Enum. The type of the bank account. `futsu` and `toza` are Japan-specific types.
     """
     branch_number: NotRequired[str]
     """
@@ -62,4 +66,23 @@ class OutboundSetupIntentUpdateParamsPayoutMethodDataBankAccount(TypedDict):
     swift_code: NotRequired[str]
     """
     The swift code of the bank account, if present.
+    """
+
+
+class OutboundSetupIntentUpdateParamsPayoutMethodDataCard(TypedDict):
+    currency: NotRequired[str]
+    """
+    The currency of the card.
+    """
+    exp_month: NotRequired[str]
+    """
+    The expiration month of the card.
+    """
+    exp_year: NotRequired[str]
+    """
+    The expiration year of the card.
+    """
+    number: NotRequired[str]
+    """
+    The card number. This can only be passed when creating a new credential on an outbound setup intent in the requires_payout_method state.
     """

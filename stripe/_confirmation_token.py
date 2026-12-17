@@ -25,6 +25,8 @@ class ConfirmationToken(APIResource["ConfirmationToken"]):
     to your server for confirming a PaymentIntent or SetupIntent. If the confirmation
     is successful, values present on the ConfirmationToken are written onto the Intent.
 
+    If unused, the ConfirmationToken expires 12 hours after creation.
+
     To learn more about how to use ConfirmationToken, visit the related guides:
     - [Finalize payments on the server](https://docs.stripe.com/payments/finalize-payments-on-the-server)
     - [Build two-step confirmation](https://docs.stripe.com/payments/build-a-two-step-confirmation).
@@ -1521,6 +1523,9 @@ class ConfirmationToken(APIResource["ConfirmationToken"]):
         class WechatPay(StripeObject):
             pass
 
+        class Wero(StripeObject):
+            pass
+
         class Zip(StripeObject):
             pass
 
@@ -1650,6 +1655,7 @@ class ConfirmationToken(APIResource["ConfirmationToken"]):
                 "upi",
                 "us_bank_account",
                 "wechat_pay",
+                "wero",
                 "zip",
             ],
             str,
@@ -1660,6 +1666,7 @@ class ConfirmationToken(APIResource["ConfirmationToken"]):
         upi: Optional[Upi]
         us_bank_account: Optional[UsBankAccount]
         wechat_pay: Optional[WechatPay]
+        wero: Optional[Wero]
         zip: Optional[Zip]
         _inner_class_types = {
             "acss_debit": AcssDebit,
@@ -1720,6 +1727,7 @@ class ConfirmationToken(APIResource["ConfirmationToken"]):
             "upi": Upi,
             "us_bank_account": UsBankAccount,
             "wechat_pay": WechatPay,
+            "wero": Wero,
             "zip": Zip,
         }
 
@@ -1767,7 +1775,7 @@ class ConfirmationToken(APIResource["ConfirmationToken"]):
     """
     expires_at: Optional[int]
     """
-    Time at which this ConfirmationToken expires and can no longer be used to confirm a PaymentIntent or SetupIntent.
+    Time at which this ConfirmationToken expires and can no longer be used to confirm a PaymentIntent or SetupIntent. If unused, the ConfirmationToken expires 12 hours after creation.
     """
     id: str
     """
@@ -1775,7 +1783,7 @@ class ConfirmationToken(APIResource["ConfirmationToken"]):
     """
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     mandate_data: Optional[MandateData]
     """
@@ -1856,7 +1864,7 @@ class ConfirmationToken(APIResource["ConfirmationToken"]):
             cls, **params: Unpack["ConfirmationTokenCreateParams"]
         ) -> "ConfirmationToken":
             """
-            Creates a test mode Confirmation Token server side for your integration tests.
+            Creates a test Confirmation Token server side for your integration tests.
             """
             return cast(
                 "ConfirmationToken",
@@ -1872,7 +1880,7 @@ class ConfirmationToken(APIResource["ConfirmationToken"]):
             cls, **params: Unpack["ConfirmationTokenCreateParams"]
         ) -> "ConfirmationToken":
             """
-            Creates a test mode Confirmation Token server side for your integration tests.
+            Creates a test Confirmation Token server side for your integration tests.
             """
             return cast(
                 "ConfirmationToken",

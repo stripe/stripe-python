@@ -242,6 +242,7 @@ class PaymentIntentCreateParams(RequestOptions):
                     "upi",
                     "us_bank_account",
                     "wechat_pay",
+                    "wero",
                     "zip",
                 ],
                 str,
@@ -791,7 +792,7 @@ class PaymentIntentCreateParamsPaymentDetailsCarRentalDatumDriverDateOfBirth(
     """
     year: int
     """
-    Year of birth (must be greater than 1900).
+    Year of birth (1900 or later).
     """
 
 
@@ -1699,6 +1700,7 @@ class PaymentIntentCreateParamsPaymentMethodData(TypedDict):
             "upi",
             "us_bank_account",
             "wechat_pay",
+            "wero",
             "zip",
         ],
         str,
@@ -1721,6 +1723,10 @@ class PaymentIntentCreateParamsPaymentMethodData(TypedDict):
     ]
     """
     If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.
+    """
+    wero: NotRequired["PaymentIntentCreateParamsPaymentMethodDataWero"]
+    """
+    If this is a Wero PaymentMethod, this hash contains details about the Wero payment method.
     """
     zip: NotRequired["PaymentIntentCreateParamsPaymentMethodDataZip"]
     """
@@ -2183,9 +2189,17 @@ class PaymentIntentCreateParamsPaymentMethodDataUsBankAccount(TypedDict):
     """
     Routing number of the bank account.
     """
+    token: NotRequired[str]
+    """
+    The ID of a bank account [Token](https://docs.stripe.com/api/tokens/object) to use as a payment method.
+    """
 
 
 class PaymentIntentCreateParamsPaymentMethodDataWechatPay(TypedDict):
+    pass
+
+
+class PaymentIntentCreateParamsPaymentMethodDataWero(TypedDict):
     pass
 
 
@@ -2535,6 +2549,12 @@ class PaymentIntentCreateParamsPaymentMethodOptions(TypedDict):
     ]
     """
     If this is a `wechat_pay` PaymentMethod, this sub-hash contains details about the WeChat Pay payment method options.
+    """
+    wero: NotRequired[
+        "Literal['']|PaymentIntentCreateParamsPaymentMethodOptionsWero"
+    ]
+    """
+    If this is a `wero` PaymentMethod, this sub-hash contains details about the Wero payment method options.
     """
     zip: NotRequired[
         "Literal['']|PaymentIntentCreateParamsPaymentMethodOptionsZip"
@@ -4392,6 +4412,21 @@ class PaymentIntentCreateParamsPaymentMethodOptionsWechatPay(TypedDict):
     """
 
 
+class PaymentIntentCreateParamsPaymentMethodOptionsWero(TypedDict):
+    setup_future_usage: NotRequired["Literal['none']|str"]
+    """
+    Indicates that you intend to make future payments with this PaymentIntent's payment method.
+
+    If you provide a Customer with the PaymentIntent, you can use this parameter to [attach the payment method](https://docs.stripe.com/payments/save-during-payment) to the Customer after the PaymentIntent is confirmed and the customer completes any required actions. If you don't provide a Customer, you can still [attach](https://docs.stripe.com/api/payment_methods/attach) the payment method to a Customer after the transaction completes.
+
+    If the payment method is `card_present` and isn't a digital wallet, Stripe creates and attaches a [generated_card](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-card_present-generated_card) payment method representing the card to the Customer instead.
+
+    When processing card payments, Stripe uses `setup_future_usage` to help you comply with regional legislation and network rules, such as [SCA](https://docs.stripe.com/strong-customer-authentication).
+
+    If you've already set `setup_future_usage` and you're performing a request using a publishable key, you can only update the value from `on_session` to `off_session`.
+    """
+
+
 class PaymentIntentCreateParamsPaymentMethodOptionsZip(TypedDict):
     setup_future_usage: NotRequired[Literal["none"]]
     """
@@ -4408,6 +4443,10 @@ class PaymentIntentCreateParamsPaymentMethodOptionsZip(TypedDict):
 
 
 class PaymentIntentCreateParamsRadarOptions(TypedDict):
+    is_free_trial: NotRequired[bool]
+    """
+    Whether this transaction starts a free trial. Set to `true` for a free trial or `false` otherwise. If omitted, retains the previously set value. If never set, Stripe uses Billing or metadata to determine trial status.
+    """
     referrer: NotRequired["Literal['']|str"]
     """
     The referrer URL of the current checkout session. You can use this to supply session-level referrer data when a Radar Session isn't available or doesn't contain a referrer.
