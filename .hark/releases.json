@@ -5,6 +5,12 @@
   },
   "releases": [
     {
+      "version": "17.3.0b2",
+      "released_on": "2026-12-17",
+      "pinned_api_version": "2026-12-16.preview",
+      "minimum_runtime_version": "3.9"
+    },
+    {
       "version": "17.3.0b1",
       "released_on": "2026-12-17",
       "pinned_api_version": "2026-11-18.preview",
