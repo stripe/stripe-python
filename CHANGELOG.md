@@ -1901,8 +1901,12 @@ This release changes the pinned API version to `2026-04-08.preview`.
 ## <a id="15-1-0a2"></a>15.1.0a2 - 2026-04-01
 This release changes the pinned API version to `2026-04-01.preview`.
 
-* Please refer to the changelog for [v15.0.1](https://github.com/stripe/stripe-python/blob/v15.0.1/CHANGELOG.md#1501---2026-04-01) for additional changes. <!-- .hark/changes/2026-04-01_unknown_please-refer-changelog.change.md -->
-* See the changelog for [v15.0.1](https://github.com/stripe/stripe-python/blob/master/CHANGELOG.md#1501---2026-04-01) for additional changes <!-- .hark/changes/2026-04-01_unknown_see-changelog-v15.change.md -->
+* Please refer to the changelog for v15.0.1 for additional changes. <!-- .hark/changes/2026-04-01_unknown_please-refer-changelog.change.md -->
+
+  See [v15.0.1](https://github.com/stripe/stripe-python/blob/v15.0.1/CHANGELOG.md#1501---2026-04-01).
+* See the changelog for v15.0.1 for additional changes <!-- .hark/changes/2026-04-01_unknown_see-changelog-v15.change.md -->
+
+  See [v15.0.1](https://github.com/stripe/stripe-python/blob/master/CHANGELOG.md#1501---2026-04-01).
 * ⚠️ [#1778](https://github.com/stripe/stripe-python/pull/1778) Update generated code for private-preview <!-- .hark/changes/2026-04-01_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `shared_payment.IssuedToken` and `v2.data.reporting.QueryRun`
   * Add support for `create` and `retrieve` methods on resource `v2.data.reporting.QueryRun`
