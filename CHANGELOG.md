@@ -108,7 +108,9 @@ This release changes the pinned API version to `2026-10-28.endive`.
 * [#1944](https://github.com/stripe/stripe-python/pull/1944) Make Stripe errors serializable <!-- .hark/changes/2026-10-14_zacchua_make-stripe-errors-serializable.change.md -->
 
   Stripe exceptions can now be serialized and deserialized with Python `pickle` and Celery JSON result serialization without losing their type or attributes.
-* [#1955](https://github.com/stripe/stripe-python/pull/1955) Replace the bundled CA certificates with Stripe's updated trusted root certificates (see https://docs.stripe.com/tls-certificates for more info). The previous bundle contained several certificates not used by Stripe, including emSign ECC Root CA - G3, whose intermediate CAs were compromised. <!-- .hark/changes/2026-10-24_jar_ca-bundle-patch.change.md -->
+* [#1955](https://github.com/stripe/stripe-python/pull/1955) Replace the bundled CA certificates with Stripe's updated trusted root certificates. <!-- .hark/changes/2026-10-24_jar_ca-bundle-patch.change.md -->
+  - The previous bundle contained several certificates not used by Stripe, including emSign ECC Root CA - G3, whose intermediate CAs were compromised.
+  - See https://docs.stripe.com/tls-certificates for more info.
 * [#1957](https://github.com/stripe/stripe-python/pull/1957) Preserve event context on fetched related objects <!-- .hark/changes/2026-10-27_zacchua_preserve-event-context.change.md -->
 * [#1949](https://github.com/stripe/stripe-python/pull/1949) Update generated code <!-- .hark/changes/2026-10-29_stripe-openapi_7d39ffde.change.md -->
   * Add support for new resources `v2.core.vault.GbBankAccount`, `v2.core.vault.UsBankAccount`, `v2.money_management.Adjustment`, `v2.money_management.FinancialAccount`, `v2.money_management.FinancialAddressCreditSimulation`, `v2.money_management.FinancialAddress`, `v2.money_management.InboundTransfer`, `v2.money_management.OutboundPayment`, `v2.money_management.OutboundSetupIntent`, `v2.money_management.PayoutIntent`, `v2.money_management.PayoutMethod`, `v2.money_management.PayoutMethodsBankAccountSpec`, `v2.money_management.ReceivedCredit`, `v2.money_management.RecipientVerification`, `v2.money_management.TransactionEntry`, and `v2.money_management.Transaction`
@@ -663,7 +665,7 @@ Please review details for the breaking changes and alternatives in the [Stripe A
 
 ### ⚠️ Breaking changes  due to changes in the Stripe API
 * [#1756](https://github.com/stripe/stripe-python/pull/1756) Add runtime support for V2 int64 string-encoded fields <!-- .hark/changes/2026-03-18_mbroshi_add-runtime-support.change.md -->
-* ⚠️ Generated changes from [#1749](https://github.com/stripe/stripe-python/pull/1749), [#1771](https://github.com/stripe/stripe-python/pull/1771), [#1773](https://github.com/stripe/stripe-python/pull/1773), [#1775](https://github.com/stripe/stripe-python/pull/1775) <!-- .hark/changes/2026-03-25_unknown_generated-changes-1749.change.md -->
+* ⚠️ Generated changes from #1749, #1771, #1773, #1775 <!-- .hark/changes/2026-03-25_unknown_generated-changes-1749.change.md -->
   * Add support for `upi_payments` on `Account.Capability`, `AccountCreateParamsCapability`, and `AccountModifyParamsCapability`
   * Add support for `upi` on `Charge.PaymentMethodDetail`, `Checkout.Session.PaymentMethodOption`, `ConfirmationToken.PaymentMethodPreview`, `ConfirmationTokenCreateParamsPaymentMethodDatum`, `Mandate.PaymentMethodDetail`, `PaymentAttemptRecord.PaymentMethodDetail`, `PaymentIntent.PaymentMethodOption`, `PaymentIntentConfirmParamsPaymentMethodDatum`, `PaymentIntentConfirmParamsPaymentMethodOption`, `PaymentIntentCreateParamsPaymentMethodDatum`, `PaymentIntentCreateParamsPaymentMethodOption`, `PaymentIntentModifyParamsPaymentMethodDatum`, `PaymentIntentModifyParamsPaymentMethodOption`, `PaymentMethodConfigurationCreateParams`, `PaymentMethodConfigurationModifyParams`, `PaymentMethodConfiguration`, `PaymentMethodCreateParams`, `PaymentMethod`, `PaymentRecord.PaymentMethodDetail`, `SetupAttempt.PaymentMethodDetail`, `SetupIntent.PaymentMethodOption`, `SetupIntentConfirmParamsPaymentMethodDatum`, `SetupIntentConfirmParamsPaymentMethodOption`, `SetupIntentCreateParamsPaymentMethodDatum`, `SetupIntentCreateParamsPaymentMethodOption`, `SetupIntentModifyParamsPaymentMethodDatum`, `SetupIntentModifyParamsPaymentMethodOption`, and `checkout.SessionCreateParamsPaymentMethodOption`
   * Add support for new value `tempo` on enums `Charge.PaymentMethodDetail.Crypto.network`, `PaymentAttemptRecord.PaymentMethodDetail.Crypto.network`, and `PaymentRecord.PaymentMethodDetail.Crypto.network`
@@ -708,7 +710,7 @@ Please review details for the breaking changes and alternatives in the [Stripe A
 This release changes the pinned API version to `2026-02-25.clover`.
 
 * [#1731](https://github.com/stripe/stripe-python/pull/1731) Added instruction to update CA certificates in README. <!-- .hark/changes/2026-02-05_prathmesh_added-instruction-update.change.md -->
-* [#1737](https://github.com/stripe/stripe-python/pull/1737) Allow AIOHTTPClient to accept user-provided session or connector. Fixes [#1736](https://github.com/stripe/stripe-python/pull/1736) <!-- .hark/changes/2026-02-24_skukutla_allow-aiohttpclien-accept.change.md -->
+* [#1737](https://github.com/stripe/stripe-python/pull/1737) Allow AIOHTTPClient to accept user-provided session or connector. <!-- .hark/changes/2026-02-24_skukutla_allow-aiohttpclien-accept.change.md -->
 * [#1732](https://github.com/stripe/stripe-python/pull/1732) Update generated code <!-- .hark/changes/2026-02-23_stripe-openapi_update-generated-code.change.md -->
   * Add support for new resources `reserve.Hold`, `reserve.Plan`, and `reserve.Release`
   * Add support for `location` and `reader` on `Charge.PaymentMethodDetail.CardPresent`, `Charge.PaymentMethodDetail.InteracPresent`, `ConfirmationToken.PaymentMethodPreview.Card.GeneratedFrom.PaymentMethodDetail.CardPresent`, `PaymentAttemptRecord.PaymentMethodDetail.CardPresent`, `PaymentAttemptRecord.PaymentMethodDetail.InteracPresent`, `PaymentMethod.Card.GeneratedFrom.PaymentMethodDetail.CardPresent`, `PaymentRecord.PaymentMethodDetail.CardPresent`, and `PaymentRecord.PaymentMethodDetail.InteracPresent`
@@ -984,15 +986,20 @@ This release contains breaking changes (prefixed with ⚠️ below)
 
   - ⚠️ Removed the `io` import from `stripe._util`. If you had code relying on `stripe.util.io`, you'll need to import the `io` package directly yourself.
   - added `UrllibClient` to `stripe` to make creating your own HTTP client easier.
-* ⚠️ Deprecated the V1 service accessors living directly under StripeClient(e.g. customers, products) as they were copied under the new V1 service in our [last release](https://github.com/stripe/stripe-python/releases/tag/v12.5.0). Service accessors living directly under StripeClient(e.g. customers, products) will be removed from StripeClient in a future release. E.g. <!-- .hark/changes/2025-09-30_unknown_deprecated-v1-service.change.md -->
+* ⚠️ Deprecated V1 service accessors under StripeClient <!-- .hark/changes/2025-09-30_unknown_deprecated-v1-service.change.md -->
+
+  Service accessors living directly under StripeClient (e.g. `client.customers`, `client.products`) are deprecated in favor of accessing them through the `v1` namespace:
 
   ```diff
   client = StripeClient("sk_test...")
 
   # Accessing V1 Stripe services on a StripeClient should be through the V1 namespace
-  - client.customers.list()
-  + client.v1.customers.list()
+  - client.customers().list()
+  + client.v1().customers().list()
   ```
+
+  The top-level services will be removed from `StripeClient` in a future release.
+
   Refer to the [migration guide](https://github.com/stripe/stripe-python/wiki/v1-namespace-in-StripeClient) for help upgrading.
 * ⚠️ [#1606](https://github.com/stripe/stripe-python/pull/1606) drop support for Python 3.6 & clarify version policy <!-- .hark/changes/2025-09-30_xavdid_drop-support-python.change.md -->
   - Read our new [language version support policy](https://docs.stripe.com/sdks/versioning?lang=python#stripe-sdk-language-version-support-policy)
@@ -1002,7 +1009,7 @@ This release contains breaking changes (prefixed with ⚠️ below)
   * ⚠️ Resource and service request parameter types have been moved to the top-level and are shared, prepended with their related resource/service
     * For example, `_stripe._account.Account.CreateParams` and `_stripe._account_service.CreateParams` have moved to `_stripe.params._account_create_params.AccountCreateParams`
     * This change only affects users who explicitly refer to params types. No migration is necessary for users otherwise
-* ⚠️ [#1567](https://github.com/stripe/stripe-python/pull/1567) , [#1593](https://github.com/stripe/stripe-python/pull/1593), [#1607](https://github.com/stripe/stripe-python/pull/1607), [#1605](https://github.com/stripe/stripe-python/pull/1605) Update generated code based on incoming API changes in the `2025-09-30.clover` API version. <!-- .hark/changes/2025-09-23_stripe-openapi_1593-1607-1605.change.md -->
+* ⚠️ [#1567](https://github.com/stripe/stripe-python/pull/1567) Update generated code based on incoming API changes in the `2025-09-30.clover` API version. <!-- .hark/changes/2025-09-23_stripe-openapi_1593-1607-1605.change.md -->
   * ⚠️ Remove support for `balance_report` and `payout_reconciliation_report` on `AccountSession.Component` and `AccountSession.CreateParamsComponent`
   * ⚠️ Remove support for values `saturday` and `sunday` from enums `Account.CreateParamsSettingPayoutSchedule.weekly_payout_days`, `Account.ModifyParamsSettingPayoutSchedule.weekly_payout_days`, and `Account.Setting.Payout.Schedule.weekly_payout_days`
   * ⚠️ Remove support for `iterations` on `Invoice.CreatePreviewParamsScheduleDetailPhase`, `SubscriptionSchedule.CreateParamsPhase`, and `SubscriptionSchedule.ModifyParamsPhase`
@@ -1835,7 +1842,7 @@ This release changes the pinned API version to `2024-06-20`.
   * Remove support for inadvertently released identity verification features `email` and `phone` on parameter classes `stripe.identity.VerificationSession.CreateParamsOptions` and `stripe.identity.VerificationSession.ModifyParamsOptions`
 
 ## <a id="9-3-0"></a>9.3.0 - 2024-04-18
-* [#1306](https://github.com/stripe/stripe-python/pull/1306) Update `Quote.pdf()` to use the right base address i.e. files.stripe.com instead of api.stripe.com. Fixes [#1303](https://github.com/stripe/stripe-python/issues/1303) <!-- .hark/changes/2024-04-17_prathmesh_update-quote-pdf.change.md -->
+* [#1306](https://github.com/stripe/stripe-python/pull/1306) Update `Quote.pdf()` to use the right base address i.e. files.stripe.com instead of api.stripe.com. <!-- .hark/changes/2024-04-17_prathmesh_update-quote-pdf.change.md -->
 * [#1305](https://github.com/stripe/stripe-python/pull/1305) Update generated code <!-- .hark/changes/2024-04-18_stripe-openapi_update-generated-code.change.md -->
   * Add support for `allow_redisplay` on parameter classes `stripe.ConfirmationToken.CreateParamsPaymentMethodData`, `stripe.Customer.ListPaymentMethodsParams`, `stripe.PaymentIntent.ConfirmParamsPaymentMethodData`, `stripe.PaymentIntent.CreateParamsPaymentMethodData`, `stripe.PaymentIntent.ModifyParamsPaymentMethodData`, `stripe.PaymentMethod.CreateParams`, `stripe.PaymentMethod.ModifyParams`, `stripe.SetupIntent.ConfirmParamsPaymentMethodData`, `stripe.SetupIntent.CreateParamsPaymentMethodData`, and `stripe.SetupIntent.ModifyParamsPaymentMethodData`
   * Add support for `schedule_details` on parameter classes `stripe.Invoice.UpcomingLinesParams` and `stripe.Invoice.UpcomingParams`
@@ -2331,9 +2338,11 @@ This release changes the pinned API version to `2024-04-10`.
 ## <a id="7-0-0"></a>7.0.0 - 2023-10-16
 This release changes the pinned API version to `2023-10-16`.
 
-* Please read the [API Changelog](https://docs.stripe.com/changelog/2023-10-16) and carefully review the API changes before upgrading `stripe-python`. <!-- .hark/changes/2023-10-16_unknown_please-read-api.change.md -->
 * [#1085](https://github.com/stripe/stripe-python/pull/1085) Update generated code <!-- .hark/changes/2023-10-16_stripe-openapi_update-generated-code.change.md -->
   - Updated pinned API version
+* Please read the API Changelog and carefully review the API changes before upgrading `stripe-python`. <!-- .hark/changes/2023-10-16_unknown_please-read-api.change.md -->
+
+  See [API Changelog](https://docs.stripe.com/changelog/2023-10-16).
 
 ## <a id="6-7-0"></a>6.7.0 - 2023-10-05
 * [#1065](https://github.com/stripe/stripe-python/pull/1065) Update generated code <!-- .hark/changes/2023-10-05_stripe-openapi_update-generated-code.change.md -->
@@ -2413,7 +2422,7 @@ This release changes the pinned API version to `2023-08-16`.
   Going forward, each major release of this library will be *pinned* by default to the latest Stripe API Version at the time of release.
 
   That is, instead of upgrading stripe-python and separately upgrading your Stripe API Version through the Stripe Dashboard, whenever you upgrade major versions of stripe-python, you should also upgrade your integration to be compatible with the latest Stripe API version.
-* [#1001](https://github.com/stripe/stripe-python/pull/1001) [#1008](https://github.com/stripe/stripe-python/pull/1008) Remove support for Python 2. <!-- .hark/changes/2023-08-16_richardm_1008-remove-support.change.md -->
+* [#1001](https://github.com/stripe/stripe-python/pull/1001) Remove support for Python 2. <!-- .hark/changes/2023-08-16_richardm_1008-remove-support.change.md -->
   * The last version of stripe-python that supports Python 2 is 5.5.0. [The Python Software Foundation (PSF)](https://www.python.org/psf-landing/) community [announced the end of support of Python 2](https://www.python.org/doc/sunset-python-2/) on 01 January 2020. To continue to get new features and security updates, please make sure to update your Python runtime to Python 3.6+.
 * ⚠️ [#1015](https://github.com/stripe/stripe-python/pull/1015) Assert types of pagination responses <!-- .hark/changes/2023-08-16_richardm_assert-types-pagination.change.md -->
   * Pagination will raise an exception if the API response is not of the correct type. This should never happen in production use but may break tests that use mock data.
@@ -2518,14 +2527,16 @@ Breaking changes that arose during code generation of the library that we postpo
 * ⚠️ To be consistent with other resource methods, the `Customer.delete_discount` no longer resets the `discount` property to `None` and returns the deleted discount instead. If you were relying on this behavior, reset the discount property manually: <!-- .hark/changes/2022-08-02_unknown_consistent-other-resource2.change.md -->
 * ⚠️ To be consistent with other resource methods, the `Subscription.delete_discount` returns an instance of deleted discount and doesn't mutate the instance of `Subscription`. <!-- .hark/changes/2022-08-02_unknown_consistent-other-resource3.change.md -->
 * ⚠️ The `LineItem` resource now inherits from `StripeObject` as it has no methods of it's own. <!-- .hark/changes/2022-08-02_unknown_lineitem-resource-now.change.md -->
-* Request sending logic unified across standard and custom methods (https://github.com/stripe/stripe-python/pull/832) <!-- .hark/changes/2022-08-02_unknown_request-sending-logic.change.md -->
+* [#832](https://github.com/stripe/stripe-python/pull/832) Request sending logic unified across standard and custom methods <!-- .hark/changes/2022-08-02_unknown_request-sending-logic.change.md -->
 * Update the CA certificate bundle. <!-- .hark/changes/2022-08-02_unknown_update-ca-certificate.change.md -->
 
 ### ⚠️ Removed
 * ⚠️ Removed deprecated `AlipayAccount`, `BitcoinReceiver`, `BitcoinTransaction`, `IssuerFraudRecord`, `Recipient`, `RecipientTransfer`, and  `ThreeDSecure` classes. <!-- .hark/changes/2022-08-02_unknown_removed-deprecated-alipayaccoun.change.md -->
 * ⚠️ Removed deprecated `Card.details` method and `CardDetails` resource. The REST API endpoint is not longer supported. <!-- .hark/changes/2022-08-02_unknown_removed-deprecated-card.change.md -->
-* ⚠️ Removed deprecated `Charge.update_dispute` and `Charge.close_dispute` methods that were using legacy REST API endpoint. Prefer [Dispute.modify](https://stripe.com/docs/api/disputes/update?lang=python) and [Dispute.close](https://stripe.com/docs/api/disputes/close?lang=python) <!-- .hark/changes/2022-08-02_unknown_removed-deprecated-charge.change.md -->
-* ⚠️ Removed the deprecated `Charge.refund` method. Prefer [Refund.create](https://stripe.com/docs/api/refunds/create) <!-- .hark/changes/2022-08-02_unknown_removed-deprecated-charge2.change.md -->
+* ⚠️ Removed deprecated `Charge.update_dispute` and `Charge.close_dispute` methods that were using legacy REST API endpoint. <!-- .hark/changes/2022-08-02_unknown_removed-deprecated-charge.change.md -->
+  - Prefer [Dispute.modify](https://stripe.com/docs/api/disputes/update?lang=python) and [Dispute.close](https://stripe.com/docs/api/disputes/close?lang=python)
+* ⚠️ Removed the deprecated `Charge.refund` method. <!-- .hark/changes/2022-08-02_unknown_removed-deprecated-charge2.change.md -->
+  - Prefer [Refund.create](https://stripe.com/docs/api/refunds/create)
 * ⚠️ Removed the deprecated `Source.source_transactions` method. Prefer `SubscriptionItem.list_source_transactions` <!-- .hark/changes/2022-08-02_unknown_removed-deprecated-source.change.md -->
 * ⚠️ Removed the deprecated `SubscriptionItem.usage_record_summaries` method. Prefer `SubscriptionItem.list_usage_record_summaries` <!-- .hark/changes/2022-08-02_unknown_removed-deprecated-subscription.change.md -->
 
@@ -2558,7 +2569,9 @@ Breaking changes that arose during code generation of the library that we postpo
   * Add support for `list_owners` and `list` methods on resource `FinancialConnections.Account`
 
 ## <a id="3-0-0"></a>3.0.0 - 2022-05-09
-* ⚠️ [#809](https://github.com/stripe/stripe-python/pull/809) Release of major version v3.0.0. The [migration guide](https://github.com/stripe/stripe-python/wiki/Migration-Guide-for-v3) contains more information. <!-- .hark/changes/2022-05-09_richardm_release-major-version.change.md -->
+* ⚠️ [#809](https://github.com/stripe/stripe-python/pull/809) Release of major version v3.0.0. <!-- .hark/changes/2022-05-09_richardm_release-major-version.change.md -->
+
+  The [migration guide](https://github.com/stripe/stripe-python/wiki/Migration-Guide-for-v3) contains more information.
 
   (⚠️ = breaking changes):
   * ⚠️ Replace the legacy `Order` API with the new `Order` API.
@@ -2581,8 +2594,8 @@ Breaking changes that arose during code generation of the library that we postpo
   * Add support for `expire` test helper method on resource `Refund`
 
 ## <a id="2-73-0"></a>2.73.0 - 2022-04-18
-* [#792](https://github.com/stripe/stripe-python/pull/792) [#794](https://github.com/stripe/stripe-python/pull/794) [#795](https://github.com/stripe/stripe-python/pull/795) API Updates <!-- .hark/changes/2022-04-15_richardm_794-795-api.change.md -->
-  * Add support for new resources `FundingInstructions` and `Terminal.Configuration`
+* [#792](https://github.com/stripe/stripe-python/pull/792) API Updates <!-- .hark/changes/2022-04-15_richardm_794-795-api.change.md -->
+  - Add support for new resources `FundingInstructions` and `Terminal.Configuration`
 
 ## <a id="2-72-0"></a>2.72.0 - 2022-04-13
 * [#791](https://github.com/stripe/stripe-python/pull/791) API Updates <!-- .hark/changes/2022-04-13_richardm_api-updates.change.md -->
@@ -2645,7 +2658,7 @@ Breaking changes that arose during code generation of the library that we postpo
   * Add support for `list_computed_upfront_line_items` method on resource `Quote`
 
 ## <a id="2-59-0"></a>2.59.0 - 2021-07-09
-* [#727](https://github.com/stripe/stripe-python/pull/727) [#725](https://github.com/stripe/stripe-python/pull/725) Add support for new `Quote` API. <!-- .hark/changes/2021-07-09_richardm_725-add-support.change.md -->
+* [#727](https://github.com/stripe/stripe-python/pull/727) Add support for new `Quote` API. <!-- .hark/changes/2021-07-09_richardm_725-add-support.change.md -->
 
 ## <a id="2-58-0"></a>2.58.0 - 2021-06-04
 * [#722](https://github.com/stripe/stripe-python/pull/722) API Updates <!-- .hark/changes/2021-06-04_richardm_api-updates.change.md -->
@@ -2875,7 +2888,9 @@ Version 2.29.2 was non-functional due to a bugged `version.py` file. This releas
 * [#483](https://github.com/stripe/stripe-python/pull/483) Add new API endpoints for the `Invoice` resource. <!-- .hark/changes/2018-11-09_remi_add-new-api.change.md -->
 
 ## <a id="2-11-1"></a>2.11.1 - 2018-11-08
-* [#491](https://github.com/stripe/stripe-python/pull/491) Bump minimum requests version to 2.20.0 (for [CVE-2018-18074](https://nvd.nist.gov/vuln/detail/CVE-2018-18074)) <!-- .hark/changes/2018-11-06_ob_bump-minimum-requests.change.md -->
+* [#491](https://github.com/stripe/stripe-python/pull/491) Bump minimum requests version to 2.20.0 (for CVE-2018-18074) <!-- .hark/changes/2018-11-06_ob_bump-minimum-requests.change.md -->
+
+  See [CVE-2018-18074](https://nvd.nist.gov/vuln/detail/CVE-2018-18074).
 
 ## <a id="2-11-0"></a>2.11.0 - 2018-10-30
 * [#482](https://github.com/stripe/stripe-python/pull/482) Add support for the `Person` resource <!-- .hark/changes/2018-10-30_remi_add-support-person.change.md -->
