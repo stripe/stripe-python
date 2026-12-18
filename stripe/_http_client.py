@@ -281,7 +281,12 @@ class HTTPClient(object):
                     (
                         "Initiating retry %i for request %s %s after "
                         "sleeping %.2f seconds."
-                        % (num_retries, method, url, sleep_time)
+                        % (
+                            num_retries,
+                            method,
+                            _util.url_without_query(url),
+                            sleep_time,
+                        )
                     )
                 )
                 time.sleep(sleep_time)
@@ -442,7 +447,12 @@ class HTTPClient(object):
                     (
                         "Initiating retry %i for request %s %s after "
                         "sleeping %.2f seconds."
-                        % (num_retries, method, url, sleep_time)
+                        % (
+                            num_retries,
+                            method,
+                            _util.url_without_query(url),
+                            sleep_time,
+                        )
                     )
                 )
                 await self.sleep_async(sleep_time)
