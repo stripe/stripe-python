@@ -118,7 +118,12 @@ def test_can_import_errors() -> None:
     from stripe import PermissionError  # pyright: ignore[reportUnusedImport]
     from stripe import RateLimitError  # pyright: ignore[reportUnusedImport]
     from stripe import SignatureVerificationError  # pyright: ignore[reportUnusedImport]
+    from stripe import StripeWorkloadIdentityError  # pyright: ignore[reportUnusedImport]
     # fmt: on
+
+
+def test_can_import_workload_identity() -> None:
+    from stripe import WorkloadIdentityProvider  # pyright: ignore[reportUnusedImport]
 
 
 def test_can_import_namespaced_resource() -> None:

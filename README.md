@@ -332,6 +332,30 @@ stripe.add_beta_version("feature_beta", "v3")
 
 Stripe has features in the [private preview phase](https://docs.stripe.com/release-phases) that can be accessed via versions of this package that have the `aX` suffix like `12.2.0a2`. You can install the private preview SDKs by following the same instructions as for the [public preview SDKs](https://github.com/stripe/stripe-python?tab=readme-ov-file#public-preview-sdks) above and replacing the suffix `b` with `a` in package versions. Note that access to specific private preview API features may require separate approval.
 
+### Workload identity (private preview)
+
+> **Private preview.** Workload identity and the Stripe API it depends on may change.
+
+Instead of holding a long-lived secret key, a process running in a supported cloud can prove where it is running, and Stripe exchanges that proof for a short-lived restricted key. Create the client with `StripeClient.for_workload_identity`, passing your workload identity client ID and a provider that supplies the identity assertion. Azure is supported through the separately distributed [`stripe-workload-identity-azure`](packages/workload-identity-azure) package, so the core `stripe` package never depends on a cloud SDK.
+
+```python
+from stripe import StripeClient
+from stripe_workload_identity_azure import azure_workload_identity
+
+client = StripeClient.for_workload_identity(
+    "oacli_live_...",
+    azure_workload_identity(),
+)
+
+customers = client.v1.customers.list()
+```
+
+Once created, the client behaves like any other `StripeClient`, and accepts the same keyword arguments (except `api_key`). The key is obtained lazily on the first request, kept only in memory, refreshed shortly before it expires, and refreshed and replayed once if Stripe rejects it with a `401`. A per-request `api_key` option bypasses workload identity for that request.
+
+Failures to obtain an assertion or to exchange it raise `StripeWorkloadIdentityError`. To use another assertion source, implement the `stripe.WorkloadIdentityProvider` protocol. Async requests are not yet supported with workload identity.
+
+For local development, tests, and CI that don't run in a supported cloud, use a normal test API key with `StripeClient("sk_test_...")` instead.
+
 ### Custom requests
 
 > This feature is only available from version 11 of this SDK.
