@@ -470,7 +470,9 @@ This release changes the pinned API version to `2026-04-22.preview`.
   * Add support for error codes `action_blocked` and `approval_required` on `QuotePreviewInvoice.LastFinalizationError`
 
 ## <a id="15-1-0b2"></a>15.1.0b2 - 2026-04-01
-* Please refer to the changelog for [v15.0.1](https://github.com/stripe/stripe-python/blob/v15.0.1/CHANGELOG.md#1501---2026-04-01) <!-- .hark/changes/2026-04-01_unknown_please-refer-changelog.change.md -->
+* Please refer to the changelog for v15.0.1 <!-- .hark/changes/2026-04-01_unknown_please-refer-changelog.change.md -->
+
+  See [v15.0.1](https://github.com/stripe/stripe-python/blob/v15.0.1/CHANGELOG.md#1501---2026-04-01).
 
 ## <a id="15-1-0b1"></a>15.1.0b1 - 2026-03-25
 This release changes the pinned API version to `2026-03-25.preview`.
@@ -1010,7 +1012,7 @@ This release changes the pinned API version to `2025-03-31.preview`.
 
 See [SaaS platform payments with subscription billing using Accounts v2](https://docs.stripe.com/connect/accounts-v2/saas-platform-payments-billing)
 
-* [#1455](https://github.com/stripe/stripe-python/pull/1455) , [#1477](https://github.com/stripe/stripe-python/pull/1477), [#1482](https://github.com/stripe/stripe-python/pull/1482) Update generated code for beta <!-- .hark/changes/2025-03-27_stripe-openapi_1477-1482-update.change.md -->
+* [#1455](https://github.com/stripe/stripe-python/pull/1455) Update generated code for beta <!-- .hark/changes/2025-03-27_stripe-openapi_1477-1482-update.change.md -->
 
 ### Breaking changes:
 * ⚠️ Change `CheckoutSession.Permission.update` to be optional <!-- .hark/changes/2025-04-02_unknown_change-checkoutsess-permission.change.md -->
@@ -1637,7 +1639,10 @@ This release changes the pinned API version to `2024-04-10`.
 * [#1262](https://github.com/stripe/stripe-python/pull/1262) Beta: fix ssl for AIOHTTP client <!-- .hark/changes/2024-02-28_richardm_beta-fix-ssl.change.md -->
 
 ## <a id="8-5-0b2"></a>8.5.0b2 - 2024-02-27
-* **Python async** - In this beta release, async support is now "feature complete". If you notice missing async support for something, it's probably a bug! Usage instructions for the async interface are available in the [README.md](https://github.com/stripe/stripe-python/blob/beta/README.md#async). <!-- .hark/changes/2024-02-27_unknown_python-async-beta.change.md -->
+* **Python async** - In this beta release, async support is now "feature complete". <!-- .hark/changes/2024-02-27_unknown_python-async-beta.change.md -->
+
+  If you notice missing async support for something, it's probably a bug! Usage instructions for the async interface are available in the [README.md](https://github.com/stripe/stripe-python/blob/beta/README.md#async).
+
   * [#1253](https://github.com/stripe/stripe-python/pull/1253) Beta: Support 'allow_sync_methods=False' in HTTPXClient
   * [#1254](https://github.com/stripe/stripe-python/pull/1254) Beta: add AIOHTTP http client
   * [#1247](https://github.com/stripe/stripe-python/pull/1247) Make `ListObject.auto_paging_iter()` implement `AsyncIterator`
@@ -1786,7 +1791,7 @@ This release changes the pinned API version to `2023-10-16`.
 This release changes the pinned API version to `2023-08-16`.
 
 * [#1020](https://github.com/stripe/stripe-python/pull/1020) Adds type_annotations, and dependency on `typing_extensions`. <!-- .hark/changes/2023-08-23_richardm_adds-typeannotati-dependency.change.md -->
-* [#1006](https://github.com/stripe/stripe-python/pull/1006) [#1017](https://github.com/stripe/stripe-python/pull/1017) Update generated code for beta <!-- .hark/changes/2023-08-24_stripe-openapi_1017-update-generated.change.md -->
+* [#1006](https://github.com/stripe/stripe-python/pull/1006) Update generated code for beta <!-- .hark/changes/2023-08-24_stripe-openapi_1017-update-generated.change.md -->
 
 ## <a id="6-1-0b1"></a>6.1.0b1 - 2023-08-23
 * Updated stable APIs to the latest version
