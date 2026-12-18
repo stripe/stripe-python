@@ -62,6 +62,7 @@ from stripe._http_client import (
     new_http_client_async_fallback,
 )
 
+from stripe._workload_identity import WorkloadIdentityCredentials
 from stripe._base_address import BaseAddress
 from stripe._api_mode import ApiMode
 from stripe._stripe_object import (
@@ -128,11 +129,15 @@ class _APIRequestor(object):
         self,
         options: Optional[RequestorOptions] = None,
         client: Optional[HTTPClient] = None,
+        _workload_identity: Optional[WorkloadIdentityCredentials] = None,
     ):
         if options is None:
             options = RequestorOptions()
         self._options = options
         self._client = client
+        # Deliberately not part of `RequestorOptions`, which is serialized,
+        # merged and carries `api_key`.
+        self._workload_identity = _workload_identity
 
     # In the case of client=None, we should use the current value of stripe.default_http_client
     # or lazily initialize it. Since stripe.default_http_client can change throughout the lifetime of
@@ -187,6 +192,7 @@ class _APIRequestor(object):
         return _APIRequestor(
             options=self._persistent_options_with_overrides(options),
             client=self._client,
+            _workload_identity=self._workload_identity,
         )
 
     def _persistent_options_with_overrides(
@@ -214,7 +220,9 @@ class _APIRequestor(object):
         new_options["stripe_context"] = stripe_context
         new_options["stripe_account"] = None
         return _APIRequestor(
-            options=RequestorOptions(**new_options), client=self._client
+            options=RequestorOptions(**new_options),
+            client=self._client,
+            _workload_identity=self._workload_identity,
         )
 
     @property
@@ -402,6 +410,7 @@ class _APIRequestor(object):
         base_address: BaseAddress,
         usage: Optional[List[str]] = None,
     ) -> StripeStreamResponseAsync:
+        self._raise_if_workload_identity_async(options)
         api_mode = get_api_mode(url)
         stream, rcode, rheaders = await self.request_raw_async(
             method.lower(),
@@ -887,7 +896,88 @@ class _APIRequestor(object):
             request_options.get("stripe_version"),
         )
 
+    def _active_workload_identity(
+        self, options: Optional[RequestOptions]
+    ) -> Optional[WorkloadIdentityCredentials]:
+        """
+        Returns the credentials to authenticate this request with, or None if
+        it carries a real API key (which includes a per-request `api_key`
+        override).
+        """
+        if self._workload_identity is None:
+            return None
+        if self._options.api_key or (options and options.get("api_key")):
+            return None
+        return self._workload_identity
+
+    def _raise_if_workload_identity_async(
+        self, options: Optional[RequestOptions]
+    ) -> None:
+        if self._active_workload_identity(options) is not None:
+            raise error.StripeWorkloadIdentityError(
+                "Async requests are not yet supported with workload identity"
+            )
+
     def request_raw(
+        self,
+        method: str,
+        url: str,
+        params: Optional[Mapping[str, Any]] = None,
+        options: Optional[RequestOptions] = None,
+        is_streaming: bool = False,
+        *,
+        base_address: BaseAddress,
+        api_mode: ApiMode,
+        usage: Optional[List[str]] = None,
+    ) -> Tuple[object, int, Mapping[str, str]]:
+        credentials = self._active_workload_identity(options)
+        if credentials is None:
+            return self._request_raw_once(
+                method,
+                url,
+                params,
+                options,
+                is_streaming,
+                base_address=base_address,
+                api_mode=api_mode,
+                usage=usage,
+            )
+
+        # Network retries happen inside the HTTP client, so the replay has to
+        # wrap the whole call to stay bounded to one per API operation. Fix the
+        # idempotency key up front so the replay reuses it.
+        attempt_options = dict(options or {})
+        if not attempt_options.get("idempotency_key") and (
+            method.lower() == "post"
+            or (api_mode == "V2" and method.lower() == "delete")
+        ):
+            attempt_options["idempotency_key"] = _generate_idempotency_key()
+
+        def attempt(token: str) -> Tuple[object, int, Mapping[str, str]]:
+            attempt_options["api_key"] = token
+            return self._request_raw_once(
+                method,
+                url,
+                params,
+                cast(RequestOptions, attempt_options),
+                is_streaming,
+                base_address=base_address,
+                api_mode=api_mode,
+                usage=usage,
+            )
+
+        token = credentials.get_token()
+        rcontent, rcode, rheaders = attempt(token)
+        if rcode != 401:
+            return rcontent, rcode, rheaders
+
+        if is_streaming:
+            close = getattr(rcontent, "close", None)
+            if callable(close):
+                close()
+        return attempt(credentials.refresh_token(token))
+
+    def _request_raw_once(
         self,
         method: str,
         url: str,
@@ -977,6 +1067,7 @@ class _APIRequestor(object):
         """
         Mechanism for issuing an API call
         """
+        self._raise_if_workload_identity_async(options)
 
         usage = usage or []
         usage = usage + ["async"]

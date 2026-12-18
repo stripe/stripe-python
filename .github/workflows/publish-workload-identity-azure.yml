@@ -1,0 +1,118 @@
+name: Publish stripe-workload-identity-azure
+
+# Split out from the core SDK's CI workflow (ci.yml) while this package is in
+# private preview: it has its own release cadence, tag, and failure modes, and
+# keeping it separate makes both workflows easier to read and to troubleshoot.
+
+on:
+  workflow_dispatch: {}
+  push:
+    tags:
+      # Released independently of the core SDK, on its own tag:
+      # `wif-azure-v<version>` (e.g. `wif-azure-v0.1.0a1`).
+      - wif-azure-v[0-9]+.[0-9]+.[0-9]+*
+
+permissions: {}
+
+env:
+  PACKAGE_DIR: workload-identity-azure
+  TAG_PREFIX: wif-azure-v
+
+jobs:
+  build:
+    name: Test and build stripe-workload-identity-azure
+    if: >-
+      (github.event_name == 'workflow_dispatch' || github.event_name == 'push') &&
+      startsWith(github.ref, 'refs/tags/wif-azure-v')
+    runs-on: "ubuntu-24.04"
+    permissions:
+      contents: read
+    outputs:
+      should_publish: ${{ steps.check.outputs.should_publish }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4.0.0
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.13"
+
+      - name: Check the tag against the package version
+        id: check
+        env:
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          read -r NAME VERSION < <(python - "packages/$PACKAGE_DIR/pyproject.toml" <<'EOF'
+          import sys, tomllib
+          with open(sys.argv[1], "rb") as f:
+              project = tomllib.load(f)["project"]
+          print(project["name"], project["version"])
+          EOF
+          )
+
+          # The tag states the intent; refuse to publish a version nobody asked for.
+          TAG_VERSION="${TAG_NAME#"$TAG_PREFIX"}"
+          if [ "$TAG_VERSION" != "$VERSION" ]; then
+            echo "Tag $TAG_NAME implies $NAME==$TAG_VERSION, but pyproject.toml says $VERSION. Refusing to publish." >&2
+            exit 1
+          fi
+
+          # Makes the job idempotent, so a partial failure is safe to re-run.
+          STATUS=$(curl --silent --output /dev/null --write-out '%{http_code}' "https://pypi.org/pypi/$NAME/$VERSION/json")
+          case "$STATUS" in
+            200)
+              echo "$NAME==$VERSION is already published; nothing to do."
+              echo "should_publish=false" >> "$GITHUB_OUTPUT"
+              ;;
+            404)
+              echo "Will publish $NAME==$VERSION."
+              echo "should_publish=true" >> "$GITHUB_OUTPUT"
+              ;;
+            *)
+              echo "Unexpected HTTP $STATUS from PyPI while checking whether $NAME==$VERSION exists." >&2
+              exit 1
+              ;;
+          esac
+
+      # installs, then tests, before anything is built or uploaded
+      - name: Test
+        if: steps.check.outputs.should_publish == 'true'
+        run: just packages-test "$PACKAGE_DIR"
+
+      - name: Build and check the distribution
+        if: steps.check.outputs.should_publish == 'true'
+        run: |
+          set -euo pipefail
+          python -I -m pip install -r deps/build-requirements.txt --disable-pip-version-check
+          python -m build --outdir dist "packages/$PACKAGE_DIR"
+          python -m twine check dist/*
+
+      - name: Upload the distribution
+        if: steps.check.outputs.should_publish == 'true'
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    name: Publish stripe-workload-identity-azure
+    needs: build
+    if: needs.build.outputs.should_publish == 'true'
+    environment: workload-identity-azure-release
+    runs-on: "ubuntu-24.04"
+    permissions:
+      contents: read
+      id-token: write # Required for PyPI trusted publishing (OIDC); no token is stored
+    steps:
+      - name: Download the distribution
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: dist
+          path: dist
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          packages-dir: dist/
