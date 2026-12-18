@@ -22,7 +22,7 @@ from typing_extensions import (
     NoReturn,
     Unpack,
 )
-from urllib.parse import urlsplit, urlunsplit, parse_qs
+from urllib.parse import urlsplit, urlunsplit, parse_qs, unquote_plus
 
 # breaking circular dependency
 import stripe  # noqa: IMP101
@@ -34,6 +34,7 @@ from stripe._util import (
     _convert_to_stripe_object,
     get_api_mode,
     get_header,
+    url_without_query,
 )
 from stripe._request_metrics import API_ERROR, INVALID_RESPONSE
 from stripe._version import VERSION
@@ -119,6 +120,50 @@ def _json_default(value: Any) -> Any:
     if isinstance(value, StripeObject):
         return value.to_dict(for_json=True)
     return _make_suitable_for_json(value)
+
+
+_REDACTED = "[redacted]"
+# An authorization code or refresh token can be exchanged for an access token,
+# and an access token works like a secret API key for the connected account.
+_OAUTH_TOKEN_REQUEST_SECRETS = frozenset(["code", "refresh_token"])
+_OAUTH_TOKEN_RESPONSE_SECRETS = frozenset(["access_token", "refresh_token"])
+
+
+def _is_oauth_token_request(url: str, base_address: BaseAddress) -> bool:
+    return base_address == "connect" and urlsplit(url).path == "/oauth/token"
+
+
+def _redact_oauth_token_params(encoded_params: str) -> str:
+    """
+    Redacts OAuth credentials in form-encoded params for logging, leaving the
+    other params as they were encoded.
+    """
+    pairs = []
+    for pair in encoded_params.split("&"):
+        key = pair.split("=", 1)[0]
+        if unquote_plus(key) in _OAUTH_TOKEN_REQUEST_SECRETS:
+            pair = f"{key}={_REDACTED}"
+        pairs.append(pair)
+    return "&".join(pairs)
+
+
+def _redact_oauth_token_response(body: Any) -> Any:
+    """
+    Redacts OAuth credentials in a JSON response body for logging. Returns
+    the body as it was if it isn't a JSON object, such as an error page.
+    """
+    try:
+        data = json.loads(body)
+    except (TypeError, ValueError):
+        return body
+    if not isinstance(data, dict):
+        return body
+    return json.dumps(
+        {
+            key: _REDACTED if key in _OAUTH_TOKEN_RESPONSE_SECRETS else value
+            for key, value in data.items()
+        }
+    )
 
 
 class _APIRequestor(object):
@@ -918,9 +963,15 @@ class _APIRequestor(object):
             usage=usage,
         )
 
-        log_info("Request to Stripe api", method=method, url=abs_url)
+        is_oauth_token = _is_oauth_token_request(url, base_address)
+        log_url = url_without_query(abs_url)
+        log_info("Request to Stripe api", method=method, url=log_url)
         log_debug(
-            "Post details", post_data=encoded_params, api_version=api_version
+            "Post details",
+            post_data=_redact_oauth_token_params(encoded_params)
+            if is_oauth_token
+            else encoded_params,
+            api_version=api_version,
         )
 
         if is_streaming:
@@ -950,8 +1001,13 @@ class _APIRequestor(object):
                 _usage=usage,
             )
 
-        log_info("Stripe API response", path=abs_url, response_code=rcode)
-        log_debug("API response body", body=rcontent)
+        log_info("Stripe API response", path=log_url, response_code=rcode)
+        log_debug(
+            "API response body",
+            body=_redact_oauth_token_response(rcontent)
+            if is_oauth_token
+            else rcontent,
+        )
 
         request_id = get_header(rheaders, "Request-Id")
         if request_id is not None:
@@ -1000,10 +1056,14 @@ class _APIRequestor(object):
             usage=usage,
         )
 
-        log_info("Request to Stripe api", method=method, url=abs_url)
+        is_oauth_token = _is_oauth_token_request(url, base_address)
+        log_url = url_without_query(abs_url)
+        log_info("Request to Stripe api", method=method, url=log_url)
         log_debug(
             "Post details",
-            post_data=encoded_params,
+            post_data=_redact_oauth_token_params(encoded_params)
+            if is_oauth_token
+            else encoded_params,
             api_version=api_version,
         )
 
@@ -1034,8 +1094,13 @@ class _APIRequestor(object):
                 _usage=usage,
             )
 
-        log_info("Stripe API response", path=abs_url, response_code=rcode)
-        log_debug("API response body", body=rcontent)
+        log_info("Stripe API response", path=log_url, response_code=rcode)
+        log_debug(
+            "API response body",
+            body=_redact_oauth_token_response(rcontent)
+            if is_oauth_token
+            else rcontent,
+        )
 
         request_id = get_header(rheaders, "Request-Id")
         if request_id is not None:
