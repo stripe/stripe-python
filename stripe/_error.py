@@ -214,6 +214,15 @@ class RateLimitError(StripeError):
     pass
 
 
+class StripeWorkloadIdentityError(StripeError):
+    """
+    Raised when a workload identity credential could not be established: the
+    client was configured incorrectly, the cloud provider would not issue an
+    identity assertion, or Stripe would not exchange an assertion for a
+    restricted key.
+    """
+
+
 # classDefinitions: The beginning of the section generated from our OpenAPI spec
 class AlreadyCanceledError(StripeError):
     pass

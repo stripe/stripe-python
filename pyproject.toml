@@ -68,6 +68,7 @@ include = [
   "tests/test_http_client.py",
   "tests/test_v2_event.py",
   "tests/test_metadata.py",
+  "tests/test_workload_identity_types.py",
 ]
 exclude = ["build", "**/__pycache__"]
 reportMissingTypeArgument = true

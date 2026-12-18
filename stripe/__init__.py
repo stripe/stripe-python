@@ -1185,3 +1185,20 @@ if not TYPE_CHECKING:
             raise AttributeError()
 
 # The end of the section generated from our OpenAPI spec
+
+# Workload identity exports. These sit outside the generated section above and
+# use the same lazy-import mechanism.
+if TYPE_CHECKING:
+    from stripe._error import (
+        StripeWorkloadIdentityError as StripeWorkloadIdentityError,
+    )
+    from stripe._workload_identity import (
+        WorkloadIdentityProvider as WorkloadIdentityProvider,
+    )
+
+_import_map.update(
+    {
+        "StripeWorkloadIdentityError": ("stripe._error", False),
+        "WorkloadIdentityProvider": ("stripe._workload_identity", False),
+    }
+)
