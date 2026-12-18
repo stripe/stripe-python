@@ -11,7 +11,7 @@ _default:
     just --list --unsorted
 
 # ⭐ run format, lint, typecheck, and tests to prepare for CI
-prepare: format lint typecheck test
+prepare: format lint typecheck test packages-test
 
 # ⭐ run all unit tests
 [positional-arguments]
@@ -23,6 +23,22 @@ test *args: install-test-deps
 test-one test_name: install-test-deps
     # don't use all cores, there's a spin up time to that and we're only using one test
     pytest -k "{{ test_name }}" -n 0
+
+# the separately published companion packages maintained in this repo
+PACKAGES := "workload-identity-azure"
+
+# ⭐ test the companion packages in packages/ (all, or just one)
+packages-test package="":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    for pkg in {{ if package == "" { PACKAGES } else { package } }}; do
+        cd "{{ justfile_directory() }}/packages/$pkg"
+        # each package has its own virtualenv and dependencies, so the core
+        # `stripe` package never gains them, even transitively
+        [ -d .venv ] || python -m venv .venv
+        .venv/bin/python -I -m pip install -e ".[test]" --quiet --disable-pip-version-check
+        .venv/bin/python -m pytest
+    done
 
 # ⭐ check for potential mistakes
 lint: install-dev-deps
