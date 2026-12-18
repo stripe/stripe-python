@@ -10,6 +10,7 @@ if TYPE_CHECKING:
     )
     from stripe.params.v2.billing._contract_cancel_params import (
         ContractCancelParams as ContractCancelParams,
+        ContractCancelParamsEffectiveAt as ContractCancelParamsEffectiveAt,
         ContractCancelParamsTerm as ContractCancelParamsTerm,
         ContractCancelParamsTermTerm as ContractCancelParamsTermTerm,
     )
@@ -39,6 +40,11 @@ if TYPE_CHECKING:
         ContractCreateParamsTermScheduledFeeServicePeriod as ContractCreateParamsTermScheduledFeeServicePeriod,
         ContractCreateParamsTermScheduledFeeServicePeriodEndsAt as ContractCreateParamsTermScheduledFeeServicePeriodEndsAt,
         ContractCreateParamsTermScheduledFeeServicePeriodStartsAt as ContractCreateParamsTermScheduledFeeServicePeriodStartsAt,
+        ContractCreateParamsTermTimeCommitment as ContractCreateParamsTermTimeCommitment,
+        ContractCreateParamsTermTimeCommitmentEndsAt as ContractCreateParamsTermTimeCommitmentEndsAt,
+        ContractCreateParamsTermTimeCommitmentNoticePeriod as ContractCreateParamsTermTimeCommitmentNoticePeriod,
+        ContractCreateParamsTermTimeCommitmentRecurringInterval as ContractCreateParamsTermTimeCommitmentRecurringInterval,
+        ContractCreateParamsTermTimeCommitmentStartsAt as ContractCreateParamsTermTimeCommitmentStartsAt,
     )
     from stripe.params.v2.billing._contract_delete_params import (
         ContractDeleteParams as ContractDeleteParams,
@@ -71,6 +77,11 @@ if TYPE_CHECKING:
         ContractUpdateParamsActionAddTermScheduledFeeServicePeriod as ContractUpdateParamsActionAddTermScheduledFeeServicePeriod,
         ContractUpdateParamsActionAddTermScheduledFeeServicePeriodEndsAt as ContractUpdateParamsActionAddTermScheduledFeeServicePeriodEndsAt,
         ContractUpdateParamsActionAddTermScheduledFeeServicePeriodStartsAt as ContractUpdateParamsActionAddTermScheduledFeeServicePeriodStartsAt,
+        ContractUpdateParamsActionAddTermTimeCommitment as ContractUpdateParamsActionAddTermTimeCommitment,
+        ContractUpdateParamsActionAddTermTimeCommitmentEndsAt as ContractUpdateParamsActionAddTermTimeCommitmentEndsAt,
+        ContractUpdateParamsActionAddTermTimeCommitmentNoticePeriod as ContractUpdateParamsActionAddTermTimeCommitmentNoticePeriod,
+        ContractUpdateParamsActionAddTermTimeCommitmentRecurringInterval as ContractUpdateParamsActionAddTermTimeCommitmentRecurringInterval,
+        ContractUpdateParamsActionAddTermTimeCommitmentStartsAt as ContractUpdateParamsActionAddTermTimeCommitmentStartsAt,
         ContractUpdateParamsActionRemoveTerm as ContractUpdateParamsActionRemoveTerm,
         ContractUpdateParamsActionRemoveTermTerm as ContractUpdateParamsActionRemoveTermTerm,
         ContractUpdateParamsActionUpdateTerm as ContractUpdateParamsActionUpdateTerm,
@@ -88,9 +99,16 @@ if TYPE_CHECKING:
         ContractUpdateParamsActionUpdateTermScheduledFeeServicePeriodEndsAt as ContractUpdateParamsActionUpdateTermScheduledFeeServicePeriodEndsAt,
         ContractUpdateParamsActionUpdateTermScheduledFeeServicePeriodStartsAt as ContractUpdateParamsActionUpdateTermScheduledFeeServicePeriodStartsAt,
         ContractUpdateParamsActionUpdateTermTerm as ContractUpdateParamsActionUpdateTermTerm,
+        ContractUpdateParamsActionUpdateTermTimeCommitment as ContractUpdateParamsActionUpdateTermTimeCommitment,
+        ContractUpdateParamsActionUpdateTermTimeCommitmentEndsAt as ContractUpdateParamsActionUpdateTermTimeCommitmentEndsAt,
+        ContractUpdateParamsActionUpdateTermTimeCommitmentNoticePeriod as ContractUpdateParamsActionUpdateTermTimeCommitmentNoticePeriod,
+        ContractUpdateParamsActionUpdateTermTimeCommitmentRecurringInterval as ContractUpdateParamsActionUpdateTermTimeCommitmentRecurringInterval,
+        ContractUpdateParamsActionUpdateTermTimeCommitmentStartsAt as ContractUpdateParamsActionUpdateTermTimeCommitmentStartsAt,
         ContractUpdateParamsBillingSettings as ContractUpdateParamsBillingSettings,
         ContractUpdateParamsBillingSettingsInvoiceTimeUntilDue as ContractUpdateParamsBillingSettingsInvoiceTimeUntilDue,
         ContractUpdateParamsBillingSettingsTax as ContractUpdateParamsBillingSettingsTax,
+        ContractUpdateParamsCancellation as ContractUpdateParamsCancellation,
+        ContractUpdateParamsCancellationEffectiveAt as ContractUpdateParamsCancellationEffectiveAt,
     )
     from stripe.params.v2.billing._meter_event_adjustment_create_params import (
         MeterEventAdjustmentCreateParams as MeterEventAdjustmentCreateParams,
@@ -115,6 +133,10 @@ _import_map = {
         False,
     ),
     "ContractCancelParams": (
+        "stripe.params.v2.billing._contract_cancel_params",
+        False,
+    ),
+    "ContractCancelParamsEffectiveAt": (
         "stripe.params.v2.billing._contract_cancel_params",
         False,
     ),
@@ -226,6 +248,26 @@ _import_map = {
         "stripe.params.v2.billing._contract_create_params",
         False,
     ),
+    "ContractCreateParamsTermTimeCommitment": (
+        "stripe.params.v2.billing._contract_create_params",
+        False,
+    ),
+    "ContractCreateParamsTermTimeCommitmentEndsAt": (
+        "stripe.params.v2.billing._contract_create_params",
+        False,
+    ),
+    "ContractCreateParamsTermTimeCommitmentNoticePeriod": (
+        "stripe.params.v2.billing._contract_create_params",
+        False,
+    ),
+    "ContractCreateParamsTermTimeCommitmentRecurringInterval": (
+        "stripe.params.v2.billing._contract_create_params",
+        False,
+    ),
+    "ContractCreateParamsTermTimeCommitmentStartsAt": (
+        "stripe.params.v2.billing._contract_create_params",
+        False,
+    ),
     "ContractDeleteParams": (
         "stripe.params.v2.billing._contract_delete_params",
         False,
@@ -322,6 +364,26 @@ _import_map = {
         "stripe.params.v2.billing._contract_update_params",
         False,
     ),
+    "ContractUpdateParamsActionAddTermTimeCommitment": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsActionAddTermTimeCommitmentEndsAt": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsActionAddTermTimeCommitmentNoticePeriod": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsActionAddTermTimeCommitmentRecurringInterval": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsActionAddTermTimeCommitmentStartsAt": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
     "ContractUpdateParamsActionRemoveTerm": (
         "stripe.params.v2.billing._contract_update_params",
         False,
@@ -390,6 +452,26 @@ _import_map = {
         "stripe.params.v2.billing._contract_update_params",
         False,
     ),
+    "ContractUpdateParamsActionUpdateTermTimeCommitment": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsActionUpdateTermTimeCommitmentEndsAt": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsActionUpdateTermTimeCommitmentNoticePeriod": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsActionUpdateTermTimeCommitmentRecurringInterval": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsActionUpdateTermTimeCommitmentStartsAt": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
     "ContractUpdateParamsBillingSettings": (
         "stripe.params.v2.billing._contract_update_params",
         False,
@@ -399,6 +481,14 @@ _import_map = {
         False,
     ),
     "ContractUpdateParamsBillingSettingsTax": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsCancellation": (
+        "stripe.params.v2.billing._contract_update_params",
+        False,
+    ),
+    "ContractUpdateParamsCancellationEffectiveAt": (
         "stripe.params.v2.billing._contract_update_params",
         False,
     ),

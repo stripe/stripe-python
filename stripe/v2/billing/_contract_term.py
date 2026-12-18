@@ -254,6 +254,78 @@ class ContractTerm(StripeObject):
             "service_period": ServicePeriod,
         }
 
+    class TimeCommitment(StripeObject):
+        class EndsAt(StripeObject):
+            timestamp: str
+            """
+            The exclusive end time.
+            """
+
+        class NoticePeriod(StripeObject):
+            interval: Literal["day", "month", "week", "year"]
+            """
+            The interval type of notice period commitment.
+            """
+            interval_count: int
+            """
+            The number of intervals in the notice period.
+            """
+
+        class RecurringInterval(StripeObject):
+            interval: Literal["day", "month", "week", "year"]
+            """
+            The interval type of recurring interval commitment.
+            """
+            interval_count: int
+            """
+            The number of intervals in the recurring interval.
+            """
+
+        class StartsAt(StripeObject):
+            timestamp: Optional[str]
+            """
+            The start timestamp.
+            """
+            type: Union[Literal["activation", "timestamp"], str]
+            """
+            The type of `starts_at`.
+            """
+
+        ends_at: Optional[EndsAt]
+        """
+        When the commitment ends. `null` means the commitment has no end.
+        """
+        notice_period: Optional[NoticePeriod]
+        """
+        Present when `type` is `notice_period`.
+        """
+        recurring_interval: Optional[RecurringInterval]
+        """
+        Present when `type` is `recurring_interval`.
+        """
+        starts_at: StartsAt
+        """
+        When the commitment starts.
+        """
+        type: Union[
+            Literal[
+                "billing_period",
+                "full_term",
+                "notice_period",
+                "recurring_interval",
+            ],
+            str,
+        ]
+        """
+        The type of cancellation restriction imposed by this commitment.
+        """
+        _inner_class_types = {
+            "ends_at": EndsAt,
+            "notice_period": NoticePeriod,
+            "recurring_interval": RecurringInterval,
+            "starts_at": StartsAt,
+        }
+
     id: str
     """
     Unique identifier for the term, for example `ctrm_123`. The ID stays the same when you update the term.
@@ -287,8 +359,18 @@ class ContractTerm(StripeObject):
     """
     Details of the scheduled fee. Present when `type` is `scheduled_fee`.
     """
+    time_commitment: Optional[TimeCommitment]
+    """
+    Present when `type` is `time_commitment`.
+    """
     type: Union[
-        Literal["pricing_override", "recurring_price", "scheduled_fee"], str
+        Literal[
+            "pricing_override",
+            "recurring_price",
+            "scheduled_fee",
+            "time_commitment",
+        ],
+        str,
     ]
     """
     The kind of term. The attribute with the same name as the type holds the term's details. For example, if `type` is
@@ -298,4 +380,5 @@ class ContractTerm(StripeObject):
         "pricing_override": PricingOverride,
         "recurring_price": RecurringPrice,
         "scheduled_fee": ScheduledFee,
+        "time_commitment": TimeCommitment,
     }
