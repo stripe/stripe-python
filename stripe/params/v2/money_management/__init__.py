@@ -70,6 +70,7 @@ if TYPE_CHECKING:
         OutboundSetupIntentCreateParams as OutboundSetupIntentCreateParams,
         OutboundSetupIntentCreateParamsPayoutMethodData as OutboundSetupIntentCreateParamsPayoutMethodData,
         OutboundSetupIntentCreateParamsPayoutMethodDataBankAccount as OutboundSetupIntentCreateParamsPayoutMethodDataBankAccount,
+        OutboundSetupIntentCreateParamsPayoutMethodDataCard as OutboundSetupIntentCreateParamsPayoutMethodDataCard,
     )
     from stripe.params.v2.money_management._outbound_setup_intent_list_params import (
         OutboundSetupIntentListParams as OutboundSetupIntentListParams,
@@ -81,6 +82,7 @@ if TYPE_CHECKING:
         OutboundSetupIntentUpdateParams as OutboundSetupIntentUpdateParams,
         OutboundSetupIntentUpdateParamsPayoutMethodData as OutboundSetupIntentUpdateParamsPayoutMethodData,
         OutboundSetupIntentUpdateParamsPayoutMethodDataBankAccount as OutboundSetupIntentUpdateParamsPayoutMethodDataBankAccount,
+        OutboundSetupIntentUpdateParamsPayoutMethodDataCard as OutboundSetupIntentUpdateParamsPayoutMethodDataCard,
     )
     from stripe.params.v2.money_management._payout_intent_cancel_params import (
         PayoutIntentCancelParams as PayoutIntentCancelParams,
@@ -305,6 +307,10 @@ _import_map = {
         "stripe.params.v2.money_management._outbound_setup_intent_create_params",
         False,
     ),
+    "OutboundSetupIntentCreateParamsPayoutMethodDataCard": (
+        "stripe.params.v2.money_management._outbound_setup_intent_create_params",
+        False,
+    ),
     "OutboundSetupIntentListParams": (
         "stripe.params.v2.money_management._outbound_setup_intent_list_params",
         False,
@@ -322,6 +328,10 @@ _import_map = {
         False,
     ),
     "OutboundSetupIntentUpdateParamsPayoutMethodDataBankAccount": (
+        "stripe.params.v2.money_management._outbound_setup_intent_update_params",
+        False,
+    ),
+    "OutboundSetupIntentUpdateParamsPayoutMethodDataCard": (
         "stripe.params.v2.money_management._outbound_setup_intent_update_params",
         False,
     ),

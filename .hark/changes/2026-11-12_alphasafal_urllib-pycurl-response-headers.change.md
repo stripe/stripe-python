@@ -1,6 +1,7 @@
 ---
-title: "Fix response-header handling in `UrllibClient` and `PycurlClient`" 
+title: Fix response-header handling in `UrllibClient` and `PycurlClient`
 semver_level: patch
+released_in_version: 17.2.0
 ---
 
 - `Stripe-Notice` warnings and request telemetry now work with their lower-cased header names. 

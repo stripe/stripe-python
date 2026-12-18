@@ -3,4 +3,5 @@ title: Encode `Decimal` and `float` values for `decimal_string` fields in fixed-
 semver_level: patch
 jira_tickets_closed:
 - RUN_DEVSDK-3739
+released_in_version: 17.2.0
 ---

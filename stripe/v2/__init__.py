@@ -15,6 +15,7 @@ if TYPE_CHECKING:
         commerce as commerce,
         core as core,
         money_management as money_management,
+        signals as signals,
         test_helpers as test_helpers,
     )
     from stripe.v2._billing_service import BillingService as BillingService
@@ -24,6 +25,7 @@ if TYPE_CHECKING:
     from stripe.v2._money_management_service import (
         MoneyManagementService as MoneyManagementService,
     )
+    from stripe.v2._signals_service import SignalsService as SignalsService
     from stripe.v2._test_helper_service import (
         TestHelperService as TestHelperService,
     )
@@ -34,12 +36,14 @@ _import_map = {
     "commerce": ("stripe.v2.commerce", True),
     "core": ("stripe.v2.core", True),
     "money_management": ("stripe.v2.money_management", True),
+    "signals": ("stripe.v2.signals", True),
     "test_helpers": ("stripe.v2.test_helpers", True),
     "BillingService": ("stripe.v2._billing_service", False),
     "CommerceService": ("stripe.v2._commerce_service", False),
     "CoreService": ("stripe.v2._core_service", False),
     "DeletedObject": ("stripe.v2._deleted_object", False),
     "MoneyManagementService": ("stripe.v2._money_management_service", False),
+    "SignalsService": ("stripe.v2._signals_service", False),
     "TestHelperService": ("stripe.v2._test_helper_service", False),
 }
 if not TYPE_CHECKING:

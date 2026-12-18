@@ -1,6 +1,7 @@
 ---
-title: "Fix timeout, connection cleanup and proxy handling in `HTTPXClient` and `AIOHTTPClient`"
+title: Fix timeout, connection cleanup and proxy handling in `HTTPXClient` and `AIOHTTPClient`
 semver_level: patch
+released_in_version: 17.2.0
 ---
 
 - `HTTPXClient(timeout=None)` and `AIOHTTPClient(timeout=None)` now disable the timeout instead of applying a default value.

@@ -6,6 +6,10 @@ from typing_extensions import Literal
 
 
 class Application(StripeObject):
+    """
+    A Connect platform application.
+    """
+
     OBJECT_NAME: ClassVar[Literal["application"]] = "application"
     deleted: Optional[Literal[True]]
     """

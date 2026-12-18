@@ -163,7 +163,7 @@ class InvoiceItem(
 
     amount: int
     """
-    Amount (in the `currency` specified) of the invoice item. This should always be equal to `unit_amount * quantity`.
+    Amount (in the `currency` specified) of the invoice item.
     """
     currency: str
     """
@@ -217,7 +217,7 @@ class InvoiceItem(
     """
     livemode: bool
     """
-    If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.
     """
     metadata: Optional[UntypedStripeObject[str]]
     """
