@@ -82,6 +82,7 @@ class InvoiceRenderingTemplate(
                         "line_items",
                         "parties",
                         "payment_remittance_instructions",
+                        "qr_code",
                         "status_and_memo",
                         "tax_footnotes",
                         "title_and_logo",

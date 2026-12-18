@@ -279,7 +279,7 @@ class OffSessionPayment(StripeObject):
         """
         enabled: bool
         """
-        Whether retries are enabled for this OffSessionPayment.
+        Whether Stripe retries this payment if an attempt fails, following the retry settings in your Dashboard. If `false`, the payment fails after a single unsuccessful attempt.
         """
         retry_policy: Optional[str]
         """

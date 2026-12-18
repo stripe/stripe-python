@@ -265,6 +265,10 @@ class Charge(
             """
             ID of the mandate used to make this payment.
             """
+            payment_reference: Optional[str]
+            """
+            The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+            """
             transit_number: Optional[str]
             """
             Transit number of the bank account.
@@ -392,6 +396,10 @@ class Charge(
             """
             ID of the mandate used to make this payment.
             """
+            payment_reference: Optional[str]
+            """
+            The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+            """
 
         class AuPay(StripeObject):
             pass
@@ -412,6 +420,10 @@ class Charge(
             mandate: Optional[str]
             """
             ID of the mandate used to make this payment.
+            """
+            payment_reference: Optional[str]
+            """
+            The payment reference for this transaction. Your customer's bank can use it to locate the payment.
             """
             sort_code: Optional[str]
             """
@@ -2500,6 +2512,10 @@ class Charge(
             """
             Last four digits of the bank account number.
             """
+            payment_reference: Optional[str]
+            """
+            The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+            """
             suffix: Optional[str]
             """
             The suffix of the bank account number.
@@ -2883,6 +2899,10 @@ class Charge(
             """
             Find the ID of the mandate used for this payment under the [payment_method_details.sepa_debit.mandate](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-sepa_debit-mandate) property on the Charge. Use this mandate ID to [retrieve the Mandate](https://docs.stripe.com/api/mandates/retrieve).
             """
+            payment_reference: Optional[str]
+            """
+            The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+            """
 
         class Sequra(StripeObject):
             transaction_id: Optional[str]
@@ -3041,6 +3061,10 @@ class Charge(
             payment_reference: Optional[str]
             """
             Reference number to locate ACH payments with customer's bank.
+            """
+            return_reference: Optional[str]
+            """
+            Reference number of the ACH return entry sent by the customer's bank when this payment was returned.
             """
             routing_number: Optional[str]
             """

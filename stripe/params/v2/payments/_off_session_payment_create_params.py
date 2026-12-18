@@ -513,7 +513,7 @@ class OffSessionPaymentCreateParamsRawAmount(TypedDict):
 class OffSessionPaymentCreateParamsRetries(TypedDict):
     enabled: bool
     """
-    Whether Stripe should retry failed payment attempts.
+    Whether Stripe retries this payment if an attempt fails. If `true`, Stripe follows the retry settings [configured in your Dashboard](https://dashboard.stripe.com/settings/payment-retries). If `false`, Stripe makes a single attempt and the payment fails if that attempt is unsuccessful.
     """
     retry_policy: NotRequired[str]
     """

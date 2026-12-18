@@ -94,7 +94,7 @@ class InvoiceRenderingTemplateModifyParamsRenderingSettingsInvoicePdfBlock(
     A unique key within this template's blocks. Generated when omitted.
     """
     type: NotRequired[
-        "Literal['custom_plain_text', 'custom_plain_text_cel', 'footer_content', 'invoice_details', 'line_items', 'parties', 'payment_remittance_instructions', 'status_and_memo', 'tax_footnotes', 'title_and_logo']|str"
+        "Literal['custom_plain_text', 'custom_plain_text_cel', 'footer_content', 'invoice_details', 'line_items', 'parties', 'payment_remittance_instructions', 'qr_code', 'status_and_memo', 'tax_footnotes', 'title_and_logo']|str"
     ]
     """
     The type of content block. Required when updating a block without a key matching an existing block in the current template version. For a matching key, omit type to retain the existing type; if supplied, it must match.
