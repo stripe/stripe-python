@@ -7,7 +7,7 @@ import time
 import traceback
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
-from urllib.parse import parse_qs
+from urllib.parse import parse_qs, urlparse
 
 import pytest
 import requests
@@ -393,9 +393,9 @@ class TestTokenExchange(object):
         assert post.call_args[1]["allow_redirects"] is False
         assert http.authorizations() == [f"Bearer {FAKE_TOKEN}"]
         # The resource request still honours the configured base address.
-        assert http.requests[0].url.startswith(
-            "http://workload-identity.example.com:1234/"
-        )
+        resource_url = urlparse(http.requests[0].url)
+        assert resource_url.scheme == "http"
+        assert resource_url.netloc == "workload-identity.example.com:1234"
 
     def test_reports_a_rejected_exchange_with_the_server_code(
         self, build_client
