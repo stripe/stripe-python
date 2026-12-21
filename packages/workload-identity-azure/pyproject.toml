@@ -31,7 +31,7 @@ classifiers = [
 # Deliberately no dependency on `stripe`: the adapter satisfies the
 # `stripe.WorkloadIdentityProvider` protocol structurally, and `stripe` never
 # depends on a cloud SDK.
-dependencies = ["azure-identity >= 1.16"]
+dependencies = ["azure-identity >= 1.0.0"]
 
 [project.optional-dependencies]
 test = ["pytest >= 6.0.0"]
