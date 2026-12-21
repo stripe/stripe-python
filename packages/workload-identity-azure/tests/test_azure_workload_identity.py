@@ -8,7 +8,6 @@ from stripe_workload_identity_azure import (
     azure_workload_identity,
 )
 
-# Obviously fake values: none of these are, or resemble, real credentials.
 FAKE_JWT = "fake.azure.identity.assertion"
 
 

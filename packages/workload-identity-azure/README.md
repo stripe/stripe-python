@@ -1,8 +1,5 @@
 # stripe-workload-identity-azure
 
-> **Private preview.** This package and the Stripe workload identity API it
-> depends on are in private preview and may change.
-
 Azure workload identity adapter for [stripe-python](https://github.com/stripe/stripe-python).
 
 It lets an application running on Azure authenticate to Stripe without holding a
@@ -41,7 +38,6 @@ customers = client.v1.customers.list()
 
 Once constructed, the client behaves like any other `StripeClient`: resources,
 request options, retries, idempotency, and error handling all work the same way.
-Async requests are not yet supported with workload identity.
 
 ## What it does
 
@@ -96,9 +92,8 @@ is close to expiry.
 
 ### Signing algorithm
 
-Unlike the AWS adapter, there is no signing algorithm to choose: Microsoft Entra
-ID issues the token and signs it itself (RS256), and the caller cannot select the
-algorithm.
+Currently, Microsoft Entra ID issues the token and signs it itself (RS256), 
+and the caller cannot select the algorithm.
 
 ## Local development, tests, and CI
 
@@ -130,25 +125,6 @@ instead of importing it, so it does not depend on `stripe`.
 The original error from `azure-identity` is available as `__cause__` on
 `AzureWorkloadIdentityError`.
 
-## Releasing
-
-This package is versioned and released independently of the core `stripe`
-package, so core releases never republish it and a fix here does not require a
-core release.
-
-1. Bump `version` in this directory's `pyproject.toml` and merge that PR.
-2. Push a matching tag: `wif-azure-v<version>`, for example:
-
-   ```sh
-   git tag wif-azure-v0.1.0a1
-   git push origin wif-azure-v0.1.0a1
-   ```
-
-CI then tests, builds, and publishes to PyPI using trusted publishing. The job
-refuses to publish if the tag and `pyproject.toml` versions disagree, and is a
-no-op if that version is already on PyPI, so re-running it is safe. PyPI has no
-dist-tags, so private preview releases use a PEP 440 pre-release version such as
-`0.1.0a1`.
 
 ## License
 
