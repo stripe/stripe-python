@@ -169,6 +169,22 @@ if TYPE_CHECKING:
     from stripe.events._event_classes import ALL_EVENT_NOTIFICATIONS
 
 
+<<<<<<< HEAD
+=======
+# Mirror of StripeClient keyword parameters minus `api_key` and `_workload_identity`
+class _StripeClientOptions(TypedDict, total=False):
+    stripe_account: Optional[str]
+    stripe_context: "Optional[Union[str, StripeContext]]"
+    stripe_version: Optional[str]
+    base_addresses: Optional[BaseAddresses]
+    client_id: Optional[str]
+    verify_ssl_certs: bool
+    proxy: Optional[str]
+    max_network_retries: Optional[int]
+    http_client: Optional["HTTPClient"]
+
+
+>>>>>>> 6423fc283 (Improve commenting further and remove redaction on long error messages in _santize_relayed_text)
 class StripeClient(object):
     def __init__(
         self,
@@ -249,6 +265,43 @@ class StripeClient(object):
         self.v2 = V2Services(self._requestor)
         # top-level services: The end of the section generated from our OpenAPI spec
 
+<<<<<<< HEAD
+=======
+    @classmethod
+    def for_workload_identity(
+        cls,
+        client_id: str,
+        provider: WorkloadIdentityProvider,
+        /,
+        **client_kwargs: Unpack[_StripeClientOptions],
+    ) -> "StripeClient":
+        """
+        Creates a client that authenticates with workload identity instead of
+        an API key: `provider` supplies a signed identity assertion from the
+        cloud environment the process runs in, and Stripe exchanges it for a
+        short-lived restricted key. The exchange happens lazily, on the first
+        request, and the key is cached in memory and refreshed automatically.
+
+        `client_id` is the workload identity federation (wif) client ID configured in the Stripe
+        Dashboard. `provider` is an adapter such as
+        `stripe_workload_identity_azure.azure_workload_identity()`. The other
+        keyword arguments are those of `StripeClient`, except `api_key`.
+        """
+        if "api_key" in client_kwargs:
+            raise TypeError(
+                "for_workload_identity() got an unexpected keyword argument "
+                "'api_key'"
+            )
+        validate_workload_identity_provider(provider)
+        return cls(
+            "",
+            **client_kwargs,
+            _workload_identity=WorkloadIdentityCredentials(
+                client_id, provider
+            ),
+        )
+
+>>>>>>> 6423fc283 (Improve commenting further and remove redaction on long error messages in _santize_relayed_text)
     def construct_event(
         self,
         payload: WebhookPayload,

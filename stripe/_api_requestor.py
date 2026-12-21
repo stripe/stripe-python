@@ -133,6 +133,10 @@ class _APIRequestor(object):
             options = RequestorOptions()
         self._options = options
         self._client = client
+<<<<<<< HEAD
+=======
+        self._workload_identity = _workload_identity
+>>>>>>> 6423fc283 (Improve commenting further and remove redaction on long error messages in _santize_relayed_text)
 
     # In the case of client=None, we should use the current value of stripe.default_http_client
     # or lazily initialize it. Since stripe.default_http_client can change throughout the lifetime of
@@ -909,6 +913,70 @@ class _APIRequestor(object):
         api_mode: ApiMode,
         usage: Optional[List[str]] = None,
     ) -> Tuple[object, int, Mapping[str, str]]:
+<<<<<<< HEAD
+=======
+        credentials = self._active_workload_identity(options)
+        if credentials is None:
+            return self._request_raw_once(
+                method,
+                url,
+                params,
+                options,
+                is_streaming,
+                base_address=base_address,
+                api_mode=api_mode,
+                usage=usage,
+            )
+
+        # Network retries happen inside the HTTP client, so the replay has to
+        # wrap the whole call to stay bounded to one per API operation. Fix the
+        # idempotency key up front so the replay reuses it. The method check
+        # must match the one that sets the Idempotency-Key header in
+        # `_args_for_request_with_retries`, or a replay gets a fresh key.
+        attempt_options = dict(options or {})
+        if not attempt_options.get("idempotency_key") and (
+            method.lower() == "post"
+            or (api_mode == "V2" and method.lower() == "delete")
+        ):
+            attempt_options["idempotency_key"] = _generate_idempotency_key()
+
+        def attempt(token: str) -> Tuple[object, int, Mapping[str, str]]:
+            attempt_options["api_key"] = token
+            return self._request_raw_once(
+                method,
+                url,
+                params,
+                cast(RequestOptions, attempt_options),
+                is_streaming,
+                base_address=base_address,
+                api_mode=api_mode,
+                usage=usage,
+            )
+
+        token = credentials.get_token()
+        rcontent, rcode, rheaders = attempt(token)
+        if rcode != 401:
+            return rcontent, rcode, rheaders
+
+        if is_streaming:
+            close = getattr(rcontent, "close", None)
+            if callable(close):
+                close()
+        return attempt(credentials.refresh_token(token))
+
+    def _request_raw_once(
+        self,
+        method: str,
+        url: str,
+        params: Optional[Mapping[str, Any]] = None,
+        options: Optional[RequestOptions] = None,
+        is_streaming: bool = False,
+        *,
+        base_address: BaseAddress,
+        api_mode: ApiMode,
+        usage: Optional[List[str]] = None,
+    ) -> Tuple[object, int, Mapping[str, str]]:
+>>>>>>> 6423fc283 (Improve commenting further and remove redaction on long error messages in _santize_relayed_text)
         (
             method,
             abs_url,
