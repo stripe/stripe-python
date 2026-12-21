@@ -135,8 +135,6 @@ class _APIRequestor(object):
             options = RequestorOptions()
         self._options = options
         self._client = client
-        # Deliberately not part of `RequestorOptions`, which is serialized,
-        # merged and carries `api_key`.
         self._workload_identity = _workload_identity
 
     # In the case of client=None, we should use the current value of stripe.default_http_client
@@ -955,7 +953,9 @@ class _APIRequestor(object):
 
         # Network retries happen inside the HTTP client, so the replay has to
         # wrap the whole call to stay bounded to one per API operation. Fix the
-        # idempotency key up front so the replay reuses it.
+        # idempotency key up front so the replay reuses it. The method check
+        # must match the one that sets the Idempotency-Key header in
+        # `_args_for_request_with_retries`, or a replay gets a fresh key.
         attempt_options = dict(options or {})
         if not attempt_options.get("idempotency_key") and (
             method.lower() == "post"

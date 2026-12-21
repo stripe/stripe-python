@@ -350,9 +350,9 @@ client = StripeClient.for_workload_identity(
 customers = client.v1.customers.list()
 ```
 
-Once created, the client behaves like any other `StripeClient`, and accepts the same keyword arguments (except `api_key`). The key is obtained lazily on the first request, kept only in memory, refreshed shortly before it expires, and refreshed and replayed once if Stripe rejects it with a `401`. A per-request `api_key` option bypasses workload identity for that request.
+Once created, the client behaves like any other `StripeClient`, and accepts the same keyword arguments (except `api_key`). The key is obtained lazily on the first request, kept only in memory, refreshed shortly before it expires, and refreshed and replayed once if the token expires. A per-request `api_key` option bypasses workload identity for that request.
 
-Failures to obtain an assertion or to exchange it raise `StripeWorkloadIdentityError`. To use another assertion source, implement the `stripe.WorkloadIdentityProvider` protocol. Async requests are not yet supported with workload identity.
+Failures to obtain an assertion or to exchange it raise `StripeWorkloadIdentityError`. To use another assertion source, implement the `stripe.WorkloadIdentityProvider` protocol. 
 
 For local development, tests, and CI that don't run in a supported cloud, use a normal test API key with `StripeClient("sk_test_...")` instead.
 

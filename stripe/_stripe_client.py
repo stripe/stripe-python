@@ -174,6 +174,7 @@ if TYPE_CHECKING:
     from stripe.events._event_classes import ALL_EVENT_NOTIFICATIONS
 
 
+# Mirror of StripeClient keyword parameters minus `api_key` and `_workload_identity`
 class _StripeClientOptions(TypedDict, total=False):
     stripe_account: Optional[str]
     stripe_context: "Optional[Union[str, StripeContext]]"
@@ -283,12 +284,10 @@ class StripeClient(object):
         short-lived restricted key. The exchange happens lazily, on the first
         request, and the key is cached in memory and refreshed automatically.
 
-        `client_id` is the workload identity client ID configured in the Stripe
+        `client_id` is the workload identity federation (wif) client ID configured in the Stripe
         Dashboard. `provider` is an adapter such as
         `stripe_workload_identity_azure.azure_workload_identity()`. The other
         keyword arguments are those of `StripeClient`, except `api_key`.
-
-        Async requests are not yet supported with workload identity.
         """
         if "api_key" in client_kwargs:
             raise TypeError(

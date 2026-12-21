@@ -439,7 +439,7 @@ class TestTokenExchange(object):
         ):
             list_customers(h.client)
 
-        assert h.credentials.peek_cached_token() is None
+        assert h.credentials._peek_cached_token() is None
 
     def test_reports_an_unparseable_success_response(self, build_client):
         h = build_client(
@@ -451,7 +451,7 @@ class TestTokenExchange(object):
         ):
             list_customers(h.client)
 
-        assert h.credentials.peek_cached_token() is None
+        assert h.credentials._peek_cached_token() is None
 
     def test_reports_a_transport_failure(self, build_client):
         cause = ConnectionResetError("socket hang up")
@@ -548,7 +548,7 @@ class TestCachingAndProactiveRefresh(object):
         with pytest.raises(StripeWorkloadIdentityError):
             h.credentials.get_token()
 
-        assert h.credentials.peek_cached_token() is None
+        assert h.credentials._peek_cached_token() is None
         assert len(h.transport.bodies) == 1
 
     def test_honours_a_shorter_expires_in(self, build_client):
@@ -577,7 +577,7 @@ class TestCachingAndProactiveRefresh(object):
         h = build_client()
         list_customers(h.client)
 
-        assert h.credentials.peek_cached_token() == FAKE_TOKEN
+        assert h.credentials._peek_cached_token() == FAKE_TOKEN
         assert FAKE_TOKEN not in json.dumps(
             h.client._requestor._options.to_dict()
         )
@@ -704,7 +704,7 @@ class TestSingleFlightExchange(object):
         token = h.credentials.refresh_token(FAKE_TOKEN)
 
         assert token == FAKE_TOKEN_2
-        assert h.credentials.peek_cached_token() == FAKE_TOKEN_2
+        assert h.credentials._peek_cached_token() == FAKE_TOKEN_2
         assert len(h.transport.bodies) == 1
 
     def test_refresh_of_the_current_key_exchanges_again(self, build_client):

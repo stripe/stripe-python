@@ -32,8 +32,6 @@ REFRESH_SAFETY_MARGIN_SECONDS = 120
 
 SUPPORTED_WORKLOAD_IDENTITY_PROVIDERS: Tuple[str, ...] = ("azure",)
 
-_MAX_RELAYED_TEXT_LENGTH = 500
-
 _EXCHANGE_GUIDANCE = (
     "Common causes: the workload identity client ID is invalid or not enabled "
     "for workload identity, the client is not configured in the Stripe "
@@ -197,14 +195,12 @@ def _sanitize_relayed_text(text: str, secret: str) -> str:
     """
     Prepares server-supplied text for inclusion in an error message. An error
     message ends up in logs, so a reflected credential is scrubbed rather than
-    trusted not to be there, and the text is length-bounded.
+    trusted not to be there.
     """
     sanitized = text
     if len(secret) >= 8:
         for form in (secret, quote_plus(secret)):
             sanitized = sanitized.replace(form, "[redacted]")
-    if len(sanitized) > _MAX_RELAYED_TEXT_LENGTH:
-        sanitized = sanitized[:_MAX_RELAYED_TEXT_LENGTH] + "..."
     return sanitized
 
 
@@ -291,7 +287,7 @@ class WorkloadIdentityCredentials(object):
             f"provider={self.identity_provider.provider!r})"
         )
 
-    def peek_cached_token(self) -> Optional[str]:
+    def _peek_cached_token(self) -> Optional[str]:
         """The cached key, for tests and diagnostics."""
         with self._lock:
             return self._cached.access_token if self._cached else None
