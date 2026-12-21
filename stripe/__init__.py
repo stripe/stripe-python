@@ -378,6 +378,7 @@ if TYPE_CHECKING:
         SignatureVerificationError as SignatureVerificationError,
         StripeError as StripeError,
         StripeErrorWithParamCode as StripeErrorWithParamCode,
+        StripeWorkloadIdentityError as StripeWorkloadIdentityError,
         TemporarySessionExpiredError as TemporarySessionExpiredError,
         VerificationAttemptFailedError as VerificationAttemptFailedError,
         VerificationExpiredError as VerificationExpiredError,
@@ -714,6 +715,9 @@ if TYPE_CHECKING:
     from stripe._webhook_endpoint_service import (
         WebhookEndpointService as WebhookEndpointService,
     )
+    from stripe._workload_identity import (
+        WorkloadIdentityProvider as WorkloadIdentityProvider,
+    )
 
 # name -> (import_target, is_submodule)
 _import_map = {
@@ -906,6 +910,7 @@ _import_map = {
     "SignatureVerificationError": ("stripe._error", False),
     "StripeError": ("stripe._error", False),
     "StripeErrorWithParamCode": ("stripe._error", False),
+    "StripeWorkloadIdentityError": ("stripe._error", False),
     "TemporarySessionExpiredError": ("stripe._error", False),
     "VerificationAttemptFailedError": ("stripe._error", False),
     "VerificationExpiredError": ("stripe._error", False),
@@ -1167,6 +1172,7 @@ _import_map = {
     "WebhookSignature": ("stripe._webhook", False),
     "WebhookEndpoint": ("stripe._webhook_endpoint", False),
     "WebhookEndpointService": ("stripe._webhook_endpoint_service", False),
+    "WorkloadIdentityProvider": ("stripe._workload_identity", False),
 }
 if not TYPE_CHECKING:
 
@@ -1185,20 +1191,3 @@ if not TYPE_CHECKING:
             raise AttributeError()
 
 # The end of the section generated from our OpenAPI spec
-
-# Workload identity exports. These sit outside the generated section above and
-# use the same lazy-import mechanism.
-if TYPE_CHECKING:
-    from stripe._error import (
-        StripeWorkloadIdentityError as StripeWorkloadIdentityError,
-    )
-    from stripe._workload_identity import (
-        WorkloadIdentityProvider as WorkloadIdentityProvider,
-    )
-
-_import_map.update(
-    {
-        "StripeWorkloadIdentityError": ("stripe._error", False),
-        "WorkloadIdentityProvider": ("stripe._workload_identity", False),
-    }
-)
