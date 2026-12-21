@@ -115,6 +115,35 @@ def _generate_idempotency_key() -> str:
     return f"{b[0:4].hex()}-{b[4:6].hex()}-{b[6:8].hex()}-{b[8:10].hex()}-{b[10:].hex()}"
 
 
+def _needs_idempotency_key(method: str, api_mode: ApiMode) -> bool:
+    method = method.lower()
+    return method == "post" or (api_mode == "V2" and method == "delete")
+
+
+def _attempt_options(
+    method: str, api_mode: ApiMode, options: Optional[RequestOptions]
+) -> Dict[str, Any]:
+    """
+    Copies the request options with the idempotency key settled up front, so a
+    workload identity replay sends the same key as the first attempt.
+    """
+    attempt_options: Dict[str, Any] = dict(options or {})
+    if not attempt_options.get("idempotency_key") and _needs_idempotency_key(
+        method, api_mode
+    ):
+        attempt_options["idempotency_key"] = _generate_idempotency_key()
+    return attempt_options
+
+
+async def _discard_stream_async(stream: object) -> None:
+    """
+    Reads a rejected streamed response to the end so its connection is
+    released. Closing an async generator that was never iterated would not.
+    """
+    async for _ in cast(AsyncIterable[bytes], stream):
+        pass
+
+
 def _json_default(value: Any) -> Any:
     if isinstance(value, StripeObject):
         return value.to_dict(for_json=True)
@@ -731,7 +760,7 @@ class _APIRequestor(object):
             headers["Idempotency-Key"] = idempotency_key
 
         # IKs should be set for all POST requests and v2 delete requests
-        if method == "post" or (api_mode == "V2" and method == "delete"):
+        if _needs_idempotency_key(method, api_mode):
             headers.setdefault("Idempotency-Key", _generate_idempotency_key())
 
         if method == "post":
@@ -901,6 +930,23 @@ class _APIRequestor(object):
             request_options.get("stripe_version"),
         )
 
+<<<<<<< HEAD
+=======
+    def _active_workload_identity(
+        self, options: Optional[RequestOptions]
+    ) -> Optional[WorkloadIdentityCredentials]:
+        """
+        Returns the credentials to authenticate this request with, or None if
+        it carries a real API key (which includes a per-request `api_key`
+        override).
+        """
+        if self._workload_identity is None:
+            return None
+        if self._options.api_key or (options and options.get("api_key")):
+            return None
+        return self._workload_identity
+
+>>>>>>> 311199956 (Add async wif support excluding trio)
     def request_raw(
         self,
         method: str,
@@ -929,16 +975,8 @@ class _APIRequestor(object):
             )
 
         # Network retries happen inside the HTTP client, so the replay has to
-        # wrap the whole call to stay bounded to one per API operation. Fix the
-        # idempotency key up front so the replay reuses it. The method check
-        # must match the one that sets the Idempotency-Key header in
-        # `_args_for_request_with_retries`, or a replay gets a fresh key.
-        attempt_options = dict(options or {})
-        if not attempt_options.get("idempotency_key") and (
-            method.lower() == "post"
-            or (api_mode == "V2" and method.lower() == "delete")
-        ):
-            attempt_options["idempotency_key"] = _generate_idempotency_key()
+        # wrap the whole call to stay bounded to one per API operation.
+        attempt_options = _attempt_options(method, api_mode, options)
 
         def attempt(token: str) -> Tuple[object, int, Mapping[str, str]]:
             attempt_options["api_key"] = token
@@ -1041,6 +1079,59 @@ class _APIRequestor(object):
         return rcontent, rcode, rheaders
 
     async def request_raw_async(
+        self,
+        method: str,
+        url: str,
+        params: Optional[Mapping[str, Any]] = None,
+        options: Optional[RequestOptions] = None,
+        is_streaming: bool = False,
+        *,
+        base_address: BaseAddress,
+        api_mode: ApiMode,
+        usage: Optional[List[str]] = None,
+    ) -> Tuple[AsyncIterable[bytes], int, Mapping[str, str]]:
+        credentials = self._active_workload_identity(options)
+        if credentials is None:
+            return await self._request_raw_once_async(
+                method,
+                url,
+                params,
+                options,
+                is_streaming,
+                base_address=base_address,
+                api_mode=api_mode,
+                usage=usage,
+            )
+
+        attempt_options = _attempt_options(method, api_mode, options)
+
+        async def attempt_async(
+            token: str,
+        ) -> Tuple[AsyncIterable[bytes], int, Mapping[str, str]]:
+            attempt_options["api_key"] = token
+            return await self._request_raw_once_async(
+                method,
+                url,
+                params,
+                cast(RequestOptions, attempt_options),
+                is_streaming,
+                base_address=base_address,
+                api_mode=api_mode,
+                usage=usage,
+            )
+
+        token = await credentials.get_token_async()
+        rcontent, rcode, rheaders = await attempt_async(token)
+        if rcode != 401:
+            return rcontent, rcode, rheaders
+
+        if is_streaming:
+            await _discard_stream_async(rcontent)
+        return await attempt_async(
+            await credentials.refresh_token_async(token)
+        )
+
+    async def _request_raw_once_async(
         self,
         method: str,
         url: str,

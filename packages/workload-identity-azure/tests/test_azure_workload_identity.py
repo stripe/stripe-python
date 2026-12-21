@@ -1,3 +1,8 @@
+import asyncio
+import sys
+import threading
+import types
+
 import pytest
 from azure.core.credentials import AccessToken
 
@@ -130,3 +135,188 @@ class TestAzureWorkloadIdentity(object):
         azure_workload_identity(credential)
 
         assert credential.scopes == []
+
+
+class FakeAsyncCredential(object):
+    """An AsyncTokenCredential that never touches the network."""
+
+    def __init__(self, token=FAKE_JWT, error=None, **kwargs):
+        self.token = token
+        self.error = error
+        self.kwargs = kwargs
+        self.scopes = []
+        self.closed = False
+
+    async def get_token(self, *scopes, **_):
+        self.scopes.append(scopes)
+        if self.error is not None:
+            raise self.error
+        return AccessToken(self.token, 4102444800)
+
+    async def close(self):
+        self.closed = True
+
+
+def install_async_managed_identity(monkeypatch, managed_identity):
+    """
+    Replaces `azure.identity.aio` wholesale. Older azure-identity releases fail
+    to import it without an async transport, so patching an attribute of the
+    real module is not portable.
+    """
+    monkeypatch.setitem(
+        sys.modules,
+        "azure.identity.aio",
+        types.SimpleNamespace(ManagedIdentityCredential=managed_identity),
+    )
+
+
+class TestAsyncAzureWorkloadIdentity(object):
+    def test_awaits_an_async_credential(self):
+        credential = FakeAsyncCredential()
+        provider = azure_workload_identity(credential)
+
+        assertion = asyncio.run(provider.get_identity_assertion_async())
+
+        assert assertion == FAKE_JWT
+        assert credential.scopes == [
+            ("https://access.stripe.com/wif/.default",)
+        ]
+
+    def test_leaves_a_caller_supplied_credential_open(self):
+        credential = FakeAsyncCredential()
+
+        asyncio.run(
+            azure_workload_identity(credential).get_identity_assertion_async()
+        )
+
+        assert not credential.closed
+
+    def test_audience_can_be_overridden(self):
+        credential = FakeAsyncCredential()
+        provider = azure_workload_identity(
+            credential, audience="https://example.test/other"
+        )
+
+        asyncio.run(provider.get_identity_assertion_async())
+
+        assert credential.scopes == [("https://example.test/other/.default",)]
+
+    def test_runs_a_sync_credential_off_the_event_loop(self):
+        threads = []
+
+        class ThreadRecordingCredential(FakeCredential):
+            def get_token(self, *scopes, **kwargs):
+                threads.append(threading.get_ident())
+                return super().get_token(*scopes, **kwargs)
+
+        provider = azure_workload_identity(ThreadRecordingCredential())
+
+        async def run():
+            return threading.get_ident(), (
+                await provider.get_identity_assertion_async()
+            )
+
+        loop_thread, assertion = asyncio.run(run())
+
+        assert assertion == FAKE_JWT
+        assert threads and threads[0] != loop_thread
+
+    def test_an_async_credential_cannot_serve_sync_requests(self):
+        provider = azure_workload_identity(FakeAsyncCredential())
+
+        with pytest.raises(AzureWorkloadIdentityError, match="asynchronous"):
+            provider.get_identity_assertion()
+
+    def test_default_async_credential_is_a_managed_identity_and_is_closed(
+        self, monkeypatch
+    ):
+        built = []
+
+        class RecordingAsyncManagedIdentity(FakeAsyncCredential):
+            def __init__(self, **kwargs):
+                super().__init__(**kwargs)
+                built.append(self)
+
+        monkeypatch.setattr(
+            adapter, "ManagedIdentityCredential", lambda **_: FakeCredential()
+        )
+        install_async_managed_identity(
+            monkeypatch, RecordingAsyncManagedIdentity
+        )
+        provider = azure_workload_identity(client_id="fake-client-id")
+        assert built == []
+
+        assertion = asyncio.run(provider.get_identity_assertion_async())
+
+        assert assertion == FAKE_JWT
+        assert [c.kwargs for c in built] == [{"client_id": "fake-client-id"}]
+        assert built[0].closed
+
+    def test_default_async_credential_is_closed_after_a_failure(
+        self, monkeypatch
+    ):
+        built = []
+
+        class FailingAsyncManagedIdentity(FakeAsyncCredential):
+            def __init__(self, **kwargs):
+                super().__init__(error=RuntimeError("boom"), **kwargs)
+                built.append(self)
+
+        monkeypatch.setattr(
+            adapter, "ManagedIdentityCredential", lambda **_: FakeCredential()
+        )
+        install_async_managed_identity(
+            monkeypatch, FailingAsyncManagedIdentity
+        )
+        provider = azure_workload_identity()
+
+        with pytest.raises(AzureWorkloadIdentityError):
+            asyncio.run(provider.get_identity_assertion_async())
+
+        assert built[0].closed
+
+    def test_explains_how_to_install_a_missing_async_transport(
+        self, monkeypatch
+    ):
+        def missing_transport(**_):
+            raise ImportError("aiohttp package is not installed")
+
+        monkeypatch.setattr(
+            adapter, "ManagedIdentityCredential", lambda **_: FakeCredential()
+        )
+        install_async_managed_identity(monkeypatch, missing_transport)
+        provider = azure_workload_identity()
+
+        with pytest.raises(
+            AzureWorkloadIdentityError, match=r"\[async\]"
+        ) as exc_info:
+            asyncio.run(provider.get_identity_assertion_async())
+
+        assert isinstance(exc_info.value.__cause__, ImportError)
+
+    def test_wraps_a_credential_failure_with_guidance_and_cause(self):
+        cause = RuntimeError("authentication unavailable")
+        provider = azure_workload_identity(FakeAsyncCredential(error=cause))
+
+        with pytest.raises(AzureWorkloadIdentityError) as exc_info:
+            asyncio.run(provider.get_identity_assertion_async())
+
+        assert "managed identity" in str(exc_info.value)
+        assert exc_info.value.__cause__ is cause
+
+    @pytest.mark.parametrize("token", ["", None])
+    def test_rejects_an_empty_token(self, token):
+        provider = azure_workload_identity(FakeAsyncCredential(token=token))
+
+        with pytest.raises(AzureWorkloadIdentityError, match="no token"):
+            asyncio.run(provider.get_identity_assertion_async())
+
+    def test_errors_never_contain_the_token(self):
+        failing = azure_workload_identity(
+            FakeAsyncCredential(error=RuntimeError("boom"))
+        )
+
+        with pytest.raises(AzureWorkloadIdentityError) as exc_info:
+            asyncio.run(failing.get_identity_assertion_async())
+
+        assert FAKE_JWT not in str(exc_info.value)

@@ -20,11 +20,13 @@ from stripe._error import (
     StripeWorkloadIdentityError,
 )
 from stripe._http_client import HTTPClient
+from stripe._api_requestor import _needs_idempotency_key
 from stripe._workload_identity import (
     WORKLOAD_IDENTITY_TOKEN_URL,
     WorkloadIdentityCredentials,
     WorkloadIdentityTokenResponse,
     post_workload_identity_token,
+    post_workload_identity_token_async,
 )
 
 # Obviously fake values: none of these are, or resemble, real credentials.
@@ -91,11 +93,41 @@ class FakeApiHttpClient(HTTPClient):
         self.streams.append(stream)
         return stream, status, {}
 
+    async def request_async(self, method, url, headers, post_data=None, **_):
+        status, body = self._answer(method, url, headers, post_data)
+        return json.dumps(body).encode("utf-8"), status, {}
+
+    async def request_stream_async(
+        self, method, url, headers, post_data=None, **_
+    ):
+        status, body = self._answer(method, url, headers, post_data)
+        stream = FakeAsyncStream(json.dumps(body).encode("utf-8"))
+        self.streams.append(stream)
+        return stream, status, {}
+
+    async def sleep_async(self, secs):
+        pass
+
     def authorizations(self):
         return [r.authorization for r in self.requests]
 
     def close(self):
         pass
+
+
+class FakeAsyncStream(object):
+    """An async byte stream that records whether it was read to the end."""
+
+    def __init__(self, data):
+        self._data = data
+        self.drained = False
+
+    def __aiter__(self):
+        return self._iterate()
+
+    async def _iterate(self):
+        yield self._data
+        self.drained = True
 
 
 class FakeTokenTransport(object):
@@ -107,6 +139,7 @@ class FakeTokenTransport(object):
         self.queue = queue
         self.entered = threading.Event()
         self._gate = None
+        self._async_gate = None
 
     def gate(self):
         self._gate = threading.Event()
@@ -115,15 +148,32 @@ class FakeTokenTransport(object):
         assert self._gate is not None
         self._gate.set()
 
+    def gate_async(self):
+        self._async_gate = asyncio.Event()
+
+    def release_async(self):
+        assert self._async_gate is not None
+        self._async_gate.set()
+
+    def _next(self):
+        nxt = self.queue.pop(0) if len(self.queue) > 1 else self.queue[0]
+        if isinstance(nxt, Exception):
+            raise nxt
+        return nxt
+
     def post(self, body):
         self.bodies.append(body)
         self.entered.set()
         if self._gate is not None:
             assert self._gate.wait(10), "gate was never released"
-        nxt = self.queue.pop(0) if len(self.queue) > 1 else self.queue[0]
-        if isinstance(nxt, Exception):
-            raise nxt
-        return nxt
+        return self._next()
+
+    async def post_async(self, body):
+        self.bodies.append(body)
+        self.entered.set()
+        if self._async_gate is not None:
+            await asyncio.wait_for(self._async_gate.wait(), 10)
+        return self._next()
 
 
 def token_response(access_token, **extra):
@@ -153,6 +203,18 @@ class FakeProvider(object):
 
     def get_identity_assertion(self):
         self.calls += 1
+        if isinstance(self.assertion, Exception):
+            raise self.assertion
+        return self.assertion
+
+
+class FakeAsyncProvider(FakeProvider):
+    def __init__(self, **kwargs):
+        super(FakeAsyncProvider, self).__init__(**kwargs)
+        self.async_calls = 0
+
+    async def get_identity_assertion_async(self):
+        self.async_calls += 1
         if isinstance(self.assertion, Exception):
             raise self.assertion
         return self.assertion
@@ -202,6 +264,7 @@ def build_client():
         assert credentials is not None
         # Private test seam: the exchange destination is never configurable.
         credentials._transport = transport.post
+        credentials._transport_async = transport.post_async
         return Harness(client, http, transport, provider, credentials)
 
     return build
@@ -209,6 +272,10 @@ def build_client():
 
 def list_customers(client, **kwargs):
     return client.v1.customers.list(**kwargs)
+
+
+async def list_customers_async(client, **kwargs):
+    return await client.v1.customers.list_async(**kwargs)
 
 
 class TestApiKeyConstructionIsUnchanged(object):
@@ -1111,34 +1178,560 @@ class TestPostWorkloadIdentityToken(object):
             credentials.get_token()
 
 
-class TestAsyncGuard(object):
-    def test_async_requests_are_not_yet_supported(self, build_client):
+@pytest.fixture
+def anyio_backend():
+    # The async path is built on asyncio; the trio case is tested explicitly.
+    return "asyncio"
+
+
+@pytest.mark.parametrize(
+    "method, api_mode, expected",
+    [
+        ("post", "V1", True),
+        ("POST", "V2", True),
+        ("delete", "V2", True),
+        ("DELETE", "V2", True),
+        ("delete", "V1", False),
+        ("get", "V1", False),
+        ("get", "V2", False),
+    ],
+)
+def test_idempotency_key_rule(method, api_mode, expected):
+    assert _needs_idempotency_key(method, api_mode) is expected
+
+
+@pytest.mark.anyio
+class TestAsyncRequests(object):
+    async def test_exchanges_lazily_and_applies_the_key(self, build_client):
         h = build_client()
-
-        with pytest.raises(
-            StripeWorkloadIdentityError, match="Async requests are not yet"
-        ):
-            asyncio.run(h.client.v1.customers.list_async())
-
-        assert h.http.requests == []
         assert h.transport.bodies == []
 
-    def test_async_streams_are_not_yet_supported(self, build_client):
+        customers = await list_customers_async(h.client)
+
+        assert customers.data == []
+        assert h.provider.calls == 1
+        assert len(h.transport.bodies) == 1
+        assert h.http.authorizations() == [f"Bearer {FAKE_TOKEN}"]
+
+    async def test_reuses_the_cached_key(self, build_client):
         h = build_client()
 
+        await list_customers_async(h.client)
+        await list_customers_async(h.client)
+
+        assert len(h.transport.bodies) == 1
+        assert h.http.authorizations() == [f"Bearer {FAKE_TOKEN}"] * 2
+
+    async def test_shares_the_cache_with_sync_requests(self, build_client):
+        h = build_client()
+
+        await asyncio.to_thread(list_customers, h.client)
+        await list_customers_async(h.client)
+
+        assert len(h.transport.bodies) == 1
+
+    async def test_refreshes_once_and_replays_the_request(self, build_client):
+        h = build_client(
+            exchanges=[
+                token_response(FAKE_TOKEN),
+                token_response(FAKE_TOKEN_2),
+            ],
+            handler=authorization_handler(FAKE_TOKEN),
+        )
+
+        customers = await list_customers_async(h.client)
+
+        assert customers.data == []
+        assert len(h.transport.bodies) == 2
+        assert h.http.authorizations() == [
+            f"Bearer {FAKE_TOKEN}",
+            f"Bearer {FAKE_TOKEN_2}",
+        ]
+
+    async def test_returns_the_second_401_without_refreshing_again(
+        self, build_client
+    ):
+        h = build_client(
+            exchanges=[
+                token_response(FAKE_TOKEN),
+                token_response(FAKE_TOKEN_2),
+            ],
+            handler=lambda *_: UNAUTHORIZED,
+        )
+
         with pytest.raises(
-            StripeWorkloadIdentityError, match="Async requests are not yet"
+            AuthenticationError, match="Expired API Key provided"
         ):
-            asyncio.run(
-                h.client._requestor.request_stream_async(
-                    "get",
-                    "/v1/files/file_fake/contents",
-                    base_address="files",
-                )
+            await list_customers_async(h.client)
+
+        assert len(h.http.requests) == 2
+        assert len(h.transport.bodies) == 2
+
+    async def test_preserves_body_and_idempotency_key_across_the_replay(
+        self, build_client
+    ):
+        h = build_client(
+            exchanges=[
+                token_response(FAKE_TOKEN),
+                token_response(FAKE_TOKEN_2),
+            ],
+            handler=lambda request, _n: (
+                UNAUTHORIZED
+                if request.authorization == f"Bearer {FAKE_TOKEN}"
+                else (200, {"id": "cus_fake", "object": "customer"})
+            ),
+        )
+
+        await h.client.v1.customers.create_async({"email": "fake@example.com"})
+
+        first, second = h.http.requests
+        assert first.post_data == "email=fake%40example.com"
+        assert second.post_data == first.post_data
+        assert first.headers["Idempotency-Key"]
+        assert (
+            second.headers["Idempotency-Key"]
+            == first.headers["Idempotency-Key"]
+        )
+
+    async def test_reads_a_rejected_stream_before_replaying(
+        self, build_client
+    ):
+        h = build_client(
+            exchanges=[
+                token_response(FAKE_TOKEN),
+                token_response(FAKE_TOKEN_2),
+            ],
+            handler=lambda request, _n: (
+                UNAUTHORIZED
+                if request.authorization == f"Bearer {FAKE_TOKEN}"
+                else (200, {"ignored": True})
+            ),
+        )
+
+        response = await h.client._requestor.request_stream_async(
+            "get", "/v1/files/file_fake/contents", base_address="files"
+        )
+
+        assert h.http.authorizations() == [
+            f"Bearer {FAKE_TOKEN}",
+            f"Bearer {FAKE_TOKEN_2}",
+        ]
+        assert h.http.streams[0].drained
+        assert response.code == 200
+
+    async def test_per_request_api_key_override_skips_workload_identity(
+        self, build_client
+    ):
+        h = build_client(handler=lambda *_: UNAUTHORIZED)
+
+        with pytest.raises(AuthenticationError):
+            await list_customers_async(
+                h.client, options={"api_key": FAKE_API_KEY}
             )
 
-    def test_api_key_clients_are_not_guarded(self):
-        client = StripeClient(FAKE_API_KEY)
+        assert h.http.authorizations() == [f"Bearer {FAKE_API_KEY}"]
+        assert h.transport.bodies == []
 
-        assert client._requestor._active_workload_identity(None) is None
-        client._requestor._raise_if_workload_identity_async(None)
+    async def test_api_key_clients_are_unchanged(self):
+        http = FakeApiHttpClient(ok_handler)
+        client = StripeClient(FAKE_API_KEY, http_client=http)
+
+        await list_customers_async(client)
+
+        assert http.authorizations() == [f"Bearer {FAKE_API_KEY}"]
+
+    async def test_surfaces_a_rejected_exchange(self, build_client):
+        h = build_client(
+            exchanges=[rejection(400, error="invalid_grant")],
+        )
+
+        with pytest.raises(
+            StripeWorkloadIdentityError, match="invalid_grant"
+        ) as e:
+            await list_customers_async(h.client)
+
+        assert e.value.http_status == 400
+        assert h.http.requests == []
+
+    async def test_surfaces_a_transport_failure(self, build_client):
+        h = build_client(exchanges=[ConnectionError("down")])
+
+        with pytest.raises(
+            StripeWorkloadIdentityError, match="Unable to reach"
+        ):
+            await list_customers_async(h.client)
+
+    async def test_never_renders_the_assertion_in_errors(self, build_client):
+        h = build_client(
+            exchanges=[
+                rejection(
+                    400,
+                    error="invalid_grant",
+                    error_description=f"bad assertion {FAKE_ASSERTION}",
+                )
+            ],
+        )
+
+        with pytest.raises(StripeWorkloadIdentityError) as e:
+            await list_customers_async(h.client)
+
+        assert FAKE_ASSERTION not in str(e.value)
+        assert "[redacted]" in str(e.value)
+
+
+@pytest.mark.anyio
+class TestAsyncAssertion(object):
+    async def test_prefers_the_providers_async_method(self, build_client):
+        provider = FakeAsyncProvider()
+        h = build_client(provider=provider)
+
+        await list_customers_async(h.client)
+
+        assert provider.async_calls == 1
+        assert provider.calls == 0
+
+    async def test_runs_a_sync_only_provider_in_a_worker_thread(
+        self, build_client
+    ):
+        threads = []
+
+        class ThreadRecordingProvider(FakeProvider):
+            def get_identity_assertion(self):
+                threads.append(threading.get_ident())
+                return super().get_identity_assertion()
+
+        provider = ThreadRecordingProvider()
+        h = build_client(provider=provider)
+
+        await list_customers_async(h.client)
+
+        assert provider.calls == 1
+        assert threads and threads[0] != threading.get_ident()
+
+    async def test_wraps_an_async_provider_failure(self, build_client):
+        h = build_client(
+            provider=FakeAsyncProvider(assertion=RuntimeError("no identity"))
+        )
+
+        with pytest.raises(
+            StripeWorkloadIdentityError, match="Unable to obtain a workload"
+        ) as e:
+            await list_customers_async(h.client)
+
+        assert isinstance(e.value.__cause__, RuntimeError)
+        assert h.transport.bodies == []
+
+    async def test_rejects_an_empty_async_assertion(self, build_client):
+        h = build_client(provider=FakeAsyncProvider(assertion=""))
+
+        with pytest.raises(
+            StripeWorkloadIdentityError, match="empty assertion"
+        ):
+            await list_customers_async(h.client)
+
+
+@pytest.mark.anyio
+class TestAsyncSingleFlight(object):
+    def _spy_on_joins(self, credentials, expected):
+        all_joined = threading.Event()
+        joins = []
+        original = credentials._join_or_start_exchange_locked
+
+        def spy():
+            result = original()
+            joins.append(1)
+            if len(joins) == expected:
+                all_joined.set()
+            return result
+
+        credentials._join_or_start_exchange_locked = spy
+        return all_joined
+
+    async def test_collapses_simultaneous_requests(self, build_client):
+        h = build_client()
+        h.transport.gate_async()
+        all_joined = self._spy_on_joins(h.credentials, 4)
+
+        tasks = [
+            asyncio.ensure_future(list_customers_async(h.client))
+            for _ in range(4)
+        ]
+        assert await asyncio.to_thread(all_joined.wait, 10)
+        h.transport.release_async()
+        await asyncio.gather(*tasks)
+
+        assert h.provider.calls == 1
+        assert len(h.transport.bodies) == 1
+        assert h.http.authorizations() == [f"Bearer {FAKE_TOKEN}"] * 4
+
+    async def test_collapses_a_sync_and_an_async_caller(self, build_client):
+        h = build_client()
+        h.transport.gate_async()
+        both_joined = self._spy_on_joins(h.credentials, 2)
+
+        leader = asyncio.ensure_future(h.credentials.get_token_async())
+        sync_waiter = asyncio.ensure_future(
+            asyncio.to_thread(h.credentials.get_token)
+        )
+        assert await asyncio.to_thread(both_joined.wait, 10)
+        h.transport.release_async()
+
+        assert await asyncio.gather(leader, sync_waiter) == [
+            FAKE_TOKEN,
+            FAKE_TOKEN,
+        ]
+        assert len(h.transport.bodies) == 1
+
+    async def test_reports_one_failure_to_every_waiter(self, build_client):
+        h = build_client(
+            exchanges=[
+                rejection(400, error="invalid_grant"),
+                token_response(FAKE_TOKEN),
+            ]
+        )
+        h.transport.gate_async()
+        all_joined = self._spy_on_joins(h.credentials, 3)
+
+        tasks = [
+            asyncio.ensure_future(h.credentials.get_token_async())
+            for _ in range(3)
+        ]
+        assert await asyncio.to_thread(all_joined.wait, 10)
+        h.transport.release_async()
+        results = await asyncio.gather(*tasks, return_exceptions=True)
+
+        assert all(isinstance(r, StripeWorkloadIdentityError) for r in results)
+        assert len(h.transport.bodies) == 1
+        assert h.credentials._in_flight is None
+        assert await h.credentials.get_token_async() == FAKE_TOKEN
+
+    async def test_a_cancelled_waiter_does_not_cancel_the_exchange(
+        self, build_client
+    ):
+        h = build_client()
+        h.transport.gate_async()
+        both_joined = self._spy_on_joins(h.credentials, 2)
+
+        leader = asyncio.ensure_future(h.credentials.get_token_async())
+        waiter = asyncio.ensure_future(h.credentials.get_token_async())
+        assert await asyncio.to_thread(both_joined.wait, 10)
+
+        waiter.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await waiter
+        h.transport.release_async()
+
+        assert await leader == FAKE_TOKEN
+        assert h.credentials._peek_cached_token() == FAKE_TOKEN
+
+    async def test_a_cancelled_leader_does_not_wedge_later_calls(
+        self, build_client
+    ):
+        h = build_client()
+        h.transport.gate_async()
+        both_joined = self._spy_on_joins(h.credentials, 2)
+
+        leader = asyncio.ensure_future(h.credentials.get_token_async())
+        waiter = asyncio.ensure_future(h.credentials.get_token_async())
+        assert await asyncio.to_thread(both_joined.wait, 10)
+
+        leader.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await leader
+        with pytest.raises(StripeWorkloadIdentityError, match="aborted"):
+            await waiter
+
+        assert h.credentials._in_flight is None
+        h.transport.release_async()
+        assert await h.credentials.get_token_async() == FAKE_TOKEN
+
+    async def test_collapses_simultaneous_refreshes(self, build_client):
+        h = build_client(
+            exchanges=[
+                token_response(FAKE_TOKEN),
+                token_response(FAKE_TOKEN_2),
+            ]
+        )
+        await h.credentials.get_token_async()
+        h.transport.gate_async()
+        both_joined = self._spy_on_joins(h.credentials, 2)
+
+        tasks = [
+            asyncio.ensure_future(
+                h.credentials.refresh_token_async(FAKE_TOKEN)
+            )
+            for _ in range(2)
+        ]
+        assert await asyncio.to_thread(both_joined.wait, 10)
+        h.transport.release_async()
+
+        assert await asyncio.gather(*tasks) == [FAKE_TOKEN_2, FAKE_TOKEN_2]
+        assert len(h.transport.bodies) == 2
+
+    async def test_a_stale_refresh_does_not_erase_a_newer_key(
+        self, build_client
+    ):
+        h = build_client(
+            exchanges=[
+                token_response(FAKE_TOKEN),
+                token_response(FAKE_TOKEN_2),
+            ]
+        )
+        await h.credentials.get_token_async()
+        await h.credentials.refresh_token_async(FAKE_TOKEN)
+
+        assert await h.credentials.refresh_token_async(FAKE_TOKEN) == (
+            FAKE_TOKEN_2
+        )
+        assert len(h.transport.bodies) == 2
+
+
+class FakeAsyncHttpxResponse(object):
+    def __init__(self, status_code=200, text="{}", headers=None):
+        self.status_code = status_code
+        self.text = text
+        self.headers = headers or {}
+
+
+def fake_httpx(response):
+    """Records how the async token exchange drives an httpx-shaped library."""
+
+    class Library(object):
+        constructed = []
+        posts = []
+
+        class AsyncClient(object):
+            def __init__(self, **kwargs):
+                Library.constructed.append(kwargs)
+
+            async def __aenter__(self):
+                return self
+
+            async def __aexit__(self, *_):
+                return False
+
+            async def post(self, url, **kwargs):
+                Library.posts.append((url, kwargs))
+                return response
+
+    return Library
+
+
+@pytest.mark.anyio
+class TestPostWorkloadIdentityTokenAsync(object):
+    async def test_posts_through_httpx_to_the_fixed_endpoint(self, mocker):
+        library = fake_httpx(
+            FakeAsyncHttpxResponse(201, '{"ok":true}', {"request-id": "r1"})
+        )
+        mocker.patch(
+            "stripe._workload_identity._import_httpx", return_value=library
+        )
+
+        response = await post_workload_identity_token_async("a=b")
+
+        assert response == WorkloadIdentityTokenResponse(
+            201, '{"ok":true}', "r1"
+        )
+        assert library.constructed == [
+            {"timeout": 30, "follow_redirects": False}
+        ]
+        ((url, kwargs),) = library.posts
+        assert url == "https://access.stripe.com/wif/oauth2/token"
+        assert kwargs["content"] == "a=b"
+        assert kwargs["headers"] == {
+            "Accept": "application/json",
+            "Content-Type": "application/x-www-form-urlencoded",
+        }
+
+    async def test_rejects_a_redirect_instead_of_following_it(self, mocker):
+        library = fake_httpx(FakeAsyncHttpxResponse(307))
+        mocker.patch(
+            "stripe._workload_identity._import_httpx", return_value=library
+        )
+
+        with pytest.raises(RuntimeError, match="redirect"):
+            await post_workload_identity_token_async("a=b")
+
+    async def test_falls_back_to_aiohttp(self, mocker):
+        calls = {}
+
+        class Response(object):
+            status = 200
+            headers = {"request-id": "r2"}
+
+            async def text(self):
+                return '{"ok":true}'
+
+            async def __aenter__(self):
+                return self
+
+            async def __aexit__(self, *_):
+                return False
+
+        class Session(object):
+            def __init__(self, **kwargs):
+                calls["session"] = kwargs
+
+            async def __aenter__(self):
+                return self
+
+            async def __aexit__(self, *_):
+                return False
+
+            def post(self, url, **kwargs):
+                calls["post"] = (url, kwargs)
+                return Response()
+
+        library = mocker.Mock(
+            ClientSession=Session,
+            ClientTimeout=lambda total: ("timeout", total),
+        )
+        mocker.patch(
+            "stripe._workload_identity._import_httpx", return_value=None
+        )
+        mocker.patch(
+            "stripe._workload_identity._import_aiohttp", return_value=library
+        )
+
+        response = await post_workload_identity_token_async("a=b")
+
+        assert response == WorkloadIdentityTokenResponse(
+            200, '{"ok":true}', "r2"
+        )
+        assert calls["session"] == {
+            "timeout": ("timeout", 30),
+            "trust_env": True,
+        }
+        url, kwargs = calls["post"]
+        assert url == "https://access.stripe.com/wif/oauth2/token"
+        assert kwargs["data"] == "a=b"
+        assert kwargs["allow_redirects"] is False
+
+    async def test_explains_how_to_install_a_library_when_none_exists(
+        self, mocker
+    ):
+        mocker.patch(
+            "stripe._workload_identity._import_httpx", return_value=None
+        )
+        mocker.patch(
+            "stripe._workload_identity._import_aiohttp", return_value=None
+        )
+        credentials = WorkloadIdentityCredentials(
+            FAKE_CLIENT_ID, FakeProvider()
+        )
+
+        with pytest.raises(
+            StripeWorkloadIdentityError, match="async HTTP library"
+        ):
+            await credentials.get_token_async()
+
+
+@pytest.mark.anyio
+@pytest.mark.parametrize("anyio_backend", ["trio"])
+async def test_other_async_backends_get_a_clear_error(build_client):
+    h = build_client()
+
+    with pytest.raises(StripeWorkloadIdentityError, match="require asyncio"):
+        await list_customers_async(h.client)
+
+    assert h.transport.bodies == []
