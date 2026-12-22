@@ -12,6 +12,7 @@ import json
 import math
 import threading
 import time
+from concurrent.futures import Future
 from dataclasses import dataclass
 from typing import Any, Callable, Optional, Tuple
 from urllib.parse import quote_plus, urlencode
@@ -74,6 +75,17 @@ class WorkloadIdentityTokenResponse(object):
 
 
 WorkloadIdentityTokenExchange = Callable[[str], WorkloadIdentityTokenResponse]
+_TOKEN_EXCHANGE_HEADERS = {
+    "Accept": "application/json",
+    "Content-Type": "application/x-www-form-urlencoded",
+}
+
+
+def _redirect_error(status_code: int) -> RuntimeError:
+    return RuntimeError(
+        f"The token exchange responded with a redirect "
+        f"(HTTP {status_code}), which is not followed."
+    )
 
 
 def post_workload_identity_token(body: str) -> WorkloadIdentityTokenResponse:
@@ -86,18 +98,12 @@ def post_workload_identity_token(body: str) -> WorkloadIdentityTokenResponse:
     response = requests.post(
         WORKLOAD_IDENTITY_TOKEN_URL,
         data=body,
-        headers={
-            "Accept": "application/json",
-            "Content-Type": "application/x-www-form-urlencoded",
-        },
+        headers=_TOKEN_EXCHANGE_HEADERS,
         timeout=WORKLOAD_IDENTITY_TOKEN_TIMEOUT_SECONDS,
         allow_redirects=False,
     )
     if 300 <= response.status_code < 400:
-        raise RuntimeError(
-            f"The token exchange responded with a redirect "
-            f"(HTTP {response.status_code}), which is not followed."
-        )
+        raise _redirect_error(response.status_code)
     return WorkloadIdentityTokenResponse(
         status_code=response.status_code,
         body=response.text,
@@ -149,13 +155,11 @@ class _CachedToken(object):
 class _InFlightExchange(object):
     """
     Shared by every caller waiting on one exchange: the first caller performs
-    it, the rest wait on `done` and then read the outcome.
+    it, the rest wait on `future` for the outcome.
     """
 
     def __init__(self) -> None:
-        self.done = threading.Event()
-        self.token: Optional[str] = None
-        self.error: Optional[BaseException] = None
+        self.future: "Future[str]" = Future()
 
 
 def _error(
@@ -251,6 +255,31 @@ def _refresh_delay_seconds(lifetime_seconds: float) -> float:
     return lifetime_seconds - REFRESH_SAFETY_MARGIN_SECONDS
 
 
+def _transport_failure() -> StripeWorkloadIdentityError:
+    # The request body carries the assertion, so only the transport failure
+    # itself is surfaced, never the request that produced it.
+    return _error(
+        "Unable to reach the Stripe workload identity token exchange "
+        f"at {WORKLOAD_IDENTITY_TOKEN_URL}."
+    )
+
+
+def _assertion_failure(provider_name: str) -> StripeWorkloadIdentityError:
+    return _error(
+        f"Unable to obtain a workload identity assertion from "
+        f"'{provider_name}'. {_ASSERTION_PROVIDER_GUIDANCE}"
+    )
+
+
+def _checked_assertion(assertion: str, provider_name: str) -> str:
+    if not isinstance(assertion, str) or not assertion:  # pyright: ignore[reportUnnecessaryIsInstance]
+        raise _error(
+            f"The '{provider_name}' workload identity provider returned "
+            "an empty assertion."
+        )
+    return assertion
+
+
 class WorkloadIdentityCredentials(object):
     """
     Owns the workload identity credential for one client: it exchanges an
@@ -332,39 +361,54 @@ class WorkloadIdentityCredentials(object):
         self._in_flight = _InFlightExchange()
         return self._in_flight, True
 
-    def _finish(self, flight: _InFlightExchange, is_leader: bool) -> str:
+    def _complete(
+        self,
+        flight: _InFlightExchange,
+        token: Optional[str],
+        error: Optional[BaseException],
+    ) -> None:
         """
-        The leader performs the exchange; everyone else waits for its outcome.
-        The marker is cleared on success and on failure, so a failure is
-        reported to every waiter and a later call may try again.
+        Reports the leader's outcome to every waiter. The marker is cleared on
+        success and on failure, so a failure reaches every waiter and a later
+        call may try again.
         """
-        if is_leader:
-            try:
-                flight.token = self._exchange()
-            except BaseException as e:
-                flight.error = (
-                    e
-                    if isinstance(e, Exception)
-                    else _error("The workload identity exchange was aborted.")
-                )
-                raise
-            finally:
-                with self._lock:
-                    if self._in_flight is flight:
-                        self._in_flight = None
-                flight.done.set()
-            return flight.token
+        with self._lock:
+            if self._in_flight is flight:
+                self._in_flight = None
+        if error is None:
+            assert token is not None
+            flight.future.set_result(token)
+        else:
+            flight.future.set_exception(
+                error
+                if isinstance(error, Exception)
+                else _error("The workload identity exchange was aborted.")
+            )
 
-        flight.done.wait()
-        if flight.error is not None:
-            raise flight.error
-        assert flight.token is not None
-        return flight.token
+    def _finish(self, flight: _InFlightExchange, is_leader: bool) -> str:
+        """The leader performs the exchange; everyone else waits for its outcome."""
+        if not is_leader:
+            return flight.future.result()
+        try:
+            token = self._exchange()
+        except BaseException as e:
+            self._complete(flight, None, e)
+            raise
+        self._complete(flight, token, None)
+        return token
 
     def _exchange(self) -> str:
         assertion = self._get_identity_assertion()
 
-        body = urlencode(
+        try:
+            response = self._transport(self._exchange_body(assertion))
+        except Exception as e:
+            raise _transport_failure() from e
+
+        return self._accept_response(response, assertion)
+
+    def _exchange_body(self, assertion: str) -> str:
+        return urlencode(
             {
                 "grant_type": WORKLOAD_IDENTITY_GRANT_TYPE,
                 "client_id": self.client_id,
@@ -372,16 +416,9 @@ class WorkloadIdentityCredentials(object):
             }
         )
 
-        try:
-            response = self._transport(body)
-        except Exception as e:
-            # The request body carries the assertion, so only the transport
-            # failure itself is surfaced, never the request that produced it.
-            raise _error(
-                "Unable to reach the Stripe workload identity token exchange "
-                f"at {WORKLOAD_IDENTITY_TOKEN_URL}."
-            ) from e
-
+    def _accept_response(
+        self, response: WorkloadIdentityTokenResponse, assertion: str
+    ) -> str:
         parsed = _parse_json_or_none(response.body)
 
         if not 200 <= response.status_code < 300:
@@ -421,15 +458,6 @@ class WorkloadIdentityCredentials(object):
         try:
             assertion = self.identity_provider.get_identity_assertion()
         except Exception as e:
-            raise _error(
-                f"Unable to obtain a workload identity assertion from "
-                f"'{provider_name}'. {_ASSERTION_PROVIDER_GUIDANCE}"
-            ) from e
+            raise _assertion_failure(provider_name) from e
 
-        if not isinstance(assertion, str) or not assertion:  # pyright: ignore[reportUnnecessaryIsInstance]
-            raise _error(
-                f"The '{provider_name}' workload identity provider returned "
-                "an empty assertion."
-            )
-
-        return assertion
+        return _checked_assertion(assertion, provider_name)

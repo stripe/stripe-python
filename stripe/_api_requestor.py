@@ -116,6 +116,26 @@ def _generate_idempotency_key() -> str:
     return f"{b[0:4].hex()}-{b[4:6].hex()}-{b[6:8].hex()}-{b[8:10].hex()}-{b[10:].hex()}"
 
 
+def _needs_idempotency_key(method: str, api_mode: ApiMode) -> bool:
+    method = method.lower()
+    return method == "post" or (api_mode == "V2" and method == "delete")
+
+
+def _attempt_options(
+    method: str, api_mode: ApiMode, options: Optional[RequestOptions]
+) -> Dict[str, Any]:
+    """
+    Copies the request options with the idempotency key settled up front, so a
+    workload identity replay sends the same key as the first attempt.
+    """
+    attempt_options: Dict[str, Any] = dict(options or {})
+    if not attempt_options.get("idempotency_key") and _needs_idempotency_key(
+        method, api_mode
+    ):
+        attempt_options["idempotency_key"] = _generate_idempotency_key()
+    return attempt_options
+
+
 def _json_default(value: Any) -> Any:
     if isinstance(value, StripeObject):
         return value.to_dict(for_json=True)
@@ -734,7 +754,7 @@ class _APIRequestor(object):
             headers["Idempotency-Key"] = idempotency_key
 
         # IKs should be set for all POST requests and v2 delete requests
-        if method == "post" or (api_mode == "V2" and method == "delete"):
+        if _needs_idempotency_key(method, api_mode):
             headers.setdefault("Idempotency-Key", _generate_idempotency_key())
 
         if method == "post":
@@ -952,16 +972,8 @@ class _APIRequestor(object):
             )
 
         # Network retries happen inside the HTTP client, so the replay has to
-        # wrap the whole call to stay bounded to one per API operation. Fix the
-        # idempotency key up front so the replay reuses it. The method check
-        # must match the one that sets the Idempotency-Key header in
-        # `_args_for_request_with_retries`, or a replay gets a fresh key.
-        attempt_options = dict(options or {})
-        if not attempt_options.get("idempotency_key") and (
-            method.lower() == "post"
-            or (api_mode == "V2" and method.lower() == "delete")
-        ):
-            attempt_options["idempotency_key"] = _generate_idempotency_key()
+        # wrap the whole call to stay bounded to one per API operation.
+        attempt_options = _attempt_options(method, api_mode, options)
 
         def attempt(token: str) -> Tuple[object, int, Mapping[str, str]]:
             attempt_options["api_key"] = token

@@ -14,6 +14,7 @@ import requests
 
 import stripe
 from stripe import StripeClient
+from stripe._api_requestor import _needs_idempotency_key
 from stripe._error import (
     AuthenticationError,
     PermissionError as StripePermissionError,
@@ -1142,3 +1143,19 @@ class TestAsyncGuard(object):
 
         assert client._requestor._active_workload_identity(None) is None
         client._requestor._raise_if_workload_identity_async(None)
+
+
+@pytest.mark.parametrize(
+    "method, api_mode, expected",
+    [
+        ("post", "V1", True),
+        ("POST", "V2", True),
+        ("delete", "V2", True),
+        ("DELETE", "V2", True),
+        ("delete", "V1", False),
+        ("get", "V1", False),
+        ("get", "V2", False),
+    ],
+)
+def test_idempotency_key_rule(method, api_mode, expected):
+    assert _needs_idempotency_key(method, api_mode) is expected
