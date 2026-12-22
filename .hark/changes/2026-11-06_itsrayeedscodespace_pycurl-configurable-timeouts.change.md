@@ -1,5 +1,6 @@
 ---
 title: Add configurable `timeout` and `connect_timeout` to `PycurlClient`
+pr_url: https://github.com/stripe/stripe-python/pull/1975
 semver_level: minor
 github_issues_resolved:
 - https://github.com/stripe/stripe-python/issues/1962
