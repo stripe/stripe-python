@@ -7,7 +7,7 @@ import re
 
 from stripe._api_mode import ApiMode
 
-from urllib.parse import quote_plus, unquote, urlsplit
+from urllib.parse import quote_plus, unquote, urlsplit, urlunsplit
 
 from typing_extensions import Type, TYPE_CHECKING
 from typing import (
@@ -75,6 +75,16 @@ def log_info(message, **params):
     if _console_log_level() in ["debug", "info"]:
         print(msg, file=sys.stderr)
     logger.info(msg)
+
+
+def url_without_query(url: str) -> str:
+    """
+    Returns the URL without its query string or fragment, for logging. GET
+    params, which can include credentials such as a PaymentIntent's
+    client_secret, are sent in the query string.
+    """
+    scheme, netloc, path, _, _ = urlsplit(url)
+    return urlunsplit((scheme, netloc, path, "", ""))
 
 
 def _test_or_live_environment():
