@@ -850,6 +850,29 @@ class TestRefreshAndReplayOn401(object):
         )
         assert len(h.transport.bodies) == 2
 
+    def test_preserves_a_file_upload_across_the_replay(self, build_client):
+        payload = b"fake-file-contents"
+        h = build_client(
+            exchanges=[
+                token_response(FAKE_TOKEN),
+                token_response(FAKE_TOKEN_2),
+            ],
+            handler=lambda request, _n: (
+                UNAUTHORIZED
+                if request.authorization == f"Bearer {FAKE_TOKEN}"
+                else (200, {"id": "file_fake", "object": "file"})
+            ),
+        )
+
+        h.client.v1.files.create(
+            {"file": io.BytesIO(payload), "purpose": "dispute_evidence"}
+        )
+
+        first, second = h.http.requests
+        assert payload in first.post_data
+        assert second.post_data == first.post_data
+        assert second.headers["Content-Type"] == first.headers["Content-Type"]
+
     def test_keeps_a_caller_supplied_idempotency_key(self, build_client):
         h = build_client(
             exchanges=[
@@ -1223,6 +1246,31 @@ class TestAsyncRequests(object):
             second.headers["Idempotency-Key"]
             == first.headers["Idempotency-Key"]
         )
+
+    async def test_preserves_a_file_upload_across_the_replay(
+        self, build_client
+    ):
+        payload = b"fake-file-contents"
+        h = build_client(
+            exchanges=[
+                token_response(FAKE_TOKEN),
+                token_response(FAKE_TOKEN_2),
+            ],
+            handler=lambda request, _n: (
+                UNAUTHORIZED
+                if request.authorization == f"Bearer {FAKE_TOKEN}"
+                else (200, {"id": "file_fake", "object": "file"})
+            ),
+        )
+
+        await h.client.v1.files.create_async(
+            {"file": io.BytesIO(payload), "purpose": "dispute_evidence"}
+        )
+
+        first, second = h.http.requests
+        assert payload in first.post_data
+        assert second.post_data == first.post_data
+        assert second.headers["Content-Type"] == first.headers["Content-Type"]
 
     async def test_reads_a_rejected_stream_before_replaying(
         self, build_client

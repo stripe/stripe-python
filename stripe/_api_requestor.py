@@ -10,6 +10,7 @@ from typing import (
     Iterable,
     List,
     Mapping,
+    NamedTuple,
     Optional,
     Tuple,
     Union,
@@ -76,6 +77,21 @@ if TYPE_CHECKING:
 
 HttpVerb = Literal["get", "post", "delete"]
 
+
+class _PreparedRequest(NamedTuple):
+    """Everything needed to send a request, built once so it can be replayed."""
+
+    method: str
+    abs_url: str
+    headers: Dict[str, str]
+    post_data: Any
+    max_network_retries: Optional[int]
+    usage: Optional[List[str]]
+    # For logging
+    encoded_params: str
+    api_version: Optional[str]
+
+
 # Lazily initialized
 _default_proxy: Optional[str] = None
 
@@ -121,19 +137,20 @@ def _needs_idempotency_key(method: str, api_mode: ApiMode) -> bool:
     return method == "post" or (api_mode == "V2" and method == "delete")
 
 
-def _attempt_options(
-    method: str, api_mode: ApiMode, options: Optional[RequestOptions]
-) -> Dict[str, Any]:
+def _prepared_request_with_api_key(
+    prepared_request: _PreparedRequest, api_key: str
+) -> _PreparedRequest:
     """
-    Copies the request options with the idempotency key settled up front, so a
-    workload identity replay sends the same key as the first attempt.
+    Reuses a prepared request with a different key. A replay must resend the
+    same body: preparing it again would re-read a file upload that was already
+    consumed, and pick a new multipart boundary and idempotency key.
     """
-    attempt_options: Dict[str, Any] = dict(options or {})
-    if not attempt_options.get("idempotency_key") and _needs_idempotency_key(
-        method, api_mode
-    ):
-        attempt_options["idempotency_key"] = _generate_idempotency_key()
-    return attempt_options
+    return prepared_request._replace(
+        headers={
+            **prepared_request.headers,
+            "Authorization": f"Bearer {api_key}",
+        }
+    )
 
 
 async def _discard_stream_async(stream: object) -> None:
@@ -787,7 +804,7 @@ class _APIRequestor(object):
         base_address: BaseAddress,
         api_mode: ApiMode,
         usage: Optional[List[str]] = None,
-    ):
+    ) -> _PreparedRequest:
         """
         Mechanism for issuing an API call.  Used by request_raw and request_raw_async.
         """
@@ -919,17 +936,15 @@ class _APIRequestor(object):
 
         max_network_retries = request_options.get("max_network_retries")
 
-        return (
-            # Actual args
-            method,
-            abs_url,
-            headers,
-            post_data,
-            max_network_retries,
-            usage,
-            # For logging
-            encoded_params,
-            request_options.get("stripe_version"),
+        return _PreparedRequest(
+            method=method,
+            abs_url=abs_url,
+            headers=headers,
+            post_data=post_data,
+            max_network_retries=max_network_retries,
+            usage=usage,
+            encoded_params=encoded_params,
+            api_version=request_options.get("stripe_version"),
         )
 
     def _active_workload_identity(
@@ -973,23 +988,19 @@ class _APIRequestor(object):
 
         # Network retries happen inside the HTTP client, so the replay has to
         # wrap the whole call to stay bounded to one per API operation.
-        attempt_options = _attempt_options(method, api_mode, options)
-
-        def attempt(token: str) -> Tuple[object, int, Mapping[str, str]]:
-            attempt_options["api_key"] = token
-            return self._request_raw_once(
-                method,
-                url,
-                params,
-                cast(RequestOptions, attempt_options),
-                is_streaming,
-                base_address=base_address,
-                api_mode=api_mode,
-                usage=usage,
-            )
-
         token = credentials.get_token()
-        rcontent, rcode, rheaders = attempt(token)
+        prepared_request = self._args_for_request_with_retries(
+            method,
+            url,
+            params,
+            cast(RequestOptions, {**(options or {}), "api_key": token}),
+            base_address=base_address,
+            api_mode=api_mode,
+            usage=usage,
+        )
+        rcontent, rcode, rheaders = self._request_raw_prepared(
+            prepared_request, is_streaming
+        )
         if rcode != 401:
             return rcontent, rcode, rheaders
 
@@ -997,7 +1008,11 @@ class _APIRequestor(object):
             close = getattr(rcontent, "close", None)
             if callable(close):
                 close()
-        return attempt(credentials.refresh_token(token))
+        refreshed_token = credentials.refresh_token(token)
+        return self._request_raw_prepared(
+            _prepared_request_with_api_key(prepared_request, refreshed_token),
+            is_streaming,
+        )
 
     def _request_raw_once(
         self,
@@ -1011,6 +1026,22 @@ class _APIRequestor(object):
         api_mode: ApiMode,
         usage: Optional[List[str]] = None,
     ) -> Tuple[object, int, Mapping[str, str]]:
+        prepared_request = self._args_for_request_with_retries(
+            method,
+            url,
+            params,
+            options,
+            base_address=base_address,
+            api_mode=api_mode,
+            usage=usage,
+        )
+        return self._request_raw_prepared(prepared_request, is_streaming)
+
+    def _request_raw_prepared(
+        self,
+        prepared_request: _PreparedRequest,
+        is_streaming: bool,
+    ) -> Tuple[object, int, Mapping[str, str]]:
         (
             method,
             abs_url,
@@ -1020,15 +1051,7 @@ class _APIRequestor(object):
             usage,
             encoded_params,
             api_version,
-        ) = self._args_for_request_with_retries(
-            method,
-            url,
-            params,
-            options,
-            base_address=base_address,
-            api_mode=api_mode,
-            usage=usage,
-        )
+        ) = prepared_request
 
         log_info("Request to Stripe api", method=method, url=abs_url)
         log_debug(
@@ -1099,32 +1122,29 @@ class _APIRequestor(object):
                 usage=usage,
             )
 
-        attempt_options = _attempt_options(method, api_mode, options)
-
-        async def attempt_async(
-            token: str,
-        ) -> Tuple[AsyncIterable[bytes], int, Mapping[str, str]]:
-            attempt_options["api_key"] = token
-            return await self._request_raw_once_async(
-                method,
-                url,
-                params,
-                cast(RequestOptions, attempt_options),
-                is_streaming,
-                base_address=base_address,
-                api_mode=api_mode,
-                usage=usage,
-            )
-
         token = await credentials.get_token_async()
-        rcontent, rcode, rheaders = await attempt_async(token)
+        async_usage = (usage or []) + ["async"]
+        prepared_request = self._args_for_request_with_retries(
+            method,
+            url,
+            params,
+            cast(RequestOptions, {**(options or {}), "api_key": token}),
+            base_address=base_address,
+            api_mode=api_mode,
+            usage=async_usage,
+        )
+        rcontent, rcode, rheaders = await self._request_raw_prepared_async(
+            prepared_request, is_streaming
+        )
         if rcode != 401:
             return rcontent, rcode, rheaders
 
         if is_streaming:
             await _discard_stream_async(rcontent)
-        return await attempt_async(
-            await credentials.refresh_token_async(token)
+        refreshed_token = await credentials.refresh_token_async(token)
+        return await self._request_raw_prepared_async(
+            _prepared_request_with_api_key(prepared_request, refreshed_token),
+            is_streaming,
         )
 
     async def _request_raw_once_async(
@@ -1143,9 +1163,25 @@ class _APIRequestor(object):
         Mechanism for issuing an API call
         """
 
-        usage = usage or []
-        usage = usage + ["async"]
+        async_usage = (usage or []) + ["async"]
+        prepared_request = self._args_for_request_with_retries(
+            method,
+            url,
+            params,
+            options,
+            base_address=base_address,
+            api_mode=api_mode,
+            usage=async_usage,
+        )
+        return await self._request_raw_prepared_async(
+            prepared_request, is_streaming
+        )
 
+    async def _request_raw_prepared_async(
+        self,
+        prepared_request: _PreparedRequest,
+        is_streaming: bool,
+    ) -> Tuple[AsyncIterable[bytes], int, Mapping[str, str]]:
         (
             method,
             abs_url,
@@ -1155,15 +1191,7 @@ class _APIRequestor(object):
             usage,
             encoded_params,
             api_version,
-        ) = self._args_for_request_with_retries(
-            method,
-            url,
-            params,
-            options,
-            base_address=base_address,
-            api_mode=api_mode,
-            usage=usage,
-        )
+        ) = prepared_request
 
         log_info("Request to Stripe api", method=method, url=abs_url)
         log_debug(
