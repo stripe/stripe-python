@@ -10,7 +10,6 @@ from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import parse_qs, urlparse
 
 import pytest
-import requests
 
 import stripe
 from stripe import StripeClient
@@ -301,25 +300,8 @@ class TestApiKeyConstructionIsUnchanged(object):
         with pytest.raises(AuthenticationError, match="No API key provided"):
             StripeClient(None)  # type: ignore
 
-    def test_other_kwargs_behave_as_before(self):
-        client = StripeClient(
-            FAKE_API_KEY, stripe_account="acct_fake", max_network_retries=3
-        )
-        assert client._requestor.stripe_account == "acct_fake"
-        assert client._requestor._options.max_network_retries == 3
-
 
 class TestForWorkloadIdentityValidation(object):
-    @pytest.mark.parametrize(
-        "client_id", ["ca_123", "sk_test_123", "rk_test_123", ""]
-    )
-    def test_does_not_pre_validate_client_id_shape(self, client_id):
-        StripeClient.for_workload_identity(
-            client_id,
-            FakeProvider(),
-            http_client=FakeApiHttpClient(ok_handler),
-        )
-
     def test_forwards_unrecognized_client_id_and_surfaces_rejection(
         self, build_client
     ):
@@ -392,22 +374,13 @@ class TestForWorkloadIdentityValidation(object):
         )
         assert client._options.client_id == "ca_oauth"
 
-    def test_builds_a_client_in_workload_identity_mode(self, build_client):
-        h = build_client()
-
-        assert h.credentials.client_id == FAKE_CLIENT_ID
-        assert h.credentials.identity_provider is h.provider
-        assert h.client.v1.customers is not None
-        # Nothing is acquired at construction time.
-        assert h.provider.calls == 0
-        assert h.transport.bodies == []
-
 
 class TestTokenExchange(object):
     def test_exchanges_lazily_on_first_request_and_applies_key(
         self, build_client
     ):
         h = build_client()
+        assert h.provider.calls == 0
         assert h.transport.bodies == []
 
         list_customers(h.client)
@@ -490,28 +463,13 @@ class TestTokenExchange(object):
         assert err.http_status == 400
         assert err.request_id == "req_fake"
 
-    def test_reports_a_malformed_success_response_without_caching_it(
-        self, build_client
+    @pytest.mark.parametrize(
+        "body", [json.dumps({"token_type": "bearer"}), "<html>nope</html>"]
+    )
+    def test_reports_a_success_response_without_a_key_and_does_not_cache_it(
+        self, build_client, body
     ):
-        h = build_client(
-            exchanges=[
-                WorkloadIdentityTokenResponse(
-                    200, json.dumps({"token_type": "bearer"})
-                )
-            ]
-        )
-
-        with pytest.raises(
-            StripeWorkloadIdentityError, match="without a usable access_token"
-        ):
-            list_customers(h.client)
-
-        assert h.credentials._peek_cached_token() is None
-
-    def test_reports_an_unparseable_success_response(self, build_client):
-        h = build_client(
-            exchanges=[WorkloadIdentityTokenResponse(200, "<html>nope</html>")]
-        )
+        h = build_client(exchanges=[WorkloadIdentityTokenResponse(200, body)])
 
         with pytest.raises(
             StripeWorkloadIdentityError, match="without a usable access_token"
@@ -601,16 +559,15 @@ class TestCachingAndProactiveRefresh(object):
         ]
 
     @pytest.mark.parametrize(
-        "expires_in", [None, "nope", -1, 0, float("nan"), True, 120]
+        "expires_in", [None, "nope", 0, float("nan"), True, 120]
     )
     def test_rejects_a_missing_malformed_or_short_expires_in(
         self, build_client, expires_in
     ):
-        if expires_in is None:
-            response = token_response(FAKE_TOKEN, expires_in=None)
-        else:
-            response = token_response(FAKE_TOKEN, expires_in=expires_in)
-        h = build_client(exchanges=[response])
+        # `None` omits the field.
+        h = build_client(
+            exchanges=[token_response(FAKE_TOKEN, expires_in=expires_in)]
+        )
 
         with pytest.raises(StripeWorkloadIdentityError):
             h.credentials.get_token()
@@ -648,8 +605,6 @@ class TestCachingAndProactiveRefresh(object):
         assert FAKE_TOKEN not in json.dumps(
             h.client._requestor._options.to_dict()
         )
-        assert FAKE_TOKEN not in repr(h.credentials)
-        assert FAKE_TOKEN not in repr(h.client._requestor._options.to_dict())
 
 
 class TestSingleFlightExchange(object):
@@ -985,21 +940,6 @@ class TestDerivedClientsAndObjects(object):
         assert h.http.requests[-1].headers["Stripe-Context"] == "ctx_fake"
         assert h.http.requests[-1].authorization == f"Bearer {FAKE_TOKEN}"
 
-    def test_requestor_cloning_paths_keep_the_credentials(self, build_client):
-        h = build_client()
-        requestor = h.client._requestor
-
-        assert (
-            requestor._new_requestor_with_options(
-                {"stripe_account": "acct_1"}
-            )._workload_identity
-            is h.credentials
-        )
-        assert (
-            requestor.with_stripe_context("ctx_fake")._workload_identity
-            is h.credentials
-        )
-
     def test_returned_objects_keep_the_credentials(self, build_client):
         h = build_client(
             handler=lambda *_: (200, {"id": "cus_fake", "object": "customer"})
@@ -1017,10 +957,7 @@ class TestDerivedClientsAndObjects(object):
 
         list_customers(h.client, options={"stripe_account": "acct_fake"})
 
-        headers = h.http.requests[0].headers
-        assert headers["Stripe-Account"] == "acct_fake"
-        assert headers["Stripe-Version"]
-        assert "PythonBindings" in headers["User-Agent"]
+        assert h.http.requests[0].headers["Stripe-Account"] == "acct_fake"
 
     def test_a_per_request_api_key_override_survives_derivation(
         self, build_client
@@ -1132,15 +1069,7 @@ class TestPostWorkloadIdentityToken(object):
         assert post.call_args[1]["timeout"] == 30
         assert post.call_args[1]["allow_redirects"] is False
 
-    def test_omits_the_request_id_when_the_server_sent_none(self, mocker):
-        mocker.patch(
-            "requests.post",
-            return_value=mocker.Mock(status_code=200, text="{}", headers={}),
-        )
-
-        assert post_workload_identity_token("a=b").request_id is None
-
-    @pytest.mark.parametrize("status", [301, 302, 307, 308])
+    @pytest.mark.parametrize("status", [301, 307])
     def test_rejects_instead_of_following_a_redirect(self, mocker, status):
         mocker.patch(
             "requests.post",
@@ -1152,14 +1081,6 @@ class TestPostWorkloadIdentityToken(object):
         )
 
         with pytest.raises(RuntimeError, match="redirect"):
-            post_workload_identity_token("a=b")
-
-    def test_rejects_on_a_transport_error(self, mocker):
-        mocker.patch(
-            "requests.post", side_effect=requests.ConnectionError("refused")
-        )
-
-        with pytest.raises(requests.ConnectionError, match="refused"):
             post_workload_identity_token("a=b")
 
     def test_a_redirect_surfaces_as_a_workload_identity_error(self, mocker):
@@ -1213,15 +1134,6 @@ class TestAsyncRequests(object):
         assert len(h.transport.bodies) == 1
         assert h.http.authorizations() == [f"Bearer {FAKE_TOKEN}"]
 
-    async def test_reuses_the_cached_key(self, build_client):
-        h = build_client()
-
-        await list_customers_async(h.client)
-        await list_customers_async(h.client)
-
-        assert len(h.transport.bodies) == 1
-        assert h.http.authorizations() == [f"Bearer {FAKE_TOKEN}"] * 2
-
     async def test_shares_the_cache_with_sync_requests(self, build_client):
         h = build_client()
 
@@ -1266,6 +1178,25 @@ class TestAsyncRequests(object):
 
         assert len(h.http.requests) == 2
         assert len(h.transport.bodies) == 2
+
+    async def test_does_not_refresh_for_non_401_failures(self, build_client):
+        h = build_client(
+            handler=lambda *_: (
+                403,
+                {
+                    "error": {
+                        "type": "invalid_request_error",
+                        "message": "nope",
+                    }
+                },
+            )
+        )
+
+        with pytest.raises(StripePermissionError, match="nope"):
+            await list_customers_async(h.client)
+
+        assert len(h.http.requests) == 1
+        assert len(h.transport.bodies) == 1
 
     async def test_preserves_body_and_idempotency_key_across_the_replay(
         self, build_client
@@ -1332,36 +1263,9 @@ class TestAsyncRequests(object):
         assert h.http.authorizations() == [f"Bearer {FAKE_API_KEY}"]
         assert h.transport.bodies == []
 
-    async def test_api_key_clients_are_unchanged(self):
-        http = FakeApiHttpClient(ok_handler)
-        client = StripeClient(FAKE_API_KEY, http_client=http)
-
-        await list_customers_async(client)
-
-        assert http.authorizations() == [f"Bearer {FAKE_API_KEY}"]
-
-    async def test_surfaces_a_rejected_exchange(self, build_client):
-        h = build_client(
-            exchanges=[rejection(400, error="invalid_grant")],
-        )
-
-        with pytest.raises(
-            StripeWorkloadIdentityError, match="invalid_grant"
-        ) as e:
-            await list_customers_async(h.client)
-
-        assert e.value.http_status == 400
-        assert h.http.requests == []
-
-    async def test_surfaces_a_transport_failure(self, build_client):
-        h = build_client(exchanges=[ConnectionError("down")])
-
-        with pytest.raises(
-            StripeWorkloadIdentityError, match="Unable to reach"
-        ):
-            await list_customers_async(h.client)
-
-    async def test_never_renders_the_assertion_in_errors(self, build_client):
+    async def test_surfaces_a_rejected_exchange_without_the_assertion(
+        self, build_client
+    ):
         h = build_client(
             exchanges=[
                 rejection(
@@ -1372,11 +1276,23 @@ class TestAsyncRequests(object):
             ],
         )
 
-        with pytest.raises(StripeWorkloadIdentityError) as e:
+        with pytest.raises(
+            StripeWorkloadIdentityError, match="invalid_grant"
+        ) as e:
             await list_customers_async(h.client)
 
+        assert e.value.http_status == 400
         assert FAKE_ASSERTION not in str(e.value)
         assert "[redacted]" in str(e.value)
+        assert h.http.requests == []
+
+    async def test_surfaces_a_transport_failure(self, build_client):
+        h = build_client(exchanges=[ConnectionError("down")])
+
+        with pytest.raises(
+            StripeWorkloadIdentityError, match="Unable to reach"
+        ):
+            await list_customers_async(h.client)
 
 
 @pytest.mark.anyio

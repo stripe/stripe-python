@@ -43,8 +43,7 @@ class WorkloadIdentityProvider(Protocol):
 
 class AsyncWorkloadIdentityProvider(WorkloadIdentityProvider, Protocol):
     """
-    A provider that can also resolve its assertion without blocking the event
-    loop, which is what async requests use.
+    An async extension of WorkloadIdentityProvider, which is the structural contract the Stripe SDK consumes.
     """
 
     async def get_identity_assertion_async(self) -> str: ...
@@ -88,9 +87,9 @@ class _AzureWorkloadIdentity(object):
     ):
         self._credential: Any = credential
         self._audience = audience
-        # Set only when the caller did not supply a credential: async requests
-        # then build an async managed identity from these, because the
-        # synchronous default cannot be awaited.
+        # Set only when the caller supplied no credential. This is held to defer
+        # building an async credential to _get_default_token_async.
+        # outside of the synchronous path.
         self._default_credential_kwargs = default_credential_kwargs
 
     def __repr__(self) -> str:
