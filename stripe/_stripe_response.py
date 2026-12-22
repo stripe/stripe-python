@@ -4,6 +4,8 @@ import json
 from collections import OrderedDict
 from typing import Mapping, Optional, AsyncIterable
 
+from stripe._util import get_header
+
 
 class StripeResponseBase(object):
     code: int
@@ -15,17 +17,11 @@ class StripeResponseBase(object):
 
     @property
     def idempotency_key(self) -> Optional[str]:
-        try:
-            return self.headers["idempotency-key"]
-        except KeyError:
-            return None
+        return get_header(self.headers, "Idempotency-Key")
 
     @property
     def request_id(self) -> Optional[str]:
-        try:
-            return self.headers["request-id"]
-        except KeyError:
-            return None
+        return get_header(self.headers, "Request-Id")
 
 
 class StripeResponse(StripeResponseBase):

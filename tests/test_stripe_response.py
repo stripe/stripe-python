@@ -65,3 +65,17 @@ class TestStripeResponse(ResponseTestBase):
         "five": "5"
     }
 }"""
+
+
+class TestResponseHeaderCase:
+    @pytest.fixture
+    def canonical_response(self):
+        return StripeResponseBase(
+            200, {"Request-Id": "req_1", "Idempotency-Key": "ik_1"}
+        )
+
+    def test_request_id_canonical_case(self, canonical_response):
+        assert canonical_response.request_id == "req_1"
+
+    def test_idempotency_key_canonical_case(self, canonical_response):
+        assert canonical_response.idempotency_key == "ik_1"

@@ -250,6 +250,30 @@ class TestRetryConditionsDefaultHttpClient:
             is True
         )
 
+    @pytest.mark.parametrize(
+        "header_name", ["stripe-should-retry", "Stripe-Should-Retry"]
+    )
+    def test_should_retry_header_case(self, header_name):
+        client = _http_client.new_default_http_client()
+        assert (
+            client._should_retry(
+                (None, 500, {header_name: "false"}),
+                None,
+                0,
+                max_network_retries=1,
+            )
+            is False
+        )
+        assert (
+            client._should_retry(
+                (None, 400, {header_name: "true"}),
+                None,
+                0,
+                max_network_retries=1,
+            )
+            is True
+        )
+
     def test_should_retry_on_error(self, mocker):
         client = _http_client.new_default_http_client()
         api_connection_error = Mock()
