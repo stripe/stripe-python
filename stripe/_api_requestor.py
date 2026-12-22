@@ -136,6 +136,15 @@ def _attempt_options(
     return attempt_options
 
 
+async def _discard_stream_async(stream: object) -> None:
+    """
+    Reads a rejected streamed response to the end so its connection is
+    released. Closing an async generator that was never iterated would not.
+    """
+    async for _ in cast(AsyncIterable[bytes], stream):
+        pass
+
+
 def _json_default(value: Any) -> Any:
     if isinstance(value, StripeObject):
         return value.to_dict(for_json=True)
@@ -428,7 +437,6 @@ class _APIRequestor(object):
         base_address: BaseAddress,
         usage: Optional[List[str]] = None,
     ) -> StripeStreamResponseAsync:
-        self._raise_if_workload_identity_async(options)
         api_mode = get_api_mode(url)
         stream, rcode, rheaders = await self.request_raw_async(
             method.lower(),
@@ -938,14 +946,6 @@ class _APIRequestor(object):
             return None
         return self._workload_identity
 
-    def _raise_if_workload_identity_async(
-        self, options: Optional[RequestOptions]
-    ) -> None:
-        if self._active_workload_identity(options) is not None:
-            raise error.StripeWorkloadIdentityError(
-                "Async requests are not yet supported with workload identity"
-            )
-
     def request_raw(
         self,
         method: str,
@@ -1086,10 +1086,62 @@ class _APIRequestor(object):
         api_mode: ApiMode,
         usage: Optional[List[str]] = None,
     ) -> Tuple[AsyncIterable[bytes], int, Mapping[str, str]]:
+        credentials = self._active_workload_identity(options)
+        if credentials is None:
+            return await self._request_raw_once_async(
+                method,
+                url,
+                params,
+                options,
+                is_streaming,
+                base_address=base_address,
+                api_mode=api_mode,
+                usage=usage,
+            )
+
+        attempt_options = _attempt_options(method, api_mode, options)
+
+        async def attempt_async(
+            token: str,
+        ) -> Tuple[AsyncIterable[bytes], int, Mapping[str, str]]:
+            attempt_options["api_key"] = token
+            return await self._request_raw_once_async(
+                method,
+                url,
+                params,
+                cast(RequestOptions, attempt_options),
+                is_streaming,
+                base_address=base_address,
+                api_mode=api_mode,
+                usage=usage,
+            )
+
+        token = await credentials.get_token_async()
+        rcontent, rcode, rheaders = await attempt_async(token)
+        if rcode != 401:
+            return rcontent, rcode, rheaders
+
+        if is_streaming:
+            await _discard_stream_async(rcontent)
+        return await attempt_async(
+            await credentials.refresh_token_async(token)
+        )
+
+    async def _request_raw_once_async(
+        self,
+        method: str,
+        url: str,
+        params: Optional[Mapping[str, Any]] = None,
+        options: Optional[RequestOptions] = None,
+        is_streaming: bool = False,
+        *,
+        base_address: BaseAddress,
+        api_mode: ApiMode,
+        usage: Optional[List[str]] = None,
+    ) -> Tuple[AsyncIterable[bytes], int, Mapping[str, str]]:
         """
         Mechanism for issuing an API call
         """
-        self._raise_if_workload_identity_async(options)
 
         usage = usage or []
         usage = usage + ["async"]

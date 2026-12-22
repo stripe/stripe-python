@@ -8,6 +8,7 @@ that satisfies `WorkloadIdentityProvider`, such as the one returned by the
 separately distributed `stripe-workload-identity-azure` package.
 """
 
+import asyncio
 import json
 import math
 import threading
@@ -17,7 +18,7 @@ from dataclasses import dataclass
 from typing import Any, Callable, Optional, Tuple
 from urllib.parse import quote_plus, urlencode
 
-from typing_extensions import Literal, Protocol
+from typing_extensions import Awaitable, Literal, Protocol
 
 from stripe._error import StripeWorkloadIdentityError
 
@@ -66,6 +67,18 @@ class WorkloadIdentityProvider(Protocol):
         ...
 
 
+class AsyncWorkloadIdentityProvider(WorkloadIdentityProvider, Protocol):
+    """
+    A provider that can also resolve its assertion without blocking the event
+    loop. Async requests use `get_identity_assertion_async` when it exists, and
+    otherwise run `get_identity_assertion` in a worker thread.
+    """
+
+    async def get_identity_assertion_async(self) -> str:
+        """Resolves a signed workload identity assertion for this process."""
+        ...
+
+
 @dataclass(frozen=True)
 class WorkloadIdentityTokenResponse(object):
     status_code: int
@@ -75,6 +88,10 @@ class WorkloadIdentityTokenResponse(object):
 
 
 WorkloadIdentityTokenExchange = Callable[[str], WorkloadIdentityTokenResponse]
+WorkloadIdentityTokenExchangeAsync = Callable[
+    [str], Awaitable[WorkloadIdentityTokenResponse]
+]
+
 _TOKEN_EXCHANGE_HEADERS = {
     "Accept": "application/json",
     "Content-Type": "application/x-www-form-urlencoded",
@@ -108,6 +125,88 @@ def post_workload_identity_token(body: str) -> WorkloadIdentityTokenResponse:
         status_code=response.status_code,
         body=response.text,
         request_id=response.headers.get("request-id"),
+    )
+
+
+def _import_httpx() -> Any:
+    try:
+        import httpx2
+
+        return httpx2
+    except ImportError:
+        pass
+    try:
+        import httpx
+
+        return httpx
+    except ImportError:
+        return None
+
+
+def _import_aiohttp() -> Any:
+    try:
+        import aiohttp
+
+        return aiohttp
+    except ImportError:
+        return None
+
+
+async def post_workload_identity_token_async(
+    body: str,
+) -> WorkloadIdentityTokenResponse:
+    """
+    The async counterpart of `post_workload_identity_token`: the same fixed
+    endpoint, no redirects, and the same timeout. It uses the async HTTP library
+    the SDK already prefers (httpx, then aiohttp) with a throwaway client, so it
+    never touches the caller's configured HTTP client or proxy settings.
+    """
+    httpx = _import_httpx()
+    if httpx is not None:
+        async with httpx.AsyncClient(
+            timeout=WORKLOAD_IDENTITY_TOKEN_TIMEOUT_SECONDS,
+            follow_redirects=False,
+        ) as client:
+            response = await client.post(
+                WORKLOAD_IDENTITY_TOKEN_URL,
+                content=body,
+                headers=_TOKEN_EXCHANGE_HEADERS,
+            )
+        if 300 <= response.status_code < 400:
+            raise _redirect_error(response.status_code)
+        return WorkloadIdentityTokenResponse(
+            status_code=response.status_code,
+            body=response.text,
+            request_id=response.headers.get("request-id"),
+        )
+
+    aiohttp = _import_aiohttp()
+    if aiohttp is not None:
+        async with aiohttp.ClientSession(
+            timeout=aiohttp.ClientTimeout(
+                total=WORKLOAD_IDENTITY_TOKEN_TIMEOUT_SECONDS
+            ),
+            trust_env=True,
+        ) as session:
+            async with session.post(
+                WORKLOAD_IDENTITY_TOKEN_URL,
+                data=body,
+                headers=_TOKEN_EXCHANGE_HEADERS,
+                allow_redirects=False,
+            ) as aiohttp_response:
+                status_code = aiohttp_response.status
+                text = await aiohttp_response.text()
+                request_id = aiohttp_response.headers.get("request-id")
+        if 300 <= status_code < 400:
+            raise _redirect_error(status_code)
+        return WorkloadIdentityTokenResponse(
+            status_code=status_code, body=text, request_id=request_id
+        )
+
+    raise StripeWorkloadIdentityError(
+        "Async requests with workload identity need an async HTTP library. "
+        "Install one with `pip install stripe[async]` (httpx) or `pip "
+        "install aiohttp`."
     )
 
 
@@ -155,7 +254,9 @@ class _CachedToken(object):
 class _InFlightExchange(object):
     """
     Shared by every caller waiting on one exchange: the first caller performs
-    it, the rest wait on `future` for the outcome.
+    it, the rest wait on `future` for the outcome. A `concurrent.futures.Future`
+    lets a thread block on it and an event loop await it, so sync and async
+    callers of one client share a single exchange.
     """
 
     def __init__(self) -> None:
@@ -280,6 +381,21 @@ def _checked_assertion(assertion: str, provider_name: str) -> str:
     return assertion
 
 
+def _require_asyncio() -> None:
+    """
+    The async path waits with asyncio primitives, which do not exist under
+    other backends such as trio. Say so up front instead of failing deep in an
+    exchange with an unrelated "no running event loop" error.
+    """
+    try:
+        asyncio.get_running_loop()
+    except RuntimeError as e:
+        raise _error(
+            "Async requests with workload identity require asyncio. Other "
+            "async backends, such as trio, are not supported."
+        ) from e
+
+
 class WorkloadIdentityCredentials(object):
     """
     Owns the workload identity credential for one client: it exchanges an
@@ -303,6 +419,9 @@ class WorkloadIdentityCredentials(object):
         # assertion be redirected off Stripe.
         self._transport: WorkloadIdentityTokenExchange = (
             post_workload_identity_token
+        )
+        self._transport_async: WorkloadIdentityTokenExchangeAsync = (
+            post_workload_identity_token_async
         )
         self._now: Callable[[], float] = time.monotonic
 
@@ -333,6 +452,16 @@ class WorkloadIdentityCredentials(object):
             flight, is_leader = self._join_or_start_exchange_locked()
         return self._finish(flight, is_leader)
 
+    async def get_token_async(self) -> str:
+        """The async counterpart of `get_token`, sharing its cache and exchange."""
+        _require_asyncio()
+        with self._lock:
+            cached = self._cached
+            if cached is not None and self._now() < cached.refresh_at:
+                return cached.access_token
+            flight, is_leader = self._join_or_start_exchange_locked()
+        return await self._finish_async(flight, is_leader)
+
     def refresh_token(self, stale_token: Optional[str]) -> str:
         """
         Replaces the key a request found to be rejected.
@@ -352,6 +481,21 @@ class WorkloadIdentityCredentials(object):
                 return self._cached.access_token
             flight, is_leader = self._join_or_start_exchange_locked()
         return self._finish(flight, is_leader)
+
+    async def refresh_token_async(self, stale_token: Optional[str]) -> str:
+        """The async counterpart of `refresh_token`."""
+        _require_asyncio()
+        with self._lock:
+            if (
+                stale_token
+                and self._cached is not None
+                and self._cached.access_token == stale_token
+            ):
+                self._cached = None
+            if self._cached is not None:
+                return self._cached.access_token
+            flight, is_leader = self._join_or_start_exchange_locked()
+        return await self._finish_async(flight, is_leader)
 
     def _join_or_start_exchange_locked(
         self,
@@ -397,11 +541,42 @@ class WorkloadIdentityCredentials(object):
         self._complete(flight, token, None)
         return token
 
+    async def _finish_async(
+        self, flight: _InFlightExchange, is_leader: bool
+    ) -> str:
+        """
+        Waiters are shielded so that cancelling one of them cannot cancel the
+        exchange the others are waiting on.
+        """
+        if not is_leader:
+            return await asyncio.shield(asyncio.wrap_future(flight.future))
+        try:
+            token = await self._exchange_async()
+        except BaseException as e:
+            self._complete(flight, None, e)
+            raise
+        self._complete(flight, token, None)
+        return token
+
     def _exchange(self) -> str:
         assertion = self._get_identity_assertion()
 
         try:
             response = self._transport(self._exchange_body(assertion))
+        except Exception as e:
+            raise _transport_failure() from e
+
+        return self._accept_response(response, assertion)
+
+    async def _exchange_async(self) -> str:
+        assertion = await self._get_identity_assertion_async()
+
+        try:
+            response = await self._transport_async(
+                self._exchange_body(assertion)
+            )
+        except StripeWorkloadIdentityError:
+            raise
         except Exception as e:
             raise _transport_failure() from e
 
@@ -457,6 +632,23 @@ class WorkloadIdentityCredentials(object):
         provider_name = self.identity_provider.provider
         try:
             assertion = self.identity_provider.get_identity_assertion()
+        except Exception as e:
+            raise _assertion_failure(provider_name) from e
+
+        return _checked_assertion(assertion, provider_name)
+
+    async def _get_identity_assertion_async(self) -> str:
+        provider_name = self.identity_provider.provider
+        get_assertion_async = getattr(
+            self.identity_provider, "get_identity_assertion_async", None
+        )
+        try:
+            if callable(get_assertion_async):
+                assertion = await get_assertion_async()
+            else:
+                assertion = await asyncio.to_thread(
+                    self.identity_provider.get_identity_assertion
+                )
         except Exception as e:
             raise _assertion_failure(provider_name) from e
 

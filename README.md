@@ -352,7 +352,9 @@ customers = client.v1.customers.list()
 
 Once created, the client behaves like any other `StripeClient`, and accepts the same keyword arguments (except `api_key`). The key is obtained lazily on the first request, kept only in memory, refreshed shortly before it expires, and refreshed and replayed once if the token expires. A per-request `api_key` option bypasses workload identity for that request.
 
-Failures to obtain an assertion or to exchange it raise `StripeWorkloadIdentityError`. To use another assertion source, implement the `stripe.WorkloadIdentityProvider` protocol. 
+Async requests (`*_async` methods) work the same way, share the same cached key, and need an async HTTP library such as `httpx` or `aiohttp`. They run on `asyncio`; other async backends such as `trio` are not supported with workload identity.
+
+Failures to obtain an assertion or to exchange it raise `StripeWorkloadIdentityError`. To use another assertion source, implement the `stripe.WorkloadIdentityProvider` protocol. To also resolve the assertion without blocking the event loop in async requests, add an `async def get_identity_assertion_async(self) -> str` method; without one, the synchronous method runs in a worker thread.
 
 For local development, tests, and CI that don't run in a supported cloud, use a normal test API key with `StripeClient("sk_test_...")` instead.
 

@@ -34,6 +34,9 @@ classifiers = [
 dependencies = ["azure-identity >= 1.0.0"]
 
 [project.optional-dependencies]
+# azure-identity's async credentials need an async transport, which it does not
+# install itself.
+async = ["azure-core[aio]"]
 test = ["pytest >= 6.0.0"]
 
 [project.urls]

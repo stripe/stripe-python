@@ -16,6 +16,13 @@ if you use this adapter.
 pip install stripe stripe-workload-identity-azure
 ```
 
+To make async requests, install the `async` extra, which adds the async transport
+`azure-identity` needs:
+
+```sh
+pip install stripe "stripe-workload-identity-azure[async]"
+```
+
 During private preview, versions are PEP 440 pre-releases (for example
 `0.1.0a1`), so pass `--pre` or pin the version explicitly.
 
@@ -75,6 +82,13 @@ azure_workload_identity(DefaultAzureCredential())
 Passing both a `credential` and extra keyword arguments is an error, since the
 keyword arguments only configure the default credential.
 
+For async requests, the provider also implements `get_identity_assertion_async()`.
+With the default identity it uses `azure.identity.aio.ManagedIdentityCredential`,
+created and closed for each assertion. A credential from `azure.identity.aio` is
+awaited as is, and you remain responsible for closing it. A synchronous
+credential is run in a worker thread, and an async credential cannot be used for
+synchronous requests.
+
 The audience can be overridden, for example if Stripe asks you to use a different
 one before you've upgraded to a version of this package with a new default:
 
@@ -110,7 +124,8 @@ client = StripeClient(os.environ["STRIPE_TEST_API_KEY"])
 
 `StripeClient.for_workload_identity` accepts any object that satisfies the
 `stripe.WorkloadIdentityProvider` protocol: a `provider` attribute and a
-`get_identity_assertion()` method. This package duplicates that protocol locally
+`get_identity_assertion()` method, and optionally an async
+`get_identity_assertion_async()` method for async requests. This package duplicates that protocol locally
 instead of importing it, so it does not depend on `stripe`.
 
 ## Troubleshooting
@@ -119,6 +134,7 @@ instead of importing it, so it does not depend on `stripe`.
 | --- | --- |
 | `Unable to obtain an Azure workload identity assertion` with `ManagedIdentityCredential authentication unavailable` as the cause | The process is not running on Azure, or no managed identity is assigned to the resource it runs on. |
 | The same error with a message about multiple identities or an unknown client ID | The wrong identity is selected. Pass the identity's `client_id` to `azure_workload_identity()`. |
+| `Async requests need an async transport for azure-identity` | Install the `async` extra: `pip install "stripe-workload-identity-azure[async]"`. |
 | `returned no token` | Azure answered without a token. Retry, and if it persists contact Azure support. |
 | `Stripe rejected the workload identity token exchange` | The Stripe client ID is wrong or not enabled for workload identity, the Dashboard configuration does not trust this workload (check the Microsoft Entra tenant and identity), or the audience does not match. |
 
