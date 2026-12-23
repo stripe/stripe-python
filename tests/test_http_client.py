@@ -3,6 +3,7 @@ import io
 import base64
 import asyncio
 import json
+import logging
 import threading
 import uuid
 from typing import Any, Callable, Dict, List, Optional
@@ -15,6 +16,7 @@ from unittest.mock import AsyncMock
 
 from contextlib import contextmanager
 
+import requests
 import urllib3
 
 import stripe
@@ -395,6 +397,109 @@ class TestHTTPClient:
 
         telemetry = json.loads(args[2]["X-Stripe-Client-Telemetry"])
         assert telemetry["last_request_metrics"]["request_id"] == "req_123"
+
+    def test_retry_log_omits_query(self, mocker, caplog):
+        caplog.set_level(logging.INFO, logger="stripe")
+        client = _http_client.HTTPClient()
+        client.request = mocker.MagicMock(
+            side_effect=[["{}", 500, {}], ["{}", 200, {}]]
+        )
+        mocker.patch.object(_http_client.time, "sleep")
+
+        client.request_with_retries(
+            "get",
+            "https://api.stripe.com/v1/foo?client_secret=pi_secret_canary",
+            {},
+            None,
+            max_network_retries=1,
+        )
+
+        assert client.request.call_count == 2
+        assert (
+            "Initiating retry 1 for request get https://api.stripe.com/v1/foo after"
+            in caplog.text
+        )
+        assert "pi_secret_canary" not in caplog.text
+
+    @pytest.mark.anyio
+    async def test_retry_log_omits_query_async(self, caplog):
+        caplog.set_level(logging.INFO, logger="stripe")
+        client = _http_client.HTTPClient()
+        client.request_async = AsyncMock(
+            side_effect=[["{}", 500, {}], ["{}", 200, {}]]
+        )
+        client.sleep_async = AsyncMock()
+
+        await client.request_with_retries_async(
+            "get",
+            "https://api.stripe.com/v1/foo?client_secret=pi_secret_canary",
+            {},
+            None,
+            max_network_retries=1,
+        )
+
+        assert client.request_async.call_count == 2
+        assert (
+            "Initiating retry 1 for request get https://api.stripe.com/v1/foo after"
+            in caplog.text
+        )
+        assert "pi_secret_canary" not in caplog.text
+
+    @pytest.fixture
+    def connection_error(self):
+        url = "/v1/foo?client_secret=pi_secret_canary"
+        try:
+            _http_client.RequestsClient()._handle_request_error(
+                requests.exceptions.ConnectionError(
+                    f"Max retries exceeded with url: {url}"
+                )
+            )
+        except APIConnectionError as e:
+            assert "pi_secret_canary" in str(e)
+            return e
+
+    def test_retryable_error_log_omits_error_text(
+        self, mocker, caplog, connection_error
+    ):
+        caplog.set_level(logging.INFO, logger="stripe")
+        client = _http_client.HTTPClient()
+        client.request = mocker.MagicMock(
+            side_effect=[connection_error, ["{}", 200, {}]]
+        )
+        mocker.patch.object(_http_client.time, "sleep")
+
+        client.request_with_retries(
+            "get",
+            "https://api.stripe.com/v1/foo",
+            {},
+            None,
+            max_network_retries=1,
+        )
+
+        assert "Encountered a retryable error ConnectionError" in caplog.text
+        assert "pi_secret_canary" not in caplog.text
+
+    @pytest.mark.anyio
+    async def test_retryable_error_log_omits_error_text_async(
+        self, caplog, connection_error
+    ):
+        caplog.set_level(logging.INFO, logger="stripe")
+        client = _http_client.HTTPClient()
+        client.request_async = AsyncMock(
+            side_effect=[connection_error, ["{}", 200, {}]]
+        )
+        client.sleep_async = AsyncMock()
+
+        await client.request_with_retries_async(
+            "get",
+            "https://api.stripe.com/v1/foo",
+            {},
+            None,
+            max_network_retries=1,
+        )
+
+        assert "Encountered a retryable error ConnectionError" in caplog.text
+        assert "pi_secret_canary" not in caplog.text
 
     @staticmethod
     def _last_metrics(client):
