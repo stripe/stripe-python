@@ -57,6 +57,7 @@ class TypingImportsChecker:
         "Callable",
         "Generator",
         "Iterable",
+        "NamedTuple",
     ]
 
     def __init__(self, tree: ast.AST):

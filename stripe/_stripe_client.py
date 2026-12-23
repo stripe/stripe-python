@@ -39,7 +39,12 @@ from stripe._event import Event
 from stripe.v2.core._event import EventNotification
 
 from typing import Any, Dict, Optional, Union, cast
-from typing_extensions import TYPE_CHECKING, deprecated
+from typing_extensions import TYPE_CHECKING, TypedDict, Unpack, deprecated
+from stripe._workload_identity import (
+    WorkloadIdentityCredentials,
+    WorkloadIdentityProvider,
+    validate_workload_identity_provider,
+)
 
 if TYPE_CHECKING:
     from stripe._stripe_context import StripeContext
@@ -169,6 +174,19 @@ if TYPE_CHECKING:
     from stripe.events._event_classes import ALL_EVENT_NOTIFICATIONS
 
 
+# Mirror of StripeClient keyword parameters minus `api_key` and `_workload_identity`
+class _StripeClientOptions(TypedDict, total=False):
+    stripe_account: Optional[str]
+    stripe_context: "Optional[Union[str, StripeContext]]"
+    stripe_version: Optional[str]
+    base_addresses: Optional[BaseAddresses]
+    client_id: Optional[str]
+    verify_ssl_certs: bool
+    proxy: Optional[str]
+    max_network_retries: Optional[int]
+    http_client: Optional["HTTPClient"]
+
+
 class StripeClient(object):
     def __init__(
         self,
@@ -183,6 +201,7 @@ class StripeClient(object):
         proxy: Optional[str] = None,
         max_network_retries: Optional[int] = None,
         http_client: Optional["HTTPClient"] = None,
+        _workload_identity: Optional[WorkloadIdentityCredentials] = None,
     ):
         # The types forbid this, but let's give users without types a friendly error.
         if api_key is None:  # pyright: ignore[reportUnnecessaryComparison]
@@ -234,6 +253,7 @@ class StripeClient(object):
         self._requestor = _APIRequestor(
             options=requestor_options,
             client=http_client,
+            _workload_identity=_workload_identity,
         )
 
         self._options = _ClientOptions(
@@ -248,6 +268,40 @@ class StripeClient(object):
         self.v1 = V1Services(self._requestor)
         self.v2 = V2Services(self._requestor)
         # top-level services: The end of the section generated from our OpenAPI spec
+
+    @classmethod
+    def for_workload_identity(
+        cls,
+        client_id: str,
+        provider: WorkloadIdentityProvider,
+        /,
+        **client_kwargs: Unpack[_StripeClientOptions],
+    ) -> "StripeClient":
+        """
+        Creates a client that authenticates with workload identity instead of
+        an API key: `provider` supplies a signed identity assertion from the
+        cloud environment the process runs in, and Stripe exchanges it for a
+        short-lived restricted key. The exchange happens lazily, on the first
+        request, and the key is cached in memory and refreshed automatically.
+
+        `client_id` is the workload identity federation (wif) client ID configured in the Stripe
+        Dashboard. `provider` is an adapter such as
+        `stripe_workload_identity_azure.azure_workload_identity()`. The other
+        keyword arguments are those of `StripeClient`, except `api_key`.
+        """
+        if "api_key" in client_kwargs:
+            raise TypeError(
+                "for_workload_identity() got an unexpected keyword argument "
+                "'api_key'"
+            )
+        validate_workload_identity_provider(provider)
+        return cls(
+            "",
+            **client_kwargs,
+            _workload_identity=WorkloadIdentityCredentials(
+                client_id, provider
+            ),
+        )
 
     def construct_event(
         self,
@@ -394,6 +448,7 @@ class StripeClient(object):
             client_id=self._options.client_id,
             max_network_retries=self._requestor._options.max_network_retries,
             http_client=self._requestor._client,
+            _workload_identity=self._requestor._workload_identity,
         )
 
     def notification_handler(

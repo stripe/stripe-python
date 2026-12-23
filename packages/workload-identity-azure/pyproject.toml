@@ -1,0 +1,50 @@
+[build-system]
+requires = ["flit_core >=3.11, <4"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "stripe-workload-identity-azure"
+version = "0.1.0a1"
+description = "Azure workload identity adapter for the Stripe Python library"
+readme = "README.md"
+authors = [{ name = "Stripe", email = "support@stripe.com" }]
+license-files = ["LICENSE"]
+keywords = ["stripe", "workload identity", "azure"]
+requires-python = ">=3.9"
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Typing :: Typed",
+]
+
+# Deliberately no dependency on `stripe`: the adapter satisfies the
+# `stripe.WorkloadIdentityProvider` protocol structurally, and `stripe` never
+# depends on a cloud SDK.
+dependencies = ["azure-identity >= 1.0.0"]
+
+[project.optional-dependencies]
+# azure-identity's async credentials need an async transport, which it does not
+# install itself.
+async = ["azure-core[aio]"]
+test = ["pytest >= 6.0.0"]
+
+[project.urls]
+source = "https://github.com/stripe/stripe-python/tree/master/packages/workload-identity-azure"
+issues = "https://github.com/stripe/stripe-python/issues"
+
+[tool.flit.module]
+name = "stripe_workload_identity_azure"
+
+[tool.pytest.ini_options]
+testpaths = "tests"
