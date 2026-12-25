@@ -211,6 +211,12 @@ class Transaction(
             "crypto_transaction_failed": CryptoTransactionFailed,
         }
 
+    class FlexibleCredential(StripeObject):
+        funding: Optional[Union[Literal["credit", "debit", "prepaid"], str]]
+        """
+        The funding source of the secondary credential.
+        """
+
     class MerchantData(StripeObject):
         category: str
         """
@@ -667,6 +673,10 @@ class Transaction(
     """
     If you've disputed the transaction, the ID of the dispute.
     """
+    flexible_credential: Optional[FlexibleCredential]
+    """
+    Details about the credential used on this transaction, if flexed.
+    """
     id: str
     """
     Unique identifier for the object.
@@ -1022,6 +1032,7 @@ class Transaction(
         "amount_details": AmountDetails,
         "atm_data": AtmData,
         "crypto_transactions": CryptoTransaction,
+        "flexible_credential": FlexibleCredential,
         "merchant_data": MerchantData,
         "network_data": NetworkData,
         "purchase_details": PurchaseDetails,

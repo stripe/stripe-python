@@ -56,7 +56,7 @@ class PaymentEvaluationCreateParamsClientDeviceMetadataDetails(TypedDict):
     """
     Direct client device attributes such as IP address and user agent. Use this as an alternative to radar_session when a Radar Session isn't available.
     """
-    radar_session: str
+    radar_session: NotRequired[str]
     """
     ID for the Radar Session to associate with the payment evaluation. A [Radar Session](https://docs.stripe.com/radar/radar-session) is a snapshot of the browser metadata and device details that help Radar make more accurate predictions on your payments.
     """
@@ -240,7 +240,7 @@ class PaymentEvaluationCreateParamsPaymentDetailsPaymentMethodDetails(
     """
     Inline Cash App Pay details.
     """
-    payment_method: str
+    payment_method: NotRequired[str]
     """
     ID of the payment method used in this payment evaluation.
     """

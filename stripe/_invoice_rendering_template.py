@@ -55,6 +55,20 @@ class InvoiceRenderingTemplate(
     class RenderingSettings(StripeObject):
         class InvoicePdf(StripeObject):
             class Block(StripeObject):
+                class CustomHtmlCel(StripeObject):
+                    code_snippet: Optional[str]
+                    """
+                    The inline CEL expression for this block. Present only when `type` is `code_snippet`.
+                    """
+                    file: Optional[str]
+                    """
+                    ID of the File that contains the CEL expression for this block. Present only when `type` is `file`.
+                    """
+                    type: Union[Literal["code_snippet", "file"], str]
+                    """
+                    Where the CEL expression for this block comes from.
+                    """
+
                 class CustomPlainText(StripeObject):
                     plain_text: str
                     """
@@ -67,6 +81,7 @@ class InvoiceRenderingTemplate(
                     A CEL expression that returns text using the invoice context.
                     """
 
+                custom_html_cel: Optional[CustomHtmlCel]
                 custom_plain_text: Optional[CustomPlainText]
                 custom_plain_text_cel: Optional[CustomPlainTextCel]
                 key: str
@@ -75,6 +90,7 @@ class InvoiceRenderingTemplate(
                 """
                 type: Union[
                     Literal[
+                        "custom_html_cel",
                         "custom_plain_text",
                         "custom_plain_text_cel",
                         "footer_content",
@@ -82,6 +98,7 @@ class InvoiceRenderingTemplate(
                         "line_items",
                         "parties",
                         "payment_remittance_instructions",
+                        "qr_code",
                         "status_and_memo",
                         "tax_footnotes",
                         "title_and_logo",
@@ -92,6 +109,7 @@ class InvoiceRenderingTemplate(
                 The type of content block
                 """
                 _inner_class_types = {
+                    "custom_html_cel": CustomHtmlCel,
                     "custom_plain_text": CustomPlainText,
                     "custom_plain_text_cel": CustomPlainTextCel,
                 }

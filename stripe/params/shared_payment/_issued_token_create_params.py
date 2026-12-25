@@ -45,9 +45,13 @@ class IssuedTokenCreateParams(RequestOptions):
     """
     Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to the SharedPaymentIssuedToken. The values here are visible by default with the party that you share this SharedPaymentIssuedToken with.
     """
-    usage_limits: "IssuedTokenCreateParamsUsageLimits"
+    usage_limits: NotRequired["IssuedTokenCreateParamsUsageLimits"]
     """
+    {% if $features.spt_issuer_scoped_creation_lifecycle %}
+    Limits on how this SharedPaymentToken can be used. Tokens created without usage limits expire after 10 minutes. You can't resolve these tokens.
+    {% else /%}
     Limits on how this SharedPaymentToken can be used.
+    {% /if %}
     """
     use_stripe_sdk: NotRequired[bool]
     """

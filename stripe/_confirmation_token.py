@@ -1192,7 +1192,7 @@ class ConfirmationToken(APIResource["ConfirmationToken"]):
             pass
 
         class GiftCard(StripeObject):
-            brand: Union[Literal["svs"], str]
+            brand: Union[Literal["fiserv_valuelink", "svs"], str]
             """
             The brand of the gift card.
             """

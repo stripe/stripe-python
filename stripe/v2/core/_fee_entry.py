@@ -32,9 +32,34 @@ class FeeEntry(StripeObject):
             """
 
         class Network(StripeObject):
+            card_brand: Optional[str]
+            """
+            The card brand for this network cost, e.g. `visa`, `mastercard`, `amex`,
+            `cartes_bancaires` or `unknown`. The list of values is non-exhaustive. Null for network
+            fees that aren't tied to a card brand.
+            """
+            cost_plan_name: Optional[str]
+            """
+            The human-readable network plan name, matching the Cost+ IC+ report. This is a display
+            string, not a stable identifier.
+            """
+            cost_type: Optional[
+                Union[
+                    Literal[
+                        "card_scheme",
+                        "discount",
+                        "interchange",
+                        "non_transactional_card_scheme",
+                    ],
+                    str,
+                ]
+            ]
+            """
+            The category of network cost. Currently populated only for IC+ network costs.
+            """
             feature_name: Optional[str]
             """
-            Human-readable product name, e.g. "Card payments - Stripe fee".
+            Human-readable product name, e.g. "Card payments - Network fee".
             """
 
         class SharedPaymentTokenIssuer(StripeObject):

@@ -75,6 +75,12 @@ class InvoiceRenderingTemplateCreateParamsRenderingSettingsInvoicePdf(
 class InvoiceRenderingTemplateCreateParamsRenderingSettingsInvoicePdfBlock(
     TypedDict,
 ):
+    custom_html_cel: NotRequired[
+        "InvoiceRenderingTemplateCreateParamsRenderingSettingsInvoicePdfBlockCustomHtmlCel"
+    ]
+    """
+    Configuration for a repeatable block whose HTML comes from a CEL expression. Omit this hash on a keyed update to retain the saved expression; supply it to replace the expression.
+    """
     custom_plain_text: NotRequired[
         "InvoiceRenderingTemplateCreateParamsRenderingSettingsInvoicePdfBlockCustomPlainText"
     ]
@@ -93,6 +99,7 @@ class InvoiceRenderingTemplateCreateParamsRenderingSettingsInvoicePdfBlock(
     """
     type: Union[
         Literal[
+            "custom_html_cel",
             "custom_plain_text",
             "custom_plain_text_cel",
             "footer_content",
@@ -100,6 +107,7 @@ class InvoiceRenderingTemplateCreateParamsRenderingSettingsInvoicePdfBlock(
             "line_items",
             "parties",
             "payment_remittance_instructions",
+            "qr_code",
             "status_and_memo",
             "tax_footnotes",
             "title_and_logo",
@@ -108,6 +116,23 @@ class InvoiceRenderingTemplateCreateParamsRenderingSettingsInvoicePdfBlock(
     ]
     """
     The type of content block.
+    """
+
+
+class InvoiceRenderingTemplateCreateParamsRenderingSettingsInvoicePdfBlockCustomHtmlCel(
+    TypedDict,
+):
+    code_snippet: NotRequired[str]
+    """
+    A CEL expression that returns an HTML string, at most 5,000 characters. Required when `type` is `code_snippet`; rejected otherwise.
+    """
+    file: NotRequired[str]
+    """
+    ID of a File containing one CEL expression that returns an HTML string, as UTF-8 text. Required when `type` is `file`; rejected otherwise.
+    """
+    type: Union[Literal["code_snippet", "file"], str]
+    """
+    How the CEL expression is supplied.
     """
 
 

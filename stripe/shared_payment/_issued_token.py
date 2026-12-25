@@ -3,7 +3,7 @@
 from stripe._createable_api_resource import CreateableAPIResource
 from stripe._stripe_object import StripeObject, UntypedStripeObject
 from stripe._util import class_method_variant, sanitize_id
-from typing import ClassVar, Optional, Union, cast, overload
+from typing import ClassVar, List, Optional, Union, cast, overload
 from typing_extensions import Literal, Unpack, TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -32,6 +32,33 @@ class IssuedToken(CreateableAPIResource["IssuedToken"]):
     )
 
     class NextAction(StripeObject):
+        class ConfirmOtp(StripeObject):
+            auth_method_id: str
+            """
+            The selected authentication method ID.
+            """
+
+        class InitiateOtp(StripeObject):
+            class AuthMethod(StripeObject):
+                id: str
+                """
+                The opaque partner authentication method ID.
+                """
+                masked_destination: Optional[str]
+                """
+                The masked phone number or email address supplied by the issuer.
+                """
+                type: Union[Literal["email", "sms"], str]
+                """
+                The verification code delivery channel.
+                """
+
+            auth_methods: List[AuthMethod]
+            """
+            The available issuer-provided methods for receiving a verification code.
+            """
+            _inner_class_types = {"auth_methods": AuthMethod}
+
         class RedirectToUrl(StripeObject):
             return_url: str
             """
@@ -48,11 +75,27 @@ class IssuedToken(CreateableAPIResource["IssuedToken"]):
             A base64-encoded string used by Stripe.js and the iOS and Android client SDKs to handle the next action. Its content is subject to change.
             """
 
+        confirm_otp: Optional[ConfirmOtp]
+        """
+        The selected verification method when `next_action.type` is `confirm_otp`.
+        """
+        initiate_otp: Optional[InitiateOtp]
+        """
+        Available verification methods when `next_action.type` is `initiate_otp`.
+        """
         redirect_to_url: Optional[RedirectToUrl]
         """
         Contains details for handling the next action by redirecting the customer. Present when `next_action.type` is `redirect_to_url`.
         """
-        type: Union[Literal["redirect_to_url", "use_stripe_sdk"], str]
+        type: Union[
+            Literal[
+                "confirm_otp",
+                "initiate_otp",
+                "redirect_to_url",
+                "use_stripe_sdk",
+            ],
+            str,
+        ]
         """
         Specifies the type of next action required. Determines which child attribute contains action details.
         """
@@ -61,6 +104,8 @@ class IssuedToken(CreateableAPIResource["IssuedToken"]):
         Contains details for handling the next action using Stripe.js, iOS, or Android SDKs. Present when `next_action.type` is `use_stripe_sdk`.
         """
         _inner_class_types = {
+            "confirm_otp": ConfirmOtp,
+            "initiate_otp": InitiateOtp,
             "redirect_to_url": RedirectToUrl,
             "use_stripe_sdk": UseStripeSdk,
         }

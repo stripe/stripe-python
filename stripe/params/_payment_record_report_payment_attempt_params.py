@@ -62,7 +62,7 @@ class PaymentRecordReportPaymentAttemptParams(RequestOptions):
 
 
 class PaymentRecordReportPaymentAttemptParamsCanceled(TypedDict):
-    canceled_at: int
+    canceled_at: NotRequired[int]
     """
     When the reported payment was canceled. Measured in seconds since the Unix epoch.
     """
@@ -79,7 +79,7 @@ class PaymentRecordReportPaymentAttemptParamsCanceled(TypedDict):
 
 
 class PaymentRecordReportPaymentAttemptParamsFailed(TypedDict):
-    failed_at: int
+    failed_at: NotRequired[int]
     """
     When the reported payment failed. Measured in seconds since the Unix epoch.
     """
@@ -124,7 +124,7 @@ class PaymentRecordReportPaymentAttemptParamsFailedProcessorDetailsCustom(
 
 
 class PaymentRecordReportPaymentAttemptParamsGuaranteed(TypedDict):
-    guaranteed_at: int
+    guaranteed_at: NotRequired[int]
     """
     When the reported payment was guaranteed. Measured in seconds since the Unix epoch.
     """

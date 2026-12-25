@@ -10,7 +10,7 @@ class ReaderReloadGiftCardParams(RequestOptions):
     """
     The amount to add to the gift card balance, in the smallest currency unit.
     """
-    brand: Union[Literal["svs"], str]
+    brand: Union[Literal["fiserv_valuelink", "svs"], str]
     """
     The brand of the gift card.
     """

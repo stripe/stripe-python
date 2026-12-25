@@ -931,7 +931,7 @@ class Session(
         dropdown: Optional[Dropdown]
         key: str
         """
-        String of your choice that your integration can use to reconcile this field. Must be unique to this field, alphanumeric, and up to 200 characters.
+        String of your choice that your integration can use to reconcile this field. Must be unique to this field, contain only ASCII letters, digits, underscores, or hyphens, and be up to 200 characters.
         """
         label: Label
         numeric: Optional[Numeric]
@@ -3903,7 +3903,7 @@ class Session(
     """
     line_items: Optional[ListObject["LineItem"]]
     """
-    The line items purchased by the customer.
+    The line items purchased by the customer. When expanded, this list includes only the first 10 items. Check `has_more` and use the [list line items endpoint](https://docs.stripe.com/api/checkout/sessions/line_items) to retrieve the remaining items.
     """
     livemode: bool
     """
@@ -4443,7 +4443,7 @@ class Session(
         cls, session: str, /, **params: Unpack["SessionListLineItemsParams"]
     ) -> ListObject["LineItem"]:
         """
-        When retrieving a Checkout Session, there is an includable line_items property containing the first handful of those items. There is also a URL where you can retrieve the full (paginated) list of line items.
+        When retrieving a Checkout Session, expanding line_items includes only the first 10 items. Check has_more and use this endpoint to retrieve the remaining items with pagination.
         """
         return cast(
             ListObject["LineItem"],
@@ -4462,7 +4462,7 @@ class Session(
         session: str, /, **params: Unpack["SessionListLineItemsParams"]
     ) -> ListObject["LineItem"]:
         """
-        When retrieving a Checkout Session, there is an includable line_items property containing the first handful of those items. There is also a URL where you can retrieve the full (paginated) list of line items.
+        When retrieving a Checkout Session, expanding line_items includes only the first 10 items. Check has_more and use this endpoint to retrieve the remaining items with pagination.
         """
         ...
 
@@ -4471,7 +4471,7 @@ class Session(
         self, **params: Unpack["SessionListLineItemsParams"]
     ) -> ListObject["LineItem"]:
         """
-        When retrieving a Checkout Session, there is an includable line_items property containing the first handful of those items. There is also a URL where you can retrieve the full (paginated) list of line items.
+        When retrieving a Checkout Session, expanding line_items includes only the first 10 items. Check has_more and use this endpoint to retrieve the remaining items with pagination.
         """
         ...
 
@@ -4480,7 +4480,7 @@ class Session(
         self, **params: Unpack["SessionListLineItemsParams"]
     ) -> ListObject["LineItem"]:
         """
-        When retrieving a Checkout Session, there is an includable line_items property containing the first handful of those items. There is also a URL where you can retrieve the full (paginated) list of line items.
+        When retrieving a Checkout Session, expanding line_items includes only the first 10 items. Check has_more and use this endpoint to retrieve the remaining items with pagination.
         """
         return cast(
             ListObject["LineItem"],
@@ -4498,7 +4498,7 @@ class Session(
         cls, session: str, /, **params: Unpack["SessionListLineItemsParams"]
     ) -> ListObject["LineItem"]:
         """
-        When retrieving a Checkout Session, there is an includable line_items property containing the first handful of those items. There is also a URL where you can retrieve the full (paginated) list of line items.
+        When retrieving a Checkout Session, expanding line_items includes only the first 10 items. Check has_more and use this endpoint to retrieve the remaining items with pagination.
         """
         return cast(
             ListObject["LineItem"],
@@ -4517,7 +4517,7 @@ class Session(
         session: str, /, **params: Unpack["SessionListLineItemsParams"]
     ) -> ListObject["LineItem"]:
         """
-        When retrieving a Checkout Session, there is an includable line_items property containing the first handful of those items. There is also a URL where you can retrieve the full (paginated) list of line items.
+        When retrieving a Checkout Session, expanding line_items includes only the first 10 items. Check has_more and use this endpoint to retrieve the remaining items with pagination.
         """
         ...
 
@@ -4526,7 +4526,7 @@ class Session(
         self, **params: Unpack["SessionListLineItemsParams"]
     ) -> ListObject["LineItem"]:
         """
-        When retrieving a Checkout Session, there is an includable line_items property containing the first handful of those items. There is also a URL where you can retrieve the full (paginated) list of line items.
+        When retrieving a Checkout Session, expanding line_items includes only the first 10 items. Check has_more and use this endpoint to retrieve the remaining items with pagination.
         """
         ...
 
@@ -4535,7 +4535,7 @@ class Session(
         self, **params: Unpack["SessionListLineItemsParams"]
     ) -> ListObject["LineItem"]:
         """
-        When retrieving a Checkout Session, there is an includable line_items property containing the first handful of those items. There is also a URL where you can retrieve the full (paginated) list of line items.
+        When retrieving a Checkout Session, expanding line_items includes only the first 10 items. Check has_more and use this endpoint to retrieve the remaining items with pagination.
         """
         return cast(
             ListObject["LineItem"],

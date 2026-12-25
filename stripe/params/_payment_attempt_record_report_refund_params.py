@@ -98,7 +98,7 @@ class PaymentAttemptRecordReportRefundParamsProcessorDetailsCustom(TypedDict):
 
 
 class PaymentAttemptRecordReportRefundParamsRefunded(TypedDict):
-    refunded_at: int
+    refunded_at: NotRequired[int]
     """
     When the reported refund completed. Measured in seconds since the Unix epoch.
     """

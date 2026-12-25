@@ -322,6 +322,11 @@ OBJECT_CLASSES: Dict[str, Tuple[str, str]] = {
         "stripe._pricing_experiment_assignment",
         "PricingExperimentAssignment",
     ),
+    "pricing_group": ("stripe._pricing_group", "PricingGroup"),
+    "pricing_group_membership": (
+        "stripe._pricing_group_membership",
+        "PricingGroupMembership",
+    ),
     "privacy.redaction_job": ("stripe.privacy._redaction_job", "RedactionJob"),
     "privacy.redaction_job_validation_error": (
         "stripe.privacy._redaction_job_validation_error",

@@ -159,7 +159,7 @@ class OutboundSetupIntentService(StripeService):
         options: Optional["RequestOptions"] = None,
     ) -> "OutboundSetupIntent":
         """
-        Create an OutboundSetupIntent object from a bank account token.
+        Create an Outbound Setup Intent object from a token.
         """
         return cast(
             "OutboundSetupIntent",
@@ -178,7 +178,7 @@ class OutboundSetupIntentService(StripeService):
         options: Optional["RequestOptions"] = None,
     ) -> "OutboundSetupIntent":
         """
-        Create an OutboundSetupIntent object from a bank account token.
+        Create an Outbound Setup Intent object from a token.
         """
         return cast(
             "OutboundSetupIntent",

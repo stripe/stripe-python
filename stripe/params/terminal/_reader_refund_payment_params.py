@@ -57,7 +57,7 @@ class ReaderRefundPaymentParamsRefundPaymentConfig(TypedDict):
 
 
 class ReaderRefundPaymentParamsRefundPaymentConfigGiftCard(TypedDict):
-    brand: Union[Literal["svs"], str]
+    brand: Union[Literal["fiserv_valuelink", "svs"], str]
     """
     The brand of the destination gift card to collect on the reader.
     """

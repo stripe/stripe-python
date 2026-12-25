@@ -112,7 +112,7 @@ class FinancialAccountModifyParamsFeaturesFinancialAddresses(TypedDict):
 class FinancialAccountModifyParamsFeaturesFinancialAddressesAba(TypedDict):
     bank: NotRequired["Literal['evolve', 'fifth_third', 'goldman_sachs']|str"]
     """
-    Requested bank partner
+    Specify `financial_addresses.aba.bank` only when creating the FinancialAccount to request a bank partner for its ABA FinancialAddress.
     """
     requested: bool
     """

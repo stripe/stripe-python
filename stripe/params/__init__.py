@@ -1987,6 +1987,7 @@ if TYPE_CHECKING:
         InvoiceRenderingTemplateCreateParamsRenderingSettings as InvoiceRenderingTemplateCreateParamsRenderingSettings,
         InvoiceRenderingTemplateCreateParamsRenderingSettingsInvoicePdf as InvoiceRenderingTemplateCreateParamsRenderingSettingsInvoicePdf,
         InvoiceRenderingTemplateCreateParamsRenderingSettingsInvoicePdfBlock as InvoiceRenderingTemplateCreateParamsRenderingSettingsInvoicePdfBlock,
+        InvoiceRenderingTemplateCreateParamsRenderingSettingsInvoicePdfBlockCustomHtmlCel as InvoiceRenderingTemplateCreateParamsRenderingSettingsInvoicePdfBlockCustomHtmlCel,
         InvoiceRenderingTemplateCreateParamsRenderingSettingsInvoicePdfBlockCustomPlainText as InvoiceRenderingTemplateCreateParamsRenderingSettingsInvoicePdfBlockCustomPlainText,
         InvoiceRenderingTemplateCreateParamsRenderingSettingsInvoicePdfBlockCustomPlainTextCel as InvoiceRenderingTemplateCreateParamsRenderingSettingsInvoicePdfBlockCustomPlainTextCel,
         InvoiceRenderingTemplateCreateParamsRenderingSettingsLineItems as InvoiceRenderingTemplateCreateParamsRenderingSettingsLineItems,
@@ -2004,6 +2005,7 @@ if TYPE_CHECKING:
         InvoiceRenderingTemplateModifyParamsRenderingSettings as InvoiceRenderingTemplateModifyParamsRenderingSettings,
         InvoiceRenderingTemplateModifyParamsRenderingSettingsInvoicePdf as InvoiceRenderingTemplateModifyParamsRenderingSettingsInvoicePdf,
         InvoiceRenderingTemplateModifyParamsRenderingSettingsInvoicePdfBlock as InvoiceRenderingTemplateModifyParamsRenderingSettingsInvoicePdfBlock,
+        InvoiceRenderingTemplateModifyParamsRenderingSettingsInvoicePdfBlockCustomHtmlCel as InvoiceRenderingTemplateModifyParamsRenderingSettingsInvoicePdfBlockCustomHtmlCel,
         InvoiceRenderingTemplateModifyParamsRenderingSettingsInvoicePdfBlockCustomPlainText as InvoiceRenderingTemplateModifyParamsRenderingSettingsInvoicePdfBlockCustomPlainText,
         InvoiceRenderingTemplateModifyParamsRenderingSettingsInvoicePdfBlockCustomPlainTextCel as InvoiceRenderingTemplateModifyParamsRenderingSettingsInvoicePdfBlockCustomPlainTextCel,
         InvoiceRenderingTemplateModifyParamsRenderingSettingsLineItems as InvoiceRenderingTemplateModifyParamsRenderingSettingsLineItems,
@@ -2024,6 +2026,7 @@ if TYPE_CHECKING:
         InvoiceRenderingTemplateUpdateParamsRenderingSettings as InvoiceRenderingTemplateUpdateParamsRenderingSettings,
         InvoiceRenderingTemplateUpdateParamsRenderingSettingsInvoicePdf as InvoiceRenderingTemplateUpdateParamsRenderingSettingsInvoicePdf,
         InvoiceRenderingTemplateUpdateParamsRenderingSettingsInvoicePdfBlock as InvoiceRenderingTemplateUpdateParamsRenderingSettingsInvoicePdfBlock,
+        InvoiceRenderingTemplateUpdateParamsRenderingSettingsInvoicePdfBlockCustomHtmlCel as InvoiceRenderingTemplateUpdateParamsRenderingSettingsInvoicePdfBlockCustomHtmlCel,
         InvoiceRenderingTemplateUpdateParamsRenderingSettingsInvoicePdfBlockCustomPlainText as InvoiceRenderingTemplateUpdateParamsRenderingSettingsInvoicePdfBlockCustomPlainText,
         InvoiceRenderingTemplateUpdateParamsRenderingSettingsInvoicePdfBlockCustomPlainTextCel as InvoiceRenderingTemplateUpdateParamsRenderingSettingsInvoicePdfBlockCustomPlainTextCel,
         InvoiceRenderingTemplateUpdateParamsRenderingSettingsLineItems as InvoiceRenderingTemplateUpdateParamsRenderingSettingsLineItems,
@@ -12885,6 +12888,10 @@ _import_map = {
         "stripe.params._invoice_rendering_template_create_params",
         False,
     ),
+    "InvoiceRenderingTemplateCreateParamsRenderingSettingsInvoicePdfBlockCustomHtmlCel": (
+        "stripe.params._invoice_rendering_template_create_params",
+        False,
+    ),
     "InvoiceRenderingTemplateCreateParamsRenderingSettingsInvoicePdfBlockCustomPlainText": (
         "stripe.params._invoice_rendering_template_create_params",
         False,
@@ -12934,6 +12941,10 @@ _import_map = {
         False,
     ),
     "InvoiceRenderingTemplateModifyParamsRenderingSettingsInvoicePdfBlock": (
+        "stripe.params._invoice_rendering_template_modify_params",
+        False,
+    ),
+    "InvoiceRenderingTemplateModifyParamsRenderingSettingsInvoicePdfBlockCustomHtmlCel": (
         "stripe.params._invoice_rendering_template_modify_params",
         False,
     ),
@@ -12990,6 +13001,10 @@ _import_map = {
         False,
     ),
     "InvoiceRenderingTemplateUpdateParamsRenderingSettingsInvoicePdfBlock": (
+        "stripe.params._invoice_rendering_template_update_params",
+        False,
+    ),
+    "InvoiceRenderingTemplateUpdateParamsRenderingSettingsInvoicePdfBlockCustomHtmlCel": (
         "stripe.params._invoice_rendering_template_update_params",
         False,
     ),

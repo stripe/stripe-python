@@ -423,7 +423,7 @@ class OutboundRoute(StripeObject):
         """
         _inner_class_types = {"redactions": Redaction}
 
-    content_type: Union[Literal["FORM_URLENCODED", "JSON"], str]
+    content_type: Union[Literal["FORM_URLENCODED", "JSON", "XML"], str]
     """
     The request and response body format.
     """

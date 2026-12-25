@@ -10,7 +10,7 @@ class ReaderActivateGiftCardParams(RequestOptions):
     """
     The initial balance to set on the gift card.
     """
-    brand: Union[Literal["svs"], str]
+    brand: Union[Literal["fiserv_valuelink", "svs"], str]
     """
     The brand of the gift card.
     """
