@@ -5,7 +5,7 @@ from typing_extensions import Literal, NotRequired, TypedDict
 
 
 class QueryRunRetrieveParams(TypedDict):
-    include: NotRequired[List[Union[Literal["result.inline"], str]]]
+    include: NotRequired[List[Union[Literal["result.inline", "usage"], str]]]
     """
     Any optional includes (see [include-dependent response values](https://docs.stripe.com/api-includable-response-values)).
     """

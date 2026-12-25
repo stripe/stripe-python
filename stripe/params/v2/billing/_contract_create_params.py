@@ -15,8 +15,10 @@ class ContractCreateParams(TypedDict):
     """
     billing_settings: NotRequired["ContractCreateParamsBillingSettings"]
     """
-    The billing settings for the contract. In the flat format, omitting these settings
-    or collection_method defaults collection_method to charge_automatically.
+    Customize how Stripe calculates and collects the contract's invoices. All settings are optional. If you omit
+    `collection_method`, Stripe charges the customer's payment method automatically (`charge_automatically`). Settings
+    that you omit fall back to the defaults of the customer and your account, where they apply. If you omit `tax`,
+    Stripe doesn't calculate tax (`off`).
     """
     contract_number: str
     """
@@ -169,8 +171,18 @@ class ContractCreateParamsTerm(TypedDict):
     """
     Details of the scheduled fee. Required when `type` is `scheduled_fee`.
     """
+    time_commitment: NotRequired["ContractCreateParamsTermTimeCommitment"]
+    """
+    Required when `type` is `time_commitment`.
+    """
     type: Union[
-        Literal["pricing_override", "recurring_price", "scheduled_fee"], str
+        Literal[
+            "pricing_override",
+            "recurring_price",
+            "scheduled_fee",
+            "time_commitment",
+        ],
+        str,
     ]
     """
     The kind of term. You must also send the attribute with the same name. For example, if `type` is `scheduled_fee`,
@@ -457,4 +469,83 @@ class ContractCreateParamsTermScheduledFeeServicePeriodStartsAt(TypedDict):
     type: Union[Literal["now", "timestamp"], str]
     """
     How to set the start time. Use `now` to start at the current time, or `timestamp` to start at a specific time.
+    """
+
+
+class ContractCreateParamsTermTimeCommitment(TypedDict):
+    ends_at: NotRequired["ContractCreateParamsTermTimeCommitmentEndsAt"]
+    """
+    When the commitment ends. Omission means no end.
+    """
+    notice_period: NotRequired[
+        "ContractCreateParamsTermTimeCommitmentNoticePeriod"
+    ]
+    """
+    Required when `type` is `notice_period`.
+    """
+    recurring_interval: NotRequired[
+        "ContractCreateParamsTermTimeCommitmentRecurringInterval"
+    ]
+    """
+    Required when `type` is `recurring_interval`.
+    """
+    starts_at: "ContractCreateParamsTermTimeCommitmentStartsAt"
+    """
+    When the commitment starts.
+    """
+    type: Union[
+        Literal[
+            "billing_period",
+            "full_term",
+            "notice_period",
+            "recurring_interval",
+        ],
+        str,
+    ]
+    """
+    The type of cancellation restriction to impose.
+    """
+
+
+class ContractCreateParamsTermTimeCommitmentEndsAt(TypedDict):
+    timestamp: NotRequired[str]
+    """
+    The end timestamp. Required only when `type` is `timestamp`.
+    """
+    type: Union[Literal["never", "timestamp"], str]
+    """
+    The type of `ends_at`.
+    """
+
+
+class ContractCreateParamsTermTimeCommitmentNoticePeriod(TypedDict):
+    interval: Literal["day", "month", "week", "year"]
+    """
+    The interval type of notice period commitment.
+    """
+    interval_count: NotRequired[int]
+    """
+    The number of intervals in the notice period. Defaults to 1 when omitted.
+    """
+
+
+class ContractCreateParamsTermTimeCommitmentRecurringInterval(TypedDict):
+    interval: Literal["day", "month", "week", "year"]
+    """
+    The interval type of recurring interval commitment.
+    """
+    interval_count: NotRequired[int]
+    """
+    The number of intervals in the recurring interval. Defaults to 1 when omitted.
+    """
+
+
+class ContractCreateParamsTermTimeCommitmentStartsAt(TypedDict):
+    timestamp: NotRequired[str]
+    """
+    The start timestamp. Required only when `type` is `timestamp`.
+    """
+    type: Union[Literal["activation", "now", "timestamp"], str]
+    """
+    The type of `starts_at`.
     """

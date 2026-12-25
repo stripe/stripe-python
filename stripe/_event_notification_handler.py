@@ -96,6 +96,15 @@ if TYPE_CHECKING:
     from stripe.events._v1_application_fee_refund_updated_event import (
         V1ApplicationFeeRefundUpdatedEventNotification,
     )
+    from stripe.events._v1_apps_install_created_event import (
+        V1AppsInstallCreatedEventNotification,
+    )
+    from stripe.events._v1_apps_install_deleted_event import (
+        V1AppsInstallDeletedEventNotification,
+    )
+    from stripe.events._v1_apps_install_updated_event import (
+        V1AppsInstallUpdatedEventNotification,
+    )
     from stripe.events._v1_balance_available_event import (
         V1BalanceAvailableEventNotification,
     )
@@ -674,9 +683,6 @@ if TYPE_CHECKING:
     )
     from stripe.events._v1_issuing_authorization_expired_event import (
         V1IssuingAuthorizationExpiredEventNotification,
-    )
-    from stripe.events._v1_issuing_authorization_request_event import (
-        V1IssuingAuthorizationRequestEventNotification,
     )
     from stripe.events._v1_issuing_authorization_reversed_event import (
         V1IssuingAuthorizationReversedEventNotification,
@@ -1278,6 +1284,12 @@ if TYPE_CHECKING:
     from stripe.events._v2_billing_contract_canceled_event import (
         V2BillingContractCanceledEventNotification,
     )
+    from stripe.events._v2_billing_contract_cancellation_scheduled_event import (
+        V2BillingContractCancellationScheduledEventNotification,
+    )
+    from stripe.events._v2_billing_contract_cancellation_unscheduled_event import (
+        V2BillingContractCancellationUnscheduledEventNotification,
+    )
     from stripe.events._v2_billing_contract_collection_blocked_event import (
         V2BillingContractCollectionBlockedEventNotification,
     )
@@ -1319,6 +1331,15 @@ if TYPE_CHECKING:
     )
     from stripe.events._v2_billing_contract_term_scheduled_fee_service_period_started_event import (
         V2BillingContractTermScheduledFeeServicePeriodStartedEventNotification,
+    )
+    from stripe.events._v2_billing_contract_term_time_commitment_ended_event import (
+        V2BillingContractTermTimeCommitmentEndedEventNotification,
+    )
+    from stripe.events._v2_billing_contract_term_time_commitment_renewed_event import (
+        V2BillingContractTermTimeCommitmentRenewedEventNotification,
+    )
+    from stripe.events._v2_billing_contract_term_time_commitment_started_event import (
+        V2BillingContractTermTimeCommitmentStartedEventNotification,
     )
     from stripe.events._v2_billing_contract_term_updated_event import (
         V2BillingContractTermUpdatedEventNotification,
@@ -2092,6 +2113,45 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         """
         self._register(
             "v1.application_fee.refund.updated",
+            func,
+        )
+        return func
+
+    def on_v1_apps_install_created(
+        self,
+        func: "Callable[[V1AppsInstallCreatedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1AppsInstallCreatedEvent` (`v1.apps.install.created`) event notification.
+        """
+        self._register(
+            "v1.apps.install.created",
+            func,
+        )
+        return func
+
+    def on_v1_apps_install_deleted(
+        self,
+        func: "Callable[[V1AppsInstallDeletedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1AppsInstallDeletedEvent` (`v1.apps.install.deleted`) event notification.
+        """
+        self._register(
+            "v1.apps.install.deleted",
+            func,
+        )
+        return func
+
+    def on_v1_apps_install_updated(
+        self,
+        func: "Callable[[V1AppsInstallUpdatedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V1AppsInstallUpdatedEvent` (`v1.apps.install.updated`) event notification.
+        """
+        self._register(
+            "v1.apps.install.updated",
             func,
         )
         return func
@@ -4601,19 +4661,6 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         """
         self._register(
             "v1.issuing_authorization.expired",
-            func,
-        )
-        return func
-
-    def on_v1_issuing_authorization_request(
-        self,
-        func: "Callable[[V1IssuingAuthorizationRequestEventNotification, StripeClient], CallbackReturn]",
-    ):
-        """
-        Registers a callback for the `V1IssuingAuthorizationRequestEvent` (`v1.issuing_authorization.request`) event notification.
-        """
-        self._register(
-            "v1.issuing_authorization.request",
             func,
         )
         return func
@@ -7218,6 +7265,32 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         )
         return func
 
+    def on_v2_billing_contract_cancellation_scheduled(
+        self,
+        func: "Callable[[V2BillingContractCancellationScheduledEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V2BillingContractCancellationScheduledEvent` (`v2.billing.contract.cancellation_scheduled`) event notification.
+        """
+        self._register(
+            "v2.billing.contract.cancellation_scheduled",
+            func,
+        )
+        return func
+
+    def on_v2_billing_contract_cancellation_unscheduled(
+        self,
+        func: "Callable[[V2BillingContractCancellationUnscheduledEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V2BillingContractCancellationUnscheduledEvent` (`v2.billing.contract.cancellation_unscheduled`) event notification.
+        """
+        self._register(
+            "v2.billing.contract.cancellation_unscheduled",
+            func,
+        )
+        return func
+
     def on_v2_billing_contract_collection_blocked(
         self,
         func: "Callable[[V2BillingContractCollectionBlockedEventNotification, StripeClient], CallbackReturn]",
@@ -7396,6 +7469,45 @@ class _BaseEventNotificationHandler(Generic[CallbackReturn, PreHandleReturn]):
         """
         self._register(
             "v2.billing.contract_term.scheduled_fee_service_period_started",
+            func,
+        )
+        return func
+
+    def on_v2_billing_contract_term_time_commitment_ended(
+        self,
+        func: "Callable[[V2BillingContractTermTimeCommitmentEndedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V2BillingContractTermTimeCommitmentEndedEvent` (`v2.billing.contract_term.time_commitment_ended`) event notification.
+        """
+        self._register(
+            "v2.billing.contract_term.time_commitment_ended",
+            func,
+        )
+        return func
+
+    def on_v2_billing_contract_term_time_commitment_renewed(
+        self,
+        func: "Callable[[V2BillingContractTermTimeCommitmentRenewedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V2BillingContractTermTimeCommitmentRenewedEvent` (`v2.billing.contract_term.time_commitment_renewed`) event notification.
+        """
+        self._register(
+            "v2.billing.contract_term.time_commitment_renewed",
+            func,
+        )
+        return func
+
+    def on_v2_billing_contract_term_time_commitment_started(
+        self,
+        func: "Callable[[V2BillingContractTermTimeCommitmentStartedEventNotification, StripeClient], CallbackReturn]",
+    ):
+        """
+        Registers a callback for the `V2BillingContractTermTimeCommitmentStartedEvent` (`v2.billing.contract_term.time_commitment_started`) event notification.
+        """
+        self._register(
+            "v2.billing.contract_term.time_commitment_started",
             func,
         )
         return func

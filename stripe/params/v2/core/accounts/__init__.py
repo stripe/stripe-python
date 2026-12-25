@@ -26,6 +26,7 @@ if TYPE_CHECKING:
         PersonCreateParamsScriptAddressesKana as PersonCreateParamsScriptAddressesKana,
         PersonCreateParamsScriptAddressesKanji as PersonCreateParamsScriptAddressesKanji,
         PersonCreateParamsScriptNames as PersonCreateParamsScriptNames,
+        PersonCreateParamsScriptNamesChinese as PersonCreateParamsScriptNamesChinese,
         PersonCreateParamsScriptNamesKana as PersonCreateParamsScriptNamesKana,
         PersonCreateParamsScriptNamesKanji as PersonCreateParamsScriptNamesKanji,
     )
@@ -60,6 +61,7 @@ if TYPE_CHECKING:
         PersonTokenCreateParamsScriptAddressesKana as PersonTokenCreateParamsScriptAddressesKana,
         PersonTokenCreateParamsScriptAddressesKanji as PersonTokenCreateParamsScriptAddressesKanji,
         PersonTokenCreateParamsScriptNames as PersonTokenCreateParamsScriptNames,
+        PersonTokenCreateParamsScriptNamesChinese as PersonTokenCreateParamsScriptNamesChinese,
         PersonTokenCreateParamsScriptNamesKana as PersonTokenCreateParamsScriptNamesKana,
         PersonTokenCreateParamsScriptNamesKanji as PersonTokenCreateParamsScriptNamesKanji,
     )
@@ -88,6 +90,7 @@ if TYPE_CHECKING:
         PersonUpdateParamsScriptAddressesKana as PersonUpdateParamsScriptAddressesKana,
         PersonUpdateParamsScriptAddressesKanji as PersonUpdateParamsScriptAddressesKanji,
         PersonUpdateParamsScriptNames as PersonUpdateParamsScriptNames,
+        PersonUpdateParamsScriptNamesChinese as PersonUpdateParamsScriptNamesChinese,
         PersonUpdateParamsScriptNamesKana as PersonUpdateParamsScriptNamesKana,
         PersonUpdateParamsScriptNamesKanji as PersonUpdateParamsScriptNamesKanji,
     )
@@ -175,6 +178,10 @@ _import_map = {
         False,
     ),
     "PersonCreateParamsScriptNames": (
+        "stripe.params.v2.core.accounts._person_create_params",
+        False,
+    ),
+    "PersonCreateParamsScriptNamesChinese": (
         "stripe.params.v2.core.accounts._person_create_params",
         False,
     ),
@@ -282,6 +289,10 @@ _import_map = {
         "stripe.params.v2.core.accounts._person_token_create_params",
         False,
     ),
+    "PersonTokenCreateParamsScriptNamesChinese": (
+        "stripe.params.v2.core.accounts._person_token_create_params",
+        False,
+    ),
     "PersonTokenCreateParamsScriptNamesKana": (
         "stripe.params.v2.core.accounts._person_token_create_params",
         False,
@@ -375,6 +386,10 @@ _import_map = {
         False,
     ),
     "PersonUpdateParamsScriptNames": (
+        "stripe.params.v2.core.accounts._person_update_params",
+        False,
+    ),
+    "PersonUpdateParamsScriptNamesChinese": (
         "stripe.params.v2.core.accounts._person_update_params",
         False,
     ),

@@ -5,6 +5,20 @@ from typing_extensions import Literal, NotRequired, TypedDict
 
 
 class ContractCancelParams(TypedDict):
+    comment: NotRequired[str]
+    """
+    Optional cancellation comment.
+    """
+    effective_at: NotRequired["ContractCancelParamsEffectiveAt"]
+    """
+    When cancellation takes effect. Requests immediate cancellation if omitted.
+    """
+    feedback: NotRequired[
+        "Literal['customer_service', 'low_quality', 'missing_features', 'other', 'switched_service', 'too_complex', 'too_expensive', 'unused']|str"
+    ]
+    """
+    Optional cancellation feedback.
+    """
     include: NotRequired[
         List[Union[Literal["billing_settings", "terms"], str]]
     ]
@@ -22,6 +36,22 @@ class ContractCancelParams(TypedDict):
     """
     Proration settings for specific terms. Each entry overrides the top-level `proration_behavior` for one term. For
     example, set `proration_behavior: "none"` for a term to not give a credit for that term only.
+    """
+
+
+class ContractCancelParamsEffectiveAt(TypedDict):
+    timestamp: NotRequired[str]
+    """
+    The cancellation timestamp. Required only when `type` is `timestamp`.
+    """
+    type: Union[
+        Literal[
+            "billing_period_end", "now", "timestamp", "time_commitment_end"
+        ],
+        str,
+    ]
+    """
+    How to determine the cancellation timestamp.
     """
 
 

@@ -81,6 +81,10 @@ class PayoutMethod(StripeObject):
         Uniquely identifies this particular bank account. You can use this attribute to check whether two
         recipients who've signed up with you are using the same bank account, for example.
         """
+        intermediary_swift_code: Optional[str]
+        """
+        The SWIFT code of the intermediary bank, if present.
+        """
         last4: str
         """
         The last 4 digits of the account number.

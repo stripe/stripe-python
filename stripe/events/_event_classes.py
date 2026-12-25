@@ -64,6 +64,15 @@ if TYPE_CHECKING:
     from stripe.events._v1_application_fee_refund_updated_event import (
         V1ApplicationFeeRefundUpdatedEventNotification,
     )
+    from stripe.events._v1_apps_install_created_event import (
+        V1AppsInstallCreatedEventNotification,
+    )
+    from stripe.events._v1_apps_install_deleted_event import (
+        V1AppsInstallDeletedEventNotification,
+    )
+    from stripe.events._v1_apps_install_updated_event import (
+        V1AppsInstallUpdatedEventNotification,
+    )
     from stripe.events._v1_balance_available_event import (
         V1BalanceAvailableEventNotification,
     )
@@ -642,9 +651,6 @@ if TYPE_CHECKING:
     )
     from stripe.events._v1_issuing_authorization_expired_event import (
         V1IssuingAuthorizationExpiredEventNotification,
-    )
-    from stripe.events._v1_issuing_authorization_request_event import (
-        V1IssuingAuthorizationRequestEventNotification,
     )
     from stripe.events._v1_issuing_authorization_reversed_event import (
         V1IssuingAuthorizationReversedEventNotification,
@@ -1246,6 +1252,12 @@ if TYPE_CHECKING:
     from stripe.events._v2_billing_contract_canceled_event import (
         V2BillingContractCanceledEventNotification,
     )
+    from stripe.events._v2_billing_contract_cancellation_scheduled_event import (
+        V2BillingContractCancellationScheduledEventNotification,
+    )
+    from stripe.events._v2_billing_contract_cancellation_unscheduled_event import (
+        V2BillingContractCancellationUnscheduledEventNotification,
+    )
     from stripe.events._v2_billing_contract_collection_blocked_event import (
         V2BillingContractCollectionBlockedEventNotification,
     )
@@ -1287,6 +1299,15 @@ if TYPE_CHECKING:
     )
     from stripe.events._v2_billing_contract_term_scheduled_fee_service_period_started_event import (
         V2BillingContractTermScheduledFeeServicePeriodStartedEventNotification,
+    )
+    from stripe.events._v2_billing_contract_term_time_commitment_ended_event import (
+        V2BillingContractTermTimeCommitmentEndedEventNotification,
+    )
+    from stripe.events._v2_billing_contract_term_time_commitment_renewed_event import (
+        V2BillingContractTermTimeCommitmentRenewedEventNotification,
+    )
+    from stripe.events._v2_billing_contract_term_time_commitment_started_event import (
+        V2BillingContractTermTimeCommitmentStartedEventNotification,
     )
     from stripe.events._v2_billing_contract_term_updated_event import (
         V2BillingContractTermUpdatedEventNotification,
@@ -1759,6 +1780,18 @@ _V2_EVENT_CLASS_LOOKUP = {
     "v1.application_fee.refund.updated": (
         "stripe.events._v1_application_fee_refund_updated_event",
         "V1ApplicationFeeRefundUpdatedEvent",
+    ),
+    "v1.apps.install.created": (
+        "stripe.events._v1_apps_install_created_event",
+        "V1AppsInstallCreatedEvent",
+    ),
+    "v1.apps.install.deleted": (
+        "stripe.events._v1_apps_install_deleted_event",
+        "V1AppsInstallDeletedEvent",
+    ),
+    "v1.apps.install.updated": (
+        "stripe.events._v1_apps_install_updated_event",
+        "V1AppsInstallUpdatedEvent",
     ),
     "v1.balance.available": (
         "stripe.events._v1_balance_available_event",
@@ -2531,10 +2564,6 @@ _V2_EVENT_CLASS_LOOKUP = {
     "v1.issuing_authorization.expired": (
         "stripe.events._v1_issuing_authorization_expired_event",
         "V1IssuingAuthorizationExpiredEvent",
-    ),
-    "v1.issuing_authorization.request": (
-        "stripe.events._v1_issuing_authorization_request_event",
-        "V1IssuingAuthorizationRequestEvent",
     ),
     "v1.issuing_authorization.reversed": (
         "stripe.events._v1_issuing_authorization_reversed_event",
@@ -3336,6 +3365,14 @@ _V2_EVENT_CLASS_LOOKUP = {
         "stripe.events._v2_billing_contract_canceled_event",
         "V2BillingContractCanceledEvent",
     ),
+    "v2.billing.contract.cancellation_scheduled": (
+        "stripe.events._v2_billing_contract_cancellation_scheduled_event",
+        "V2BillingContractCancellationScheduledEvent",
+    ),
+    "v2.billing.contract.cancellation_unscheduled": (
+        "stripe.events._v2_billing_contract_cancellation_unscheduled_event",
+        "V2BillingContractCancellationUnscheduledEvent",
+    ),
     "v2.billing.contract.collection_blocked": (
         "stripe.events._v2_billing_contract_collection_blocked_event",
         "V2BillingContractCollectionBlockedEvent",
@@ -3391,6 +3428,18 @@ _V2_EVENT_CLASS_LOOKUP = {
     "v2.billing.contract_term.scheduled_fee_service_period_started": (
         "stripe.events._v2_billing_contract_term_scheduled_fee_service_period_started_event",
         "V2BillingContractTermScheduledFeeServicePeriodStartedEvent",
+    ),
+    "v2.billing.contract_term.time_commitment_ended": (
+        "stripe.events._v2_billing_contract_term_time_commitment_ended_event",
+        "V2BillingContractTermTimeCommitmentEndedEvent",
+    ),
+    "v2.billing.contract_term.time_commitment_renewed": (
+        "stripe.events._v2_billing_contract_term_time_commitment_renewed_event",
+        "V2BillingContractTermTimeCommitmentRenewedEvent",
+    ),
+    "v2.billing.contract_term.time_commitment_started": (
+        "stripe.events._v2_billing_contract_term_time_commitment_started_event",
+        "V2BillingContractTermTimeCommitmentStartedEvent",
     ),
     "v2.billing.contract_term.updated": (
         "stripe.events._v2_billing_contract_term_updated_event",
@@ -4006,6 +4055,18 @@ _V2_EVENT_NOTIFICATION_CLASS_LOOKUP = {
     "v1.application_fee.refund.updated": (
         "stripe.events._v1_application_fee_refund_updated_event",
         "V1ApplicationFeeRefundUpdatedEventNotification",
+    ),
+    "v1.apps.install.created": (
+        "stripe.events._v1_apps_install_created_event",
+        "V1AppsInstallCreatedEventNotification",
+    ),
+    "v1.apps.install.deleted": (
+        "stripe.events._v1_apps_install_deleted_event",
+        "V1AppsInstallDeletedEventNotification",
+    ),
+    "v1.apps.install.updated": (
+        "stripe.events._v1_apps_install_updated_event",
+        "V1AppsInstallUpdatedEventNotification",
     ),
     "v1.balance.available": (
         "stripe.events._v1_balance_available_event",
@@ -4778,10 +4839,6 @@ _V2_EVENT_NOTIFICATION_CLASS_LOOKUP = {
     "v1.issuing_authorization.expired": (
         "stripe.events._v1_issuing_authorization_expired_event",
         "V1IssuingAuthorizationExpiredEventNotification",
-    ),
-    "v1.issuing_authorization.request": (
-        "stripe.events._v1_issuing_authorization_request_event",
-        "V1IssuingAuthorizationRequestEventNotification",
     ),
     "v1.issuing_authorization.reversed": (
         "stripe.events._v1_issuing_authorization_reversed_event",
@@ -5583,6 +5640,14 @@ _V2_EVENT_NOTIFICATION_CLASS_LOOKUP = {
         "stripe.events._v2_billing_contract_canceled_event",
         "V2BillingContractCanceledEventNotification",
     ),
+    "v2.billing.contract.cancellation_scheduled": (
+        "stripe.events._v2_billing_contract_cancellation_scheduled_event",
+        "V2BillingContractCancellationScheduledEventNotification",
+    ),
+    "v2.billing.contract.cancellation_unscheduled": (
+        "stripe.events._v2_billing_contract_cancellation_unscheduled_event",
+        "V2BillingContractCancellationUnscheduledEventNotification",
+    ),
     "v2.billing.contract.collection_blocked": (
         "stripe.events._v2_billing_contract_collection_blocked_event",
         "V2BillingContractCollectionBlockedEventNotification",
@@ -5638,6 +5703,18 @@ _V2_EVENT_NOTIFICATION_CLASS_LOOKUP = {
     "v2.billing.contract_term.scheduled_fee_service_period_started": (
         "stripe.events._v2_billing_contract_term_scheduled_fee_service_period_started_event",
         "V2BillingContractTermScheduledFeeServicePeriodStartedEventNotification",
+    ),
+    "v2.billing.contract_term.time_commitment_ended": (
+        "stripe.events._v2_billing_contract_term_time_commitment_ended_event",
+        "V2BillingContractTermTimeCommitmentEndedEventNotification",
+    ),
+    "v2.billing.contract_term.time_commitment_renewed": (
+        "stripe.events._v2_billing_contract_term_time_commitment_renewed_event",
+        "V2BillingContractTermTimeCommitmentRenewedEventNotification",
+    ),
+    "v2.billing.contract_term.time_commitment_started": (
+        "stripe.events._v2_billing_contract_term_time_commitment_started_event",
+        "V2BillingContractTermTimeCommitmentStartedEventNotification",
     ),
     "v2.billing.contract_term.updated": (
         "stripe.events._v2_billing_contract_term_updated_event",
@@ -6197,6 +6274,9 @@ ALL_EVENT_NOTIFICATIONS = Union[
     "V1ApplicationFeeCreatedEventNotification",
     "V1ApplicationFeeRefundedEventNotification",
     "V1ApplicationFeeRefundUpdatedEventNotification",
+    "V1AppsInstallCreatedEventNotification",
+    "V1AppsInstallDeletedEventNotification",
+    "V1AppsInstallUpdatedEventNotification",
     "V1BalanceAvailableEventNotification",
     "V1BalanceSettingsUpdatedEventNotification",
     "V1BillingAlertTriggeredEventNotification",
@@ -6390,7 +6470,6 @@ ALL_EVENT_NOTIFICATIONS = Union[
     "V1IssuingAuthorizationClosedEventNotification",
     "V1IssuingAuthorizationCreatedEventNotification",
     "V1IssuingAuthorizationExpiredEventNotification",
-    "V1IssuingAuthorizationRequestEventNotification",
     "V1IssuingAuthorizationReversedEventNotification",
     "V1IssuingAuthorizationUpdatedEventNotification",
     "V1IssuingCardActivatedEventNotification",
@@ -6591,6 +6670,8 @@ ALL_EVENT_NOTIFICATIONS = Union[
     "V1TreasuryReceivedDebitSucceededEventNotification",
     "V2BillingContractActivatedEventNotification",
     "V2BillingContractCanceledEventNotification",
+    "V2BillingContractCancellationScheduledEventNotification",
+    "V2BillingContractCancellationUnscheduledEventNotification",
     "V2BillingContractCollectionBlockedEventNotification",
     "V2BillingContractCollectionCurrentEventNotification",
     "V2BillingContractCollectionPastDueEventNotification",
@@ -6605,6 +6686,9 @@ ALL_EVENT_NOTIFICATIONS = Union[
     "V2BillingContractTermRecurringPriceStartedEventNotification",
     "V2BillingContractTermScheduledFeeServicePeriodEndedEventNotification",
     "V2BillingContractTermScheduledFeeServicePeriodStartedEventNotification",
+    "V2BillingContractTermTimeCommitmentEndedEventNotification",
+    "V2BillingContractTermTimeCommitmentRenewedEventNotification",
+    "V2BillingContractTermTimeCommitmentStartedEventNotification",
     "V2BillingContractTermUpdatedEventNotification",
     "V2BillingContractUpdatedEventNotification",
     "V2CommerceProductCatalogImportsFailedEventNotification",

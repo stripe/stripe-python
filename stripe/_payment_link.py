@@ -179,7 +179,7 @@ class PaymentLink(
         dropdown: Optional[Dropdown]
         key: str
         """
-        String of your choice that your integration can use to reconcile this field. Must be unique to this field, alphanumeric, and up to 200 characters.
+        String of your choice that your integration can use to reconcile this field. Must be unique to this field, contain only ASCII letters, digits, underscores, or hyphens, and be up to 200 characters.
         """
         label: Label
         numeric: Optional[Numeric]

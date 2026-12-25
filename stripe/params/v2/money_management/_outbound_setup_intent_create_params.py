@@ -89,6 +89,10 @@ class OutboundSetupIntentCreateParamsPayoutMethodDataBankAccount(TypedDict):
     """
     The currency of the bank account.
     """
+    intermediary_swift_code: NotRequired[str]
+    """
+    The SWIFT code of the intermediary bank, if present.
+    """
     routing_number: NotRequired[str]
     """
     The routing number of the bank account, if present.

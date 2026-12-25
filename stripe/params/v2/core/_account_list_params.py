@@ -17,5 +17,5 @@ class AccountListParams(TypedDict):
     """
     limit: NotRequired[int]
     """
-    The maximum number of items returned by the list request.
+    The maximum number of items per page, from `1` to `20` inclusive. Defaults to `20`.
     """

@@ -106,6 +106,7 @@ class V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEvent(
                 "afterpay_clearpay_payments",
                 "alma_payments",
                 "amazon_pay_payments",
+                "automatic_indirect_tax",
                 "au_becs_debit_payments",
                 "bacs_debit_payments",
                 "bancontact_payments",
