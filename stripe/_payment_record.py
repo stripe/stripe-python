@@ -210,6 +210,10 @@ class PaymentRecord(ListableAPIResource["PaymentRecord"]):
             """
             ID of the mandate used to make this payment.
             """
+            payment_reference: Optional[str]
+            """
+            The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+            """
             transit_number: Optional[str]
             """
             Transit number of the bank account.
@@ -330,6 +334,10 @@ class PaymentRecord(ListableAPIResource["PaymentRecord"]):
             """
             ID of the mandate used to make this payment.
             """
+            payment_reference: Optional[str]
+            """
+            The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+            """
 
         class BacsDebit(StripeObject):
             expected_debit_date: Optional[str]
@@ -347,6 +355,10 @@ class PaymentRecord(ListableAPIResource["PaymentRecord"]):
             mandate: Optional[str]
             """
             ID of the mandate used to make this payment.
+            """
+            payment_reference: Optional[str]
+            """
+            The payment reference for this transaction. Your customer's bank can use it to locate the payment.
             """
             sort_code: Optional[str]
             """
@@ -1816,6 +1828,10 @@ class PaymentRecord(ListableAPIResource["PaymentRecord"]):
             """
             Last four digits of the bank account number.
             """
+            payment_reference: Optional[str]
+            """
+            The payment reference for this transaction. Your customer's bank can use it to locate the payment.
+            """
             suffix: Optional[str]
             """
             The suffix of the bank account number.
@@ -2094,6 +2110,10 @@ class PaymentRecord(ListableAPIResource["PaymentRecord"]):
             mandate: Optional[str]
             """
             Find the ID of the mandate used for this payment under the [payment_method_details.sepa_debit.mandate](https://docs.stripe.com/api/charges/object#charge_object-payment_method_details-sepa_debit-mandate) property on the Charge. Use this mandate ID to [retrieve the Mandate](https://docs.stripe.com/api/mandates/retrieve).
+            """
+            payment_reference: Optional[str]
+            """
+            The payment reference for this transaction. Your customer's bank can use it to locate the payment.
             """
 
         class Sequra(StripeObject):

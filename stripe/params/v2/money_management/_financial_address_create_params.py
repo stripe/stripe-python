@@ -9,13 +9,13 @@ class FinancialAddressCreateParams(TypedDict):
     """
     Properties for creating a bank account FinancialAddress.
     """
-    financial_account: str
+    financial_account: NotRequired[str]
     """
     The ID of the FinancialAccount the new FinancialAddress should be associated with.
     """
     type: Union[Literal["bank_account"], str]
     """
-    The type of FinancialAddress to create. Must agree with which branch of financial_address_type_properties is set.
+    The type of FinancialAddress to create: bank_account or crypto_wallet. Must agree with which branch of financial_address_type_properties is set. Cash FinancialAddresses are managed by FundingIntents and cannot be created through this endpoint.
     """
 
 

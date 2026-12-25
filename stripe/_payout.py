@@ -159,9 +159,9 @@ class Payout(
     """
     A value that generates from the beneficiary's bank that allows users to track payouts with their bank. Banks might call this a "reference number" or something similar.
     """
-    type: Union[Literal["bank_account", "card"], str]
+    type: Union[Literal["bank_account", "card", "payout_method"], str]
     """
-    Can be `bank_account` or `card`.
+    Can be `bank_account`, `card`, or `payout_method`.
     """
 
     @classmethod
