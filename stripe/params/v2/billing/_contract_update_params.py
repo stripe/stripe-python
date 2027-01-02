@@ -18,6 +18,10 @@ class ContractUpdateParams(TypedDict):
     """
     Changes to how Stripe calculates and collects the contract's invoices. Omitted settings stay unchanged.
     """
+    cancellation: NotRequired["ContractUpdateParamsCancellation"]
+    """
+    Update scheduled cancellation. Applies before term actions.
+    """
     contract_number: NotRequired[str]
     """
     Your own reference number for the contract, for example `C-2026-0001`. You can change it only while the contract is
@@ -87,8 +91,20 @@ class ContractUpdateParamsActionAddTerm(TypedDict):
     """
     Details of the scheduled fee. Required when `type` is `scheduled_fee`.
     """
+    time_commitment: NotRequired[
+        "ContractUpdateParamsActionAddTermTimeCommitment"
+    ]
+    """
+    Required when `type` is `time_commitment`.
+    """
     type: Union[
-        Literal["pricing_override", "recurring_price", "scheduled_fee"], str
+        Literal[
+            "pricing_override",
+            "recurring_price",
+            "scheduled_fee",
+            "time_commitment",
+        ],
+        str,
     ]
     """
     The kind of term. You must also send the attribute with the same name. For example, if `type` is `scheduled_fee`,
@@ -398,6 +414,89 @@ class ContractUpdateParamsActionAddTermScheduledFeeServicePeriodStartsAt(
     """
 
 
+class ContractUpdateParamsActionAddTermTimeCommitment(TypedDict):
+    ends_at: NotRequired[
+        "ContractUpdateParamsActionAddTermTimeCommitmentEndsAt"
+    ]
+    """
+    When the commitment ends. Omission means no end.
+    """
+    notice_period: NotRequired[
+        "ContractUpdateParamsActionAddTermTimeCommitmentNoticePeriod"
+    ]
+    """
+    Required when `type` is `notice_period`.
+    """
+    recurring_interval: NotRequired[
+        "ContractUpdateParamsActionAddTermTimeCommitmentRecurringInterval"
+    ]
+    """
+    Required when `type` is `recurring_interval`.
+    """
+    starts_at: "ContractUpdateParamsActionAddTermTimeCommitmentStartsAt"
+    """
+    When the commitment starts.
+    """
+    type: Union[
+        Literal[
+            "billing_period",
+            "full_term",
+            "notice_period",
+            "recurring_interval",
+        ],
+        str,
+    ]
+    """
+    The type of cancellation restriction to impose.
+    """
+
+
+class ContractUpdateParamsActionAddTermTimeCommitmentEndsAt(TypedDict):
+    timestamp: NotRequired[str]
+    """
+    The end timestamp. Required only when `type` is `timestamp`.
+    """
+    type: Union[Literal["never", "timestamp"], str]
+    """
+    The type of `ends_at`.
+    """
+
+
+class ContractUpdateParamsActionAddTermTimeCommitmentNoticePeriod(TypedDict):
+    interval: Literal["day", "month", "week", "year"]
+    """
+    The interval type of notice period commitment.
+    """
+    interval_count: NotRequired[int]
+    """
+    The number of intervals in the notice period. Defaults to 1 when omitted.
+    """
+
+
+class ContractUpdateParamsActionAddTermTimeCommitmentRecurringInterval(
+    TypedDict,
+):
+    interval: Literal["day", "month", "week", "year"]
+    """
+    The interval type of recurring interval commitment.
+    """
+    interval_count: NotRequired[int]
+    """
+    The number of intervals in the recurring interval. Defaults to 1 when omitted.
+    """
+
+
+class ContractUpdateParamsActionAddTermTimeCommitmentStartsAt(TypedDict):
+    timestamp: NotRequired[str]
+    """
+    The start timestamp. Required only when `type` is `timestamp`.
+    """
+    type: Union[Literal["activation", "now", "timestamp"], str]
+    """
+    The type of `starts_at`.
+    """
+
+
 class ContractUpdateParamsActionRemoveTerm(TypedDict):
     term: "ContractUpdateParamsActionRemoveTermTerm"
     """
@@ -452,6 +551,12 @@ class ContractUpdateParamsActionUpdateTerm(TypedDict):
     term: "ContractUpdateParamsActionUpdateTermTerm"
     """
     The term to update, by ID or `lookup_key`.
+    """
+    time_commitment: NotRequired[
+        "ContractUpdateParamsActionUpdateTermTimeCommitment"
+    ]
+    """
+    Must match the existing term's type. The time commitment type is immutable.
     """
 
 
@@ -659,6 +764,81 @@ class ContractUpdateParamsActionUpdateTermTerm(TypedDict):
     """
 
 
+class ContractUpdateParamsActionUpdateTermTimeCommitment(TypedDict):
+    ends_at: NotRequired[
+        "ContractUpdateParamsActionUpdateTermTimeCommitmentEndsAt"
+    ]
+    """
+    When the commitment ends. `null` means the commitment has no end.
+    """
+    notice_period: NotRequired[
+        "ContractUpdateParamsActionUpdateTermTimeCommitmentNoticePeriod"
+    ]
+    """
+    Update the `notice_period` commitment.
+    """
+    recurring_interval: NotRequired[
+        "ContractUpdateParamsActionUpdateTermTimeCommitmentRecurringInterval"
+    ]
+    """
+    Update the `recurring_interval` commitment.
+    """
+    starts_at: NotRequired[
+        "ContractUpdateParamsActionUpdateTermTimeCommitmentStartsAt"
+    ]
+    """
+    When the commitment starts.
+    """
+
+
+class ContractUpdateParamsActionUpdateTermTimeCommitmentEndsAt(TypedDict):
+    timestamp: NotRequired[str]
+    """
+    The end timestamp. Required only when `type` is `timestamp`.
+    """
+    type: Union[Literal["never", "now", "timestamp"], str]
+    """
+    The type of `ends_at`.
+    """
+
+
+class ContractUpdateParamsActionUpdateTermTimeCommitmentNoticePeriod(
+    TypedDict
+):
+    interval: Literal["day", "month", "week", "year"]
+    """
+    The interval type of notice period commitment.
+    """
+    interval_count: NotRequired[int]
+    """
+    The number of intervals in the notice period. Defaults to 1 when omitted.
+    """
+
+
+class ContractUpdateParamsActionUpdateTermTimeCommitmentRecurringInterval(
+    TypedDict,
+):
+    interval: Literal["day", "month", "week", "year"]
+    """
+    The interval type of recurring interval commitment.
+    """
+    interval_count: NotRequired[int]
+    """
+    The number of intervals in the recurring interval. Defaults to 1 when omitted.
+    """
+
+
+class ContractUpdateParamsActionUpdateTermTimeCommitmentStartsAt(TypedDict):
+    timestamp: NotRequired[str]
+    """
+    The start timestamp. Required only when `type` is `timestamp`.
+    """
+    type: Union[Literal["activation", "now", "timestamp"], str]
+    """
+    The type of `starts_at`.
+    """
+
+
 class ContractUpdateParamsBillingSettings(TypedDict):
     collection_method: NotRequired[
         Literal["charge_automatically", "send_invoice"]
@@ -707,4 +887,18 @@ class ContractUpdateParamsBillingSettingsTax(TypedDict):
     type: Literal["automatic", "off"]
     """
     How Stripe calculates tax. Use `automatic` to let Stripe Tax calculate tax based on the customer's information.
+    """
+
+
+class ContractUpdateParamsCancellation(TypedDict):
+    effective_at: NotRequired["ContractUpdateParamsCancellationEffectiveAt"]
+    """
+    Set `type` to `none` to remove a pending cancellation. Omission leaves it unchanged.
+    """
+
+
+class ContractUpdateParamsCancellationEffectiveAt(TypedDict):
+    type: Union[Literal["none"], str]
+    """
+    The cancellation update to apply.
     """

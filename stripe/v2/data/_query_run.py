@@ -7,8 +7,8 @@ from typing_extensions import Literal
 
 class QueryRun(StripeObject):
     """
-    The `QueryRun` resource represents an execution of ad-hoc SQL against a dataset. Once
-    created, Stripe processes the query. When the query has finished running, the object
+    The `QueryRun` resource represents an execution of ad-hoc SQL. Once created, Stripe
+    processes the query. When the query has finished running, the object
     provides a reference to the results. A `QueryRun` and its results are retained for 90 days
     after the run completes. After that, Stripe deletes them and retrieving the `QueryRun`
     returns a `404` error.
@@ -197,13 +197,38 @@ class QueryRun(StripeObject):
         """
         _inner_class_types = {"query_errors": QueryError}
 
+    class StatusTransitions(StripeObject):
+        canceled_at: Optional[str]
+        """
+        Time at which the run was canceled.
+        """
+        failed_at: Optional[str]
+        """
+        Time at which the run failed.
+        """
+        succeeded_at: Optional[str]
+        """
+        Time at which the run succeeded.
+        """
+
+    class Usage(StripeObject):
+        units: int
+        """
+        The number of usage units the run consumed. This is a non-negative integer. It is 0 for a run that
+        failed or was canceled, and for a run that did no billable work, such as one served from the query
+        engine's cache or one that returned no rows. It is independent of credits, trials, and rates.
+        """
+        _field_encodings = {"units": "int64_string"}
+
     created: str
     """
     Time at which the `QueryRun` was created.
     """
-    dataset: Union[Literal["analytical"], str]
+    execution_seconds: Optional[int]
     """
-    The dataset that was queried.
+    Execution duration, rounded to the nearest second, including engine queuing and result streaming.
+    Excludes time queued before submission to the query engine and subsequent result-file preparation.
+    Null while running or when execution timing is unavailable.
     """
     format: Union[Literal["csv"], str]
     """
@@ -245,9 +270,23 @@ class QueryRun(StripeObject):
     """
     Additional details about the current state of the `QueryRun`.
     """
+    status_transitions: StatusTransitions
+    """
+    Timestamps of when the `QueryRun` entered each terminal status.
+    """
+    usage: Optional[Usage]
+    """
+    The usage the `QueryRun` consumed, for example `{"units": "2"}`. Populated only when you request
+    `usage` with `include` on retrieve or list. Null when you omit the include, always null on create,
+    and null while the run is queued or running. Also null, permanently, when usage is unavailable for
+    the run, such as a run that finished before usage charging was active for your account. Units are
+    independent of credits, trials, and rates.
+    """
     _inner_class_types = {
         "query": Query,
         "result": Result,
         "result_options": ResultOptions,
         "status_details": StatusDetails,
+        "status_transitions": StatusTransitions,
+        "usage": Usage,
     }

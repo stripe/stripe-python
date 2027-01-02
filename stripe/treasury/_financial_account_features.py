@@ -165,7 +165,7 @@ class FinancialAccountFeatures(StripeObject):
                 Union[Literal["evolve", "fifth_third", "goldman_sachs"], str]
             ]
             """
-            Requested bank partner for this Financial Account
+            Bank partner requested for this FinancialAccount's ABA FinancialAddress.
             """
             requested: bool
             """

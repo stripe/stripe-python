@@ -69,6 +69,7 @@ class OutboundPayment(StripeObject):
         class Returned(StripeObject):
             reason: Union[
                 Literal[
+                    "payout_method_account_type_incorrect",
                     "payout_method_canceled_by_customer",
                     "payout_method_closed",
                     "payout_method_currency_unsupported",
@@ -283,7 +284,7 @@ class OutboundPayment(StripeObject):
     """
     expected_arrival_date: Optional[str]
     """
-    The date when funds are expected to arrive in the payout method. This field is not set if the payout method is in a `failed`, `canceled`, or `returned` state.
+    The date when funds are expected to arrive in the payout method. This field is not set if the OutboundPayment is in a `failed` or `returned` state.
     Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: 2022-09-18T13:22:18.123Z.
     """
     from_: From

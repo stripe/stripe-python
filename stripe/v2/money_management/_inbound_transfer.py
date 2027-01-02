@@ -24,7 +24,7 @@ class InboundTransfer(StripeObject):
             """
             us_bank_account: Optional[str]
             """
-            The destination US bank account identifier. eg "usba_***".
+            The ID of the US bank account credential debited for this InboundTransfer, for example `usba_...`.
             """
 
         debited: Amount

@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 # File generated from our OpenAPI spec
 from stripe._stripe_object import StripeObject, UntypedStripeObject
-from typing import ClassVar, List, Optional, Union
+from stripe.v2._list_object import ListObject
+from typing import ClassVar, Optional, Union
 from typing_extensions import Literal, TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -80,6 +81,65 @@ class Contract(StripeObject):
             "tax": Tax,
         }
 
+    class Cancellation(StripeObject):
+        class EffectiveAt(StripeObject):
+            timestamp: str
+            """
+            The effective timestamp.
+            """
+
+        class RequestedAt(StripeObject):
+            timestamp: str
+            """
+            The requested timestamp.
+            """
+
+        comment: Optional[str]
+        """
+        Cancellation comment supplied by the user.
+        """
+        effective_at: Optional[EffectiveAt]
+        """
+        When cancellation takes effect.
+        """
+        feedback: Optional[
+            Union[
+                Literal[
+                    "customer_service",
+                    "low_quality",
+                    "missing_features",
+                    "other",
+                    "switched_service",
+                    "too_complex",
+                    "too_expensive",
+                    "unused",
+                ],
+                str,
+            ]
+        ]
+        """
+        Feedback supplied by the user.
+        """
+        reason: Optional[
+            Union[
+                Literal[
+                    "canceled_by_retention_policy", "cancellation_requested"
+                ],
+                str,
+            ]
+        ]
+        """
+        Why the contract was canceled or scheduled for cancellation.
+        """
+        requested_at: Optional[RequestedAt]
+        """
+        When cancellation was requested.
+        """
+        _inner_class_types = {
+            "effective_at": EffectiveAt,
+            "requested_at": RequestedAt,
+        }
+
     class CollectionStatusTransitions(StripeObject):
         blocked_at: Optional[str]
         """
@@ -115,16 +175,6 @@ class Contract(StripeObject):
         Time at which the contract ended because nothing was left to bill. Empty if the contract hasn't ended.
         """
 
-    class Terms(StripeObject):
-        data: List["ContractTerm"]
-        """
-        The terms.
-        """
-        has_more: bool
-        """
-        Whether the contract has more terms than this list includes. Use the List contract terms API to get more terms.
-        """
-
     billing_cycle_anchor: Optional[BillingCycleAnchor]
     """
     The reference time that sets the billing times of the contract's recurring prices. For example, a monthly price with
@@ -134,6 +184,10 @@ class Contract(StripeObject):
     billing_settings: Optional[BillingSettings]
     """
     How Stripe creates and collects the contract's invoices, such as the payment method and the tax settings.
+    """
+    cancellation: Cancellation
+    """
+    Details around the contract's cancellation, if applicable.
     """
     collection_status: Union[
         Literal["blocked", "current", "past_due", "unpaid"], str
@@ -188,7 +242,7 @@ class Contract(StripeObject):
     """
     The times at which the contract changed status, for example when it was activated.
     """
-    terms: Optional[Terms]
+    terms: Optional[ListObject["ContractTerm"]]
     """
     The terms of the contract. Each term is one part of the agreement, such as a recurring price or a pricing override.
     Present only when you include `terms` in the `include` parameter. If the contract has more terms than the response
@@ -201,7 +255,7 @@ class Contract(StripeObject):
     _inner_class_types = {
         "billing_cycle_anchor": BillingCycleAnchor,
         "billing_settings": BillingSettings,
+        "cancellation": Cancellation,
         "collection_status_transitions": CollectionStatusTransitions,
         "status_transitions": StatusTransitions,
-        "terms": Terms,
     }

@@ -230,7 +230,15 @@ class AuthenticationCreateParamsFlowPreference(TypedDict):
 
 
 class AuthenticationCreateParamsFlowPreferenceChallenge(TypedDict):
-    type: Union[Literal["mandated", "preferred"], str]
+    type: Union[
+        Literal[
+            "issuer_requested",
+            "mandated",
+            "preferred",
+            "trust_list_prompt_requested",
+        ],
+        str,
+    ]
     """
     Type of challenge flow you requested for this 3DS Authentication.
     """
@@ -244,7 +252,17 @@ class AuthenticationCreateParamsFlowPreferenceDataShare(TypedDict):
 
 
 class AuthenticationCreateParamsFlowPreferenceFrictionless(TypedDict):
-    type: Union[Literal["low_risk", "none"], str]
+    type: Union[
+        Literal[
+            "low_risk",
+            "low_value",
+            "none",
+            "sca_already_performed",
+            "secure_corporate_payment",
+            "trust_list",
+        ],
+        str,
+    ]
     """
     Type of frictionless flow you requested for this 3DS Authentication.
     """

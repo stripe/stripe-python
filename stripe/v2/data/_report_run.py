@@ -191,9 +191,29 @@ class ReportRun(StripeObject):
         """
         _inner_class_types = {"query_errors": QueryError}
 
+    class StatusTransitions(StripeObject):
+        canceled_at: Optional[str]
+        """
+        Time at which the run was canceled.
+        """
+        failed_at: Optional[str]
+        """
+        Time at which the run failed.
+        """
+        succeeded_at: Optional[str]
+        """
+        Time at which the run succeeded.
+        """
+
     created: str
     """
     Time at which the `ReportRun` was created.
+    """
+    execution_seconds: Optional[int]
+    """
+    Execution duration, rounded to the nearest second, including engine queuing and result streaming.
+    Excludes time queued before submission to the query engine and subsequent result-file preparation.
+    Null while running or when execution timing is unavailable.
     """
     format: Union[Literal["csv"], str]
     """
@@ -248,8 +268,13 @@ class ReportRun(StripeObject):
     """
     Additional details about the current state of the `ReportRun`.
     """
+    status_transitions: StatusTransitions
+    """
+    Timestamps of when the `ReportRun` entered each terminal status.
+    """
     _inner_class_types = {
         "result": Result,
         "result_options": ResultOptions,
         "status_details": StatusDetails,
+        "status_transitions": StatusTransitions,
     }

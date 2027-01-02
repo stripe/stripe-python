@@ -44016,7 +44016,6 @@ class TestGeneratedExamples(object):
         client.v2.commerce.product_catalog.imports.create(
             {
                 "feed_type": "pricing",
-                "metadata": {"key": "metadata"},
                 "mode": "upsert",
             }
         )
@@ -44025,7 +44024,7 @@ class TestGeneratedExamples(object):
             path="/v2/commerce/product_catalog/imports",
             query_string="",
             api_base="https://api.stripe.com",
-            post_data='{"feed_type":"pricing","metadata":{"key":"metadata"},"mode":"upsert"}',
+            post_data='{"feed_type":"pricing","mode":"upsert"}',
             is_json=True,
         )
 
@@ -45181,6 +45180,26 @@ class TestGeneratedExamples(object):
             is_json=True,
         )
 
+    def test_v2_data_query_run_get_service(
+        self, http_client_mock: HTTPClientMock
+    ) -> None:
+        http_client_mock.stub_request(
+            "get",
+            "/v2/data/query_runs",
+        )
+        client = StripeClient(
+            "sk_test_123",
+            http_client=http_client_mock.get_mock_http_client(),
+        )
+
+        client.v2.data.query_runs.list()
+        http_client_mock.assert_requested(
+            "get",
+            path="/v2/data/query_runs",
+            query_string="",
+            api_base="https://api.stripe.com",
+        )
+
     def test_v2_data_query_run_post_service(
         self, http_client_mock: HTTPClientMock
     ) -> None:
@@ -45195,7 +45214,6 @@ class TestGeneratedExamples(object):
 
         client.v2.data.query_runs.create(
             {
-                "dataset": "analytical",
                 "format": "csv",
                 "query": {"sql": "sql"},
             }
@@ -45205,11 +45223,11 @@ class TestGeneratedExamples(object):
             path="/v2/data/query_runs",
             query_string="",
             api_base="https://api.stripe.com",
-            post_data='{"dataset":"analytical","format":"csv","query":{"sql":"sql"}}',
+            post_data='{"format":"csv","query":{"sql":"sql"}}',
             is_json=True,
         )
 
-    def test_v2_data_query_run_get_service(
+    def test_v2_data_query_run_get_2_service(
         self, http_client_mock: HTTPClientMock
     ) -> None:
         http_client_mock.stub_request(
@@ -45269,6 +45287,26 @@ class TestGeneratedExamples(object):
             api_base="https://api.stripe.com",
         )
 
+    def test_v2_data_report_run_get_service(
+        self, http_client_mock: HTTPClientMock
+    ) -> None:
+        http_client_mock.stub_request(
+            "get",
+            "/v2/data/report_runs",
+        )
+        client = StripeClient(
+            "sk_test_123",
+            http_client=http_client_mock.get_mock_http_client(),
+        )
+
+        client.v2.data.report_runs.list()
+        http_client_mock.assert_requested(
+            "get",
+            path="/v2/data/report_runs",
+            query_string="",
+            api_base="https://api.stripe.com",
+        )
+
     def test_v2_data_report_run_post_service(
         self, http_client_mock: HTTPClientMock
     ) -> None:
@@ -45307,7 +45345,7 @@ class TestGeneratedExamples(object):
             is_json=True,
         )
 
-    def test_v2_data_report_run_get_service(
+    def test_v2_data_report_run_get_2_service(
         self, http_client_mock: HTTPClientMock
     ) -> None:
         http_client_mock.stub_request(
@@ -45823,7 +45861,6 @@ class TestGeneratedExamples(object):
 
         client.v2.money_management.financial_addresses.create(
             {
-                "financial_account": "financial_account",
                 "type": "bank_account",
             }
         )
@@ -45832,7 +45869,7 @@ class TestGeneratedExamples(object):
             path="/v2/money_management/financial_addresses",
             query_string="",
             api_base="https://api.stripe.com",
-            post_data='{"financial_account":"financial_account","type":"bank_account"}',
+            post_data='{"type":"bank_account"}',
             is_json=True,
         )
 
@@ -47853,7 +47890,6 @@ class TestGeneratedExamples(object):
         try:
             client.v2.money_management.financial_addresses.create(
                 {
-                    "financial_account": "financial_account",
                     "type": "bank_account",
                 }
             )
@@ -47864,7 +47900,7 @@ class TestGeneratedExamples(object):
             path="/v2/money_management/financial_addresses",
             query_string="",
             api_base="https://api.stripe.com",
-            post_data='{"financial_account":"financial_account","type":"bank_account"}',
+            post_data='{"type":"bank_account"}',
             is_json=True,
         )
 
@@ -47921,6 +47957,33 @@ class TestGeneratedExamples(object):
         http_client_mock.assert_requested(
             "post",
             path="/v2/money_management/payout_intents/id_123/confirm",
+            query_string="",
+            api_base="https://api.stripe.com",
+            post_data="{}",
+            is_json=True,
+        )
+
+    def test_inactive_api_operation_confirmation_required_error_service(
+        self, http_client_mock: HTTPClientMock
+    ) -> None:
+        http_client_mock.stub_request(
+            "post",
+            "/v2/core/accounts",
+            rbody='{"error":{"type":"inactive_api_operation_confirmation_required","code":"inactive_api_operation_confirmation_required"}}',
+            rcode=400,
+        )
+        client = StripeClient(
+            "sk_test_123",
+            http_client=http_client_mock.get_mock_http_client(),
+        )
+
+        try:
+            client.v2.core.accounts.create()
+        except _error.InactiveApiOperationConfirmationRequiredError:
+            pass
+        http_client_mock.assert_requested(
+            "post",
+            path="/v2/core/accounts",
             query_string="",
             api_base="https://api.stripe.com",
             post_data="{}",
