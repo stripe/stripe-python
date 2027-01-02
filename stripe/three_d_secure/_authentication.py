@@ -145,7 +145,15 @@ class Authentication(
 
     class FlowPreference(StripeObject):
         class Challenge(StripeObject):
-            type: Union[Literal["mandated", "preferred"], str]
+            type: Union[
+                Literal[
+                    "issuer_requested",
+                    "mandated",
+                    "preferred",
+                    "trust_list_prompt_requested",
+                ],
+                str,
+            ]
             """
             Type of challenge flow you requested for this 3DS Authentication.
             """
@@ -157,7 +165,17 @@ class Authentication(
             """
 
         class Frictionless(StripeObject):
-            type: Union[Literal["low_risk", "none"], str]
+            type: Union[
+                Literal[
+                    "low_risk",
+                    "low_value",
+                    "none",
+                    "sca_already_performed",
+                    "secure_corporate_payment",
+                    "trust_list",
+                ],
+                str,
+            ]
             """
             Type of frictionless flow you requested for this 3DS Authentication.
             """
@@ -300,7 +318,23 @@ class Authentication(
         The 3DS protocol version used for this 3DS Authentication.
         """
         requestor_challenge_indicator: Optional[
-            Union[Literal["01", "02", "03", "04", "05", "06"], str]
+            Union[
+                Literal[
+                    "01",
+                    "02",
+                    "03",
+                    "04",
+                    "05",
+                    "06",
+                    "07",
+                    "08",
+                    "09",
+                    "10",
+                    "11",
+                    "13",
+                ],
+                str,
+            ]
         ]
         """
         The indicator provided to the issuer by Stripe in the AReq that indicates whether a challenge is requested for this Authentication. This indicator should match the flow_preference you specified but may be overridden (for compliance reasons or protocol version supportability for example).

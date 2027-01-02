@@ -86,7 +86,7 @@ class V2MoneyManagementInboundTransferAvailableEvent(Event):
     class V2MoneyManagementInboundTransferAvailableEventData(StripeObject):
         transaction_id: str
         """
-        The transaction ID of the received credit.
+        The ID of the Transaction that credited the InboundTransfer's funds to the FinancialAccount.
         """
 
     data: V2MoneyManagementInboundTransferAvailableEventData

@@ -146,6 +146,7 @@ if TYPE_CHECKING:
         AccountCreateParamsIdentityBusinessDetailsScriptAddressesKana as AccountCreateParamsIdentityBusinessDetailsScriptAddressesKana,
         AccountCreateParamsIdentityBusinessDetailsScriptAddressesKanji as AccountCreateParamsIdentityBusinessDetailsScriptAddressesKanji,
         AccountCreateParamsIdentityBusinessDetailsScriptNames as AccountCreateParamsIdentityBusinessDetailsScriptNames,
+        AccountCreateParamsIdentityBusinessDetailsScriptNamesChinese as AccountCreateParamsIdentityBusinessDetailsScriptNamesChinese,
         AccountCreateParamsIdentityBusinessDetailsScriptNamesKana as AccountCreateParamsIdentityBusinessDetailsScriptNamesKana,
         AccountCreateParamsIdentityBusinessDetailsScriptNamesKanji as AccountCreateParamsIdentityBusinessDetailsScriptNamesKanji,
         AccountCreateParamsIdentityIndividual as AccountCreateParamsIdentityIndividual,
@@ -167,6 +168,7 @@ if TYPE_CHECKING:
         AccountCreateParamsIdentityIndividualScriptAddressesKana as AccountCreateParamsIdentityIndividualScriptAddressesKana,
         AccountCreateParamsIdentityIndividualScriptAddressesKanji as AccountCreateParamsIdentityIndividualScriptAddressesKanji,
         AccountCreateParamsIdentityIndividualScriptNames as AccountCreateParamsIdentityIndividualScriptNames,
+        AccountCreateParamsIdentityIndividualScriptNamesChinese as AccountCreateParamsIdentityIndividualScriptNamesChinese,
         AccountCreateParamsIdentityIndividualScriptNamesKana as AccountCreateParamsIdentityIndividualScriptNamesKana,
         AccountCreateParamsIdentityIndividualScriptNamesKanji as AccountCreateParamsIdentityIndividualScriptNamesKanji,
     )
@@ -223,6 +225,7 @@ if TYPE_CHECKING:
         AccountTokenCreateParamsIdentityBusinessDetailsScriptAddressesKana as AccountTokenCreateParamsIdentityBusinessDetailsScriptAddressesKana,
         AccountTokenCreateParamsIdentityBusinessDetailsScriptAddressesKanji as AccountTokenCreateParamsIdentityBusinessDetailsScriptAddressesKanji,
         AccountTokenCreateParamsIdentityBusinessDetailsScriptNames as AccountTokenCreateParamsIdentityBusinessDetailsScriptNames,
+        AccountTokenCreateParamsIdentityBusinessDetailsScriptNamesChinese as AccountTokenCreateParamsIdentityBusinessDetailsScriptNamesChinese,
         AccountTokenCreateParamsIdentityBusinessDetailsScriptNamesKana as AccountTokenCreateParamsIdentityBusinessDetailsScriptNamesKana,
         AccountTokenCreateParamsIdentityBusinessDetailsScriptNamesKanji as AccountTokenCreateParamsIdentityBusinessDetailsScriptNamesKanji,
         AccountTokenCreateParamsIdentityIndividual as AccountTokenCreateParamsIdentityIndividual,
@@ -244,6 +247,7 @@ if TYPE_CHECKING:
         AccountTokenCreateParamsIdentityIndividualScriptAddressesKana as AccountTokenCreateParamsIdentityIndividualScriptAddressesKana,
         AccountTokenCreateParamsIdentityIndividualScriptAddressesKanji as AccountTokenCreateParamsIdentityIndividualScriptAddressesKanji,
         AccountTokenCreateParamsIdentityIndividualScriptNames as AccountTokenCreateParamsIdentityIndividualScriptNames,
+        AccountTokenCreateParamsIdentityIndividualScriptNamesChinese as AccountTokenCreateParamsIdentityIndividualScriptNamesChinese,
         AccountTokenCreateParamsIdentityIndividualScriptNamesKana as AccountTokenCreateParamsIdentityIndividualScriptNamesKana,
         AccountTokenCreateParamsIdentityIndividualScriptNamesKanji as AccountTokenCreateParamsIdentityIndividualScriptNamesKanji,
     )
@@ -367,6 +371,7 @@ if TYPE_CHECKING:
         AccountUpdateParamsIdentityAttestationsTermsOfService as AccountUpdateParamsIdentityAttestationsTermsOfService,
         AccountUpdateParamsIdentityAttestationsTermsOfServiceAccount as AccountUpdateParamsIdentityAttestationsTermsOfServiceAccount,
         AccountUpdateParamsIdentityAttestationsTermsOfServiceCryptoMoneyManager as AccountUpdateParamsIdentityAttestationsTermsOfServiceCryptoMoneyManager,
+        AccountUpdateParamsIdentityAttestationsTermsOfServiceCryptoTransfersZerohashRecipient as AccountUpdateParamsIdentityAttestationsTermsOfServiceCryptoTransfersZerohashRecipient,
         AccountUpdateParamsIdentityAttestationsTermsOfServiceMoneyManager as AccountUpdateParamsIdentityAttestationsTermsOfServiceMoneyManager,
         AccountUpdateParamsIdentityBusinessDetails as AccountUpdateParamsIdentityBusinessDetails,
         AccountUpdateParamsIdentityBusinessDetailsAdditionalAddress as AccountUpdateParamsIdentityBusinessDetailsAdditionalAddress,
@@ -393,6 +398,7 @@ if TYPE_CHECKING:
         AccountUpdateParamsIdentityBusinessDetailsScriptAddressesKana as AccountUpdateParamsIdentityBusinessDetailsScriptAddressesKana,
         AccountUpdateParamsIdentityBusinessDetailsScriptAddressesKanji as AccountUpdateParamsIdentityBusinessDetailsScriptAddressesKanji,
         AccountUpdateParamsIdentityBusinessDetailsScriptNames as AccountUpdateParamsIdentityBusinessDetailsScriptNames,
+        AccountUpdateParamsIdentityBusinessDetailsScriptNamesChinese as AccountUpdateParamsIdentityBusinessDetailsScriptNamesChinese,
         AccountUpdateParamsIdentityBusinessDetailsScriptNamesKana as AccountUpdateParamsIdentityBusinessDetailsScriptNamesKana,
         AccountUpdateParamsIdentityBusinessDetailsScriptNamesKanji as AccountUpdateParamsIdentityBusinessDetailsScriptNamesKanji,
         AccountUpdateParamsIdentityIndividual as AccountUpdateParamsIdentityIndividual,
@@ -414,6 +420,7 @@ if TYPE_CHECKING:
         AccountUpdateParamsIdentityIndividualScriptAddressesKana as AccountUpdateParamsIdentityIndividualScriptAddressesKana,
         AccountUpdateParamsIdentityIndividualScriptAddressesKanji as AccountUpdateParamsIdentityIndividualScriptAddressesKanji,
         AccountUpdateParamsIdentityIndividualScriptNames as AccountUpdateParamsIdentityIndividualScriptNames,
+        AccountUpdateParamsIdentityIndividualScriptNamesChinese as AccountUpdateParamsIdentityIndividualScriptNamesChinese,
         AccountUpdateParamsIdentityIndividualScriptNamesKana as AccountUpdateParamsIdentityIndividualScriptNamesKana,
         AccountUpdateParamsIdentityIndividualScriptNamesKanji as AccountUpdateParamsIdentityIndividualScriptNamesKanji,
     )
@@ -1021,6 +1028,10 @@ _import_map = {
         "stripe.params.v2.core._account_create_params",
         False,
     ),
+    "AccountCreateParamsIdentityBusinessDetailsScriptNamesChinese": (
+        "stripe.params.v2.core._account_create_params",
+        False,
+    ),
     "AccountCreateParamsIdentityBusinessDetailsScriptNamesKana": (
         "stripe.params.v2.core._account_create_params",
         False,
@@ -1102,6 +1113,10 @@ _import_map = {
         False,
     ),
     "AccountCreateParamsIdentityIndividualScriptNames": (
+        "stripe.params.v2.core._account_create_params",
+        False,
+    ),
+    "AccountCreateParamsIdentityIndividualScriptNamesChinese": (
         "stripe.params.v2.core._account_create_params",
         False,
     ),
@@ -1286,6 +1301,10 @@ _import_map = {
         "stripe.params.v2.core._account_token_create_params",
         False,
     ),
+    "AccountTokenCreateParamsIdentityBusinessDetailsScriptNamesChinese": (
+        "stripe.params.v2.core._account_token_create_params",
+        False,
+    ),
     "AccountTokenCreateParamsIdentityBusinessDetailsScriptNamesKana": (
         "stripe.params.v2.core._account_token_create_params",
         False,
@@ -1367,6 +1386,10 @@ _import_map = {
         False,
     ),
     "AccountTokenCreateParamsIdentityIndividualScriptNames": (
+        "stripe.params.v2.core._account_token_create_params",
+        False,
+    ),
+    "AccountTokenCreateParamsIdentityIndividualScriptNamesChinese": (
         "stripe.params.v2.core._account_token_create_params",
         False,
     ),
@@ -1838,6 +1861,10 @@ _import_map = {
         "stripe.params.v2.core._account_update_params",
         False,
     ),
+    "AccountUpdateParamsIdentityAttestationsTermsOfServiceCryptoTransfersZerohashRecipient": (
+        "stripe.params.v2.core._account_update_params",
+        False,
+    ),
     "AccountUpdateParamsIdentityAttestationsTermsOfServiceMoneyManager": (
         "stripe.params.v2.core._account_update_params",
         False,
@@ -1942,6 +1969,10 @@ _import_map = {
         "stripe.params.v2.core._account_update_params",
         False,
     ),
+    "AccountUpdateParamsIdentityBusinessDetailsScriptNamesChinese": (
+        "stripe.params.v2.core._account_update_params",
+        False,
+    ),
     "AccountUpdateParamsIdentityBusinessDetailsScriptNamesKana": (
         "stripe.params.v2.core._account_update_params",
         False,
@@ -2023,6 +2054,10 @@ _import_map = {
         False,
     ),
     "AccountUpdateParamsIdentityIndividualScriptNames": (
+        "stripe.params.v2.core._account_update_params",
+        False,
+    ),
+    "AccountUpdateParamsIdentityIndividualScriptNamesChinese": (
         "stripe.params.v2.core._account_update_params",
         False,
     ),
