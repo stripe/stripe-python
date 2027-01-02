@@ -72,7 +72,7 @@ class IssuedTokenService(StripeService):
 
     def create(
         self,
-        params: "IssuedTokenCreateParams",
+        params: Optional["IssuedTokenCreateParams"] = None,
         options: Optional["RequestOptions"] = None,
     ) -> "IssuedToken":
         """
@@ -91,7 +91,7 @@ class IssuedTokenService(StripeService):
 
     async def create_async(
         self,
-        params: "IssuedTokenCreateParams",
+        params: Optional["IssuedTokenCreateParams"] = None,
         options: Optional["RequestOptions"] = None,
     ) -> "IssuedToken":
         """

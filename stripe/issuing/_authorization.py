@@ -799,7 +799,9 @@ class Authorization(
 
     class FlexibleCredential(StripeObject):
         class SecondaryCredential(StripeObject):
-            funding: Optional[Union[Literal["credit"], str]]
+            funding: Optional[
+                Union[Literal["credit", "debit", "prepaid"], str]
+            ]
             """
             The funding source that this credential can support.
             """

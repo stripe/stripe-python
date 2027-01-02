@@ -47558,7 +47558,7 @@ class TestGeneratedExamples(object):
 
         client.v2.core.vault.outbound_routes.create(
             {
-                "content_type": "FORM_URLENCODED",
+                "content_type": "JSON",
                 "host": "host",
                 "name": "name",
                 "operation": {"type": "POST"},
@@ -47569,7 +47569,7 @@ class TestGeneratedExamples(object):
             path="/v2/core/vault/outbound_routes",
             query_string="",
             api_base="https://api.stripe.com",
-            post_data='{"content_type":"FORM_URLENCODED","host":"host","name":"name","operation":{"type":"POST"}}',
+            post_data='{"content_type":"JSON","host":"host","name":"name","operation":{"type":"POST"}}',
             is_json=True,
         )
 

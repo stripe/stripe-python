@@ -5523,7 +5523,7 @@ class PaymentIntentCreateParamsPaymentMethodOptionsCardMandateOptions(
 
 
 class PaymentIntentCreateParamsPaymentMethodOptionsCardNetworkToken(TypedDict):
-    cryptogram: str
+    cryptogram: NotRequired[str]
     """
     The cryptogram, also known as the "token authentication verification value" (TAVV).
     This value is base64-encoded and is retrieved from your Token Service

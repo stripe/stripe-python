@@ -14,7 +14,7 @@ class SessionCreateParams(RequestOptions):
     """
     after_expiration: NotRequired["SessionCreateParamsAfterExpiration"]
     """
-    Configure actions after a Checkout Session has expired. You can't set this parameter if `ui_mode` is `elements`.
+    Configure actions after a Checkout Session has expired. You can't set this parameter if `ui_mode` is `elements` or `form`.
     """
     allow_promotion_codes: NotRequired[bool]
     """
@@ -320,6 +320,9 @@ class SessionCreateParams(RequestOptions):
     invoice_creation: NotRequired["SessionCreateParamsInvoiceCreation"]
     """
     Generate a post-purchase Invoice for one-time payments.
+
+    You can't use `invoice_creation` with manual capture. If you set `payment_intent_data.capture_method` to `manual`, omit `invoice_creation`.
+    For supported payment methods, [capture the Session's PaymentIntent](https://docs.stripe.com/api/payment_intents/capture) when its status is `requires_capture` and before the authorization expires.
     """
     items: NotRequired[List["SessionCreateParamsItem"]]
     """
@@ -706,7 +709,7 @@ class SessionCreateParamsCustomField(TypedDict):
     """
     key: str
     """
-    String of your choice that your integration can use to reconcile this field. Must be unique to this field, alphanumeric, and up to 200 characters.
+    String of your choice that your integration can use to reconcile this field. Must be unique to this field, contain only ASCII letters, digits, underscores, or hyphens, and be up to 200 characters.
     """
     label: "SessionCreateParamsCustomFieldLabel"
     """

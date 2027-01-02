@@ -66,7 +66,7 @@ class ReaderPresentPaymentMethodParamsCardPresent(TypedDict):
 
 
 class ReaderPresentPaymentMethodParamsGiftCard(TypedDict):
-    brand: Union[Literal["svs"], str]
+    brand: Union[Literal["fiserv_valuelink", "svs"], str]
     """
     The brand of the gift card.
     """

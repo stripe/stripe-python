@@ -27,7 +27,7 @@ class GiftCard(CreateableAPIResource["GiftCard"]):
     """
 
     OBJECT_NAME: ClassVar[Literal["gift_card"]] = "gift_card"
-    brand: Union[Literal["svs"], str]
+    brand: Union[Literal["fiserv_valuelink", "svs"], str]
     """
     The brand of the gift card.
     """

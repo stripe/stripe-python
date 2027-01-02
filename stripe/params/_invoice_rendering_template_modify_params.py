@@ -2,7 +2,7 @@
 # File generated from our OpenAPI spec
 from stripe._request_options import RequestOptions
 from stripe._stripe_object import UntypedStripeObject
-from typing import Dict, List
+from typing import Dict, List, Union
 from typing_extensions import Literal, NotRequired, TypedDict
 
 
@@ -77,6 +77,12 @@ class InvoiceRenderingTemplateModifyParamsRenderingSettingsInvoicePdf(
 class InvoiceRenderingTemplateModifyParamsRenderingSettingsInvoicePdfBlock(
     TypedDict,
 ):
+    custom_html_cel: NotRequired[
+        "InvoiceRenderingTemplateModifyParamsRenderingSettingsInvoicePdfBlockCustomHtmlCel"
+    ]
+    """
+    Configuration for a repeatable block whose HTML comes from a CEL expression. Omit this hash on a keyed update to retain the saved expression; supply it to replace the expression.
+    """
     custom_plain_text: NotRequired[
         "InvoiceRenderingTemplateModifyParamsRenderingSettingsInvoicePdfBlockCustomPlainText"
     ]
@@ -94,10 +100,27 @@ class InvoiceRenderingTemplateModifyParamsRenderingSettingsInvoicePdfBlock(
     A unique key within this template's blocks. Generated when omitted.
     """
     type: NotRequired[
-        "Literal['custom_plain_text', 'custom_plain_text_cel', 'footer_content', 'invoice_details', 'line_items', 'parties', 'payment_remittance_instructions', 'status_and_memo', 'tax_footnotes', 'title_and_logo']|str"
+        "Literal['custom_html_cel', 'custom_plain_text', 'custom_plain_text_cel', 'footer_content', 'invoice_details', 'line_items', 'parties', 'payment_remittance_instructions', 'qr_code', 'status_and_memo', 'tax_footnotes', 'title_and_logo']|str"
     ]
     """
     The type of content block. Required when updating a block without a key matching an existing block in the current template version. For a matching key, omit type to retain the existing type; if supplied, it must match.
+    """
+
+
+class InvoiceRenderingTemplateModifyParamsRenderingSettingsInvoicePdfBlockCustomHtmlCel(
+    TypedDict,
+):
+    code_snippet: NotRequired[str]
+    """
+    A CEL expression that returns an HTML string, at most 5,000 characters. Required when `type` is `code_snippet`; rejected otherwise.
+    """
+    file: NotRequired[str]
+    """
+    ID of a File containing one CEL expression that returns an HTML string, as UTF-8 text. Required when `type` is `file`; rejected otherwise.
+    """
+    type: Union[Literal["code_snippet", "file"], str]
+    """
+    How the CEL expression is supplied.
     """
 
 

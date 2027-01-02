@@ -5,7 +5,7 @@ from typing_extensions import Literal, NotRequired, TypedDict
 
 
 class OutboundRouteCreateParams(TypedDict):
-    content_type: Union[Literal["FORM_URLENCODED", "JSON"], str]
+    content_type: Union[Literal["FORM_URLENCODED", "JSON", "XML"], str]
     """
     The request and response body format.
     """

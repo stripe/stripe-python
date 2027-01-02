@@ -172,7 +172,7 @@ class Payout(
     """
     type: Union[Literal["bank_account", "card"], str]
     """
-    Can be `bank_account` or `card`.
+    Can be `bank_account`, `card`, or `payout_method`.
     """
 
     @classmethod

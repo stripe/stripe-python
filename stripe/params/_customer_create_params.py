@@ -97,7 +97,7 @@ class CustomerCreateParams(RequestOptions):
     """
     test_clock: NotRequired[str]
     """
-    ID of the test clock to attach to the customer.
+    ID of the test clock to attach to the customer. By default, you can attach up to three customers to each test clock. See [test clock limits](https://docs.stripe.com/billing/testing/test-clocks/api-advanced-usage#restrictions).
     """
     validate: NotRequired[bool]
 
